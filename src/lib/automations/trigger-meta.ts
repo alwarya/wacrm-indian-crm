@@ -20,6 +20,9 @@ export const TRIGGER_META: Record<AutomationTriggerType, TriggerMeta> = {
   keyword_match: {
     pillClass: 'border-purple-500/30 bg-purple-500/10 text-purple-300',
   },
+  after_hours: {
+    pillClass: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300',
+  },
   new_contact_created: {
     pillClass: 'border-primary/30 bg-primary/10 text-primary',
   },
@@ -39,6 +42,75 @@ export const TRIGGER_META: Record<AutomationTriggerType, TriggerMeta> = {
 
 export function isKnownTrigger(t: string): t is AutomationTriggerType {
   return Object.prototype.hasOwnProperty.call(TRIGGER_META, t)
+}
+
+const FALLBACK_TRIGGER_LABELS: Record<string, string> = {
+  after_hours: 'After Business Hours',
+  new_message_received: 'New Message Received',
+  first_inbound_message: 'First Message from Contact',
+  keyword_match: 'Keyword Match',
+  interactive_reply: 'Button / List Reply',
+  new_contact_created: 'New Contact Created',
+  conversation_assigned: 'Conversation Assigned',
+  tag_added: 'Tag Added',
+  time_based: 'Time-Based',
+}
+
+const FALLBACK_TRIGGER_HINTS: Record<string, string> = {
+  after_hours: 'When a customer messages outside business hours (IST default)',
+  new_message_received: 'Any incoming message',
+  first_inbound_message: 'First time this contact messages you',
+  keyword_match: 'Message contains specific keyword(s)',
+  interactive_reply: 'Customer taps a button or list row',
+  new_contact_created: 'When a new contact is created',
+  conversation_assigned: 'When assigned to a team member',
+  tag_added: 'When a tag is added',
+  time_based: 'On a recurring schedule',
+}
+
+const FALLBACK_STEP_LABELS: Record<string, string> = {
+  move_pipeline_stage: 'Move Pipeline Stage',
+  create_followup_task: 'Create Follow-up Task',
+  notify_owner: 'Notify Business Owner',
+  send_message: 'Send Text Message',
+  send_buttons: 'Send Reply Buttons',
+  send_list: 'Send List Menu',
+  send_template: 'Send Template',
+  add_tag: 'Add Tag',
+  remove_tag: 'Remove Tag',
+  assign_conversation: 'Assign to Agent',
+  update_contact_field: 'Update Contact Field',
+  create_deal: 'Create Pipeline Deal',
+  wait: 'Wait / Delay',
+  condition: 'IF Condition Branch',
+  send_webhook: 'Send Webhook',
+  close_conversation: 'Close Conversation',
+}
+
+export function safeTriggerLabel(
+  triggerType: string,
+  tTriggers: ((key: string) => string) & { has?: (key: string) => boolean },
+): string {
+  const key = `${triggerType}.label`
+  if (tTriggers.has?.(key)) return tTriggers(key)
+  return FALLBACK_TRIGGER_LABELS[triggerType] ?? triggerType
+}
+
+export function safeTriggerHint(
+  triggerType: string,
+  tTriggers: ((key: string) => string) & { has?: (key: string) => boolean },
+): string {
+  const key = `${triggerType}.hint`
+  if (tTriggers.has?.(key)) return tTriggers(key)
+  return FALLBACK_TRIGGER_HINTS[triggerType] ?? ''
+}
+
+export function safeStepLabel(
+  stepType: string,
+  tSteps: ((key: string) => string) & { has?: (key: string) => boolean },
+): string {
+  if (tSteps.has?.(stepType)) return tSteps(stepType)
+  return FALLBACK_STEP_LABELS[stepType] ?? stepType
 }
 
 export function triggerMeta(t: AutomationTriggerType | string): TriggerMeta {

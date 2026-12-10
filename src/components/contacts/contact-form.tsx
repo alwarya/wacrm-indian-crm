@@ -5,14 +5,20 @@ import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { addContactTag, deleteContactTag } from '@/lib/contacts/tag-api';
 import { toast } from 'sonner';
-import type { Contact, Tag, ContactTag } from '@/types';
+import type {
+  Contact,
+  Tag,
+  ContactTag,
+  ContactLanguage,
+  ContactLifecycleStage,
+} from '@/types';
 import {
   findExistingContact,
   isExactMatch,
   isUniqueViolation,
   type ExistingContact,
 } from '@/lib/contacts/dedupe';
-import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
+import { parseIndianOrInternationalPhone } from '@/lib/whatsapp/phone-utils';
 import {
   Dialog,
   DialogContent,
@@ -56,6 +62,10 @@ export function ContactForm({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
+  const [city, setCity] = useState('');
+  const [language, setLanguage] = useState<ContactLanguage>('English');
+  const [lifecycleStage, setLifecycleStage] = useState<ContactLifecycleStage>('lead');
+  const [optedIn, setOptedIn] = useState(true);
   const [saving, setSaving] = useState(false);
 
   // Duplicate-phone detection for NEW contacts. `exact` (same digits)
@@ -77,6 +87,10 @@ export function ContactForm({
       setPhone(contact?.phone ?? '');
       setEmail(contact?.email ?? '');
       setCompany(contact?.company ?? '');
+      setCity(contact?.city ?? '');
+      setLanguage((contact?.language as ContactLanguage) ?? 'English');
+      setLifecycleStage((contact?.lifecycle_stage as ContactLifecycleStage) ?? 'lead');
+      setOptedIn(contact?.opted_in !== false);
       setSelectedTagIds(contactTags.map((ct) => ct.tag_id));
       setDupMatch(null);
       fetchTags();
@@ -131,16 +145,15 @@ export function ContactForm({
       return;
     }
 
-    // A number typed here must carry its country code (leading `+`):
-    // "4155551212" reads as a US number to the person typing it but is
-    // delivered to +41 (Switzerland) by Meta (issue #586). Only checked
-    // when the number actually changed — contacts created by the inbound
-    // webhook store Meta's digits-only form, and editing their name must
-    // not be blocked by a phone the user never touched.
     const phoneChanged = !isEdit || phone.trim() !== (contact?.phone ?? '');
-    if (phoneChanged && !parseInternationalPhone(phone)) {
-      toast.error(t('phoneNeedsCountryCode'));
-      return;
+    let formattedPhone = phone.trim();
+    if (phoneChanged) {
+      const parsed = parseIndianOrInternationalPhone(phone);
+      if (!parsed.ok) {
+        toast.error(parsed.error);
+        return;
+      }
+      formattedPhone = parsed.e164;
     }
 
     // Hard-block an exact duplicate on create (the DB unique index is
@@ -167,9 +180,14 @@ export function ContactForm({
           .from('contacts')
           .update({
             name: name.trim() || null,
-            phone: phone.trim(),
+            phone: formattedPhone,
             email: email.trim() || null,
             company: company.trim() || null,
+            city: city.trim() || null,
+            language,
+            lifecycle_stage: lifecycleStage,
+            opted_in: optedIn,
+            opted_out_at: optedIn ? null : new Date().toISOString(),
             updated_at: new Date().toISOString(),
           })
           .eq('id', contactId);
@@ -181,9 +199,14 @@ export function ContactForm({
             user_id: user.id,
             account_id: accountId,
             name: name.trim() || null,
-            phone: phone.trim(),
+            phone: formattedPhone,
             email: email.trim() || null,
             company: company.trim() || null,
+            city: city.trim() || null,
+            source: 'manual',
+            language,
+            lifecycle_stage: lifecycleStage,
+            opted_in: optedIn,
           })
           .select('id')
           .single();
@@ -323,18 +346,79 @@ export function ContactForm({
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="cf-company" className="text-muted-foreground">
-              {t('companyLabel')}
-            </Label>
-            <Input
-              id="cf-company"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              placeholder={t('companyPlaceholder')}
-              className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
-            />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="cf-city" className="text-muted-foreground">
+                City
+              </Label>
+              <Input
+                id="cf-city"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                placeholder="Nagpur / Pune"
+                className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="cf-company" className="text-muted-foreground">
+                {t('companyLabel')}
+              </Label>
+              <Input
+                id="cf-company"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                placeholder="Batch / Business"
+                className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
+              />
+            </div>
           </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="cf-language" className="text-muted-foreground">
+                Language
+              </Label>
+              <select
+                id="cf-language"
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as ContactLanguage)}
+                className="h-9 w-full rounded-lg border border-border bg-muted px-2.5 text-sm text-foreground outline-none focus:border-primary"
+              >
+                <option value="English">English</option>
+                <option value="Hindi">Hindi</option>
+                <option value="Hinglish">Hinglish</option>
+              </select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="cf-stage" className="text-muted-foreground">
+                Lifecycle Stage
+              </Label>
+              <select
+                id="cf-stage"
+                value={lifecycleStage}
+                onChange={(e) => setLifecycleStage(e.target.value as ContactLifecycleStage)}
+                className="h-9 w-full rounded-lg border border-border bg-muted px-2.5 text-sm text-foreground outline-none focus:border-primary"
+              >
+                <option value="lead">Lead</option>
+                <option value="prospect">Prospect</option>
+                <option value="customer">Customer</option>
+                <option value="repeat">Repeat</option>
+                <option value="churned">Churned</option>
+              </select>
+            </div>
+          </div>
+
+          <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer">
+            <input
+              type="checkbox"
+              checked={optedIn}
+              onChange={(e) => setOptedIn(e.target.checked)}
+              className="rounded border-border"
+            />
+            WhatsApp Broadcast Opted-In (consent recorded)
+          </label>
 
           <div className="space-y-2">
             <Label className="text-muted-foreground">{t('tagsLabel')}</Label>

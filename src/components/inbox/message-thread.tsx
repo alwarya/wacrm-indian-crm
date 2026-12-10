@@ -3,6 +3,11 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { isDemoModeBrowser } from "@/lib/demo/mode";
+import {
+  AI_FALLBACK_NEEDS_HUMAN_REPLY,
+  evaluateAiSafetyAndReply,
+} from "@/lib/ai/safety";
 import { usePresence } from "@/hooks/use-presence";
 import { PresenceDot } from "@/components/presence/presence-dot";
 import { presenceLabel } from "@/lib/presence";
@@ -27,7 +32,19 @@ import {
   RefreshCw,
   PanelRightOpen,
   PanelRightClose,
+  CheckCircle2,
+  RotateCcw,
+  MessageSquarePlus,
 } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { format, isToday, isYesterday, differenceInHours } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
@@ -52,6 +69,11 @@ import { deleteAccountMedia } from "@/lib/storage/upload-media";
 import { TemplatePicker } from "./template-picker";
 import { AiThreadBanner } from "./ai-thread-banner";
 import { buildReplyPreview } from "./reply-quote";
+import {
+  CatalogueDialog,
+  PaymentLinkDialog,
+  AppointmentDialog,
+} from "./money-tools-dialogs";
 import {
   renderTemplateBody,
   templateHeaderMediaUrl,
@@ -192,7 +214,92 @@ export function MessageThread({
   const tTimer = useTranslations("Inbox.sessionTimer");
   const tQuote = useTranslations("Inbox.replyQuote");
 
-  const { user } = useAuth();
+  const { user, account, isDemoMode } = useAuth();
+  const [simModalOpen, setSimModalOpen] = useState(false);
+  const [simText, setSimText] = useState("10% discount milega?");
+  const [simSending, setSimSending] = useState(false);
+  const [catalogueOpen, setCatalogueOpen] = useState(false);
+  const [paymentOpen, setPaymentOpen] = useState(false);
+  const [appointmentOpen, setAppointmentOpen] = useState(false);
+
+  // Module 4: AI Takeover UX state
+  const [aiPaused, setAiPaused] = useState<boolean>(
+    Boolean(conversation?.ai_autoreply_disabled),
+  );
+  const [tookOverByHuman, setTookOverByHuman] = useState(false);
+  const [aiToggleBusy, setAiToggleBusy] = useState(false);
+
+  useEffect(() => {
+    setAiPaused(Boolean(conversation?.ai_autoreply_disabled));
+    if (!conversation?.ai_autoreply_disabled) {
+      setTookOverByHuman(false);
+    }
+  }, [conversation?.id, conversation?.ai_autoreply_disabled]);
+
+  useEffect(() => {
+    setTookOverByHuman(false);
+  }, [conversation?.id]);
+
+  const needsHuman = useMemo(() => {
+    if (conversation?.ai_handoff_summary) return true;
+    return messages.some(
+      (m) =>
+        m.sender_type === "bot" &&
+        m.content_text?.includes(AI_FALLBACK_NEEDS_HUMAN_REPLY),
+    );
+  }, [conversation?.ai_handoff_summary, messages]);
+
+  const handleToggleAi = useCallback(
+    async (paused: boolean, tookOver = false) => {
+      if (!conversation) return;
+      setAiToggleBusy(true);
+      setAiPaused(paused);
+      setTookOverByHuman(paused ? tookOver : false);
+
+      try {
+        const demoActive = isDemoMode || isDemoModeBrowser();
+        if (demoActive) {
+          const supabase = createClient();
+          await supabase
+            .from("conversations")
+            .update({
+              ai_autoreply_disabled: paused,
+              ...(paused ? {} : { ai_handoff_summary: null }),
+            })
+            .eq("id", conversation.id);
+        } else {
+          const res = await fetch(`/api/ai/autoreply/${conversation.id}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ paused, assign_to_me: false }),
+          });
+          if (!res.ok) {
+            throw new Error("Failed to update AI status");
+          }
+        }
+        toast.success(
+          tookOver
+            ? "You took over. AI paused."
+            : paused
+              ? "AI paused"
+              : "AI resumed",
+        );
+      } catch {
+        setAiPaused(!paused);
+        setTookOverByHuman(false);
+        toast.error("Could not update AI status");
+      } finally {
+        setAiToggleBusy(false);
+      }
+    },
+    [conversation, isDemoMode],
+  );
+
+  const handleHumanTyping = useCallback(() => {
+    if (!aiPaused && !aiToggleBusy) {
+      void handleToggleAi(true, true);
+    }
+  }, [aiPaused, aiToggleBusy, handleToggleAi]);
   const { getPresence, getRow, now } = usePresence();
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -574,9 +681,153 @@ export function MessageThread({
     el.scrollTop = el.scrollHeight;
   }, [messages]);
 
+  const handleSendNote = useCallback(
+    async (text: string) => {
+      if (!conversation || !user) return;
+      const supabase = createClient();
+      const { data, error } = await supabase
+        .from("messages")
+        .insert({
+          conversation_id: conversation.id,
+          sender_type: "agent",
+          sender_id: user.id,
+          content_type: "text",
+          content_text: text,
+          status: "read",
+          is_internal: true,
+        })
+        .select()
+        .single();
+
+      if (error || !data) {
+        toast.error("Failed to save internal note");
+        return;
+      }
+      onNewMessage(data as Message);
+      toast.success("Internal note added (team only)");
+    },
+    [conversation, user, onNewMessage],
+  );
+
+  const handleSimulateInbound = useCallback(async () => {
+    if (!contact || !simText.trim()) return;
+    setSimSending(true);
+    try {
+      const incomingText = simText.trim();
+      const demoActive = isDemoMode || isDemoModeBrowser();
+      const supabase = createClient();
+      const nowIso = new Date().toISOString();
+
+      if (demoActive && conversation) {
+        // Insert customer message directly in Demo DB so it's instant & works with demo UUIDs
+        const { data: custMsg } = await supabase
+          .from("messages")
+          .insert({
+            conversation_id: conversation.id,
+            sender_type: "customer",
+            sender_id: null,
+            content_type: "text",
+            content_text: incomingText,
+            status: "delivered",
+            is_internal: false,
+            ai_generated: false,
+            created_at: nowIso,
+          })
+          .select("*")
+          .maybeSingle();
+
+        if (custMsg) {
+          onNewMessage(custMsg as Message);
+        }
+
+        if (!aiPaused) {
+          const aiResult = evaluateAiSafetyAndReply({
+            customerText: incomingText,
+            businessName: account?.name || "our shop",
+          });
+          const botTime = new Date(Date.now() + 250).toISOString();
+          const { data: botMsg } = await supabase
+            .from("messages")
+            .insert({
+              conversation_id: conversation.id,
+              sender_type: "bot",
+              sender_id: null,
+              content_type: "text",
+              content_text: aiResult.reply,
+              status: "delivered",
+              is_internal: false,
+              ai_generated: true,
+              created_at: botTime,
+            })
+            .select("*")
+            .maybeSingle();
+
+          if (botMsg) {
+            onNewMessage(botMsg as Message);
+          }
+
+          await supabase
+            .from("conversations")
+            .update({
+              last_message_text: aiResult.reply,
+              last_message_at: botTime,
+              last_inbound_at: nowIso,
+              ...(aiResult.needsHuman
+                ? {
+                    ai_handoff_summary: "Needs Human: safety check triggered",
+                    ai_autoreply_disabled: true,
+                  }
+                : {}),
+            })
+            .eq("id", conversation.id);
+
+          if (aiResult.needsHuman) {
+            setAiPaused(true);
+          }
+        } else {
+          await supabase
+            .from("conversations")
+            .update({
+              last_message_text: incomingText,
+              last_message_at: nowIso,
+              last_inbound_at: nowIso,
+            })
+            .eq("id", conversation.id);
+        }
+
+        toast.success("Simulated customer message in Demo ✅");
+        setSimModalOpen(false);
+        return;
+      }
+
+      const res = await fetch("/api/webhook/whatsapp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          simulate: true,
+          from: contact.phone,
+          name: contact.name,
+          text: incomingText,
+        }),
+      });
+      if (!res.ok) throw new Error("Simulation failed");
+
+      toast.success("Simulated customer WhatsApp message received");
+      setSimModalOpen(false);
+      onRefresh?.();
+    } catch {
+      toast.error("Could not simulate incoming message");
+    } finally {
+      setSimSending(false);
+    }
+  }, [contact, simText, onRefresh, conversation, aiPaused, account?.name, onNewMessage, isDemoMode]);
+
   const handleSend = useCallback(
     async (text: string, replyToId?: string) => {
       if (!conversation) return;
+      if (!aiPaused && !aiToggleBusy) {
+        void handleToggleAi(true, true);
+      }
 
       const tempId = newTempMessageId();
 
@@ -757,7 +1008,7 @@ export function MessageThread({
       const supabase = createClient();
       await supabase
         .from("conversations")
-        .update({ status })
+        .update({ status, is_archived: status === "closed" })
         .eq("id", conversation.id);
 
       onStatusChange(conversation.id, status);
@@ -1013,8 +1264,8 @@ export function MessageThread({
     <div className={cn("flex min-w-0 flex-1 flex-col", DOODLE_BG_CLASSES)}>
       {/* Header — solid card surface sits on top of the doodle so the
           name/avatar/dropdowns stay legible. */}
-      <div className="flex items-center justify-between gap-2 border-b border-border bg-card px-3 py-3 sm:px-4">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3 py-2.5 sm:px-4">
+        <div className="flex min-w-0 flex-1 basis-[180px] items-center gap-2 sm:gap-2.5">
           {/* Back-to-list button — mobile only. Hidden on lg+ where the
               conversation list is always visible next to the thread. */}
           {onBack && (
@@ -1030,18 +1281,17 @@ export function MessageThread({
           <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full bg-muted text-sm font-medium text-foreground">
             {displayName.charAt(0).toUpperCase()}
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h2 className="truncate text-sm font-semibold text-foreground">{displayName}</h2>
             <p className="truncate text-xs text-muted-foreground">
               {contactHandle(contact)}
             </p>
           </div>
-          {/* Session timer badge — hidden on the narrowest phones so
-              the name + back arrow keep their room. */}
+          {/* Session timer badge — hidden when narrow 3-pane desktop width crowds controls. */}
           <Badge
             variant="outline"
             className={cn(
-              "ml-1 hidden gap-1 border-border text-[10px] sm:inline-flex sm:ml-2",
+              "ml-1 hidden shrink-0 whitespace-nowrap gap-1 border-border text-[10px] xl:inline-flex",
               sessionInfo.expired ? "text-red-400" : "text-primary"
             )}
           >
@@ -1050,7 +1300,7 @@ export function MessageThread({
           </Badge>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 flex-wrap items-center gap-1.5">
           {/* Contact-panel toggle — desktop only. The contact sidebar
               eats a chunk of horizontal width that crowds the thread on
               smaller laptops; this lets agents reclaim it when they just
@@ -1099,6 +1349,81 @@ export function MessageThread({
               />
             </button>
           )}
+
+          {needsHuman && (
+            <span
+              data-testid="needs-human-badge"
+              className="inline-flex h-7 items-center gap-1 rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 text-[11px] font-semibold text-orange-700 dark:text-orange-300"
+            >
+              ⚠️ Needs Human
+            </span>
+          )}
+
+          {/* Module 4: Visible AI Takeover pill + Pause/Resume toggle */}
+          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 px-2 py-0.5 text-[11px]">
+            <span className="font-semibold text-foreground" data-testid="ai-status-pill">
+              {!aiPaused
+                ? "🤖 AI Replying"
+                : tookOverByHuman
+                  ? "🧑 You Took Over"
+                  : "⏸️ AI Paused"}
+            </span>
+            <button
+              type="button"
+              disabled={aiToggleBusy}
+              onClick={() => void handleToggleAi(!aiPaused, !aiPaused)}
+              className="ml-1 rounded-full bg-background px-2 py-0.5 text-[10px] font-semibold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
+            >
+              {aiPaused ? "Resume AI" : "Pause AI"}
+            </button>
+          </div>
+
+          {isDemoMode && (
+            <button
+              type="button"
+              onClick={() => {
+                setSimText("10% discount milega?");
+                setSimModalOpen(true);
+              }}
+              title="Simulate incoming WhatsApp message from this customer to test AI"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
+            >
+              <span>Test AI 🧪</span>
+            </button>
+          )}
+
+          {/* 1-click Resolve / Reopen */}
+          <button
+            type="button"
+            onClick={() =>
+              void handleStatusChange(
+                conversation.status === "closed" ? "open" : "closed",
+              )
+            }
+            title={
+              conversation.status === "closed"
+                ? "Reopen conversation"
+                : "Resolve & archive conversation"
+            }
+            className={cn(
+              "inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors",
+              conversation.status === "closed"
+                ? "bg-muted text-foreground hover:bg-muted/80"
+                : "bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300",
+            )}
+          >
+            {conversation.status === "closed" ? (
+              <>
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span className="hidden xl:inline">Reopen</span>
+              </>
+            ) : (
+              <>
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                <span className="hidden xl:inline">Resolve</span>
+              </>
+            )}
+          </button>
 
           {/* Status dropdown */}
           <DropdownMenu>
@@ -1301,12 +1626,187 @@ export function MessageThread({
         conversationId={conversation.id}
         sessionExpired={sessionInfo.expired}
         onSend={handleSend}
+        onSendNote={handleSendNote}
         onSendMedia={handleSendMedia}
         onSendInteractive={handleSendInteractive}
         onOpenTemplates={handleOpenTemplates}
         replyTo={replyTo}
         onClearReply={() => setReplyTo(null)}
+        onHumanTyping={handleHumanTyping}
+        onOpenCatalogue={() => setCatalogueOpen(true)}
+        onOpenPaymentLink={() => setPaymentOpen(true)}
+        onOpenAppointment={() => setAppointmentOpen(true)}
       />
+
+      <CatalogueDialog
+        open={catalogueOpen}
+        onOpenChange={setCatalogueOpen}
+        onSendCard={(text) => {
+          if (isDemoMode || isDemoModeBrowser()) {
+            const nowIso = new Date().toISOString();
+            onNewMessage({
+              id: newTempMessageId(),
+              conversation_id: conversation.id,
+              sender_type: "agent",
+              content_type: "text",
+              content_text: text,
+              status: "delivered",
+              created_at: nowIso,
+            });
+            toast.success("Catalogue card sent in Demo ✅");
+            const supabase = createClient();
+            void Promise.all([
+              supabase.from("messages").insert({
+                conversation_id: conversation.id,
+                sender_type: "agent",
+                sender_id: user?.id ?? null,
+                content_type: "text",
+                content_text: text,
+                status: "delivered",
+                is_internal: false,
+                ai_generated: false,
+                created_at: nowIso,
+              }),
+              supabase
+                .from("conversations")
+                .update({ last_message_text: text, last_message_at: nowIso })
+                .eq("id", conversation.id),
+            ]);
+          } else {
+            void handleSend(text);
+          }
+        }}
+      />
+
+      <PaymentLinkDialog
+        open={paymentOpen}
+        onOpenChange={setPaymentOpen}
+        contactName={displayName}
+        onSendPayment={(text) => {
+          if (isDemoMode || isDemoModeBrowser()) {
+            const nowIso = new Date().toISOString();
+            onNewMessage({
+              id: newTempMessageId(),
+              conversation_id: conversation.id,
+              sender_type: "agent",
+              content_type: "text",
+              content_text: text,
+              status: "delivered",
+              created_at: nowIso,
+            });
+            toast.success("UPI Payment Link sent in Demo ✅");
+            const supabase = createClient();
+            void Promise.all([
+              supabase.from("messages").insert({
+                conversation_id: conversation.id,
+                sender_type: "agent",
+                sender_id: user?.id ?? null,
+                content_type: "text",
+                content_text: text,
+                status: "delivered",
+                is_internal: false,
+                ai_generated: false,
+                created_at: nowIso,
+              }),
+              supabase
+                .from("conversations")
+                .update({ last_message_text: text, last_message_at: nowIso })
+                .eq("id", conversation.id),
+            ]);
+          } else {
+            void handleSend(text);
+          }
+        }}
+      />
+
+      <AppointmentDialog
+        open={appointmentOpen}
+        onOpenChange={setAppointmentOpen}
+        contactId={contact.id}
+        contactName={displayName}
+        onSendAppointment={(text) => {
+          if (isDemoMode || isDemoModeBrowser()) {
+            const nowIso = new Date().toISOString();
+            onNewMessage({
+              id: newTempMessageId(),
+              conversation_id: conversation.id,
+              sender_type: "agent",
+              content_type: "text",
+              content_text: text,
+              status: "delivered",
+              created_at: nowIso,
+            });
+            toast.success("Appointment confirmation sent in Demo ✅");
+            const supabase = createClient();
+            void Promise.all([
+              supabase.from("messages").insert({
+                conversation_id: conversation.id,
+                sender_type: "agent",
+                sender_id: user?.id ?? null,
+                content_type: "text",
+                content_text: text,
+                status: "delivered",
+                is_internal: false,
+                ai_generated: false,
+                created_at: nowIso,
+              }),
+              supabase
+                .from("conversations")
+                .update({ last_message_text: text, last_message_at: nowIso })
+                .eq("id", conversation.id),
+            ]);
+          } else {
+            void handleSend(text);
+          }
+        }}
+      />
+
+      <Dialog open={simModalOpen} onOpenChange={setSimModalOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Simulate Customer Message</DialogTitle>
+            <DialogDescription>
+              Send a message AS {displayName} ({contact.phone}) to test AI language &amp; safety rules in Demo Mode.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <Input
+              value={simText}
+              onChange={(e) => setSimText(e.target.value)}
+              placeholder="e.g. 10% discount milega?"
+            />
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                "10% discount milega?",
+                "Fees kitni hai?",
+                "Payment kar diya, confirm karo",
+                "Bridal lehenga ka price kya hai?",
+                "Batch timing kya hai?",
+              ].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => setSimText(preset)}
+                  className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] text-foreground hover:bg-muted/70"
+                >
+                  {preset}
+                </button>
+              ))}
+            </div>
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setSimModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button
+              disabled={!simText.trim() || simSending}
+              onClick={() => void handleSimulateInbound()}
+            >
+              {simSending ? "Receiving…" : "Send Simulated Inbound"}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <TemplatePicker
         open={templateModalOpen}

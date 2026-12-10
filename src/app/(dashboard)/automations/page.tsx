@@ -16,7 +16,13 @@ import {
   Users,
   PhoneCall,
   Loader2,
+  Play,
+  ShoppingBag,
+  Sparkles,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react"
+import { Input } from "@/components/ui/input"
 
 import { createClient } from "@/lib/supabase/client"
 import { useCan } from "@/hooks/use-can"
@@ -41,7 +47,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { AUTOMATION_TEMPLATES, type TemplateSlug } from "@/lib/automations/templates"
-import { triggerMeta, formatRelative, isKnownTrigger } from "@/lib/automations/trigger-meta"
+import {
+  triggerMeta,
+  formatRelative,
+  isKnownTrigger,
+  safeTriggerLabel,
+} from "@/lib/automations/trigger-meta"
 import { cn } from "@/lib/utils"
 
 const TEMPLATE_ORDER: TemplateSlug[] = [
@@ -49,6 +60,7 @@ const TEMPLATE_ORDER: TemplateSlug[] = [
   "out_of_office",
   "lead_qualifier",
   "follow_up_reminder",
+  "baker_order_confirmation",
 ]
 
 const TEMPLATE_ICON: Record<TemplateSlug, typeof Zap> = {
@@ -56,6 +68,7 @@ const TEMPLATE_ICON: Record<TemplateSlug, typeof Zap> = {
   out_of_office: Clock,
   lead_qualifier: Users,
   follow_up_reminder: PhoneCall,
+  baker_order_confirmation: ShoppingBag,
 }
 
 export default function AutomationsPage() {
@@ -67,6 +80,19 @@ export default function AutomationsPage() {
   const [error, setError] = useState<string | null>(null)
   const [pendingDelete, setPendingDelete] = useState<Automation | null>(null)
   const [deleting, setDeleting] = useState(false)
+  const [templatesOpen, setTemplatesOpen] = useState(true)
+  const [testingAutomation, setTestingAutomation] = useState<Automation | null>(null)
+  const [testMessage, setTestMessage] = useState("Bhaiya fees kab tak jama karni hai?")
+  const [testAfterHours, setTestAfterHours] = useState(false)
+  const [runningTest, setRunningTest] = useState(false)
+  const [testResult, setTestResult] = useState<{
+    matched: boolean
+    message?: string
+    log?: {
+      status?: string
+      steps_executed?: Array<{ step_type: string; status: string; detail?: string }>
+    } | null
+  } | null>(null)
 
   async function load() {
     try {
@@ -157,32 +183,72 @@ export default function AutomationsPage() {
     )
   }
 
-  const showTemplates = automations.length < 3
+  async function runAutomationTest() {
+    if (!testingAutomation) return
+    setRunningTest(true)
+    setTestResult(null)
+    try {
+      const res = await fetch(`/api/automations/${testingAutomation.id}/test`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message_text: testMessage,
+          simulate_after_hours: testAfterHours,
+        }),
+      })
+      const json = await res.json()
+      if (!res.ok) throw new Error(json?.error || "Test execution failed")
+      setTestResult(json)
+      if (json.matched) {
+        toast.success(`Executed "${testingAutomation.name}"`)
+        load()
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Test execution failed")
+    } finally {
+      setRunningTest(false)
+    }
+  }
+
+  const showTemplates = templatesOpen
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t("subtitle")}
+            {t("subtitle")} · Visual WHEN → IF → THEN rule builder
           </p>
         </div>
-        <GatedButton
-          canAct={canCreate}
-          gateReason={tGate("reasons.createAutomations")}
-          onClick={() => router.push("/automations/new")}
-          className="bg-primary text-primary-foreground hover:bg-primary/90"
-        >
-          <Plus className="h-4 w-4" />
-          {t("create")}
-        </GatedButton>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setTemplatesOpen((v) => !v)}
+            className="border-border text-foreground hover:bg-muted"
+          >
+            <Sparkles className="h-4 w-4 text-primary" />
+            {templatesOpen ? "Hide 5 Templates" : "5 SMB Templates"}
+          </Button>
+          <GatedButton
+            canAct={canCreate}
+            gateReason={tGate("reasons.createAutomations")}
+            onClick={() => router.push("/automations/new")}
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            <Plus className="h-4 w-4" />
+            {t("create")}
+          </GatedButton>
+        </div>
       </div>
 
       {showTemplates && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold text-muted-foreground">{t("templatesTitle")}</h2>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
+          <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
+            {t("templatesTitle")} (5 Ready-Made SMB Flows)
+          </h2>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
             {TEMPLATE_ORDER.map((slug) => {
               const t = AUTOMATION_TEMPLATES[slug]
               const Icon = TEMPLATE_ICON[slug]
@@ -221,6 +287,10 @@ export default function AutomationsPage() {
               key={a.id}
               automation={a}
               onToggle={(next) => toggleActive(a, next)}
+              onTest={() => {
+                setTestResult(null)
+                setTestingAutomation(a)
+              }}
               onEdit={() => router.push(`/automations/${a.id}/edit`)}
               onDuplicate={() => duplicate(a)}
               onLogs={() => router.push(`/automations/${a.id}/logs`)}
@@ -258,6 +328,87 @@ export default function AutomationsPage() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      <Dialog
+        open={!!testingAutomation}
+        onOpenChange={(v) => {
+          if (!v) {
+            setTestingAutomation(null)
+            setTestResult(null)
+          }
+        }}
+      >
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Test Automation: {testingAutomation?.name}</DialogTitle>
+            <DialogDescription>
+              Run a simulated inbound message against this automation rule to verify trigger &amp; actions.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 py-2">
+            <div>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                Test Message Text
+              </label>
+              <Input
+                value={testMessage}
+                onChange={(e) => setTestMessage(e.target.value)}
+                placeholder="Bhaiya fees kab tak jama karni hai?"
+                className="bg-muted text-foreground"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-xs text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={testAfterHours}
+                onChange={(e) => setTestAfterHours(e.target.checked)}
+                className="rounded border-border"
+              />
+              Simulate outside business hours (IST off-hours)
+            </label>
+            {testResult && (
+              <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs space-y-2">
+                <div className="flex items-center gap-2 font-semibold">
+                  {testResult.matched ? (
+                    <>
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                      <span className="text-emerald-700">
+                        Matched &amp; Executed ({testResult.log?.status ?? "done"})
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="h-4 w-4 text-amber-600" />
+                      <span className="text-amber-700">{testResult.message}</span>
+                    </>
+                  )}
+                </div>
+                {testResult.log?.steps_executed && (
+                  <ul className="space-y-1">
+                    {testResult.log.steps_executed.map((st, idx) => (
+                      <li key={idx} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="font-mono text-foreground">{st.step_type}</span>
+                        <span className="truncate text-muted-foreground">
+                          {st.status} {st.detail ? `· ${st.detail}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setTestingAutomation(null)}>
+              Close
+            </Button>
+            <Button onClick={runAutomationTest} disabled={runningTest}>
+              {runningTest ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+              Run Test
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -265,6 +416,7 @@ export default function AutomationsPage() {
 function AutomationCard({
   automation,
   onToggle,
+  onTest,
   onEdit,
   onDuplicate,
   onLogs,
@@ -273,6 +425,7 @@ function AutomationCard({
 }: {
   automation: Automation
   onToggle: (next: boolean) => void
+  onTest: () => void
   onEdit: () => void
   onDuplicate: () => void
   onLogs: () => void
@@ -283,7 +436,10 @@ function AutomationCard({
   const tRelative = useTranslations("Automations.relative")
   const meta = triggerMeta(automation.trigger_type)
   const triggerLabel = isKnownTrigger(automation.trigger_type)
-    ? tTriggers(`${automation.trigger_type}.label`)
+    ? safeTriggerLabel(
+        automation.trigger_type,
+        Object.assign((k: string) => tTriggers(k), { has: (k: string) => tTriggers.has(k) }),
+      )
     : automation.trigger_type
   return (
     <li className="rounded-xl border border-border bg-card transition-colors hover:border-border">
@@ -333,7 +489,17 @@ function AutomationCard({
           </div>
         </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={onTest}
+            className="h-7 px-2.5 text-xs border-border text-foreground hover:bg-muted"
+          >
+            <Play className="h-3 w-3" />
+            Test
+          </Button>
           <Switch
             checked={automation.is_active}
             onCheckedChange={(v) => onToggle(!!v)}

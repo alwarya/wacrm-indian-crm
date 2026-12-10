@@ -4,6 +4,7 @@ import { sendTemplateMessage } from '@/lib/whatsapp/meta-api'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import type { SendTimeParams } from '@/lib/whatsapp/template-send-builder'
 import { resolveTemplateRow } from '@/lib/whatsapp/template-body'
+import { isDemoClient } from '@/lib/demo/mode'
 import {
   sanitizePhoneForMeta,
   isValidE164,
@@ -129,7 +130,8 @@ export async function POST(request: Request) {
       .eq('account_id', accountId)
       .single()
 
-    if (configError || !config) {
+    const simulateInDemo = isDemoClient(supabase) && (configError || !config)
+    if (!simulateInDemo && (configError || !config)) {
       return NextResponse.json(
         {
           error:
@@ -139,7 +141,7 @@ export async function POST(request: Request) {
       )
     }
 
-    const accessToken = decrypt(config.access_token)
+    const accessToken = simulateInDemo ? 'demo-token' : decrypt(config.access_token)
 
     // Load the template row once so sendTemplateMessage can build
     // header + button components on each iteration. Loading inside
@@ -187,6 +189,11 @@ export async function POST(request: Request) {
       let lastError: string | null = null
 
       for (const variant of variants) {
+        if (simulateInDemo) {
+          sentMessageId = `wamid.demo.bcast.${crypto.randomUUID()}`
+          lastError = null
+          break
+        }
         try {
           const result = await sendTemplateMessage({
             phoneNumberId: config.phone_number_id,

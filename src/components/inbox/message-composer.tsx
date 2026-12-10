@@ -22,7 +22,17 @@ import {
   Plus,
   MessageSquareDashed,
   Zap,
+  Smile,
+  Lock,
+  ShoppingBag,
+  IndianRupee,
+  CalendarClock,
 } from "lucide-react";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Button } from "@/components/ui/button";
 import { GatedButton } from "@/components/ui/gated-button";
 import {
@@ -109,15 +119,25 @@ interface MediaDraft {
   caption: string;
 }
 
+const QUICK_EMOJIS = [
+  "🙏", "😊", "👍", "✅", "🎉", "❤️", "🔥", "💯",
+  "💬", "📅", "💰", "🎂", "👗", "📚", "📍", "📞",
+];
+
 interface MessageComposerProps {
   conversationId: string;
   sessionExpired: boolean;
   onSend: (text: string, replyToId?: string) => void;
+  onSendNote?: (text: string) => void;
   onSendMedia: (payload: SendMediaPayload) => void;
   onSendInteractive: (payload: InteractiveMessagePayload, replyToId?: string) => void;
   onOpenTemplates: () => void;
   replyTo?: ReplyDraft | null;
   onClearReply?: () => void;
+  onHumanTyping?: () => void;
+  onOpenCatalogue?: () => void;
+  onOpenPaymentLink?: () => void;
+  onOpenAppointment?: () => void;
 }
 
 function formatDuration(seconds: number): string {
@@ -135,16 +155,23 @@ export function MessageComposer({
   conversationId,
   sessionExpired,
   onSend,
+  onSendNote,
   onSendMedia,
   onSendInteractive,
   onOpenTemplates,
   replyTo,
   onClearReply,
+  onHumanTyping,
+  onOpenCatalogue,
+  onOpenPaymentLink,
+  onOpenAppointment,
 }: MessageComposerProps) {
   const t = useTranslations("Inbox.composer");
   const tGate = useTranslations("GatedButton");
 
   const [text, setText] = useState("");
+  const [internalMode, setInternalMode] = useState(false);
+  const [emojiOpen, setEmojiOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [drafting, setDrafting] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -237,11 +264,16 @@ export function MessageComposer({
 
   const handleSend = useCallback(async () => {
     const trimmed = text.trim();
-    if (!trimmed || sending || sessionExpired) return;
+    if (!trimmed || sending) return;
+    if (!internalMode && sessionExpired) return;
 
     setSending(true);
     try {
-      onSend(trimmed, replyTo?.id);
+      if (internalMode && onSendNote) {
+        onSendNote(trimmed);
+      } else {
+        onSend(trimmed, replyTo?.id);
+      }
       setText("");
       if (textareaRef.current) {
         textareaRef.current.style.height = "auto";
@@ -249,7 +281,19 @@ export function MessageComposer({
     } finally {
       setSending(false);
     }
-  }, [text, sending, sessionExpired, onSend, replyTo?.id]);
+  }, [text, sending, internalMode, sessionExpired, onSend, onSendNote, replyTo?.id]);
+
+  const insertEmoji = useCallback(
+    (emoji: string) => {
+      setText((prev) => `${prev}${emoji}`);
+      setEmojiOpen(false);
+      requestAnimationFrame(() => {
+        adjustHeight();
+        textareaRef.current?.focus();
+      });
+    },
+    [adjustHeight],
+  );
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -553,7 +597,74 @@ export function MessageComposer({
   // ---- Render --------------------------------------------------------
 
   return (
-    <div className="border-t border-border bg-card p-3">
+    <div className={cn("border-t border-border p-3", internalMode ? "bg-amber-500/5" : "bg-card")}>
+      {onSendNote && (
+        <div className="mb-2 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setInternalMode(false)}
+            className={cn(
+              "rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors",
+              !internalMode
+                ? "bg-primary text-primary-foreground"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            WhatsApp Reply
+          </button>
+          <button
+            type="button"
+            onClick={() => setInternalMode(true)}
+            className={cn(
+              "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors",
+              internalMode
+                ? "bg-amber-500 text-white"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground",
+            )}
+          >
+            <Lock className="h-3 w-3" />
+            Internal Note (Team only)
+          </button>
+
+          {!internalMode && (
+            <div className="ml-auto flex flex-wrap items-center gap-1.5">
+              {onOpenCatalogue && (
+                <button
+                  type="button"
+                  disabled={inputsDisabled}
+                  onClick={onOpenCatalogue}
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
+                >
+                  <ShoppingBag className="h-3 w-3 text-primary" />
+                  Catalogue
+                </button>
+              )}
+              {onOpenPaymentLink && (
+                <button
+                  type="button"
+                  disabled={inputsDisabled}
+                  onClick={onOpenPaymentLink}
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
+                >
+                  <IndianRupee className="h-3 w-3 text-emerald-600" />
+                  Payment Link
+                </button>
+              )}
+              {onOpenAppointment && (
+                <button
+                  type="button"
+                  disabled={inputsDisabled}
+                  onClick={onOpenAppointment}
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
+                >
+                  <CalendarClock className="h-3 w-3 text-primary" />
+                  Appointment
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      )}
       {replyTo && (
         <div className="mb-2">
           <ReplyQuote
@@ -746,29 +857,87 @@ export function MessageComposer({
               <Sparkles className="h-4 w-4" />
             )}
           </GatedButton>
+
+          {/* Emoji Picker */}
+          <Popover open={emojiOpen} onOpenChange={setEmojiOpen}>
+            <PopoverTrigger
+              render={
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  disabled={readOnly}
+                  title="Insert emoji"
+                  className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
+                />
+              }
+            >
+              <Smile className="h-4 w-4" />
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-60 p-2">
+              <div className="grid grid-cols-8 gap-1">
+                {QUICK_EMOJIS.map((em) => (
+                  <button
+                    key={em}
+                    type="button"
+                    onClick={() => insertEmoji(em)}
+                    className="flex h-7 w-7 items-center justify-center rounded text-base hover:bg-muted"
+                  >
+                    {em}
+                  </button>
+                ))}
+              </div>
+            </PopoverContent>
+          </Popover>
+
+          {/* Canned / Quick Replies shortcut */}
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            disabled={inputsDisabled}
+            title={t("quickReplies")}
+            onClick={() => setQuickReplyOpen(true)}
+            className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
+          >
+            <Zap className="h-4 w-4" />
+          </Button>
           </div>
 
           <textarea
             ref={textareaRef}
             value={text}
-            onChange={handleChange}
+            onChange={(e) => {
+              handleChange(e);
+              if (!internalMode && e.target.value.trim()) {
+                onHumanTyping?.();
+              }
+              if (e.target.value === "/") {
+                setQuickReplyOpen(true);
+              }
+            }}
             onKeyDown={handleKeyDown}
             placeholder={
               readOnly
                 ? t("readOnlyPlaceholder")
-                : sessionExpired
-                  ? t("sessionExpiredPlaceholder")
-                  : t("typeMessagePlaceholder")
+                : internalMode
+                  ? "Write an internal note (team-only, never sent to customer)..."
+                  : sessionExpired
+                    ? t("sessionExpiredPlaceholder")
+                    : t("typeMessagePlaceholder")
             }
-            disabled={sessionExpired || readOnly}
+            disabled={readOnly || (!internalMode && sessionExpired)}
             rows={1}
             // Textarea keeps its own inline title — the GatedButton
             // wrapping pattern doesn't apply to non-button inputs.
             // The placeholder text also surfaces the read-only state.
             title={readOnly ? t("readOnlyTitle") : undefined}
             className={cn(
-              "order-1 min-w-0 flex-1 resize-none rounded-xl border border-border bg-muted px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground outline-none transition-colors focus:border-primary/50 sm:order-2",
-              (sessionExpired || readOnly) && "cursor-not-allowed opacity-50"
+              "order-1 min-w-0 flex-1 resize-none rounded-xl border px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground outline-none transition-colors sm:order-2",
+              internalMode
+                ? "border-amber-500/50 bg-amber-500/10 focus:border-amber-500"
+                : "border-border bg-muted focus:border-primary/50",
+              (readOnly || (!internalMode && sessionExpired)) && "cursor-not-allowed opacity-50"
             )}
           />
 
@@ -776,11 +945,16 @@ export function MessageComposer({
             size="sm"
             canAct={!readOnly}
             gateReason={tGate("reasons.sendMessages")}
-            disabled={!text.trim() || sessionExpired || sending}
+            disabled={!text.trim() || (!internalMode && sessionExpired) || sending}
             onClick={handleSend}
-            className="order-1 h-9 w-9 shrink-0 bg-primary p-0 hover:bg-primary/90 disabled:opacity-40 sm:order-3"
+            className={cn(
+              "order-1 h-9 w-9 shrink-0 p-0 disabled:opacity-40 sm:order-3",
+              internalMode
+                ? "bg-amber-500 text-white hover:bg-amber-600"
+                : "bg-primary hover:bg-primary/90",
+            )}
           >
-            <Send className="h-4 w-4" />
+            {internalMode ? <Lock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
           </GatedButton>
         </div>
       )}

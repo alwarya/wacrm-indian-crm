@@ -57,6 +57,14 @@ export interface Account {
   name: string;
   /** auth.users.id of the immutable owner. */
   owner_user_id: string;
+  default_currency?: string;
+  logo_url?: string | null;
+  primary_color?: string | null;
+  whatsapp_display_number?: string | null;
+  timezone?: string | null;
+  business_hours_start?: string | null;
+  business_hours_end?: string | null;
+  reply_target_minutes?: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -96,6 +104,10 @@ export interface AccountInvitation {
   accepted_by_user_id: string | null;
 }
 
+export type ContactSource = 'whatsapp' | 'manual' | 'import';
+export type ContactLanguage = 'English' | 'Hindi' | 'Hinglish';
+export type ContactLifecycleStage = 'lead' | 'prospect' | 'customer' | 'repeat' | 'churned';
+
 export interface Contact {
   id: string;
   user_id: string;
@@ -118,6 +130,14 @@ export interface Contact {
   name?: string;
   email?: string;
   company?: string;
+  city?: string | null;
+  source?: ContactSource;
+  language?: ContactLanguage;
+  lifecycle_stage?: ContactLifecycleStage;
+  opted_in?: boolean;
+  opted_out_at?: string | null;
+  last_contacted_at?: string | null;
+  assigned_agent_id?: string | null;
   avatar_url?: string;
   created_at: string;
   updated_at: string;
@@ -180,6 +200,7 @@ export interface Conversation {
   last_inbound_at?: string | null;
   last_reply_at?: string | null;
   closed_at?: string | null;
+  is_archived?: boolean;
   created_at: string;
   updated_at: string;
   contact?: Contact;
@@ -201,7 +222,7 @@ export interface Conversation {
 // Notifications (migration 027)
 // ============================================================
 
-export type NotificationType = 'conversation_assigned';
+export type NotificationType = 'conversation_assigned' | 'owner_alert' | 'followup_due';
 
 export interface Notification {
   id: string;
@@ -280,6 +301,7 @@ export interface Message {
   error_code?: number | null;
   error_title?: string | null;
   error_details?: string | null;
+  is_internal?: boolean;
 }
 
 export type ReactionActor = 'customer' | 'agent';
@@ -405,6 +427,10 @@ export interface Deal {
   currency?: string;
   notes?: string;
   expected_close_date?: string;
+  next_followup_at?: string | null;
+  followup_note?: string | null;
+  last_message_text?: string | null;
+  last_message_at?: string | null;
   status?: DealStatus;
   created_at: string;
   updated_at?: string;
@@ -482,6 +508,7 @@ export type AutomationTriggerType =
   | 'new_message_received'
   | 'first_inbound_message'
   | 'keyword_match'
+  | 'after_hours'
   | 'new_contact_created'
   | 'conversation_assigned'
   | 'tag_added'
@@ -500,6 +527,9 @@ export type AutomationStepType =
   | 'assign_conversation'
   | 'update_contact_field'
   | 'create_deal'
+  | 'move_pipeline_stage'
+  | 'create_followup_task'
+  | 'notify_owner'
   | 'wait'
   | 'condition'
   | 'send_webhook'
@@ -711,4 +741,30 @@ export interface QuickReply {
   interactive_payload?: InteractiveMessagePayload | null;
   created_at: string;
   updated_at: string;
+}
+
+export interface FollowUpTask {
+  id: string;
+  account_id: string;
+  contact_id?: string | null;
+  deal_id?: string | null;
+  assigned_to?: string | null;
+  title: string;
+  due_at: string;
+  status: 'open' | 'done';
+  created_by?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ActivityLog {
+  id: string;
+  account_id: string;
+  actor_user_id?: string | null;
+  entity_type: string;
+  entity_id?: string | null;
+  action: string;
+  summary: string;
+  metadata?: Record<string, unknown>;
+  created_at: string;
 }

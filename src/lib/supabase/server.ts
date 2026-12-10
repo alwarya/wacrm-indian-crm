@@ -1,7 +1,14 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import { getDemoUserIdServer, isDemoModeServer } from '@/lib/demo/server-mode'
+import { createDemoServerClient } from '@/lib/demo/server-client'
 
 export async function createClient() {
+  if (await isDemoModeServer()) {
+    const userId = await getDemoUserIdServer()
+    return createDemoServerClient(userId)
+  }
+
   const cookieStore = await cookies()
 
   return createServerClient(

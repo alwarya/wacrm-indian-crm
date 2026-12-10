@@ -83,7 +83,10 @@ export function PipelineCard({
                 <div className="h-4 rounded bg-muted">
                   <div
                     className="h-full rounded bg-primary"
-                    style={{ width: `${(s.totalValue / maxValue) * 100}%` }}
+                    style={{
+                      width: `${(s.totalValue / maxValue) * 100}%`,
+                      backgroundColor: s.color || undefined,
+                    }}
                   />
                 </div>
                 <span className="text-right font-medium text-foreground tabular-nums">

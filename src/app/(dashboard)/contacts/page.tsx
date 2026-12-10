@@ -3,7 +3,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from 'sonner';
-import type { Contact, Tag, ContactTag } from '@/types';
+import type { Contact, Tag, ContactTag, AccountMember } from '@/types';
+import { computeContactCrmMetrics, type ContactCrmMetrics } from '@/lib/contacts/crm-metrics';
+import { addContactTag } from '@/lib/contacts/tag-api';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -49,6 +51,9 @@ import {
   SlidersHorizontal,
   Filter,
   X,
+  Download,
+  Tag as TagIcon,
+  UserPlus,
 } from 'lucide-react';
 import { ContactForm } from '@/components/contacts/contact-form';
 import { ContactDetailView } from '@/components/contacts/contact-detail-view';
@@ -84,6 +89,11 @@ export default function ContactsPage() {
   const [totalCount, setTotalCount] = useState(0);
   // Tag filter — contacts shown must have ANY of these tags (OR).
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
+  const [stageFilter, setStageFilter] = useState<string>('all');
+  const [languageFilter, setLanguageFilter] = useState<string>('all');
+  const [optInFilter, setOptInFilter] = useState<string>('all');
+  const [members, setMembers] = useState<AccountMember[]>([]);
+  const [bulkBusy, setBulkBusy] = useState(false);
 
   // Modals
   const [formOpen, setFormOpen] = useState(false);
@@ -103,6 +113,7 @@ export default function ContactsPage() {
 
   // All tags for display
   const [tagsMap, setTagsMap] = useState<Record<string, Tag>>({});
+  const [crmMetricsMap, setCrmMetricsMap] = useState<Record<string, ContactCrmMetrics>>({});
 
   // Guards against out-of-order fetch responses: each fetchContacts run
   // claims a sequence number and only the latest is allowed to commit its
@@ -171,6 +182,10 @@ export default function ContactsPage() {
 
       const searchFilter = contactSearchFilter(term, { includeEmail: true });
       if (searchFilter) query = query.or(searchFilter);
+      if (stageFilter !== 'all') query = query.eq('lifecycle_stage', stageFilter);
+      if (languageFilter !== 'all') query = query.eq('language', languageFilter);
+      if (optInFilter === 'opted_in') query = query.eq('opted_in', true);
+      if (optInFilter === 'opted_out') query = query.eq('opted_in', false);
 
       const { data, count: exactCount, error } = await query;
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
@@ -204,13 +219,36 @@ export default function ContactsPage() {
       return;
     }
 
-    // Fetch tags for these contacts
+    // Fetch tags and deals for these contacts in parallel
     const contactIds = contactRows.map((c) => c.id);
-    const { data: contactTags } = await supabase
-      .from('contact_tags')
-      .select('contact_id, tag_id')
-      .in('contact_id', contactIds);
+    const [{ data: contactTags }, { data: contactDeals }] = await Promise.all([
+      supabase
+        .from('contact_tags')
+        .select('contact_id, tag_id')
+        .in('contact_id', contactIds),
+      supabase
+        .from('deals')
+        .select('contact_id, title, value, status, created_at')
+        .in('contact_id', contactIds)
+        .order('created_at', { ascending: false }),
+    ]);
     if (seq !== fetchSeq.current) return; // superseded by a newer fetch
+
+    const dealsByContact: Record<string, Array<{ title?: string | null; value?: number | null; status?: string | null; created_at?: string | null }>> = {};
+    (contactDeals ?? []).forEach((d: { contact_id?: string | null; title?: string | null; value?: number | null; status?: string | null; created_at?: string | null }) => {
+      if (!d.contact_id) return;
+      if (!dealsByContact[d.contact_id]) dealsByContact[d.contact_id] = [];
+      dealsByContact[d.contact_id].push(d);
+    });
+    const nextMetrics: Record<string, ContactCrmMetrics> = {};
+    contactRows.forEach((c) => {
+      nextMetrics[c.id] = computeContactCrmMetrics({
+        lastContactedAt: c.last_contacted_at,
+        createdAt: c.created_at,
+        deals: dealsByContact[c.id] ?? [],
+      });
+    });
+    setCrmMetricsMap(nextMetrics);
 
     const tagsByContact: Record<string, string[]> = {};
     contactTags?.forEach((ct) => {
@@ -227,7 +265,20 @@ export default function ContactsPage() {
 
     setContacts(enriched);
     setLoading(false);
-  }, [supabase, page, search, selectedTagIds, tagsMap, t]);
+  }, [supabase, page, search, selectedTagIds, stageFilter, languageFilter, optInFilter, tagsMap, t]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/account/members', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { members?: AccountMember[] } | null) => {
+        if (!cancelled && json?.members) setMembers(json.members);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Load-once-on-mount-ish data fetches. Each setter inside runs
   // inside an async promise completion (Supabase await), not
@@ -334,6 +385,92 @@ export default function ContactsPage() {
     setBulkDeleteOpen(false);
   }
 
+  async function handleBulkTag(tagId: string) {
+    const ids = [...selected];
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      for (const contactId of ids) {
+        await addContactTag(contactId, tagId).catch(() => {});
+      }
+      toast.success(`Tagged ${ids.length} contact(s)`);
+      setSelected(new Set());
+      fetchContacts();
+    } catch {
+      toast.error('Failed to bulk tag contacts');
+    } finally {
+      setBulkBusy(false);
+    }
+  }
+
+  async function handleBulkAssign(agentUserId: string) {
+    const ids = [...selected];
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      const { error } = await supabase
+        .from('contacts')
+        .update({ assigned_agent_id: agentUserId })
+        .in('id', ids);
+      if (error) throw error;
+      await supabase
+        .from('conversations')
+        .update({ assigned_agent_id: agentUserId })
+        .in('contact_id', ids);
+      toast.success(`Assigned ${ids.length} contact(s)`);
+      setSelected(new Set());
+      fetchContacts();
+    } catch {
+      toast.error('Failed to bulk assign contacts');
+    } finally {
+      setBulkBusy(false);
+    }
+  }
+
+  function handleExportCsv() {
+    const headers = [
+      'Name',
+      'Phone',
+      'Email',
+      'City',
+      'Company',
+      'Source',
+      'Language',
+      'Lifecycle Stage',
+      'Opted In',
+      'Tags',
+      'Last Contacted',
+    ];
+    const escapeCell = (v: unknown) => {
+      const s = v == null ? '' : String(v);
+      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const rows = contacts.map((c) => [
+      c.name ?? '',
+      c.phone,
+      c.email ?? '',
+      c.city ?? '',
+      c.company ?? '',
+      c.source ?? 'manual',
+      c.language ?? 'English',
+      c.lifecycle_stage ?? 'lead',
+      c.opted_in === false ? 'No' : 'Yes',
+      (c.tags ?? []).map((tg) => tg.name).join('; '),
+      c.last_contacted_at ?? c.created_at,
+    ]);
+    const csv = [headers.map(escapeCell).join(','), ...rows.map((r) => r.map(escapeCell).join(','))].join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `wacrm-contacts-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success(`Exported ${contacts.length} contacts`);
+  }
+
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
   const hasNext = page < totalPages - 1;
   const hasPrev = page > 0;
@@ -343,7 +480,12 @@ export default function ContactsPage() {
   const allTags = Object.values(tagsMap).sort((a, b) =>
     a.name.localeCompare(b.name)
   );
-  const hasActiveFilters = search.trim().length > 0 || selectedTagIds.length > 0;
+  const hasActiveFilters =
+    search.trim().length > 0 ||
+    selectedTagIds.length > 0 ||
+    stageFilter !== 'all' ||
+    languageFilter !== 'all' ||
+    optInFilter !== 'all';
 
   function toggleTagFilter(tagId: string) {
     setSelectedTagIds((prev) =>
@@ -369,7 +511,16 @@ export default function ContactsPage() {
             {totalCount > 0 ? t('subtitle', { count: totalCount }) : t('subtitleZero')}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="outline"
+            onClick={handleExportCsv}
+            disabled={contacts.length === 0}
+            className="border-border text-muted-foreground hover:bg-muted"
+          >
+            <Download className="size-4" />
+            Export CSV
+          </Button>
           {canEditSettings && (
             <Button
               variant="outline"
@@ -480,6 +631,52 @@ export default function ContactsPage() {
               )}
             </PopoverContent>
           </Popover>
+
+          <select
+            aria-label="Filter by lifecycle stage"
+            value={stageFilter}
+            onChange={(e) => {
+              setStageFilter(e.target.value);
+              setPage(0);
+            }}
+            className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
+          >
+            <option value="all">All Stages</option>
+            <option value="lead">Lead</option>
+            <option value="prospect">Prospect</option>
+            <option value="customer">Customer</option>
+            <option value="repeat">Repeat</option>
+            <option value="churned">Churned</option>
+          </select>
+
+          <select
+            aria-label="Filter by language"
+            value={languageFilter}
+            onChange={(e) => {
+              setLanguageFilter(e.target.value);
+              setPage(0);
+            }}
+            className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
+          >
+            <option value="all">All Languages</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Hinglish">Hinglish</option>
+          </select>
+
+          <select
+            aria-label="Filter by opt-in status"
+            value={optInFilter}
+            onChange={(e) => {
+              setOptInFilter(e.target.value);
+              setPage(0);
+            }}
+            className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
+          >
+            <option value="all">All Consent</option>
+            <option value="opted_in">Opted In</option>
+            <option value="opted_out">Opted Out</option>
+          </select>
         </div>
 
         {/* Active tag-filter chips */}
@@ -520,11 +717,61 @@ export default function ContactsPage() {
 
       {/* Bulk action bar */}
       {selected.size > 0 && (
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-muted/40 px-4 py-2">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-muted/40 px-4 py-2">
           <p className="text-sm text-foreground">
             {t('selectedCount', { count: selected.size })}
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {allTags.length > 0 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button variant="outline" size="sm" disabled={!canEdit || bulkBusy} />
+                  }
+                >
+                  <TagIcon className="size-4" />
+                  Bulk Tag
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  {allTags.map((tg) => (
+                    <DropdownMenuItem
+                      key={tg.id}
+                      onClick={() => void handleBulkTag(tg.id)}
+                    >
+                      <span
+                        className="size-2.5 rounded-full"
+                        style={{ backgroundColor: tg.color }}
+                      />
+                      {tg.name}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+
+            {members.length > 0 && (
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  render={
+                    <Button variant="outline" size="sm" disabled={!canEdit || bulkBusy} />
+                  }
+                >
+                  <UserPlus className="size-4" />
+                  Bulk Assign
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-52">
+                  {members.map((m) => (
+                    <DropdownMenuItem
+                      key={m.user_id}
+                      onClick={() => void handleBulkAssign(m.user_id)}
+                    >
+                      {m.full_name || m.email || m.role}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+
             <Button
               variant="ghost"
               size="sm"
@@ -563,10 +810,12 @@ export default function ContactsPage() {
               </TableHead>
               <TableHead className="text-muted-foreground">{t('tableColumns.name')}</TableHead>
               <TableHead className="text-muted-foreground">{t('tableColumns.phone')}</TableHead>
-              <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.email')}</TableHead>
-              <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.company')}</TableHead>
+              <TableHead className="text-muted-foreground hidden md:table-cell">City / Source</TableHead>
+              <TableHead className="text-muted-foreground hidden lg:table-cell">Stage / Lang</TableHead>
               <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
-              <TableHead className="text-muted-foreground hidden lg:table-cell">{t('tableColumns.createdAt')}</TableHead>
+              <TableHead className="text-muted-foreground hidden xl:table-cell">Spent / Last Order</TableHead>
+              <TableHead className="text-muted-foreground hidden md:table-cell">Lead Score</TableHead>
+              <TableHead className="text-muted-foreground hidden lg:table-cell">Last Contacted</TableHead>
               <TableHead className="text-muted-foreground w-12" />
             </TableRow>
           </TableHeader>
@@ -621,16 +870,46 @@ export default function ContactsPage() {
                     />
                   </TableCell>
                   <TableCell className="text-foreground font-medium">
-                    {contact.name || <span className="text-muted-foreground italic">{t('unnamed')}</span>}
+                    <div>
+                      <span>{contact.name || <span className="text-muted-foreground italic">{t('unnamed')}</span>}</span>
+                      {contact.company && (
+                        <p className="text-xs font-normal text-muted-foreground truncate max-w-44">
+                          {contact.company}
+                        </p>
+                      )}
+                    </div>
                   </TableCell>
                   <TableCell className="text-muted-foreground font-mono text-xs">
-                    {contact.phone}
+                    <div className="flex flex-col gap-0.5">
+                      <span>{contact.phone}</span>
+                      <span
+                        className={
+                          contact.opted_in === false
+                            ? 'inline-block w-fit rounded bg-red-500/15 px-1.5 py-px font-sans text-[10px] font-medium text-red-600 dark:text-red-300'
+                            : 'inline-block w-fit rounded bg-emerald-500/15 px-1.5 py-px font-sans text-[10px] font-medium text-emerald-700 dark:text-emerald-300'
+                        }
+                      >
+                        {contact.opted_in === false ? 'Opted Out' : 'Opted In'}
+                      </span>
+                    </div>
                   </TableCell>
-                  <TableCell className="text-muted-foreground hidden md:table-cell text-sm">
-                    {contact.email || <span className="text-muted-foreground">-</span>}
+                  <TableCell className="text-muted-foreground hidden md:table-cell text-xs">
+                    <div>
+                      <span className="text-foreground">{contact.city || '—'}</span>
+                      <p className="text-[11px] capitalize text-muted-foreground">
+                        {contact.source || 'manual'}
+                      </p>
+                    </div>
                   </TableCell>
-                  <TableCell className="text-muted-foreground hidden lg:table-cell text-sm">
-                    {contact.company || <span className="text-muted-foreground">-</span>}
+                  <TableCell className="hidden lg:table-cell text-xs">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="w-fit rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium capitalize text-primary">
+                        {contact.lifecycle_stage || 'lead'}
+                      </span>
+                      <span className="text-[11px] text-muted-foreground">
+                        {contact.language || 'English'}
+                      </span>
+                    </div>
                   </TableCell>
                   <TableCell className="hidden md:table-cell">
                     <div className="flex flex-wrap gap-1">
@@ -657,8 +936,41 @@ export default function ContactsPage() {
                       )}
                     </div>
                   </TableCell>
+                  <TableCell className="hidden xl:table-cell text-xs">
+                    {(() => {
+                      const m = crmMetricsMap[contact.id];
+                      return (
+                        <div>
+                          <p className="font-semibold text-foreground">
+                            ₹{(m?.totalSpent ?? 0).toLocaleString('en-IN')}
+                          </p>
+                          <p className="max-w-[140px] truncate text-[11px] text-muted-foreground">
+                            {m?.lastOrder || '—'}
+                          </p>
+                        </div>
+                      );
+                    })()}
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell">
+                    {(() => {
+                      const score = crmMetricsMap[contact.id]?.leadScore ?? 'Cold';
+                      return (
+                        <span
+                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                            score === 'Hot'
+                              ? 'bg-red-500/15 text-red-600 dark:text-red-300'
+                              : score === 'Warm'
+                                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                          }`}
+                        >
+                          {score === 'Hot' ? '🔥 Hot' : score === 'Warm' ? '☀️ Warm' : '❄️ Cold'}
+                        </span>
+                      );
+                    })()}
+                  </TableCell>
                   <TableCell className="text-muted-foreground text-xs hidden lg:table-cell">
-                    {new Date(contact.created_at).toLocaleDateString(locale, {
+                    {new Date(contact.last_contacted_at || contact.created_at).toLocaleDateString(locale, {
                       month: 'short',
                       day: 'numeric',
                       year: 'numeric',

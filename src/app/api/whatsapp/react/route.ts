@@ -3,6 +3,7 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account';
 import { sendReactionMessage } from '@/lib/whatsapp/meta-api';
 import { decrypt } from '@/lib/whatsapp/encryption';
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity';
+import { isDemoClient } from '@/lib/demo/mode';
 import {
   checkRateLimit,
   rateLimitResponse,
@@ -105,31 +106,34 @@ export async function POST(request: Request) {
       .eq('account_id', accountId)
       .single();
 
-    if (configError || !config) {
+    const simulateInDemo = isDemoClient(supabase) && (configError || !config);
+    if (!simulateInDemo && (configError || !config)) {
       return NextResponse.json(
         { error: t('common.whatsappNotConfiguredDot') },
         { status: 400 },
       );
     }
 
-    const accessToken = decrypt(config.access_token);
+    if (!simulateInDemo && config) {
+      const accessToken = decrypt(config.access_token);
 
-    try {
-      await sendReactionMessage({
-        phoneNumberId: config.phone_number_id,
-        accessToken,
-        to: sendTarget.target,
-        targetMessageId: targetMessage.message_id,
-        emoji,
-      });
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : t('react.unknownMetaError');
-      console.error('[whatsapp/react] Meta send failed:', message);
-      return NextResponse.json(
-        { error: t('react.metaError', { message }) },
-        { status: 502 },
-      );
+      try {
+        await sendReactionMessage({
+          phoneNumberId: config.phone_number_id,
+          accessToken,
+          to: sendTarget.target,
+          targetMessageId: targetMessage.message_id,
+          emoji,
+        });
+      } catch (err) {
+        const message =
+          err instanceof Error ? err.message : t('react.unknownMetaError');
+        console.error('[whatsapp/react] Meta send failed:', message);
+        return NextResponse.json(
+          { error: t('react.metaError', { message }) },
+          { status: 502 },
+        );
+      }
     }
 
     // Mirror into DB. Empty emoji = removal.

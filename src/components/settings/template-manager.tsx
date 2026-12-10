@@ -56,6 +56,7 @@ import type {
 } from '@/types';
 import { templateStatusConfig } from '@/lib/template-status';
 import {
+  extractTemplateVariables,
   extractVariableIndices,
   TEMPLATE_LIMITS,
 } from '@/lib/whatsapp/template-validators';
@@ -137,7 +138,8 @@ export function TemplateManager() {
   const categoryLabel = (category: string) =>
     t.has(`categoryLabels.${category}`) ? t(`categoryLabels.${category}`) : category;
   const supabase = createClient();
-  const { user, accountId, loading: authLoading } = useAuth();
+  const { user, accountId, loading: authLoading, isDemoMode } = useAuth();
+  const [simulatingId, setSimulatingId] = useState<string | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [templates, setTemplates] = useState<MessageTemplate[]>([]);
@@ -170,6 +172,10 @@ export function TemplateManager() {
   // in sync with what the user typed.
   const bodyVarCount = useMemo(
     () => extractVariableIndices(form.body_text).length,
+    [form.body_text],
+  );
+  const detectedAllVariables = useMemo(
+    () => extractTemplateVariables(form.body_text),
     [form.body_text],
   );
   const headerVarCount = useMemo(
@@ -239,6 +245,28 @@ export function TemplateManager() {
       sample_values:
         Object.keys(sample_values).length > 0 ? sample_values : undefined,
     };
+  }
+
+  async function handleDemoStatusChange(
+    template: MessageTemplate,
+    nextStatus: 'APPROVED' | 'REJECTED' | 'PENDING',
+  ) {
+    setSimulatingId(template.id);
+    try {
+      const res = await fetch('/api/whatsapp/templates/demo-status', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: template.id, status: nextStatus }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json?.error || 'Failed to update status');
+      if (accountId) await fetchTemplates(accountId);
+      toast.success(`Template "${template.name}" marked ${nextStatus}`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Status update failed');
+    } finally {
+      setSimulatingId(null);
+    }
   }
 
   function openEdit(template: MessageTemplate) {
@@ -608,7 +636,40 @@ export function TemplateManager() {
                       </div>
                     )}
                   </div>
-                  <div className="flex items-center gap-1 shrink-0 ml-2">
+                  <div className="flex flex-wrap items-center gap-1 shrink-0 ml-2">
+                    {isDemoMode && statusKey === 'PENDING' && (
+                      <>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={simulatingId === template.id}
+                          onClick={() => handleDemoStatusChange(template, 'APPROVED')}
+                          className="h-7 px-2 text-[11px] text-emerald-700 border-emerald-500/30 hover:bg-emerald-500/10"
+                        >
+                          Approve (Demo)
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled={simulatingId === template.id}
+                          onClick={() => handleDemoStatusChange(template, 'REJECTED')}
+                          className="h-7 px-2 text-[11px] text-red-600 border-red-500/30 hover:bg-red-500/10"
+                        >
+                          Reject (Demo)
+                        </Button>
+                      </>
+                    )}
+                    {isDemoMode && statusKey === 'REJECTED' && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        disabled={simulatingId === template.id}
+                        onClick={() => handleDemoStatusChange(template, 'PENDING')}
+                        className="h-7 px-2 text-[11px] text-muted-foreground"
+                      >
+                        Re-review (Demo)
+                      </Button>
+                    )}
                     {statusKey === 'APPROVED' && (
                       <Button
                         variant="ghost"
@@ -919,8 +980,22 @@ export function TemplateManager() {
                 className="bg-muted border-border text-foreground placeholder:text-muted-foreground resize-none"
               />
               <p className="text-[11px] text-muted-foreground">
-                {t.raw('bodyHint')}
+                {t.raw('bodyHint')} · Supports positional (<code>{'{{1}}'}</code>) or named variables (<code>{'{{name}}'}</code>, <code>{'{{course}}'}</code>).
               </p>
+
+              {detectedAllVariables.length > 0 && bodyVarCount === 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-muted/60 px-2.5 py-1.5 text-[11px] text-muted-foreground">
+                  <span>Detected named variables:</span>
+                  {detectedAllVariables.map((v) => (
+                    <span
+                      key={v}
+                      className="rounded bg-primary/10 px-1.5 py-0.5 font-mono text-primary"
+                    >
+                      {`{{${v}}}`}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {bodyVarCount > 0 && (
                 <div className="space-y-1.5 pt-1">

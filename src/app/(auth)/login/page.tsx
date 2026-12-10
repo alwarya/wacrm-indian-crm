@@ -15,7 +15,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { MessageSquare, UsersRound } from "lucide-react";
+import { MessageSquare, Sparkles, UsersRound } from "lucide-react";
+import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
+import {
+  DEMO_ADMIN_ID,
+  DEMO_AGENT_ID,
+  DEMO_OWNER_ID,
+  enableDemoModeBrowser,
+  isSupabaseConfigured,
+} from "@/lib/demo/mode";
 
 // `useSearchParams` opts the component out of static prerendering
 // unless it sits under a Suspense boundary. We split the form into
@@ -83,8 +91,19 @@ function LoginPageInner() {
     window.location.href = destination;
   };
 
+  const handleDemoLaunch = async (userId: string) => {
+    setLoading(true);
+    enableDemoModeBrowser(userId);
+    await fetch("/api/demo/session", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "enable", userId }),
+    }).catch(() => {});
+    window.location.href = "/dashboard";
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 py-8">
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="items-center text-center">
           <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
@@ -175,6 +194,49 @@ function LoginPageInner() {
               {t('createAccount')}
             </Link>
           </p>
+        </CardContent>
+      </Card>
+
+      <DemoMyBusinessCard className="w-full max-w-md" compact />
+
+      <Card className="w-full max-w-md border-amber-500/30 bg-amber-500/5">
+        <CardHeader className="pb-3">
+          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Sparkles className="h-4 w-4 text-amber-500" />
+            Try Demo Mode {!isSupabaseConfigured() ? "(Auto-ready — No API Keys Needed)" : ""}
+          </div>
+          <CardDescription className="text-xs">
+            Explore pre-seeded Indian SMB data (Sharma Classes Nagpur, Priya&apos;s Cakes, +91 leads, ₹ pipelines & automations) as:
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="grid grid-cols-3 gap-2 pt-0">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading}
+            onClick={() => void handleDemoLaunch(DEMO_OWNER_ID)}
+          >
+            Owner
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading}
+            onClick={() => void handleDemoLaunch(DEMO_ADMIN_ID)}
+          >
+            Admin
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loading}
+            onClick={() => void handleDemoLaunch(DEMO_AGENT_ID)}
+          >
+            Agent
+          </Button>
         </CardContent>
       </Card>
     </div>

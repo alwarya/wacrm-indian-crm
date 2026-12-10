@@ -7,6 +7,10 @@ import { PipelineBoard } from "@/components/pipelines/pipeline-board";
 import { PipelineSettings } from "@/components/pipelines/pipeline-settings";
 import { DealForm } from "@/components/pipelines/deal-form";
 import { PipelineAnalytics } from "@/components/pipelines/pipeline-analytics";
+import {
+  WonCelebrationModal,
+  type WonDealCelebrationInfo,
+} from "@/components/pipelines/won-celebration-modal";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -36,15 +40,15 @@ import { useTranslations } from "next-intl";
 // agent+. The two CTAs gate on different `useCan` capabilities,
 // not on different copy.
 
-// Spec-defined seed — name and color per the product spec. Names are
-// message keys under `Pipelines.page.defaultStages` so the seeded
-// stages come out in the UI language.
-const SPEC_DEFAULT_STAGES = [
-  { nameKey: "newLead", color: "#3b82f6", position: 0 }, // blue
-  { nameKey: "qualified", color: "#eab308", position: 1 }, // yellow
-  { nameKey: "proposalSent", color: "#f97316", position: 2 }, // orange
-  { nameKey: "negotiation", color: "#8b5cf6", position: 3 }, // purple
-  { nameKey: "won", color: "#22c55e", position: 4 }, // green
+// Default Indian SMB pipeline stages:
+// New Lead -> Contacted -> Interested -> Follow-up -> Paid / Won -> Lost
+const INDIAN_DEFAULT_STAGES = [
+  { name: "New Lead", color: "#3b82f6", position: 0 },
+  { name: "Contacted", color: "#06b6d4", position: 1 },
+  { name: "Interested", color: "#eab308", position: 2 },
+  { name: "Follow-up", color: "#f97316", position: 3 },
+  { name: "Paid / Won", color: "#22c55e", position: 4 },
+  { name: "Lost", color: "#ef4444", position: 5 },
 ] as const;
 
 export default function PipelinesPage() {
@@ -72,6 +76,8 @@ export default function PipelinesPage() {
   const [dealFormOpen, setDealFormOpen] = useState(false);
   const [editingDeal, setEditingDeal] = useState<Deal | null>(null);
   const [defaultStageId, setDefaultStageId] = useState<string>("");
+  const [wonCelebration, setWonCelebration] =
+    useState<WonDealCelebrationInfo | null>(null);
 
   // Guard against double-seeding (React StrictMode double-effect in dev).
   const seedAttempted = useRef(false);
@@ -107,7 +113,44 @@ export default function PipelinesPage() {
         .select("*, contact:contacts(*), assignee:profiles!deals_assigned_to_fkey(*)")
         .eq("pipeline_id", pipelineId)
         .order("created_at", { ascending: false });
-      return (data ?? []) as Deal[];
+      const rows = (data ?? []) as Deal[];
+      const contactIds = Array.from(
+        new Set(rows.map((d) => d.contact_id).filter((id): id is string => Boolean(id))),
+      );
+      if (contactIds.length === 0) return rows;
+
+      const { data: convs } = await supabase
+        .from("conversations")
+        .select("id, contact_id, last_message_text, last_message_at")
+        .in("contact_id", contactIds)
+        .order("last_message_at", { ascending: false });
+
+      const latestByContact = new Map<
+        string,
+        { id: string; last_message_text?: string | null; last_message_at?: string | null }
+      >();
+      for (const c of (convs ?? []) as Array<{
+        id: string;
+        contact_id: string;
+        last_message_text?: string | null;
+        last_message_at?: string | null;
+      }>) {
+        if (!latestByContact.has(c.contact_id)) {
+          latestByContact.set(c.contact_id, c);
+        }
+      }
+
+      return rows.map((d) => {
+        const conv = d.contact_id ? latestByContact.get(d.contact_id) : undefined;
+        return conv
+          ? {
+              ...d,
+              conversation_id: conv.id,
+              last_message_text: conv.last_message_text ?? null,
+              last_message_at: conv.last_message_at ?? null,
+            }
+          : d;
+      });
     },
     [supabase],
   );
@@ -132,9 +175,9 @@ export default function PipelinesPage() {
       return null;
     }
 
-    const stagesPayload = SPEC_DEFAULT_STAGES.map((s) => ({
+    const stagesPayload = INDIAN_DEFAULT_STAGES.map((s) => ({
       pipeline_id: pipeline.id,
-      name: t(`defaultStages.${s.nameKey}`),
+      name: s.name,
       color: s.color,
       position: s.position,
     }));
@@ -219,20 +262,85 @@ export default function PipelinesPage() {
 
   const handleDealMoved = useCallback(
     async (dealId: string, newStageId: string) => {
+      const movedDeal = deals.find((d) => d.id === dealId);
+      const targetStage = stages.find((s) => s.id === newStageId);
+      const targetName = targetStage?.name ?? "";
+      const nextStatus: Deal["status"] = /won|paid/i.test(targetName)
+        ? "won"
+        : /lost/i.test(targetName)
+          ? "lost"
+          : "open";
+
+      const closedAtPatch =
+        nextStatus === "won" || nextStatus === "lost"
+          ? new Date().toISOString()
+          : null;
+
       // Optimistic update — board already animated; just persist.
       setDeals((prev) =>
-        prev.map((d) => (d.id === dealId ? { ...d, stage_id: newStageId } : d)),
+        prev.map((d) =>
+          d.id === dealId ? { ...d, stage_id: newStageId, status: nextStatus } : d,
+        ),
       );
       const { error } = await supabase
         .from("deals")
-        .update({ stage_id: newStageId })
+        .update({
+          stage_id: newStageId,
+          status: nextStatus,
+          ...(closedAtPatch ? { closed_at: closedAtPatch } : {}),
+        })
         .eq("id", dealId);
       if (error) {
         toast.error(t("toastFailedMoveDeal"));
         refreshDeals();
+        return;
+      }
+
+      if (nextStatus === "won" && movedDeal && movedDeal.status !== "won") {
+        let contactName = movedDeal.contact?.name || "Customer";
+        let contactPhone = movedDeal.contact?.phone || "";
+        if (!contactPhone && movedDeal.contact_id) {
+          const { data: c } = await supabase
+            .from("contacts")
+            .select("name, phone")
+            .eq("id", movedDeal.contact_id)
+            .maybeSingle();
+          if (c) {
+            contactName = (c as { name?: string | null }).name || contactName;
+            contactPhone = (c as { phone?: string | null }).phone || "";
+          }
+        }
+        setWonCelebration({
+          dealId: movedDeal.id,
+          title: movedDeal.title,
+          value: Number(movedDeal.value ?? 0),
+          contactId: movedDeal.contact_id ?? null,
+          conversationId: movedDeal.conversation_id ?? null,
+          contactName,
+          contactPhone,
+        });
+      }
+
+      if (accountId) {
+        await supabase
+          .from("activity_logs")
+          .insert({
+            account_id: accountId,
+            entity_type: "deal",
+            entity_id: dealId,
+            action: "stage_moved",
+            summary: `Moved "${movedDeal?.title ?? "Deal"}" to ${targetName || "new stage"}`,
+            metadata: {
+              deal_id: dealId,
+              stage_id: newStageId,
+              stage_name: targetName,
+              contact_id: movedDeal?.contact_id ?? null,
+            },
+          })
+          .then(() => undefined, () => undefined);
       }
     },
-    [supabase, refreshDeals, t],
+    [supabase, refreshDeals, t, deals, stages, accountId],
   );
 
   const handleAddDeal = useCallback(
@@ -282,9 +390,9 @@ export default function PipelinesPage() {
       return;
     }
 
-    const stagesPayload = SPEC_DEFAULT_STAGES.map((s) => ({
+    const stagesPayload = INDIAN_DEFAULT_STAGES.map((s) => ({
       pipeline_id: pipeline.id,
-      name: t(`defaultStages.${s.nameKey}`),
+      name: s.name,
       color: s.color,
       position: s.position,
     }));
@@ -491,6 +599,13 @@ export default function PipelinesPage() {
         stages={stages}
         defaultStageId={defaultStageId}
         onSaved={refreshDeals}
+      />
+
+      {/* Sale Closed Confetti & Celebration */}
+      <WonCelebrationModal
+        deal={wonCelebration}
+        onClose={() => setWonCelebration(null)}
+        onAddAnotherDeal={() => handleAddDeal(stages[0]?.id)}
       />
     </div>
   );

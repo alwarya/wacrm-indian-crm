@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useMemo, useRef } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { Broadcast } from '@/types';
@@ -13,7 +14,8 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Radio, Plus, Loader2 } from 'lucide-react';
+import { Radio, Plus, Loader2, FileText, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { FESTIVE_TEMPLATES } from '@/lib/festive-templates';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
 import { getBroadcastStatus } from '@/lib/broadcast-status';
@@ -181,23 +183,82 @@ export default function BroadcastsPage() {
         </div>
       )}
 
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t('subtitle')}
+            {t('subtitle')} · Official Cloud API templates &amp; automatic opt-out compliance
           </p>
         </div>
-        <GatedButton
-          canAct={canCreate}
-          gateReason={tGate('reasons.createBroadcasts')}
-          onClick={() => router.push('/broadcasts/new')}
-          className="bg-primary text-primary-foreground hover:bg-primary/90"
-        >
-          <Plus className="h-4 w-4" />
-          {t('newBroadcast')}
-        </GatedButton>
+        <div className="flex items-center gap-2">
+          <Link href="/settings?tab=templates">
+            <Button variant="outline" className="border-border text-foreground hover:bg-muted">
+              <FileText className="h-4 w-4" />
+              Manage Templates
+            </Button>
+          </Link>
+          <GatedButton
+            canAct={canCreate}
+            gateReason={tGate('reasons.createBroadcasts')}
+            onClick={() => router.push('/broadcasts/new')}
+            className="bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            <Plus className="h-4 w-4" />
+            {t('newBroadcast')}
+          </GatedButton>
+        </div>
       </div>
+
+      {/* Module 6: Festive Templates (Indian Sale Triggers) */}
+      <section aria-label="Festive Templates" className="rounded-xl border border-border bg-card p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <Sparkles className="h-4 w-4 text-amber-500" />
+            <h2 className="text-sm font-semibold text-foreground">
+              Festive Templates (Opt-In Customers Only)
+            </h2>
+          </div>
+          <span className="text-xs text-muted-foreground">
+            Ready-to-send Hinglish offers for Indian seasons
+          </span>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {FESTIVE_TEMPLATES.map((ft) => (
+            <div
+              key={ft.id}
+              className="flex flex-col justify-between rounded-xl border border-border bg-background/70 p-3"
+            >
+              <div>
+                <div
+                  className={`mb-2.5 flex h-16 items-center justify-between rounded-lg border bg-gradient-to-r px-3 ${ft.badgeColor}`}
+                >
+                  <span className="text-2xl">{ft.emoji}</span>
+                  <span className="inline-flex items-center gap-1 rounded bg-background/70 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                    <ImageIcon className="h-3 w-3" />
+                    {ft.imageLabel}
+                  </span>
+                </div>
+                <p className="text-sm font-bold text-foreground">
+                  {ft.emoji} {ft.title}
+                </p>
+                <p className="mt-1 line-clamp-3 text-xs text-muted-foreground">
+                  {ft.hinglishBody}
+                </p>
+              </div>
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={!canCreate}
+                onClick={() => router.push(`/broadcasts/new?festive=${ft.id}`)}
+                className="mt-3 w-full text-xs font-semibold"
+              >
+                Use This Template
+              </Button>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {broadcasts.length === 0 ? (
         <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">

@@ -74,6 +74,7 @@ export function WhatsAppConfig() {
     loading: authLoading,
     profileLoading,
     canEditSettings,
+    isDemoMode,
   } = useAuth();
 
   const [loading, setLoading] = useState(true);
@@ -137,7 +138,7 @@ export function WhatsAppConfig() {
 
   const webhookUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}/api/whatsapp/webhook`
+      ? `${window.location.origin}/api/webhook/whatsapp`
       : '';
 
   const fetchConfig = useCallback(async (acctId: string) => {
@@ -935,7 +936,7 @@ export function WhatsAppConfig() {
           <Button
             variant="outline"
             onClick={handleTestConnection}
-            disabled={testing || !config}
+            disabled={testing || (!config && !isDemoMode)}
             className="border-border text-muted-foreground hover:text-foreground hover:bg-muted"
           >
             {testing ? (

@@ -51,9 +51,11 @@ function isValidHttpUrl(value: string): boolean {
 }
 
 const contactFields = [
-  { value: 'name', labelKey: 'name' },
-  { value: 'phone', labelKey: 'phone' },
-  { value: 'email', labelKey: 'email' },
+  { value: 'name', label: null, labelKey: 'name' },
+  { value: 'phone', label: null, labelKey: 'phone' },
+  { value: 'email', label: null, labelKey: 'email' },
+  { value: 'city', label: 'City', labelKey: null },
+  { value: 'language', label: 'Language', labelKey: null },
 ];
 
 const SAMPLE_CONTACT: Contact = {
@@ -218,6 +220,8 @@ export function Step3Personalize({
             phone: contact.phone,
             email: contact.email,
             company: contact.company,
+            city: contact.city ?? undefined,
+            language: contact.language ?? undefined,
           };
           replacement = fieldMap[mapping.value] ?? placeholder;
         } else if (mapping.type === 'custom_field' && mapping.value) {
@@ -356,7 +360,7 @@ export function Step3Personalize({
                       />
                     ) : mapping.type === 'field' ? (
                       <Select
-                        value={mapping.value || undefined}
+                        value={mapping.value ?? ''}
                         onValueChange={(val) =>
                           updateVariable(key, { value: val || '' })
                         }
@@ -367,14 +371,16 @@ export function Step3Personalize({
                         <SelectContent className="border-border bg-popover">
                           {contactFields.map((field) => (
                             <SelectItem key={field.value} value={field.value}>
-                              {t(`personalize.fieldMap.${field.labelKey}`)}
+                              {field.labelKey
+                                ? t(`personalize.fieldMap.${field.labelKey}`)
+                                : field.label}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                     ) : (
                       <Select
-                        value={mapping.value || undefined}
+                        value={mapping.value ?? ''}
                         onValueChange={(val) =>
                           updateVariable(key, { value: val || '' })
                         }

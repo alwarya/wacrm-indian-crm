@@ -33,9 +33,24 @@ import {
   ArrowUp,
   MousePointerClick,
   List,
+  CalendarClock,
+  BellRing,
+  ArrowRightCircle,
+  Play,
+  CheckCircle2,
+  XCircle,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog"
+import { safeTriggerLabel, safeTriggerHint, safeStepLabel } from "@/lib/automations/trigger-meta"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Switch } from "@/components/ui/switch"
@@ -130,6 +145,9 @@ const STEP_META: Record<AutomationStepType, StepMeta> = {
   assign_conversation: { label: "assign_conversation", icon: UserCheck, border: "border-l-primary" },
   update_contact_field: { label: "update_contact_field", icon: PencilLine, border: "border-l-primary" },
   create_deal: { label: "create_deal", icon: Briefcase, border: "border-l-primary" },
+  move_pipeline_stage: { label: "move_pipeline_stage", icon: ArrowRightCircle, border: "border-l-primary" },
+  create_followup_task: { label: "create_followup_task", icon: CalendarClock, border: "border-l-primary" },
+  notify_owner: { label: "notify_owner", icon: BellRing, border: "border-l-primary" },
   wait: { label: "wait", icon: Hourglass, border: "border-l-border" },
   condition: { label: "condition", icon: GitBranch, border: "border-l-amber-500" },
   send_webhook: { label: "send_webhook", icon: Webhook, border: "border-l-primary" },
@@ -146,6 +164,9 @@ const ADDABLE_STEPS: AutomationStepType[] = [
   "assign_conversation",
   "update_contact_field",
   "create_deal",
+  "move_pipeline_stage",
+  "create_followup_task",
+  "notify_owner",
   "wait",
   "condition",
   "send_webhook",
@@ -156,6 +177,7 @@ const TRIGGER_OPTIONS: { value: AutomationTriggerType }[] = [
   { value: "new_message_received" },
   { value: "first_inbound_message" },
   { value: "keyword_match" },
+  { value: "after_hours" },
   { value: "interactive_reply" },
   { value: "new_contact_created" },
   { value: "conversation_assigned" },
@@ -209,6 +231,12 @@ function blankConfig(type: AutomationStepType): Record<string, unknown> {
       return { field: "name", value: "" }
     case "create_deal":
       return { pipeline_id: "", stage_id: "", title: "", value: 0 }
+    case "move_pipeline_stage":
+      return { pipeline_id: "", stage_id: "", deal_title: "" }
+    case "create_followup_task":
+      return { title: "Follow up with {{name}}", due_hours: 24 }
+    case "notify_owner":
+      return { title: "Lead Alert: {{name}}", message: "Lead {{name}} ({{phone}}) needs attention." }
     case "wait":
       return { amount: 1, unit: "hours" }
     case "condition":
@@ -690,6 +718,42 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
     setState((s) => ({ ...s, steps: moveAt(s.steps, path, direction) }))
   }
 
+  const [testOpen, setTestOpen] = useState(false)
+  const [testMsg, setTestMsg] = useState("Bhaiya fees aur batch timings kya hai?")
+  const [testAfterHours, setTestAfterHours] = useState(false)
+  const [testing, setTesting] = useState(false)
+  const [testOutput, setTestOutput] = useState<{
+    matched: boolean
+    message?: string
+    log?: {
+      status?: string
+      steps_executed?: Array<{ step_type: string; status: string; detail?: string }>
+    } | null
+  } | null>(null)
+
+  async function runRuleTest() {
+    if (!initial?.id) return
+    setTesting(true)
+    setTestOutput(null)
+    try {
+      const res = await fetch(`/api/automations/${initial.id}/test`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          message_text: testMsg,
+          simulate_after_hours: testAfterHours,
+        }),
+      })
+      const json = await res.json()
+      if (!res.ok) throw new Error(json?.error || "Test failed")
+      setTestOutput(json)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Test failed")
+    } finally {
+      setTesting(false)
+    }
+  }
+
   async function save() {
     setSaving(true)
     try {
@@ -767,6 +831,21 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
             aria-label={t("activeAria")}
           />
         </div>
+        {isEditing && initial?.id && (
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setTestOutput(null)
+              setTestOpen(true)
+            }}
+            className="border-border text-foreground"
+          >
+            <Play className="h-3.5 w-3.5" />
+            Test Rule
+          </Button>
+        )}
         <Button
           onClick={save}
           disabled={saving}
@@ -776,6 +855,21 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
           {isEditing ? t("save") : t("saveDraft")}
         </Button>
       </header>
+
+      {/* WHEN -> IF -> THEN Rule Strip */}
+      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-border bg-muted/40 px-4 py-2 text-xs">
+        <span className="inline-flex items-center gap-1 rounded-md bg-blue-500/15 px-2.5 py-1 font-semibold text-blue-600">
+          WHEN: {safeTriggerLabel(state.trigger_type, (k) => t(`triggers.${k}`))}
+        </span>
+        <span className="text-muted-foreground font-medium">→</span>
+        <span className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2.5 py-1 font-semibold text-amber-700">
+          IF: {state.steps.filter((s) => s.step_type === "condition").length || 0} Condition(s)
+        </span>
+        <span className="text-muted-foreground font-medium">→</span>
+        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/15 px-2.5 py-1 font-semibold text-emerald-700">
+          THEN: {state.steps.filter((s) => s.step_type !== "condition" && s.step_type !== "wait").length} Action(s)
+        </span>
+      </div>
 
       {/* Canvas */}
       <div className="relative flex-1 overflow-y-auto">
@@ -803,6 +897,79 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
           </ResourcesProvider>
         </div>
       </div>
+
+      <Dialog open={testOpen} onOpenChange={setTestOpen}>
+        <DialogContent className="sm:max-w-md bg-popover border-border">
+          <DialogHeader>
+            <DialogTitle>Test Automation Rule</DialogTitle>
+            <DialogDescription>
+              Simulate an incoming WhatsApp message against this rule and inspect executed steps.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3 py-2">
+            <div>
+              <label className="mb-1 block text-xs font-medium text-muted-foreground">
+                Sample Customer Message
+              </label>
+              <Input
+                value={testMsg}
+                onChange={(e) => setTestMsg(e.target.value)}
+                placeholder="Bhaiya fees kab tak jama karni hai?"
+                className="bg-muted text-foreground"
+              />
+            </div>
+            <label className="flex items-center gap-2 text-xs text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={testAfterHours}
+                onChange={(e) => setTestAfterHours(e.target.checked)}
+                className="rounded border-border"
+              />
+              Simulate outside business hours (after-hours IST)
+            </label>
+            {testOutput && (
+              <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs space-y-2">
+                <div className="flex items-center gap-2 font-semibold">
+                  {testOutput.matched ? (
+                    <>
+                      <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                      <span className="text-emerald-700">
+                        Matched &amp; Executed ({testOutput.log?.status ?? "done"})
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="h-4 w-4 text-amber-600" />
+                      <span className="text-amber-700">{testOutput.message}</span>
+                    </>
+                  )}
+                </div>
+                {testOutput.log?.steps_executed && (
+                  <ul className="space-y-1">
+                    {testOutput.log.steps_executed.map((st, idx) => (
+                      <li key={idx} className="flex items-center justify-between gap-2 text-[11px]">
+                        <span className="font-mono text-foreground">{st.step_type}</span>
+                        <span className="truncate text-muted-foreground">
+                          {st.status} {st.detail ? `· ${st.detail}` : ""}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setTestOpen(false)}>
+              Close
+            </Button>
+            <Button onClick={runRuleTest} disabled={testing}>
+              {testing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
+              Run Test
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -839,9 +1006,9 @@ function TriggerCard({
             <Zap className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] uppercase tracking-wide text-blue-300">{t("trigger")}</div>
+            <div className="text-[11px] uppercase tracking-wide text-blue-300">WHEN • {t("trigger")}</div>
             <div className="truncate text-sm font-medium text-foreground">
-              {t(`triggers.${type}.label`)}
+              {safeTriggerLabel(type, Object.assign((k: string) => t(`triggers.${k}`), { has: (k: string) => t.has(`triggers.${k}`) }))}
             </div>
           </div>
           <ChevronDown
@@ -861,12 +1028,12 @@ function TriggerCard({
               >
                 {TRIGGER_OPTIONS.map((o) => (
                   <option key={o.value} value={o.value}>
-                    {t(`triggers.${o.value}.label`)}
+                    {safeTriggerLabel(o.value, Object.assign((k: string) => t(`triggers.${k}`), { has: (k: string) => t.has(`triggers.${k}`) }))}
                   </option>
                 ))}
               </select>
               <p className="mt-1 text-[11px] text-muted-foreground">
-                {t(`triggers.${type}.hint`)}
+                {safeTriggerHint(type, Object.assign((k: string) => t(`triggers.${k}`), { has: (k: string) => t.has(`triggers.${k}`) }))}
               </p>
             </div>
             {type === "keyword_match" && (
@@ -890,6 +1057,11 @@ function TriggerCard({
                   t={t}
                 />
               </div>
+            )}
+            {type === "after_hours" && (
+              <p className="rounded-md bg-muted/70 px-2.5 py-2 text-[11px] text-muted-foreground">
+                Fires automatically when an inbound WhatsApp message arrives outside your configured IST business hours (9:00 AM – 8:00 PM).
+              </p>
             )}
             {type === "time_based" && (
               <div>
@@ -1154,9 +1326,11 @@ function StepRenderer({
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
-                {isCondition ? t("kindCondition") : step.step_type === "wait" ? t("kindWait") : t("kindAction")}
+                {isCondition ? `IF • ${t("kindCondition")}` : step.step_type === "wait" ? t("kindWait") : `THEN • ${t("kindAction")}`}
               </div>
-              <div className="truncate text-sm font-medium text-foreground">{t(`steps.${meta.label}`)}</div>
+              <div className="truncate text-sm font-medium text-foreground">
+                {safeStepLabel(meta.label, Object.assign((k: string) => t(`steps.${k}`), { has: (k: string) => t.has(`steps.${k}`) }))}
+              </div>
               <div className="truncate text-[11px] text-muted-foreground">{previewFor(step, t)}</div>
             </div>
             <ChevronDown
@@ -1296,7 +1470,7 @@ function AddButton({ onPick }: { onPick: (t: AutomationStepType) => void }) {
             return (
               <DropdownMenuItem key={tp} onClick={() => onPick(tp)}>
                 <Icon className="h-4 w-4" />
-                {t(`steps.${STEP_META[tp].label}`)}
+                {safeStepLabel(STEP_META[tp].label, Object.assign((k: string) => t(`steps.${k}`), { has: (k: string) => t.has(`steps.${k}`) }))}
               </DropdownMenuItem>
             )
           })}
@@ -1538,6 +1712,68 @@ function StepEditor({
           </FieldBlock>
         </>
       )
+    case "move_pipeline_stage":
+      return (
+        <>
+          <DealPipelineFields
+            pipelineId={(cfg.pipeline_id as string) ?? ""}
+            stageId={(cfg.stage_id as string) ?? ""}
+            onChange={(patch) => set(patch)}
+            t={t}
+          />
+          <FieldBlock label="New Deal Title (if no deal exists yet)">
+            <Input
+              value={(cfg.deal_title as string) ?? ""}
+              onChange={(e) => set({ deal_title: e.target.value })}
+              placeholder="{{name}} WhatsApp Lead"
+              className="bg-muted text-foreground"
+            />
+          </FieldBlock>
+        </>
+      )
+    case "create_followup_task":
+      return (
+        <>
+          <FieldBlock label="Task Title">
+            <Input
+              value={(cfg.title as string) ?? ""}
+              onChange={(e) => set({ title: e.target.value })}
+              placeholder="Follow up with {{name}}"
+              className="bg-muted text-foreground"
+            />
+          </FieldBlock>
+          <FieldBlock label="Due in (hours)">
+            <Input
+              type="number"
+              min={1}
+              value={(cfg.due_hours as number) ?? 24}
+              onChange={(e) => set({ due_hours: Math.max(1, Number(e.target.value)) })}
+              className="bg-muted text-foreground"
+            />
+          </FieldBlock>
+        </>
+      )
+    case "notify_owner":
+      return (
+        <>
+          <FieldBlock label="Alert Title">
+            <Input
+              value={(cfg.title as string) ?? ""}
+              onChange={(e) => set({ title: e.target.value })}
+              placeholder="Owner Alert: {{name}}"
+              className="bg-muted text-foreground"
+            />
+          </FieldBlock>
+          <FieldBlock label="Alert Message">
+            <Textarea
+              value={(cfg.message as string) ?? ""}
+              onChange={(e) => set({ message: e.target.value })}
+              placeholder="Lead {{name}} ({{phone}}) needs callback"
+              className="min-h-16 bg-muted text-foreground"
+            />
+          </FieldBlock>
+        </>
+      )
     case "wait":
       return (
         <div className="grid grid-cols-2 gap-2">
@@ -1647,6 +1883,12 @@ function previewFor(
     }
     case "send_webhook":
       return (step.step_config.url as string) || t("preview.noUrl")
+    case "move_pipeline_stage":
+      return (step.step_config.deal_title as string) || "Move lead stage"
+    case "create_followup_task":
+      return (step.step_config.title as string) || "Create reminder task"
+    case "notify_owner":
+      return (step.step_config.title as string) || "Send alert to owner"
     default:
       return ""
   }

@@ -8,7 +8,7 @@ const BROADCAST_STATUS_KEYS = new Set(['draft', 'scheduled', 'sending', 'sent', 
 type DB = SupabaseClient
 
 export async function loadActivity(db: DB, limit = 20): Promise<ActivityItem[]> {
-  const [msgs, contacts, deals, broadcasts, autoLogs] = await Promise.all([
+  const [msgs, contacts, deals, broadcasts, autoLogs, auditLogs] = await Promise.all([
     db
       .from('messages')
       .select('id, content_text, sender_type, created_at, conversation_id, conversations(contact_id, contacts(name, phone))')
@@ -35,6 +35,11 @@ export async function loadActivity(db: DB, limit = 20): Promise<ActivityItem[]> 
       .select('id, trigger_event, status, created_at, automation:automations(name), contact:contacts(name, phone)')
       .order('created_at', { ascending: false })
       .limit(10),
+    db
+      .from('activity_logs')
+      .select('id, entity_type, entity_id, action, summary, created_at')
+      .order('created_at', { ascending: false })
+      .limit(15),
   ])
 
   const items: ActivityItem[] = []
@@ -141,6 +146,38 @@ export async function loadActivity(db: DB, limit = 20): Promise<ActivityItem[]> 
       kind: 'automation',
       text: t(l.status === 'failed' ? 'automationFailed' : 'automationTriggered', { name: autoName, who }),
       at: l.created_at,
+    })
+  }
+
+  for (const log of ((auditLogs?.data ?? []) as Array<{
+    id: string
+    entity_type: string
+    entity_id: string | null
+    action: string
+    summary: string
+    created_at: string
+  }>)) {
+    const kind: ActivityItem['kind'] =
+      log.entity_type === 'deal'
+        ? 'deal'
+        : log.entity_type === 'broadcast'
+          ? 'broadcast'
+          : log.entity_type === 'contact'
+            ? 'contact'
+            : 'message'
+    items.push({
+      id: `audit-${log.id}`,
+      kind,
+      text: log.summary,
+      at: log.created_at,
+      href:
+        kind === 'deal'
+          ? '/pipelines'
+          : kind === 'broadcast'
+            ? '/broadcasts'
+            : kind === 'contact'
+              ? '/contacts'
+              : '/inbox',
     })
   }
 

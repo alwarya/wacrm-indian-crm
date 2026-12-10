@@ -111,6 +111,19 @@ function validateOne(step: StepLike, path: string, issues: ValidationIssue[]): v
         issues.push({ path: `${path}.title`, message: t('titleRequired') })
       }
       break
+    case 'move_pipeline_stage':
+      if (!nonEmpty(c.stage_id)) {
+        issues.push({ path: `${path}.stage_id`, message: t('stageRequired') })
+      }
+      break
+    case 'create_followup_task':
+      if (!nonEmpty(c.title)) {
+        issues.push({ path: `${path}.title`, message: t('titleRequired') })
+      }
+      break
+    case 'notify_owner':
+      // Title/message have smart defaults at runtime.
+      break
     case 'wait':
       if (typeof c.amount !== 'number' || !Number.isFinite(c.amount) || c.amount <= 0) {
         issues.push({ path: `${path}.amount`, message: t('waitAmountInvalid') })

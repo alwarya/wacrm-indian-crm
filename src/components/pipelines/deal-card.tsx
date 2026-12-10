@@ -1,8 +1,9 @@
 "use client";
 
 import type { Deal, PipelineStage } from "@/types";
-import { Calendar, Check, X } from "lucide-react";
+import { Bell, Calendar, Check, MessageSquare, X } from "lucide-react";
 import { formatCurrency } from "@/lib/currency";
+import { useAuth } from "@/hooks/use-auth";
 import { useLocale, useTranslations } from "next-intl";
 
 interface DealCardProps {
@@ -28,9 +29,20 @@ function initials(name?: string, fallback?: string) {
 
 export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
   const t = useTranslations("Pipelines.card");
+  const { defaultCurrency } = useAuth();
   const locale = useLocale();
   const contactLabel = deal.contact?.name || deal.contact?.phone || t("noContact");
   const assigneeLabel = deal.assignee?.full_name || null;
+  const currency = deal.currency || defaultCurrency || "INR";
+
+  const followupTiming = deal.next_followup_at
+    ? (() => {
+        const diffMs = new Date(deal.next_followup_at).getTime() - Date.now();
+        if (diffMs < 0) return "overdue";
+        if (diffMs < 24 * 60 * 60 * 1000) return "soon";
+        return "scheduled";
+      })()
+    : null;
 
   return (
     <button
@@ -60,13 +72,13 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
           {deal.title}
         </h4>
         {deal.status === "won" && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold text-primary">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-semibold text-green-600">
             <Check className="h-3 w-3" />
             {t("won")}
           </span>
         )}
         {deal.status === "lost" && (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-400">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold text-red-500">
             <X className="h-3 w-3" />
             {t("lost")}
           </span>
@@ -75,15 +87,27 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
 
       {/* Contact row */}
       <div className="mt-2 flex items-center gap-2">
-        <span className="flex h-5 w-5 items-center justify-center rounded-full bg-muted text-[10px] font-semibold text-foreground">
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-card text-[10px] font-semibold text-foreground">
           {initials(deal.contact?.name, deal.contact?.phone)}
         </span>
-        <span className="truncate text-xs text-muted-foreground">{contactLabel}</span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium text-foreground">{contactLabel}</p>
+          {deal.contact?.name && deal.contact?.phone && (
+            <p className="truncate text-[10px] text-muted-foreground">{deal.contact.phone}</p>
+          )}
+        </div>
       </div>
 
-      <div className="mt-2 flex items-center justify-between">
+      {deal.last_message_text && (
+        <div className="mt-2 flex items-start gap-1.5 rounded-md bg-background/80 px-2 py-1 text-[11px] text-muted-foreground">
+          <MessageSquare className="mt-0.5 h-3 w-3 shrink-0 text-primary/70" />
+          <span className="line-clamp-1">{deal.last_message_text}</span>
+        </div>
+      )}
+
+      <div className="mt-2 flex items-center justify-between gap-2">
         <span className="text-sm font-bold text-primary">
-          {formatCurrency(deal.value, deal.currency)}
+          {formatCurrency(deal.value, currency)}
         </span>
         {deal.expected_close_date && (
           <span className="flex items-center gap-1 text-[11px] text-muted-foreground">
@@ -93,11 +117,35 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
         )}
       </div>
 
+      {deal.next_followup_at && (
+        <div
+          className={`mt-2 flex items-center gap-1.5 rounded-md px-2 py-1 text-[10px] font-medium ${
+            followupTiming === "overdue"
+              ? "bg-red-500/10 text-red-600"
+              : followupTiming === "soon"
+                ? "bg-amber-500/15 text-amber-700"
+                : "border border-border/50 bg-card text-muted-foreground"
+          }`}
+        >
+          <Bell className="h-3 w-3 shrink-0" />
+          <span className="truncate">
+            Follow-up:{" "}
+            {new Date(deal.next_followup_at).toLocaleString("en-IN", {
+              month: "short",
+              day: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            })}
+          </span>
+        </div>
+      )}
+
       {assigneeLabel && (
-        <div className="mt-2 flex items-center justify-end">
+        <div className="mt-2 flex items-center justify-between gap-2 border-t border-border/40 pt-1.5">
+          <span className="truncate text-[11px] text-muted-foreground">{assigneeLabel}</span>
           <span
             title={assigneeLabel}
-            className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-[10px] font-semibold text-primary"
           >
             {initials(assigneeLabel)}
           </span>

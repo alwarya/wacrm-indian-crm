@@ -25,7 +25,9 @@ import { AttentionRow } from '@/components/dashboard/attention-row'
 import { CampaignsCard } from '@/components/dashboard/campaigns-card'
 import { KpiRow } from '@/components/dashboard/kpi-row'
 import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
+import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
+import { DemoMyBusinessCard } from '@/components/demo/demo-my-business-card'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
 import { SetupChecklist } from '@/components/dashboard/setup-checklist'
@@ -141,8 +143,33 @@ function DashboardPageInner() {
     )
   }
 
+  const summaryStats = useMemo(() => {
+    if (!data) return null
+    if (data.summaryStats) return data.summaryStats
+    return {
+      conversationsToday: data.kpis.newConversations,
+      unreadConversations: data.attention.waiting,
+      newLeadsThisWeek: data.kpis.newConversations,
+      broadcastsSent: data.campaigns.latestBroadcast ? 1 : 0,
+      avgResponseMinutes: data.replies.medianHuman,
+    }
+  }, [data])
+
   return (
     <div className="space-y-4">
+      <MorningCockpit onRefreshDashboard={() => refresh(range)} />
+
+      <details className="group rounded-xl border border-primary/20 bg-card/60">
+        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-xs font-semibold text-primary">
+          <span>✨ Demo My Business — See YOUR Shop in 5 Seconds (Switch Shop / Industry)</span>
+          <span className="text-muted-foreground group-open:hidden">Expand</span>
+          <span className="hidden text-muted-foreground group-open:inline">Collapse</span>
+        </summary>
+        <div className="px-4 pb-4">
+          <DemoMyBusinessCard compact onSuccess={() => window.location.reload()} />
+        </div>
+      </details>
+
       <OverviewHeader
         data={data}
         now={now}
@@ -155,6 +182,52 @@ function DashboardPageInner() {
         <SetupChecklist setup={data.setup} />
       ) : (
         <>
+          {summaryStats && (
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="rounded-xl border border-border bg-card px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  Conversations Today
+                </p>
+                <p className="mt-1 text-2xl font-bold tabular-nums text-foreground">
+                  {summaryStats.conversationsToday}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-card px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  Unread Chats
+                </p>
+                <p className="mt-1 text-2xl font-bold tabular-nums text-primary">
+                  {summaryStats.unreadConversations}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-card px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  New Leads (7d)
+                </p>
+                <p className="mt-1 text-2xl font-bold tabular-nums text-foreground">
+                  {summaryStats.newLeadsThisWeek}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-card px-4 py-3">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  Broadcasts Sent
+                </p>
+                <p className="mt-1 text-2xl font-bold tabular-nums text-foreground">
+                  {summaryStats.broadcastsSent}
+                </p>
+              </div>
+              <div className="col-span-2 rounded-xl border border-border bg-card px-4 py-3 sm:col-span-1">
+                <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  Avg Response Time
+                </p>
+                <p className="mt-1 text-2xl font-bold tabular-nums text-emerald-600">
+                  {summaryStats.avgResponseMinutes != null
+                    ? `${summaryStats.avgResponseMinutes} min`
+                    : '—'}
+                </p>
+              </div>
+            </div>
+          )}
           <AttentionRow data={data} now={now} onlineCount={onlineCount} />
           <KpiRow data={data} currency={defaultCurrency} />
 

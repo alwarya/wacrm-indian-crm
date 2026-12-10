@@ -2,9 +2,16 @@
 
 import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
-import { countAudience } from '@/lib/broadcast-audience';
+import {
+  countAudience,
+  countOptedOutContacts,
+  type AudienceConfig,
+  type AudienceType,
+  type CustomFieldFilter,
+  type CustomFieldOperator,
+} from '@/lib/broadcast-audience';
 import { parseBroadcastCsv } from '@/lib/broadcast-csv';
-import { CustomField, Tag } from '@/types';
+import { CustomField, PipelineStage, Tag } from '@/types';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import {
@@ -13,29 +20,14 @@ import {
   Filter,
   Upload,
   FileText,
+  GitBranch,
+  ShieldCheck,
   Loader2,
   ArrowRight,
   ArrowLeft,
   X,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-type AudienceType = 'all' | 'tags' | 'custom_field' | 'csv';
-type CustomFieldOperator = 'is' | 'is_not' | 'contains';
-
-interface CustomFieldFilter {
-  fieldId: string;
-  operator: CustomFieldOperator;
-  value: string;
-}
-
-interface AudienceConfig {
-  type: AudienceType;
-  tagIds?: string[];
-  customField?: CustomFieldFilter;
-  csvContacts?: { phone: string; name?: string }[];
-  excludeTagIds?: string[];
-}
 
 interface Step2Props {
   audience: AudienceConfig;
@@ -77,6 +69,12 @@ export function Step2SelectAudience({
       icon: Tags,
     },
     {
+      type: 'stage',
+      label: 'Pipeline Stage',
+      description: 'Send to leads currently in specific Kanban sales stages (e.g., Follow-up)',
+      icon: GitBranch,
+    },
+    {
       type: 'custom_field',
       label: t('selectAudience.method.customField'),
       description: t('selectAudience.customFieldDesc'),
@@ -90,10 +88,13 @@ export function Step2SelectAudience({
     },
   ], [t]);
   const [tags, setTags] = useState<Tag[]>([]);
+  const [stages, setStages] = useState<PipelineStage[]>([]);
   const [customFields, setCustomFields] = useState<CustomField[]>([]);
   const [loadingTags, setLoadingTags] = useState(false);
+  const [loadingStages, setLoadingStages] = useState(false);
   const [loadingFields, setLoadingFields] = useState(false);
   const [estimatedCount, setEstimatedCount] = useState<number | null>(null);
+  const [optedOutCount, setOptedOutCount] = useState<number>(0);
   const [loadingCount, setLoadingCount] = useState(false);
   // The picked file's name, shown back to the user. The parsed rows
   // themselves live on `audience.csvContacts` (owned by the wizard) so
@@ -122,6 +123,25 @@ export function Step2SelectAudience({
     fetchTags();
   }, []);
 
+  // Lazy-load pipeline stages when stage filter is selected.
+  useEffect(() => {
+    if (audience.type !== 'stage') return;
+    async function fetchStages() {
+      setLoadingStages(true);
+      try {
+        const supabase = createClient();
+        const { data } = await supabase
+          .from('pipeline_stages')
+          .select('*')
+          .order('position');
+        setStages(data ?? []);
+      } finally {
+        setLoadingStages(false);
+      }
+    }
+    fetchStages();
+  }, [audience.type]);
+
   // Lazy-load custom fields only when that audience type is active.
   useEffect(() => {
     if (audience.type !== 'custom_field') return;
@@ -146,23 +166,34 @@ export function Step2SelectAudience({
     const seq = ++estimateSeq.current;
     setLoadingCount(true);
     let count: number | null;
+    let optOuts = 0;
     try {
-      count = await countAudience(createClient(), {
-        type: audience.type,
-        tagIds: audience.tagIds,
-        customField: audience.customField,
-        csvContacts: audience.csvContacts,
-        excludeTagIds: audience.excludeTagIds,
-      });
+      const supabase = createClient();
+      const [c, o] = await Promise.all([
+        countAudience(supabase, {
+          type: audience.type,
+          tagIds: audience.tagIds,
+          stageIds: audience.stageIds,
+          customField: audience.customField,
+          csvContacts: audience.csvContacts,
+          excludeTagIds: audience.excludeTagIds,
+          optedInOnly: true,
+        }),
+        countOptedOutContacts(supabase),
+      ]);
+      count = c;
+      optOuts = o;
     } catch {
       count = null;
     }
     if (seq !== estimateSeq.current) return;
     setEstimatedCount(count);
+    setOptedOutCount(optOuts);
     setLoadingCount(false);
   }, [
     audience.type,
     audience.tagIds,
+    audience.stageIds,
     audience.customField,
     audience.csvContacts,
     audience.excludeTagIds,
@@ -213,6 +244,14 @@ export function Step2SelectAudience({
     onUpdate({ ...audience, tagIds: updated });
   }
 
+  function toggleStage(stageId: string) {
+    const current = audience.stageIds ?? [];
+    const updated = current.includes(stageId)
+      ? current.filter((id) => id !== stageId)
+      : [...current, stageId];
+    onUpdate({ ...audience, stageIds: updated });
+  }
+
   function toggleExcludeTag(tagId: string) {
     const current = audience.excludeTagIds ?? [];
     const updated = current.includes(tagId)
@@ -233,6 +272,7 @@ export function Step2SelectAudience({
   const isValid =
     audience.type === 'all' ||
     (audience.type === 'tags' && audience.tagIds && audience.tagIds.length > 0) ||
+    (audience.type === 'stage' && audience.stageIds && audience.stageIds.length > 0) ||
     (audience.type === 'custom_field' &&
       !!audience.customField?.fieldId &&
       audience.customField.value.length > 0) ||
@@ -263,6 +303,7 @@ export function Step2SelectAudience({
                   // Wipe shape fields from other types to avoid stale
                   // config leaking across selections.
                   tagIds: option.type === 'tags' ? audience.tagIds : undefined,
+                  stageIds: option.type === 'stage' ? audience.stageIds : undefined,
                   customField:
                     option.type === 'custom_field'
                       ? audience.customField
@@ -325,6 +366,45 @@ export function Step2SelectAudience({
                       style={{ backgroundColor: tag.color }}
                     />
                     {tag.name}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {audience.type === 'stage' && (
+        <div className="rounded-xl border border-border bg-card/50 p-4">
+          <p className="mb-3 text-sm font-medium text-foreground">
+            Select Pipeline Stages
+          </p>
+          {loadingStages ? (
+            <Loader2 className="h-5 w-5 animate-spin text-primary" />
+          ) : stages.length === 0 ? (
+            <p className="text-xs text-muted-foreground">
+              No pipeline stages configured yet.
+            </p>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {stages.map((stage) => {
+                const isSelected = audience.stageIds?.includes(stage.id);
+                return (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    onClick={() => toggleStage(stage.id)}
+                    className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-all ${
+                      isSelected
+                        ? 'border-primary/40 bg-primary/10 text-primary'
+                        : 'border-border bg-muted text-muted-foreground hover:border-border'
+                    }`}
+                  >
+                    <span
+                      className="mr-1.5 h-2 w-2 rounded-full"
+                      style={{ backgroundColor: stage.color || '#6366f1' }}
+                    />
+                    {stage.name}
                   </button>
                 );
               })}
@@ -462,9 +542,9 @@ export function Step2SelectAudience({
         )}
       </div>
 
-      {/* Audience Summary */}
-      <div className="rounded-xl border border-border bg-card/50 p-4">
-        <p className="mb-2 text-sm font-medium text-foreground">{t('selectAudience.audienceSummary')}</p>
+      {/* Opt-In Compliance & Audience Summary */}
+      <div className="rounded-xl border border-border bg-card/50 p-4 space-y-2.5">
+        <p className="text-sm font-medium text-foreground">{t('selectAudience.audienceSummary')}</p>
         {loadingCount ? (
           <div className="flex items-center gap-2">
             <Loader2 className="h-4 w-4 animate-spin text-primary" />
@@ -473,16 +553,25 @@ export function Step2SelectAudience({
         ) : estimatedCount !== null ? (
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-primary" />
-            <span className="text-sm text-foreground">
+            <span className="text-sm font-semibold text-foreground">
               {estimatedCount.toLocaleString()}
             </span>
-            <span className="text-xs text-muted-foreground">{t('selectAudience.estimatedRecipients')}</span>
+            <span className="text-xs text-muted-foreground">
+              opted-in {t('selectAudience.estimatedRecipients')}
+            </span>
           </div>
         ) : (
           <p className="text-xs text-muted-foreground">
             {t('selectAudience.selectTypeForEstimate')}
           </p>
         )}
+        <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700">
+          <ShieldCheck className="h-4 w-4 shrink-0" />
+          <span>
+            WhatsApp Opt-In Protection active: only opted-in contacts receive broadcasts
+            {optedOutCount > 0 ? ` (${optedOutCount} opted-out automatically excluded)` : ''}.
+          </span>
+        </div>
       </div>
 
       <div className="flex items-center justify-between border-t border-border pt-4">

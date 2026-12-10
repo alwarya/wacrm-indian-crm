@@ -141,6 +141,9 @@ export function resolveVariables(
         phone: contact.phone,
         email: contact.email,
         company: contact.company,
+        city: contact.city ?? undefined,
+        language: contact.language ?? undefined,
+        lifecycle_stage: contact.lifecycle_stage ?? undefined,
       };
       return fieldMap[v.value] ?? '';
     }
@@ -320,9 +323,12 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
         throw new Error(t('notLinkedToAccount'));
       }
 
-      // ── Step 1: Resolve audience contacts ─────────────────────────
+      // ── Step 1: Resolve opted-in audience contacts ────────────────
       setProgress(5);
-      const contacts = await resolveAudience(payload.audience);
+      const contacts = await resolveAudience({
+        ...payload.audience,
+        optedInOnly: true,
+      });
 
       if (contacts.length === 0) {
         throw new Error(t('noContactsForAudience'));
@@ -342,8 +348,10 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
           audience_filter: {
             type: payload.audience.type,
             tagIds: payload.audience.tagIds,
+            stageIds: payload.audience.stageIds,
             customField: payload.audience.customField,
             excludeTagIds: payload.audience.excludeTagIds,
+            optedInOnly: true,
           },
           status: 'sending',
           total_recipients: contacts.length,

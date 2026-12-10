@@ -20,6 +20,7 @@ import {
   ExternalLink,
   Phone,
   Copy,
+  Lock,
   type LucideIcon,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -383,8 +384,30 @@ export function MessageBubble({
   const t = useTranslations("Inbox.bubble");
 
   const isAgent = message.sender_type === "agent" || message.sender_type === "bot";
+  const isInternal = Boolean(message.is_internal);
   const time = format(new Date(message.created_at), "HH:mm");
-  const failure = isAgent ? failureReason(message) : null;
+  const failure = isAgent && !isInternal ? failureReason(message) : null;
+
+  if (isInternal) {
+    return (
+      <div className="flex flex-col items-end">
+        <div className="max-w-md rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-foreground">
+          <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+            <Lock className="h-3 w-3" />
+            Internal Note · Not visible to customer
+          </div>
+          <p className="whitespace-pre-wrap break-words text-sm">
+            {message.content_text ?? ""}
+          </p>
+          <div className="mt-1 flex justify-end">
+            <span className="text-[10px] text-amber-800/70 dark:text-amber-200/70">
+              {time}
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   // Row alignment + width cap are owned by <MessageActions> so its hover
   // group matches the bubble's content area, not the full row.

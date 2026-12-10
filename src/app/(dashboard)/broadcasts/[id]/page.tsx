@@ -1,8 +1,10 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { isDemoModeBrowser } from '@/lib/demo/mode';
 import { fetchAllPages } from '@/lib/supabase/paged-query';
 import { Broadcast, BroadcastRecipient, RecipientStatus } from '@/types';
 import { Button } from '@/components/ui/button';
@@ -202,6 +204,49 @@ export default function BroadcastDetailPage() {
   useEffect(() => {
     fetchData();
   }, [fetchData]);
+
+  // In Demo Mode, if a newly created broadcast has all pending recipients,
+  // simulate realistic local receipts: 70% Read, 20% Delivered, 10% Replied.
+  useEffect(() => {
+    if (!broadcast || !isDemoModeBrowser() || recipients.length === 0) return;
+    const allPending = recipients.every((r) => r.status === 'pending');
+    if (!allPending) return;
+
+    const nowIso = new Date().toISOString();
+    const updatedRecipients = recipients.map((r, idx) => {
+      const pct = (idx % 10);
+      const nextStatus: RecipientStatus =
+        pct === 0 ? 'replied' : pct <= 7 ? 'read' : 'delivered';
+      return {
+        ...r,
+        status: nextStatus,
+        sent_at: r.sent_at ?? nowIso,
+        delivered_at: nowIso,
+        read_at: nextStatus === 'read' || nextStatus === 'replied' ? nowIso : undefined,
+        replied_at: nextStatus === 'replied' ? nowIso : undefined,
+      };
+    });
+
+    const repliedCount = updatedRecipients.filter((r) => r.status === 'replied').length;
+    const readCount = updatedRecipients.filter(
+      (r) => r.status === 'read' || r.status === 'replied',
+    ).length;
+    const deliveredCount = updatedRecipients.length;
+
+    setRecipients(updatedRecipients);
+    setBroadcast((prev) =>
+      prev
+        ? {
+            ...prev,
+            status: 'sent',
+            sent_count: deliveredCount,
+            delivered_count: deliveredCount,
+            read_count: readCount,
+            replied_count: repliedCount,
+          }
+        : prev,
+    );
+  }, [broadcast, recipients]);
 
   const filteredRecipients = useMemo(
     () =>
@@ -465,6 +510,17 @@ export default function BroadcastDetailPage() {
         </div>
       )}
 
+      {/* Replies Summary Banner */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-3 text-sm">
+        <div className="flex items-center gap-2 font-semibold text-foreground">
+          <MessageCircle className="h-4 w-4 text-indigo-500" />
+          <span>{broadcast.replied_count} replies from this broadcast!</span>
+        </div>
+        <span className="text-xs text-muted-foreground">
+          Opt-in verified • {broadcast.delivered_count} delivered • {broadcast.read_count} read
+        </span>
+      </div>
+
       {/* Stats — 6 cards: Total / Sent / Delivered / Read / Replied / Failed */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <StatCard
@@ -596,6 +652,7 @@ export default function BroadcastDetailPage() {
                   <TableHead className="text-muted-foreground">{t('table.delivered')}</TableHead>
                   <TableHead className="text-muted-foreground">{t('table.read')}</TableHead>
                   <TableHead className="text-muted-foreground">{t('table.error')}</TableHead>
+                  <TableHead className="text-right text-muted-foreground">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -633,6 +690,19 @@ export default function BroadcastDetailPage() {
                       </TableCell>
                       <TableCell className="max-w-xs truncate text-xs text-red-400">
                         {recipient.error_message ?? '-'}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {recipient.contact_id ? (
+                          <Link
+                            href={`/inbox?contact=${encodeURIComponent(recipient.contact_id)}`}
+                            className="inline-flex items-center gap-1 rounded-md border border-primary/30 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary/20"
+                          >
+                            <MessageCircle className="h-3 w-3" />
+                            Message Them
+                          </Link>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">—</span>
+                        )}
                       </TableCell>
                     </TableRow>
                   );

@@ -1,8 +1,18 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
+import {
+  DEMO_COOKIE_NAME,
+  isDemoEnvForced,
+  isSupabaseConfigured,
+} from '@/lib/demo/mode'
 
 export async function middleware(request: NextRequest) {
   let supabaseResponse = NextResponse.next({ request })
+
+  const demoCookieActive = request.cookies.get(DEMO_COOKIE_NAME)?.value === '1'
+  if (isDemoEnvForced() || !isSupabaseConfigured() || demoCookieActive) {
+    return supabaseResponse
+  }
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,

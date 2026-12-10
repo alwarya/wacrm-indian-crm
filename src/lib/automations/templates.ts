@@ -11,6 +11,7 @@ export type TemplateSlug =
   | 'out_of_office'
   | 'lead_qualifier'
   | 'follow_up_reminder'
+  | 'baker_order_confirmation'
 
 export interface TemplateStepSeed {
   step_type: AutomationStepType
@@ -30,14 +31,6 @@ export interface AutomationTemplateDefinition {
 }
 
 const t = getT('StarterAutomations')
-
-/** Comma-separated keyword list from the catalogue → trimmed array. */
-function keywords(key: string): string[] {
-  return t(key)
-    .split(',')
-    .map((k) => k.trim())
-    .filter(Boolean)
-}
 
 export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefinition> = {
   welcome_message: {
@@ -68,67 +61,103 @@ export const AUTOMATION_TEMPLATES: Record<TemplateSlug, AutomationTemplateDefini
     slug: 'out_of_office',
     name: t('out_of_office.name'),
     description: t('out_of_office.description'),
-    trigger_type: 'new_message_received',
+    trigger_type: 'after_hours',
     trigger_config: {},
     steps: [
       {
-        step_type: 'condition',
+        step_type: 'send_message',
         step_config: {
-          subject: 'time_of_day',
-          operand: '18:00-09:00',
+          text: 'Namaste {{name}}! Our team is offline right now (Business hours: 9:00 AM - 8:00 PM IST). We have logged your message and will reply first thing tomorrow morning.',
         },
       },
       {
-        step_type: 'send_message',
+        step_type: 'create_followup_task',
         step_config: {
-          text: t('out_of_office.text'),
+          title: 'Reply to after-hours enquiry from {{name}}',
+          due_hours: 12,
         },
-        parent_index: 0,
-        branch: 'yes',
       },
     ],
   },
   lead_qualifier: {
     slug: 'lead_qualifier',
-    name: t('lead_qualifier.name'),
-    description: t('lead_qualifier.description'),
+    name: 'Fees / Price List Auto-Reply',
+    description: 'Auto-reply when customer asks about fees, pricing, batch timings, or says hi.',
     trigger_type: 'keyword_match',
     trigger_config: {
-      keywords: keywords('lead_qualifier.keywords'),
+      keywords: ['fees', 'fee', 'price', 'rate', 'pricing', 'timing', 'timings', 'hi'],
       match_type: 'contains',
     },
     steps: [
       {
         step_type: 'send_message',
         step_config: {
-          text: t('lead_qualifier.text'),
+          text: 'Namaste {{name}}! Thanks for enquiring.\n• Tuition / Course Fee: ₹45,000/yr (UPI / 2 installments)\n• Morning Batch: 7:30 AM - 9:30 AM IST\n• Evening Batch: 5:00 PM - 7:00 PM IST\nReply DEMO to book a free trial class!',
         },
       },
       {
-        step_type: 'wait',
-        step_config: { amount: 10, unit: 'minutes' },
-      },
-      {
-        step_type: 'assign_conversation',
-        step_config: { mode: 'round_robin' },
+        step_type: 'create_followup_task',
+        step_config: {
+          title: 'Follow up with {{name}} on fees & demo class',
+          due_hours: 24,
+        },
       },
     ],
   },
   follow_up_reminder: {
     slug: 'follow_up_reminder',
-    name: t('follow_up_reminder.name'),
+    name: 'Missed Lead Follow-up (24h)',
     description: t('follow_up_reminder.description'),
     trigger_type: 'new_message_received',
     trigger_config: {},
     steps: [
       {
         step_type: 'wait',
-        step_config: { amount: 1, unit: 'days' },
+        step_config: { amount: 24, unit: 'hours' },
       },
       {
         step_type: 'send_message',
         step_config: {
           text: t('follow_up_reminder.text'),
+        },
+      },
+      {
+        step_type: 'notify_owner',
+        step_config: {
+          title: '24h follow-up sent to {{name}}',
+          message: 'Automated 24h nudge sent to {{name}} ({{phone}}). Please review conversation.',
+        },
+      },
+    ],
+  },
+  baker_order_confirmation: {
+    slug: 'baker_order_confirmation',
+    name: 'Order Confirmation (Home Bakers)',
+    description: 'Confirm custom cake orders automatically and alert owner to collect UPI advance.',
+    trigger_type: 'keyword_match',
+    trigger_config: {
+      keywords: ['cake', 'chocolate cake', 'order', 'eggless', 'kg', 'pastry'],
+      match_type: 'contains',
+    },
+    steps: [
+      {
+        step_type: 'send_message',
+        step_config: {
+          text: 'Thank you {{name}}! We received your cake enquiry ("{{last_message}}"). Our baker will confirm slot & share UPI details for 50% booking advance shortly!',
+        },
+      },
+      {
+        step_type: 'create_followup_task',
+        step_config: {
+          title: 'Confirm cake weight, flavour & UPI advance with {{name}}',
+          due_hours: 4,
+        },
+      },
+      {
+        step_type: 'notify_owner',
+        step_config: {
+          title: 'New Cake Order Enquiry from {{name}}',
+          message: 'Customer wrote: {{last_message}}',
         },
       },
     ],

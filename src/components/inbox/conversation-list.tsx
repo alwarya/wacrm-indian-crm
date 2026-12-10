@@ -11,6 +11,9 @@ import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
 import { cn } from "@/lib/utils";
 import type { Conversation, ConversationStatus, Tag } from "@/types";
 import { Search, ChevronDown, X } from "lucide-react";
+import { toast } from "sonner";
+import { isDemoModeBrowser } from "@/lib/demo/mode";
+import { useAuth } from "@/hooks/use-auth";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
@@ -55,17 +58,33 @@ export function ConversationList({
   initialFilter = "all",
 }: ConversationListProps) {
   const t = useTranslations("Inbox.conversationList");
+  const { user } = useAuth();
   
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
     { label: t("filterUnread"), value: "unread" },
-    { label: t("filterWaiting"), value: "waiting" },
+    { label: "Assigned to me", value: "assigned_to_me" },
     { label: t("filterUnassigned"), value: "unassigned" },
+    { label: "Missed Leads", value: "missed_leads" },
+    { label: "Archived", value: "archived" },
+    { label: t("filterWaiting"), value: "waiting" },
     { label: t("filterExpiring"), value: "expiring" },
     { label: t("filterOpen"), value: "open" },
     { label: t("filterPending"), value: "pending" },
     { label: t("filterClosed"), value: "closed" },
   ], [t]);
+
+  const QUICK_TABS: { label: string; value: InboxFilter }[] = useMemo(
+    () => [
+      { label: "All", value: "all" },
+      { label: "Unread", value: "unread" },
+      { label: "Mine", value: "assigned_to_me" },
+      { label: "Unassigned", value: "unassigned" },
+      { label: "Missed Leads", value: "missed_leads" },
+      { label: "Archived", value: "archived" },
+    ],
+    [],
+  );
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<InboxFilter>(initialFilter);
@@ -169,7 +188,7 @@ export function ConversationList({
   }, [tags]);
 
   const filtered = useMemo(() => {
-    let result = applyInboxFilter(conversations, filter, now);
+    let result = applyInboxFilter(conversations, filter, now, user?.id);
 
     // Contact-based filters (tags via OR logic, exact company match).
     if (selectedTagIds.length > 0 || selectedCompany !== null) {
@@ -192,7 +211,7 @@ export function ConversationList({
     }
 
     return result;
-  }, [conversations, filter, now, search, selectedTagIds, selectedCompany]);
+  }, [conversations, filter, now, user?.id, search, selectedTagIds, selectedCompany]);
 
   const toggleTag = useCallback((id: string) => {
     setSelectedTagIds((prev) =>
@@ -238,6 +257,25 @@ export function ConversationList({
             placeholder={t("searchPlaceholder")}
             className="border-border bg-muted pl-9 text-sm text-foreground placeholder-muted-foreground focus:border-primary/50"
           />
+        </div>
+
+        {/* Quick view pills */}
+        <div className="flex flex-wrap items-center gap-1">
+          {QUICK_TABS.map((tab) => (
+            <button
+              key={tab.value}
+              type="button"
+              onClick={() => setFilter(tab.value)}
+              className={cn(
+                "rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors",
+                filter === tab.value
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-1">
@@ -356,6 +394,25 @@ export function ConversationList({
           )}
         </div>
 
+        {/* Quick view pills */}
+        <div className="flex flex-wrap items-center gap-1">
+          {QUICK_TABS.map((tab) => (
+            <button
+              key={tab.value}
+              type="button"
+              onClick={() => setFilter(tab.value)}
+              className={cn(
+                "rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors",
+                filter === tab.value
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-muted text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         {hasContactFilters && (
           <div className="flex flex-wrap items-center gap-1">
             {selectedTagIds.map((id) => {
@@ -417,6 +474,22 @@ export function ConversationList({
                 conversation={conv}
                 isActive={conv.id === activeConversationId}
                 onSelect={handleSelect}
+                showMissedOffer={filter === "missed_leads"}
+                onOfferSent={(convId, msgText, nowIso) => {
+                  onConversationsLoaded(
+                    conversations.map((c) =>
+                      c.id === convId
+                        ? {
+                            ...c,
+                            last_message_text: msgText,
+                            last_message_at: nowIso,
+                            last_reply_at: nowIso,
+                            unread_count: 0,
+                          }
+                        : c,
+                    ),
+                  );
+                }}
                 t={t}
               />
             ))}
@@ -431,15 +504,23 @@ interface ConversationItemProps {
   conversation: Conversation;
   isActive: boolean;
   onSelect: (conversation: Conversation) => void;
+  showMissedOffer?: boolean;
+  onOfferSent?: (convId: string, text: string, nowIso: string) => void;
   t: ReturnType<typeof useTranslations>;
 }
+
+const MISSED_LEAD_SORRY_OFFER =
+  "Namaste 🙏 Reply late ho gaya, maaf kijiye. Aapke liye ek special offer hai - baat karein?";
 
 function ConversationItem({
   conversation,
   isActive,
   onSelect,
+  showMissedOffer = false,
+  onOfferSent,
   t,
 }: ConversationItemProps) {
+  const [sendingOffer, setSendingOffer] = useState(false);
   const dateLocale = getDateLocale(useLocale());
   const contact = conversation.contact;
   const displayName = contact?.name || contact?.phone || t("unknown");
@@ -456,11 +537,73 @@ function ConversationItem({
       })
     : "";
 
+  const handleSendSorryOffer = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (sendingOffer) return;
+    setSendingOffer(true);
+    const nowIso = new Date().toISOString();
+    try {
+      if (isDemoModeBrowser()) {
+        onOfferSent?.(conversation.id, MISSED_LEAD_SORRY_OFFER, nowIso);
+        toast.success("Sorry + Offer sent in Demo ✅");
+        const supabase = createClient();
+        void Promise.all([
+          supabase.from("messages").insert({
+            conversation_id: conversation.id,
+            sender_type: "agent",
+            content_type: "text",
+            content_text: MISSED_LEAD_SORRY_OFFER,
+            status: "delivered",
+            is_internal: false,
+            ai_generated: false,
+            created_at: nowIso,
+          }),
+          supabase
+            .from("conversations")
+            .update({
+              last_message_text: MISSED_LEAD_SORRY_OFFER,
+              last_message_at: nowIso,
+              last_reply_at: nowIso,
+              unread_count: 0,
+            })
+            .eq("id", conversation.id),
+        ]);
+        return;
+      }
+
+      const res = await fetch("/api/whatsapp/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          conversation_id: conversation.id,
+          ...(conversation.contact_id ? { contact_id: conversation.contact_id } : {}),
+          message_type: "text",
+          content_text: MISSED_LEAD_SORRY_OFFER,
+        }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      onOfferSent?.(conversation.id, MISSED_LEAD_SORRY_OFFER, nowIso);
+      toast.success("Sorry + Offer sent on WhatsApp!");
+    } catch {
+      toast.error("Could not send offer right now");
+    } finally {
+      setSendingOffer(false);
+    }
+  };
+
   return (
-    <button
+    <div
+      role="button"
+      tabIndex={0}
       onClick={handleClick}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleClick();
+        }
+      }}
       className={cn(
-        "flex w-full items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50",
+        "flex w-full cursor-pointer items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-muted/50",
         isActive && "border-l-2 border-primary bg-muted/70"
       )}
     >
@@ -504,7 +647,35 @@ function ConversationItem({
             />
           </div>
         </div>
+        {contact?.tags && contact.tags.length > 0 && (
+          <div className="mt-1 flex flex-wrap gap-1">
+            {contact.tags.slice(0, 2).map((tag) => (
+              <span
+                key={tag.id}
+                className="rounded px-1.5 py-px text-[9px] font-medium"
+                style={{
+                  backgroundColor: `${tag.color}20`,
+                  color: tag.color,
+                }}
+              >
+                {tag.name}
+              </span>
+            ))}
+          </div>
+        )}
+        {showMissedOffer && (
+          <div className="mt-2">
+            <button
+              type="button"
+              disabled={sendingOffer}
+              onClick={(e) => void handleSendSorryOffer(e)}
+              className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/25 disabled:opacity-50 dark:text-amber-300"
+            >
+              {sendingOffer ? "Sending..." : "Send Sorry + Offer"}
+            </button>
+          </div>
+        )}
       </div>
-    </button>
+    </div>
   );
 }

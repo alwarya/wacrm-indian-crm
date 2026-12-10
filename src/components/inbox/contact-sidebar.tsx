@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
 import { canSendMessages } from "@/lib/auth/roles";
 import { cn } from "@/lib/utils";
-import type { Contact, Deal, ContactNote, Tag } from "@/types";
+import type { Contact, Deal, ContactNote, Tag, CustomField, Conversation } from "@/types";
 import {
   Phone,
   Mail,
@@ -17,6 +17,10 @@ import {
   StickyNote,
   Plus,
   X,
+  MapPin,
+  Globe,
+  History,
+  SlidersHorizontal,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -35,6 +39,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
 import { contactHandle } from "@/lib/whatsapp/wa-identity";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
+import { computeContactCrmMetrics } from "@/lib/contacts/crm-metrics";
 
 interface ContactSidebarProps {
   contact: Contact | null;
@@ -55,34 +60,65 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const [savingTags, setSavingTags] = useState(false);
   const [newNote, setNewNote] = useState("");
   const [addingNote, setAddingNote] = useState(false);
+  const [customFieldValues, setCustomFieldValues] = useState<
+    Array<{ name: string; value: string }>
+  >([]);
+  const [convHistory, setConvHistory] = useState<
+    Array<{ id: string; status: string; last_message_at?: string; last_message_text?: string; created_at: string }>
+  >([]);
 
   const fetchContactData = useCallback(async () => {
     if (!contact) return;
 
     const supabase = createClient();
 
-    // Fetch deals, notes, and tags in parallel
-    const [dealsRes, notesRes, tagsRes, allTagsRes] = await Promise.all([
-      supabase
-        .from("deals")
-        .select("*, stage:pipeline_stages(*)")
-        .eq("contact_id", contact.id)
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("contact_notes")
-        .select("*")
-        .eq("contact_id", contact.id)
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("contact_tags")
-        .select("id, tag_id, tags(*)")
-        .eq("contact_id", contact.id),
-      supabase.from("tags").select("*").order("name"),
-    ]);
+    // Fetch deals, notes, tags, custom fields, and conversation history in parallel
+    const [dealsRes, notesRes, tagsRes, allTagsRes, fieldsRes, valuesRes, convsRes] =
+      await Promise.all([
+        supabase
+          .from("deals")
+          .select("*, stage:pipeline_stages(*)")
+          .eq("contact_id", contact.id)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("contact_notes")
+          .select("*")
+          .eq("contact_id", contact.id)
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("contact_tags")
+          .select("id, tag_id, tags(*)")
+          .eq("contact_id", contact.id),
+        supabase.from("tags").select("*").order("name"),
+        supabase.from("custom_fields").select("*").order("field_name"),
+        supabase
+          .from("contact_custom_values")
+          .select("*")
+          .eq("contact_id", contact.id),
+        supabase
+          .from("conversations")
+          .select("id, status, last_message_at, last_message_text, created_at")
+          .eq("contact_id", contact.id)
+          .order("created_at", { ascending: false }),
+      ]);
 
     if (dealsRes.data) setDeals(dealsRes.data);
     if (notesRes.data) setNotes(notesRes.data);
     if (allTagsRes.data) setAllTags(allTagsRes.data as Tag[]);
+    if (fieldsRes.data && valuesRes.data) {
+      const valMap = new Map<string, string>();
+      for (const v of valuesRes.data as Array<{ custom_field_id: string; value?: string }>) {
+        if (v.value) valMap.set(v.custom_field_id, v.value);
+      }
+      setCustomFieldValues(
+        (fieldsRes.data as CustomField[])
+          .map((f) => ({ name: f.field_name, value: valMap.get(f.id) ?? "" }))
+          .filter((item) => item.value !== ""),
+      );
+    } else {
+      setCustomFieldValues([]);
+    }
+    setConvHistory((convsRes.data ?? []) as Conversation[]);
     if (tagsRes.data) {
       const mapped = tagsRes.data
         .filter((ct: Record<string, unknown>) => ct.tags)
@@ -171,6 +207,11 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
 
   const displayName = contact.name || contactHandle(contact);
   const initials = displayName.charAt(0).toUpperCase();
+  const crmMetrics = computeContactCrmMetrics({
+    lastContactedAt: contact.last_contacted_at,
+    createdAt: contact.created_at,
+    deals,
+  });
 
   return (
     <div className="flex h-full w-70 flex-col border-l border-border bg-card">
@@ -221,7 +262,94 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 <span className="truncate">{contact.email}</span>
               </div>
             )}
+
+            {(contact.city || contact.language || contact.source) && (
+              <div className="flex flex-wrap items-center gap-1.5 px-2 pt-1">
+                {contact.city && (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] text-foreground">
+                    <MapPin className="h-3 w-3 text-muted-foreground" />
+                    {contact.city}
+                  </span>
+                )}
+                {contact.language && (
+                  <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] text-foreground">
+                    <Globe className="h-3 w-3 text-muted-foreground" />
+                    {contact.language}
+                  </span>
+                )}
+                {contact.lifecycle_stage && (
+                  <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-medium capitalize text-primary">
+                    {contact.lifecycle_stage}
+                  </span>
+                )}
+                <span
+                  className={cn(
+                    "rounded-md px-2 py-0.5 text-[11px] font-medium",
+                    contact.opted_in === false
+                      ? "bg-red-500/15 text-red-600 dark:text-red-300"
+                      : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
+                  )}
+                >
+                  {contact.opted_in === false ? "Opted Out" : "Opted In"}
+                </span>
+              </div>
+            )}
+
+            {/* Total Spent (₹), Last Order, Lead Score */}
+            <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-lg border border-border bg-muted/30 p-2.5 text-xs">
+              <div>
+                <p className="text-[10px] text-muted-foreground">Total Spent</p>
+                <p className="font-bold text-foreground">
+                  ₹{crmMetrics.totalSpent.toLocaleString("en-IN")}
+                </p>
+              </div>
+              <div>
+                <p className="text-[10px] text-muted-foreground">Lead Score</p>
+                <span
+                  className={cn(
+                    "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                    crmMetrics.leadScore === "Hot"
+                      ? "bg-red-500/15 text-red-600 dark:text-red-300"
+                      : crmMetrics.leadScore === "Warm"
+                        ? "bg-amber-500/15 text-amber-700 dark:text-amber-300"
+                        : "bg-sky-500/15 text-sky-700 dark:text-sky-300",
+                  )}
+                >
+                  {crmMetrics.leadScore === "Hot"
+                    ? "🔥 Hot"
+                    : crmMetrics.leadScore === "Warm"
+                      ? "☀️ Warm"
+                      : "❄️ Cold"}
+                </span>
+              </div>
+              <div className="col-span-2">
+                <p className="text-[10px] text-muted-foreground">Last Order</p>
+                <p className="truncate font-medium text-foreground">
+                  {crmMetrics.lastOrder || "—"}
+                </p>
+              </div>
+            </div>
           </div>
+
+          {customFieldValues.length > 0 && (
+            <>
+              <div className="my-4 border-t border-border" />
+              <div>
+                <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <SlidersHorizontal className="h-3 w-3" />
+                  Custom Fields
+                </div>
+                <div className="mt-2 space-y-1.5 px-1">
+                  {customFieldValues.map((cf) => (
+                    <div key={cf.name} className="text-xs">
+                      <span className="text-muted-foreground">{cf.name}: </span>
+                      <span className="font-medium text-foreground">{cf.value}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
 
           {/* Divider */}
           <div className="my-4 border-t border-border" />
@@ -397,6 +525,43 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               </div>
             </div>
           </div>
+
+          {/* Conversation History */}
+          {convHistory.length > 0 && (
+            <>
+              <div className="my-4 border-t border-border" />
+              <div>
+                <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <History className="h-3 w-3" />
+                  Conversation History
+                </div>
+                <div className="mt-2 space-y-1.5">
+                  {convHistory.map((ch) => (
+                    <div
+                      key={ch.id}
+                      className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-medium capitalize text-foreground">
+                          {ch.status}
+                        </span>
+                        <span className="text-[10px] text-muted-foreground">
+                          {format(new Date(ch.last_message_at || ch.created_at), "PP", {
+                            locale: dateLocale,
+                          })}
+                        </span>
+                      </div>
+                      {ch.last_message_text && (
+                        <p className="mt-1 truncate text-[11px] text-muted-foreground">
+                          {ch.last_message_text}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </ScrollArea>
     </div>

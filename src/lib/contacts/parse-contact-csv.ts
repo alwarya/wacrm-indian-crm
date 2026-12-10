@@ -8,6 +8,9 @@ export interface ParsedContactRow {
   name?: string;
   email?: string;
   company?: string;
+  city?: string;
+  language?: 'English' | 'Hindi' | 'Hinglish';
+  lifecycle_stage?: 'lead' | 'prospect' | 'customer' | 'repeat' | 'churned';
   /** Tag names from the optional `tags` column (comma/semicolon separated). */
   tagNames: string[];
 }
@@ -46,7 +49,10 @@ export interface ParseContactCsvResult {
   hasCompanyColumn: boolean;
 }
 
-export function parseContactCsv(text: string): ParseContactCsvResult {
+export function parseContactCsv(
+  text: string,
+  options?: { defaultIndianPrefix?: boolean },
+): ParseContactCsvResult {
   const lines = text.trim().split(/\r?\n/);
   if (lines.length < 2) {
     return {
@@ -74,6 +80,9 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
   const nameIdx = headers.indexOf('name');
   const emailIdx = headers.indexOf('email');
   const companyIdx = headers.indexOf('company');
+  const cityIdx = headers.indexOf('city');
+  const langIdx = headers.indexOf('language');
+  const stageIdx = headers.indexOf('lifecycle_stage');
   const tagsIdx = headers.indexOf('tags');
 
   const rows: ParsedContactRow[] = [];
@@ -89,7 +98,33 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
     // it there means the import result can tell the user "N contacts
     // had no phone" instead of the row just vanishing with the total
     // row count silently short of what's actually in the file.
-    const phone = values[phoneIdx]?.replace(/["']/g, '').trim() ?? '';
+    let phone = values[phoneIdx]?.replace(/["']/g, '').trim() ?? '';
+    if (options?.defaultIndianPrefix) {
+      const digitsOnly = phone.replace(/[\s().-]/g, '');
+      if (/^[6-9]\d{9}$/.test(digitsOnly)) {
+        phone = `+91${digitsOnly}`;
+      }
+    }
+
+    const rawLang =
+      langIdx >= 0 ? values[langIdx]?.replace(/["']/g, '').trim() : undefined;
+    const language =
+      rawLang === 'Hindi' || rawLang === 'Hinglish' || rawLang === 'English'
+        ? rawLang
+        : undefined;
+
+    const rawStage =
+      stageIdx >= 0
+        ? values[stageIdx]?.replace(/["']/g, '').trim().toLowerCase()
+        : undefined;
+    const lifecycle_stage =
+      rawStage === 'lead' ||
+      rawStage === 'prospect' ||
+      rawStage === 'customer' ||
+      rawStage === 'repeat' ||
+      rawStage === 'churned'
+        ? rawStage
+        : undefined;
 
     rows.push({
       phone,
@@ -105,6 +140,12 @@ export function parseContactCsv(text: string): ParseContactCsvResult {
         companyIdx >= 0
           ? values[companyIdx]?.replace(/["']/g, '').trim() || undefined
           : undefined,
+      city:
+        cityIdx >= 0
+          ? values[cityIdx]?.replace(/["']/g, '').trim() || undefined
+          : undefined,
+      language,
+      lifecycle_stage,
       tagNames:
         tagsIdx >= 0 ? parseTagCell(values[tagsIdx]?.replace(/["']/g, '')) : [],
     });

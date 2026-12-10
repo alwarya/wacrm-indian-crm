@@ -16,6 +16,7 @@ import { buildMetaTemplatePayload } from '@/lib/whatsapp/template-components'
 import { ensureMediaHeaderHandle } from '@/lib/whatsapp/template-header-handle'
 import { normalizeStatus } from '@/lib/whatsapp/template-status-normalize'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
+import { isDemoClient } from '@/lib/demo/mode'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
@@ -179,7 +180,8 @@ export async function POST(request: Request) {
 
     const dryRun =
       process.env.WHATSAPP_TEMPLATES_DRY_RUN === 'true' ||
-      process.env.WHATSAPP_TEMPLATES_DRY_RUN === '1'
+      process.env.WHATSAPP_TEMPLATES_DRY_RUN === '1' ||
+      isDemoClient(supabase)
 
     let metaTemplateId: string
     let metaStatus: string

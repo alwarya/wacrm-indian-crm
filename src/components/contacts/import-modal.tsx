@@ -175,7 +175,7 @@ export function ImportModal({
       rows,
       hasTagsColumn: csvHasTags,
       hasCompanyColumn: csvHasCompany,
-    } = parseContactCsv(text);
+    } = parseContactCsv(text, { defaultIndianPrefix: true });
 
     if (rows.length === 0) {
       toast.error(t('toastNoValidRows'));
@@ -289,6 +289,11 @@ export function ImportModal({
           name: row.name || null,
           email: row.email || null,
           company: row.company || null,
+          city: row.city || null,
+          source: 'import' as const,
+          language: row.language || 'English',
+          lifecycle_stage: row.lifecycle_stage || 'lead',
+          opted_in: true,
         }));
 
         const { data, error } = await supabase

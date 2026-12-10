@@ -1,0 +1,7 @@
+node_modules
+.next
+tsconfig.tsbuildinfo
+mcp-server
+coverage
+**/*.test.ts
+**/*.test.tsx

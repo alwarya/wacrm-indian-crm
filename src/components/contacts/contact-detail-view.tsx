@@ -6,7 +6,7 @@ import { addContactTag, deleteContactTag } from '@/lib/contacts/tag-api';
 import { useAuth } from '@/hooks/use-auth';
 import { formatCurrency } from '@/lib/currency';
 import { toast } from 'sonner';
-import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal, MessageTemplate } from '@/types';
+import type { Contact, Tag, ContactTag, ContactNote, CustomField, ContactCustomValue, Deal, MessageTemplate, ContactLanguage, ContactLifecycleStage } from '@/types';
 import {
   TemplatePicker,
   type TemplateSendValues,
@@ -43,7 +43,7 @@ import {
 import { useLocale, useTranslations } from 'next-intl';
 import { planCustomValueWrites } from '@/lib/contacts/custom-value-writes';
 import { contactHandle } from '@/lib/whatsapp/wa-identity';
-import { parseInternationalPhone } from '@/lib/whatsapp/phone-utils';
+import { parseIndianOrInternationalPhone } from '@/lib/whatsapp/phone-utils';
 
 interface ContactDetailViewProps {
   open: boolean;
@@ -78,6 +78,10 @@ export function ContactDetailView({
   const [editPhone, setEditPhone] = useState('');
   const [editEmail, setEditEmail] = useState('');
   const [editCompany, setEditCompany] = useState('');
+  const [editCity, setEditCity] = useState('');
+  const [editLanguage, setEditLanguage] = useState<ContactLanguage>('English');
+  const [editStage, setEditStage] = useState<ContactLifecycleStage>('lead');
+  const [editOptedIn, setEditOptedIn] = useState(true);
   const [savingDetails, setSavingDetails] = useState(false);
 
   // Tags tab
@@ -117,6 +121,10 @@ export function ContactDetailView({
       setEditPhone(data.phone);
       setEditEmail(data.email ?? '');
       setEditCompany(data.company ?? '');
+      setEditCity(data.city ?? '');
+      setEditLanguage((data.language as ContactLanguage) ?? 'English');
+      setEditStage((data.lifecycle_stage as ContactLifecycleStage) ?? 'lead');
+      setEditOptedIn(data.opted_in !== false);
     }
     setLoading(false);
   }, [contactId, supabase]);
@@ -207,14 +215,15 @@ export function ContactDetailView({
       return;
     }
 
-    // Same rule as the create form: a changed number must start with `+`
-    // and a country code (issue #586). Unchanged numbers — including the
-    // digits-only form the inbound webhook stores — are left alone so a
-    // name/email edit is never blocked by the phone field.
     const phoneChanged = editPhone.trim() !== (contact?.phone ?? '');
-    if (phoneChanged && !parseInternationalPhone(editPhone)) {
-      toast.error(t('toastPhoneNeedsCountryCode'));
-      return;
+    let formattedPhone = editPhone.trim();
+    if (phoneChanged) {
+      const parsed = parseIndianOrInternationalPhone(editPhone);
+      if (!parsed.ok) {
+        toast.error(parsed.error);
+        return;
+      }
+      formattedPhone = parsed.e164;
     }
 
     setSavingDetails(true);
@@ -222,9 +231,14 @@ export function ContactDetailView({
       .from('contacts')
       .update({
         name: editName.trim() || null,
-        phone: editPhone.trim(),
+        phone: formattedPhone,
         email: editEmail.trim() || null,
         company: editCompany.trim() || null,
+        city: editCity.trim() || null,
+        language: editLanguage,
+        lifecycle_stage: editStage,
+        opted_in: editOptedIn,
+        opted_out_at: editOptedIn ? null : new Date().toISOString(),
         updated_at: new Date().toISOString(),
       })
       .eq('id', contactId);
@@ -535,6 +549,50 @@ export function ContactDetailView({
                       className="bg-muted border-border text-foreground h-8 text-sm"
                     />
                   </div>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div className="space-y-1.5">
+                      <Label className="text-muted-foreground text-xs">City</Label>
+                      <Input
+                        value={editCity}
+                        onChange={(e) => setEditCity(e.target.value)}
+                        className="bg-muted border-border text-foreground h-8 text-sm"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label className="text-muted-foreground text-xs">Language</Label>
+                      <select
+                        value={editLanguage}
+                        onChange={(e) => setEditLanguage(e.target.value as ContactLanguage)}
+                        className="h-8 w-full rounded-md border border-border bg-muted px-2 text-xs text-foreground"
+                      >
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Hinglish">Hinglish</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-muted-foreground text-xs">Lifecycle Stage</Label>
+                    <select
+                      value={editStage}
+                      onChange={(e) => setEditStage(e.target.value as ContactLifecycleStage)}
+                      className="h-8 w-full rounded-md border border-border bg-muted px-2 text-xs text-foreground"
+                    >
+                      <option value="lead">Lead</option>
+                      <option value="prospect">Prospect</option>
+                      <option value="customer">Customer</option>
+                      <option value="repeat">Repeat</option>
+                      <option value="churned">Churned</option>
+                    </select>
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-foreground cursor-pointer pt-1">
+                    <input
+                      type="checkbox"
+                      checked={editOptedIn}
+                      onChange={(e) => setEditOptedIn(e.target.checked)}
+                    />
+                    WhatsApp Broadcast Opted-In
+                  </label>
                   <Button
                     onClick={saveDetails}
                     disabled={savingDetails}

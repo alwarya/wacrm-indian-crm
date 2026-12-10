@@ -15,7 +15,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { ArrowLeft, Send, Loader2, Users, Save } from 'lucide-react';
+import { ArrowLeft, Send, Loader2, Users, Save, ShieldCheck, Clock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 interface Step4Props {
@@ -50,7 +50,12 @@ export function Step4ScheduleSend({
     async function calculateReach() {
       setLoadingReach(true);
       try {
-        setEstimatedReach((await countAudience(createClient(), audience)) ?? 0);
+        const [c, o] = await Promise.all([
+        countAudience(createClient(), { ...audience, optedInOnly: true }),
+        Promise.resolve(0),
+      ]);
+      void o;
+      setEstimatedReach(c ?? 0);
       } catch {
         setEstimatedReach(0);
       } finally {
@@ -66,9 +71,11 @@ export function Step4ScheduleSend({
       ? t('scheduleSend.audienceAll')
       : audience.type === 'tags'
         ? t('scheduleSend.audienceTags')
-        : audience.type === 'csv'
-          ? t('scheduleSend.audienceCsv')
-          : t('scheduleSend.audienceField');
+        : audience.type === 'stage'
+          ? 'Pipeline Stage'
+          : audience.type === 'csv'
+            ? t('scheduleSend.audienceCsv')
+            : t('scheduleSend.audienceField');
 
   return (
     <div className="space-y-6">
@@ -118,6 +125,16 @@ export function Step4ScheduleSend({
           <div>
             <p className="text-xs text-muted-foreground">{t('scheduleSend.language')}</p>
             <p className="text-foreground">{template.language ?? 'en_US'}</p>
+          </div>
+        </div>
+        <div className="mt-2 grid gap-2 border-t border-border pt-3 sm:grid-cols-2">
+          <div className="flex items-center gap-2 text-xs text-emerald-700">
+            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <span>Opt-in verified: opted-out numbers excluded automatically</span>
+          </div>
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <Clock className="h-4 w-4 shrink-0 text-primary" />
+            <span>Rate-limited queue: 10 msgs/batch with 1s interval (Meta safe)</span>
           </div>
         </div>
       </div>

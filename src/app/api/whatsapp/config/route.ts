@@ -29,6 +29,7 @@ import {
 import { encrypt, decrypt } from '@/lib/whatsapp/encryption'
 import { resolveVerifyTokenForSave } from '@/lib/whatsapp/verify-token'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
+import { isDemoClient } from '@/lib/demo/mode'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
@@ -143,6 +144,29 @@ export async function GET() {
         { connected: false, reason: 'db_error', message: t('whatsappConfig.fetchFailed') },
         { status: 200 }
       )
+    }
+
+    if (isDemoClient(supabase)) {
+      const { data: acct } = await supabase
+        .from('accounts')
+        .select('business_name, whatsapp_display_number')
+        .eq('id', accountId)
+        .maybeSingle()
+      return NextResponse.json({
+        connected: true,
+        demo: true,
+        phone_info: {
+          verified_name: (acct as { business_name?: string } | null)?.business_name ?? 'Demo Business (Cloud API)',
+          display_phone_number:
+            (acct as { whatsapp_display_number?: string } | null)?.whatsapp_display_number ?? '+91 712 245 8900',
+          quality_rating: 'GREEN',
+        },
+        waba_subscription: {
+          checked: true,
+          subscribed: true,
+          app_id_match: true,
+        },
+      })
     }
 
     if (!config) {
@@ -305,6 +329,30 @@ export async function POST(request: Request) {
           { status: 400 }
         )
       }
+    }
+
+    if (isDemoClient(supabase)) {
+      const { data: savedDemo } = await supabase
+        .from('whatsapp_config')
+        .upsert(
+          {
+            account_id: accountId,
+            user_id: userId,
+            phone_number_id: String(phone_number_id).trim(),
+            waba_id: waba_id ? String(waba_id).trim() : null,
+            access_token: 'demo_encrypted_token',
+            verify_token: verify_token ? String(verify_token).trim() : 'wacrm_demo_verify_token',
+            status: 'connected',
+          },
+          { onConflict: 'account_id' },
+        )
+        .select()
+        .single()
+      return NextResponse.json({
+        config: savedDemo,
+        demo: true,
+        message: 'Saved WhatsApp Cloud API settings in Demo Mode',
+      })
     }
 
     // Reject if another account has already claimed this phone_number_id.

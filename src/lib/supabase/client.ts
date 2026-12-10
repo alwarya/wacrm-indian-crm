@@ -1,5 +1,7 @@
 import { createBrowserClient } from '@supabase/ssr'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { isDemoModeBrowser } from '@/lib/demo/mode'
+import { createDemoBrowserClient } from '@/lib/demo/supabase-adapter'
 
 // Singleton instance — one client shared across the whole browser session.
 // Creating multiple clients causes auth-lock contention ("Lock was released
@@ -7,6 +9,10 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 let browserClient: SupabaseClient | undefined
 
 export function createClient() {
+  if (isDemoModeBrowser()) {
+    return createDemoBrowserClient()
+  }
+
   if (browserClient) return browserClient
 
   browserClient = createBrowserClient(

@@ -47,6 +47,10 @@ export interface AutomationContext {
   agent_id?: string
   /** Button / list-row id the customer tapped, for interactive_reply. */
   interactive_reply_id?: string
+  /** Optional explicit override for after-hours trigger evaluation. */
+  is_after_hours?: boolean
+  /** True during manual Test Rule runs to force trigger evaluation. */
+  force_test?: boolean
 }
 
 export interface DispatchInput {
@@ -83,7 +87,7 @@ export async function runAutomationsForTrigger(input: DispatchInput): Promise<vo
     if (input.contactId) {
       const { data: owned, error: ownErr } = await db
         .from('contacts')
-        .select('id')
+        .select('id, name, phone')
         .eq('id', input.contactId)
         .eq('account_id', input.accountId)
         .maybeSingle()
@@ -94,6 +98,20 @@ export async function runAutomationsForTrigger(input: DispatchInput): Promise<vo
       if (!owned) {
         console.warn('[automations] contact not in account, refusing dispatch', input.contactId)
         return
+      }
+      const contactRow = owned as { name?: string | null; phone?: string | null }
+      if (contactRow.name || contactRow.phone) {
+        input = {
+          ...input,
+          context: {
+            ...(input.context ?? {}),
+            vars: {
+              ...(input.context?.vars ?? {}),
+              ...(contactRow.name ? { name: contactRow.name } : {}),
+              ...(contactRow.phone ? { phone: contactRow.phone } : {}),
+            },
+          },
+        }
       }
     }
 
@@ -417,7 +435,10 @@ export async function requeueStalledExecutions(now: Date = new Date()): Promise<
 // Internal execution
 // ------------------------------------------------------------
 
-async function executeAutomation(automation: Automation, input: DispatchInput) {
+async function executeAutomation(
+  automation: Automation,
+  input: DispatchInput,
+): Promise<string | null> {
   const db = supabaseAdmin()
 
   const { data: log, error: logErr } = await db
@@ -448,7 +469,7 @@ async function executeAutomation(automation: Automation, input: DispatchInput) {
 
   if (logErr || !log) {
     console.error('[automations] cannot create log:', logErr)
-    return
+    return null
   }
 
   await executeStepsFrom({
@@ -472,6 +493,45 @@ async function executeAutomation(automation: Automation, input: DispatchInput) {
   if (rpcErr) {
     console.error('[automations] increment counter failed:', rpcErr)
   }
+  return log.id as string
+}
+
+/**
+ * Run a single automation explicitly for interactive testing ("Test Rule").
+ * Works even while the rule is paused (is_active = false) and returns the
+ * created automation_logs entry so the UI can render step-by-step results.
+ */
+export async function testAutomationById(params: {
+  automation: Automation
+  contactId: string | null
+  context?: AutomationContext
+}): Promise<{ matched: boolean; logId: string | null }> {
+  const db = supabaseAdmin()
+  const nextVars: Record<string, unknown> = { ...(params.context?.vars ?? {}) }
+  if (params.contactId) {
+    const { data: ct } = await db
+      .from('contacts')
+      .select('name, phone')
+      .eq('id', params.contactId)
+      .maybeSingle()
+    const contactRow = ct as { name?: string | null; phone?: string | null } | null
+    if (contactRow?.name) nextVars.name = contactRow.name
+    if (contactRow?.phone) nextVars.phone = contactRow.phone
+  }
+  const ctx: AutomationContext = {
+    ...(params.context ?? {}),
+    vars: nextVars,
+    force_test: true,
+  }
+  const matched = triggerMatches(params.automation, ctx)
+  if (!matched) return { matched: false, logId: null }
+  const logId = await executeAutomation(params.automation, {
+    accountId: params.automation.account_id,
+    triggerType: params.automation.trigger_type,
+    contactId: params.contactId,
+    context: ctx,
+  })
+  return { matched: true, logId }
 }
 
 interface ExecuteArgs {
@@ -939,8 +999,7 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       // Match the account's configured default currency rather than
       // the static `deals.currency` DB default — keeps automation-
       // created deals consistent with the one-currency-per-account
-      // rule (issue #218). Fall back to USD if the row is somehow
-      // missing the value (pre-021 forks).
+      // rule (issue #218). Fall back to INR for Indian SMB workspace.
       const { data: acct } = await db
         .from('accounts')
         .select('default_currency')
@@ -955,10 +1014,145 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         contact_id: args.contactId,
         title: interpolate(cfg.title, args),
         value: cfg.value ?? 0,
-        currency: acct?.default_currency ?? 'USD',
+        currency: acct?.default_currency ?? 'INR',
         status: 'open',
       })
       return 'deal created'
+    }
+
+    case 'move_pipeline_stage': {
+      if (!args.contactId) throw new Error(tErr('needsContact', { step: 'move_pipeline_stage' }))
+      const cfg = step.step_config as { stage_id?: string; pipeline_id?: string; deal_title?: string }
+      if (!cfg.stage_id) throw new Error('move_pipeline_stage requires stage_id')
+
+      const { data: stage } = await db
+        .from('pipeline_stages')
+        .select('id, name, pipeline_id')
+        .eq('id', cfg.stage_id)
+        .maybeSingle()
+
+      const stageName = (stage as { name?: string } | null)?.name ?? 'new stage'
+      const stagePipelineId = (stage as { pipeline_id?: string } | null)?.pipeline_id ?? cfg.pipeline_id
+      const nextStatus = /won|paid/i.test(stageName)
+        ? 'won'
+        : /lost/i.test(stageName)
+          ? 'lost'
+          : 'open'
+
+      const { data: existingDeal } = await db
+        .from('deals')
+        .select('id, title')
+        .eq('account_id', args.automation.account_id)
+        .eq('contact_id', args.contactId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      if (existingDeal?.id) {
+        await db
+          .from('deals')
+          .update({
+            stage_id: cfg.stage_id,
+            status: nextStatus,
+            updated_at: new Date().toISOString(),
+          })
+          .eq('id', existingDeal.id)
+      } else if (stagePipelineId) {
+        const { data: contactRow } = await db
+          .from('contacts')
+          .select('name')
+          .eq('id', args.contactId)
+          .maybeSingle()
+        const contactName = (contactRow as { name?: string | null } | null)?.name
+        await db.from('deals').insert({
+          account_id: args.automation.account_id,
+          user_id: args.automation.user_id,
+          pipeline_id: stagePipelineId,
+          stage_id: cfg.stage_id,
+          contact_id: args.contactId,
+          title: interpolate(cfg.deal_title || '{{name}} Enquiry', args) || contactName || 'WhatsApp Lead',
+          value: 0,
+          currency: 'INR',
+          status: nextStatus,
+        })
+      } else {
+        throw new Error('Could not resolve pipeline stage')
+      }
+
+      await db
+        .from('activity_logs')
+        .insert({
+          account_id: args.automation.account_id,
+          entity_type: 'deal',
+          entity_id: existingDeal?.id ?? args.contactId,
+          action: 'automation_moved_stage',
+          summary: `Automation "${args.automation.name}" moved lead to ${stageName}`,
+          metadata: { contact_id: args.contactId, stage_id: cfg.stage_id },
+        })
+        .then(() => undefined, () => undefined)
+      return `moved to ${stageName}`
+    }
+
+    case 'create_followup_task': {
+      if (!args.contactId) throw new Error(tErr('needsContact', { step: 'create_followup_task' }))
+      const cfg = step.step_config as { title?: string; due_hours?: number; assigned_to?: string }
+      const title = interpolate(cfg.title || 'Follow up with {{name}}', args)
+      const hours = Number(cfg.due_hours ?? 24)
+      const dueAt = new Date(Date.now() + Math.max(1, hours) * 3600_000).toISOString()
+
+      const { data: openDeal } = await db
+        .from('deals')
+        .select('id')
+        .eq('account_id', args.automation.account_id)
+        .eq('contact_id', args.contactId)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle()
+
+      await db.from('follow_up_tasks').insert({
+        account_id: args.automation.account_id,
+        contact_id: args.contactId,
+        deal_id: openDeal?.id ?? null,
+        assigned_to: cfg.assigned_to || args.automation.user_id,
+        title,
+        due_at: dueAt,
+        status: 'open',
+        created_by: args.automation.user_id,
+      })
+
+      if (openDeal?.id) {
+        await db
+          .from('deals')
+          .update({ next_followup_at: dueAt, followup_note: title })
+          .eq('id', openDeal.id)
+      }
+
+      return `follow-up task created (${title})`
+    }
+
+    case 'notify_owner': {
+      const cfg = step.step_config as { title?: string; message?: string }
+      const { data: acct } = await db
+        .from('accounts')
+        .select('owner_user_id')
+        .eq('id', args.automation.account_id)
+        .maybeSingle()
+      const ownerId = (acct as { owner_user_id?: string } | null)?.owner_user_id ?? args.automation.user_id
+      const title = interpolate(cfg.title || 'Owner Alert: {{name}}', args)
+      const body = interpolate(
+        cfg.message || 'Lead {{name}} ({{phone}}) triggered automation action.',
+        args,
+      )
+      await db.from('notifications').insert({
+        account_id: args.automation.account_id,
+        user_id: ownerId,
+        type: 'owner_alert',
+        contact_id: args.contactId,
+        actor_user_id: args.automation.user_id,
+        title,
+        body,
+      })
+      return 'owner notified'
     }
 
     case 'send_webhook': {
@@ -1120,6 +1314,13 @@ export function triggerMatches(automation: Automation, ctx: AutomationContext | 
     return Boolean(tagId && cfg?.tag_id && cfg.tag_id === tagId)
   }
 
+  if (automation.trigger_type === 'after_hours') {
+    if (ctx?.force_test) return true
+    if (ctx?.is_after_hours !== undefined) return ctx.is_after_hours
+    // Default IST after-hours window (20:00 -> 09:00 Asia/Kolkata)
+    return isWithinTimeWindow('20:00-09:00', new Date(), 'Asia/Kolkata')
+  }
+
   return true
 }
 
@@ -1171,9 +1372,18 @@ function waitMs(cfg: WaitStepConfig): number {
 
 function interpolate(s: string, args: ExecuteArgs): string {
   return s.replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_, key) => {
-    const [ns, prop] = String(key).split('.')
-    if (ns === 'message' && prop === 'text') return String(args.context.message_text ?? '')
+    const raw = String(key)
+    const [ns, prop] = raw.split('.')
+    if (raw === 'last_message' || (ns === 'message' && prop === 'text')) {
+      return String(args.context.message_text ?? '')
+    }
+    if (ns === 'contact' && prop) {
+      return String(args.context.vars?.[prop] ?? '')
+    }
     if (ns === 'vars' && prop) return String(args.context.vars?.[prop] ?? '')
+    if (!prop && args.context.vars?.[raw] !== undefined) {
+      return String(args.context.vars[raw] ?? '')
+    }
     return ''
   })
 }

@@ -13,6 +13,7 @@ import {
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { DEFAULT_CURRENCY } from "@/lib/currency";
+import { isDemoModeBrowser } from "@/lib/demo/mode";
 import {
   canEditSettings as canEditSettingsFor,
   canManageMembers as canManageMembersFor,
@@ -43,6 +44,12 @@ interface AccountSummary {
   /** Default deal currency (ISO-4217). NOT NULL DEFAULT 'USD' in the
    *  DB (migration 021); narrowed to DEFAULT_CURRENCY when absent. */
   default_currency: string;
+  logo_url?: string | null;
+  primary_color?: string | null;
+  whatsapp_display_number?: string | null;
+  timezone?: string | null;
+  business_hours_start?: string | null;
+  business_hours_end?: string | null;
 }
 
 /**
@@ -130,6 +137,8 @@ interface AuthContextValue {
   canEditSettings: boolean;
   /** True if the caller can send messages and edit operational data (agent+). */
   canSendMessages: boolean;
+  /** True when running in Demo Mode without live Supabase/WhatsApp credentials. */
+  isDemoMode: boolean;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -235,13 +244,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         // account name lookup itself can't.
         let accountRow: AccountSummary | null = null;
         if (data.account_id) {
-          const { data: account, error: accountErr } = await supabase
+          let { data: account, error: accountErr } = await supabase
             .from("accounts")
-            // default_currency added in migration 021; narrowed to the
-            // USD fallback below for older schemas where it reads null.
-            .select("id, name, default_currency")
+            // default_currency added in migration 021; branding + Indian SMB
+            // defaults added in migration 061.
+            .select(
+              "id, name, default_currency, logo_url, primary_color, whatsapp_display_number, timezone, business_hours_start, business_hours_end",
+            )
             .eq("id", data.account_id)
             .maybeSingle();
+
+          if (accountErr) {
+            const fallback = await supabase
+              .from("accounts")
+              .select("id, name, default_currency")
+              .eq("id", data.account_id)
+              .maybeSingle();
+            account = fallback.data as typeof account;
+            accountErr = fallback.error;
+          }
+
           if (accountErr) {
             console.error("[AuthProvider] fetchAccount error:", {
               message: accountErr.message,
@@ -250,10 +272,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               code: accountErr.code,
             });
           } else if (account) {
+            const ext = account as typeof account & {
+              logo_url?: string | null;
+              primary_color?: string | null;
+              whatsapp_display_number?: string | null;
+              timezone?: string | null;
+              business_hours_start?: string | null;
+              business_hours_end?: string | null;
+            };
             accountRow = {
               id: account.id,
               name: account.name,
               default_currency: account.default_currency ?? DEFAULT_CURRENCY,
+              logo_url: ext.logo_url ?? null,
+              primary_color: ext.primary_color ?? null,
+              whatsapp_display_number: ext.whatsapp_display_number ?? null,
+              timezone: ext.timezone ?? "Asia/Kolkata",
+              business_hours_start: ext.business_hours_start ?? "09:00",
+              business_hours_end: ext.business_hours_end ?? "20:00",
             };
           }
         }
@@ -438,6 +474,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         defaultCurrency: account?.default_currency ?? DEFAULT_CURRENCY,
         accountStatus,
         accountStatusDetail: statusDetail,
+        isDemoMode: isDemoModeBrowser(),
         ...derived,
       }}
     >
@@ -481,6 +518,7 @@ export function useAuth(): AuthContextValue {
       canManageMembers: false,
       canEditSettings: false,
       canSendMessages: false,
+      isDemoMode: false,
     };
   }
   return ctx;

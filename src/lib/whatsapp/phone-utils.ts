@@ -147,3 +147,44 @@ export function phoneVariants(sanitized: string): string[] {
 export function isRecipientNotAllowedError(message: string): boolean {
   return /131030|not in allowed list|not in the allowed list/i.test(message)
 }
+
+/**
+ * Validate and normalize an Indian (+91) or international E.164 phone number.
+ * - Bare 10-digit Indian mobile (starting 6–9) -> "+91XXXXXXXXXX"
+ * - "+91..." -> enforces 10-digit Indian mobile starting 6–9
+ * - Other "+..." -> validates standard E.164 (8–15 digits)
+ */
+export function parseIndianOrInternationalPhone(
+  raw: string | null | undefined,
+): { ok: true; e164: string; digits: string } | { ok: false; error: string } {
+  if (!raw || !raw.trim()) {
+    return { ok: false, error: 'Phone number is required' }
+  }
+  const compact = raw.trim().replace(/[\s().-]/g, '')
+
+  // Bare 10-digit Indian mobile (e.g. 9823456789)
+  if (/^[6-9]\d{9}$/.test(compact)) {
+    return { ok: true, e164: `+91${compact}`, digits: `91${compact}` }
+  }
+
+  // Starts with +91 or 91 (12 digits)
+  if (compact.startsWith('+91')) {
+    const rest = compact.slice(3)
+    if (!/^[6-9]\d{9}$/.test(rest)) {
+      return {
+        ok: false,
+        error: 'Indian +91 numbers must have 10 digits starting with 6–9 (e.g. +91 98234 56789)',
+      }
+    }
+    return { ok: true, e164: `+91${rest}`, digits: `91${rest}` }
+  }
+
+  const digits = parseInternationalPhone(compact)
+  if (!digits) {
+    return {
+      ok: false,
+      error: 'Enter a valid +91 mobile number (e.g. +91 98234 56789) or international E.164 number',
+    }
+  }
+  return { ok: true, e164: `+${digits}`, digits }
+}

@@ -138,6 +138,14 @@ export interface OverviewSetup {
   hasConversations: boolean
 }
 
+export interface DashboardSummaryStats {
+  conversationsToday: number
+  unreadConversations: number
+  newLeadsThisWeek: number
+  broadcastsSent: number
+  avgResponseMinutes: number | null
+}
+
 export interface DashboardOverview {
   generatedAt: string
   timeZone: string
@@ -154,6 +162,7 @@ export interface DashboardOverview {
   pipeline: OverviewPipeline
   campaigns: OverviewCampaigns
   setup: OverviewSetup
+  summaryStats?: DashboardSummaryStats
 }
 
 export function isOverviewRange(value: number): value is OverviewRange {
