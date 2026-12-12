@@ -191,7 +191,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         aria-label={t("primaryNav")}
       >
         {/* Logo row — dynamically displays whitelabeled business logo + name */}
-        <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border px-4 lg:h-16 lg:justify-center lg:px-2">
+        <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-sidebar-border px-4 lg:h-14 lg:justify-center lg:px-2">
           <Link href="/dashboard" title={account?.name || "WACRM"} className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70">
             {account?.logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -251,7 +251,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     className={cn(
                       // Taller on mobile so fingers can hit the row reliably (≥44px).
                       "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-1.5 lg:text-center lg:text-xs lg:leading-tight",
+                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-1 lg:text-center lg:text-xs lg:leading-tight",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70",
                       isActive
                         ? "bg-white/12 text-white lg:border-white/20 lg:bg-sidebar-accent"
@@ -291,7 +291,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
             })}
           </ul>
 
-          <div className="my-4 border-t border-sidebar-border lg:my-3" />
+          <div className="my-4 border-t border-sidebar-border lg:my-2" />
 
           <ul className="flex flex-col gap-1 lg:gap-0.5">
             {bottomNavItems.map((item) => {
@@ -302,7 +302,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     href={item.href}
                     className={cn(
                       "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-1.5 lg:text-center lg:text-xs lg:leading-tight",
+                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-1 lg:text-center lg:text-xs lg:leading-tight",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70",
                       isActive
                         ? "bg-white/12 text-white lg:border-white/20 lg:bg-sidebar-accent"
