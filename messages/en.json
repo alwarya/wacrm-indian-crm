@@ -1664,6 +1664,17 @@
       "save": "Save",
       "descriptionPlaceholder": "Add a short description (internal — customers don't see this)",
       "descriptionLabel": "Flow description"
+    },
+    "readyForms": {
+      "heading": "Ready-made forms",
+      "subheading": "Customers fill these inside WhatsApp. You get the answers in the chat.",
+      "use": "Use this form",
+      "enquiryTitle": "Enquiry form",
+      "enquiryBlurb": "Collect name, need and budget from every new lead.",
+      "appointmentTitle": "Appointment booking",
+      "appointmentBlurb": "Customers pick a day and time; you confirm the slot.",
+      "feedbackTitle": "Feedback form",
+      "feedbackBlurb": "Ask how it went after a purchase or visit."
     }
   },
   "Settings": {
@@ -2325,6 +2336,62 @@
       "textPlaceholder": "The message text to insert",
       "cancel": "Cancel",
       "save": "Save"
+    },
+    "gallery": {
+      "heading": "Ready-made templates",
+      "subheading": "Pick one, change the words if you like, then send it to Meta for approval.",
+      "sectionLabel": "Ready-made templates",
+      "businessType": "Business type",
+      "use": "Use this template",
+      "industries": {
+        "general": "All shops",
+        "coaching": "Coaching",
+        "food": "Bakery & food",
+        "fashion": "Boutique",
+        "clinic": "Clinic",
+        "realestate": "Real estate",
+        "salon": "Salon"
+      },
+      "browse": "Browse",
+      "hide": "Hide"
+    },
+    "teamStepper": {
+      "title": "Set up your team in 3 steps",
+      "subtitle": "Right now only you can reply. Add a teammate so no customer waits.",
+      "stepsLabel": "Team setup steps",
+      "step1Title": "Invite a teammate",
+      "step1Hint": "Pick a role and create a link",
+      "step2Title": "They open the link",
+      "step2Hint": "They sign up and join your shop",
+      "step3Title": "Team ready",
+      "step3Hint": "Share chats and follow-ups",
+      "inviteFirst": "Invite your first teammate",
+      "waiting": "{count, plural, =1 {1 invite link is} other {# invite links are}} waiting. Send it on WhatsApp. It appears below until they join."
+    },
+    "welcomeEditor": {
+      "title": "Welcome message",
+      "description": "Greet every new customer the moment they message you for the first time.",
+      "statusOn": "Welcome message is ON",
+      "statusOff": "Welcome message is OFF",
+      "onHint": "New customers get this reply automatically.",
+      "offHint": "Switch on to reply to new customers automatically.",
+      "toggleLabel": "Welcome message on or off",
+      "loading": "Loading…",
+      "loadFailed": "Could not load your welcome message",
+      "startFrom": "Start from a ready-made message",
+      "language": "Language",
+      "placeholder": "Pick a ready-made message above, or write your own.",
+      "textLabel": "Welcome message text",
+      "addName": "+ Customer name",
+      "nameHelp": "becomes the customer's name. Sent only on a customer's very first message, as a normal chat reply (no template needed).",
+      "adminOnly": "Only admins can change this.",
+      "saving": "Saving…",
+      "save": "Save",
+      "saveFailed": "Save failed",
+      "savedOn": "Welcome message is ON",
+      "savedOff": "Welcome message saved (OFF)",
+      "customerSees": "What your customer sees",
+      "previewEmpty": "Your message will appear here as you type."
     }
   },
   "SignupPage": {
@@ -3073,7 +3140,9 @@
     "moreDetails": "More details — reports, team, campaigns",
     "demoMyBusiness": "Demo My Business — see your shop in 5 seconds",
     "details": "Show",
-    "detailsHide": "Hide"
+    "detailsHide": "Hide",
+    "reminderToast": "{count} customers are waiting for you",
+    "reminderToastDesc": "10 AM Asia/Kolkata daily follow-up reminder"
   },
   "DemoBanner": {
     "text": "DEMO - Your Real Data Will Look Like This",

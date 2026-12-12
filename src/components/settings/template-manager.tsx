@@ -136,6 +136,7 @@ function emptyButton(type: TemplateButton['type']): TemplateButton {
 
 export function TemplateManager() {
   const t = useTranslations('Settings.templates');
+  const tg = useTranslations('Settings');
   // Meta's category ids (stored as-is) → display label in the UI language.
   const categoryLabel = (category: string) =>
     t.has(`categoryLabels.${category}`) ? t(`categoryLabels.${category}`) : category;
@@ -593,9 +594,9 @@ export function TemplateManager() {
       ) : (
         <details className="group rounded-2xl border border-border/60 bg-card p-4 shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
           <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
-            <span>Ready-made templates</span>
-            <span className="text-xs font-normal text-primary group-open:hidden">Browse</span>
-            <span className="hidden text-xs font-normal text-muted-foreground group-open:inline">Hide</span>
+            <span>{tg('gallery.heading')}</span>
+            <span className="text-xs font-normal text-primary group-open:hidden">{tg('gallery.browse')}</span>
+            <span className="hidden text-xs font-normal text-muted-foreground group-open:inline">{tg('gallery.hide')}</span>
           </summary>
           <div className="mt-4">
             <TemplateGallery onUse={useLibraryTemplate} hideHeading />

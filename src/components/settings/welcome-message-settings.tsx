@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { toast } from 'sonner';
+import { useTranslations } from 'next-intl';
 import { Loader2 } from 'lucide-react';
 
 import { useAuth } from '@/hooks/use-auth';
@@ -48,6 +49,7 @@ function demoIndustry() {
  * has just written to us (24-hour service window is open).
  */
 export function WelcomeMessageSettings() {
+  const t = useTranslations('Settings.welcomeEditor');
   const { account, canEditSettings, profileLoading } = useAuth();
   const shopName = account?.name ?? '';
 
@@ -82,11 +84,11 @@ export function WelcomeMessageSettings() {
         setSaved({ enabled: false, text: '' });
       }
     } catch {
-      toast.error('Could not load your welcome message');
+      toast.error(t('loadFailed'));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void load();
@@ -124,13 +126,13 @@ export function WelcomeMessageSettings() {
             }),
           });
       const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(json.error ?? 'Save failed');
+      if (!res.ok) throw new Error(json.error ?? t('saveFailed'));
       if (!automationId && json.automation?.id) setAutomationId(json.automation.id);
       setSaved({ enabled, text: text.trim() });
       setText(text.trim());
-      toast.success(enabled ? 'Welcome message is ON' : 'Welcome message saved (OFF)');
+      toast.success(enabled ? t('savedOn') : t('savedOff'));
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Save failed');
+      toast.error(e instanceof Error ? e.message : t('saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -141,40 +143,38 @@ export function WelcomeMessageSettings() {
   return (
     <section className="max-w-3xl animate-in fade-in-50 duration-200">
       <SettingsPanelHead
-        title="Welcome message"
-        description="Greet every new customer the moment they message you for the first time."
+        title={t('title')}
+        description={t('description')}
       />
 
       <div className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
         <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#0b6b5a] to-[#008069] px-5 py-4 text-white">
           <div>
             <h2 className="text-base font-semibold">
-              Welcome message is {enabled ? 'ON' : 'OFF'}
+              {enabled ? t('statusOn') : t('statusOff')}
             </h2>
             <p className="mt-0.5 text-xs text-white/80">
-              {enabled
-                ? 'New customers get this reply automatically.'
-                : 'Switch on to reply to new customers automatically.'}
+              {enabled ? t('onHint') : t('offHint')}
             </p>
           </div>
           <Switch
             checked={enabled}
             onCheckedChange={setEnabled}
             disabled={disabled}
-            aria-label="Welcome message on or off"
+            aria-label={t('toggleLabel')}
           />
         </div>
 
         {loading ? (
           <div className="flex items-center gap-2 p-6 text-sm text-muted-foreground">
-            <Loader2 className="size-4 animate-spin" aria-hidden /> Loading…
+            <Loader2 className="size-4 animate-spin" aria-hidden /> {t('loading')}
           </div>
         ) : (
           <div className="grid gap-6 p-5 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
             <div className="space-y-3">
               <div>
-                <p className="text-xs font-medium text-muted-foreground">Start from a ready-made message</p>
-                <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label="Language">
+                <p className="text-xs font-medium text-muted-foreground">{t('startFrom')}</p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5" role="group" aria-label={t('language')}>
                   {WELCOME_LANGS.map((l) => (
                     <button
                       key={l.id}
@@ -199,8 +199,8 @@ export function WelcomeMessageSettings() {
                 onChange={(e) => setText(e.target.value)}
                 disabled={disabled}
                 rows={7}
-                placeholder="Pick a ready-made message above, or write your own."
-                aria-label="Welcome message text"
+                placeholder={t('placeholder')}
+                aria-label={t('textLabel')}
                 aria-invalid={tooLong}
               />
               <div className="flex items-center justify-between text-xs text-muted-foreground">
@@ -210,18 +210,17 @@ export function WelcomeMessageSettings() {
                   onClick={() => setText((t) => `${t}${t && !t.endsWith(' ') ? ' ' : ''}{{name}}`)}
                   className="cursor-pointer rounded-md bg-muted px-2 py-1 font-medium text-foreground hover:bg-muted/70 disabled:opacity-50"
                 >
-                  + Customer name
+                  {t('addName')}
                 </button>
                 <span className={cn(tooLong && 'text-destructive')}>
                   {text.length}/{WELCOME_MAX}
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                <code className="rounded bg-muted px-1">{'{{name}}'}</code> becomes the customer&apos;s name.
-                Sent only on a customer&apos;s very first message, as a normal chat reply (no template needed).
+                <code className="rounded bg-muted px-1">{'{{name}}'}</code> {t('nameHelp')}
               </p>
               {!canEditSettings && (
-                <p className="text-xs text-muted-foreground">Only admins can change this.</p>
+                <p className="text-xs text-muted-foreground">{t('adminOnly')}</p>
               )}
               {canEditSettings && (
                 <Button
@@ -231,17 +230,17 @@ export function WelcomeMessageSettings() {
                 >
                   {saving ? (
                     <>
-                      <Loader2 className="size-4 animate-spin" aria-hidden /> Saving…
+                      <Loader2 className="size-4 animate-spin" aria-hidden /> {t('saving')}
                     </>
                   ) : (
-                    'Save'
+                    t('save')
                   )}
                 </Button>
               )}
             </div>
 
             <div>
-              <p className="text-xs font-medium text-muted-foreground">What your customer sees</p>
+              <p className="text-xs font-medium text-muted-foreground">{t('customerSees')}</p>
               <div className="mt-1.5 min-h-56 rounded-2xl bg-[#efeae2] bg-[url('/inbox-doodle.svg')] bg-repeat p-3 dark:bg-[#0b141a]">
                 <div className="ml-auto mb-2 max-w-[75%] rounded-xl rounded-tr-sm bg-[#d9fdd3] px-3 py-2 text-[13px] text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
                   Hi
@@ -254,7 +253,7 @@ export function WelcomeMessageSettings() {
                   </div>
                 ) : (
                   <p className="mt-6 text-center text-xs text-[#667781]">
-                    Your message will appear here as you type.
+                    {t('previewEmpty')}
                   </p>
                 )}
               </div>

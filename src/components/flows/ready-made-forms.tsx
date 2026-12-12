@@ -1,19 +1,21 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 import { Button } from '@/components/ui/button';
 
 interface FormCard {
   slug: string;
-  title: string;
-  blurb: string;
+  titleKey: string;
+  blurbKey: string;
   chat: { from: 'bot' | 'you'; text: string }[];
 }
 
 const FORMS: FormCard[] = [
   {
     slug: 'enquiry_form',
-    title: 'Enquiry form',
-    blurb: 'Collect name, need and budget from every new lead.',
+    titleKey: 'enquiryTitle',
+    blurbKey: 'enquiryBlurb',
     chat: [
       { from: 'bot', text: 'Aapka naam kya hai?' },
       { from: 'you', text: 'Aarav Sharma' },
@@ -22,8 +24,8 @@ const FORMS: FormCard[] = [
   },
   {
     slug: 'appointment_form',
-    title: 'Appointment booking',
-    blurb: 'Customers pick a day and time; you confirm the slot.',
+    titleKey: 'appointmentTitle',
+    blurbKey: 'appointmentBlurb',
     chat: [
       { from: 'bot', text: 'Kaunsa din suit karega?' },
       { from: 'you', text: 'Sunday' },
@@ -32,8 +34,8 @@ const FORMS: FormCard[] = [
   },
   {
     slug: 'feedback_form',
-    title: 'Feedback form',
-    blurb: 'Ask how it went after a purchase or visit.',
+    titleKey: 'feedbackTitle',
+    blurbKey: 'feedbackBlurb',
     chat: [
       { from: 'bot', text: 'Aapka experience kaisa raha?' },
       { from: 'you', text: 'Bahut accha 😍' },
@@ -53,12 +55,13 @@ export function ReadyMadeForms({
   onUse: (slug: string) => void;
   disabled?: boolean;
 }) {
+  const t = useTranslations('Flows.readyForms');
   return (
-    <section aria-label="Ready-made forms" className="space-y-3">
+    <section aria-label={t('heading')} className="space-y-3">
       <div>
-        <h2 className="text-sm font-semibold text-foreground">Ready-made forms</h2>
+        <h2 className="text-sm font-semibold text-foreground">{t('heading')}</h2>
         <p className="text-xs text-muted-foreground">
-          Customers fill these inside WhatsApp. You get the answers in the chat.
+          {t('subheading')}
         </p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -68,8 +71,8 @@ export function ReadyMadeForms({
             className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]"
           >
             <div className="px-4 pt-3.5">
-              <h3 className="text-sm font-semibold text-foreground">{f.title}</h3>
-              <p className="mt-0.5 text-xs text-muted-foreground">{f.blurb}</p>
+              <h3 className="text-sm font-semibold text-foreground">{t(f.titleKey)}</h3>
+              <p className="mt-0.5 text-xs text-muted-foreground">{t(f.blurbKey)}</p>
             </div>
             <div className="mx-3 mt-3 space-y-1.5 rounded-2xl bg-[#efeae2] bg-[url('/inbox-doodle.svg')] bg-repeat p-3 dark:bg-[#0b141a]">
               {f.chat.map((m, i) => (
@@ -91,7 +94,7 @@ export function ReadyMadeForms({
                 disabled={disabled}
                 className="w-full cursor-pointer bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
               >
-                Use this form
+                {t('use')}
               </Button>
             </div>
           </div>

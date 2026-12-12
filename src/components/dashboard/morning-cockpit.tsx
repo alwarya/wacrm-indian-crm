@@ -362,16 +362,16 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       if (hour >= 10 && !window.localStorage.getItem(storageKey)) {
         window.localStorage.setItem(storageKey, '1');
         setReminderBanner(waitingTotal);
-        toast(`${waitingTotal} customers are waiting for you`, {
-          description: '10 AM Asia/Kolkata daily follow-up reminder',
+        toast(t('reminderToast', { count: waitingTotal }), {
+          description: t('reminderToastDesc'),
           action: {
-            label: 'Start My Day →',
+            label: `${t('startMyDay')} →`,
             onClick: () => setModalOpen(true),
           },
         });
       }
     }
-  }, [accountId, businessName]);
+  }, [accountId, businessName, t]);
 
   useEffect(() => {
     // loadMorningData is async and only sets state after its first `await`

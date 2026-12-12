@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Plus, Sparkles } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -46,6 +47,7 @@ function PhoneCard({
   tpl: LibraryTemplate;
   onUse: (tpl: LibraryTemplate) => void;
 }) {
+  const t = useTranslations('Settings');
   return (
     <div className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
@@ -58,7 +60,7 @@ function PhoneCard({
               : 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
           )}
         >
-          {tpl.category}
+          {t(`templates.categoryLabels.${tpl.category}`)}
         </span>
       </div>
 
@@ -86,7 +88,7 @@ function PhoneCard({
           className="w-full cursor-pointer bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
         >
           <Plus className="size-4" aria-hidden />
-          Use this template
+          {t('gallery.use')}
         </Button>
       </div>
     </div>
@@ -100,24 +102,25 @@ export function TemplateGallery({
   onUse: (tpl: LibraryTemplate) => void;
   hideHeading?: boolean;
 }) {
+  const t = useTranslations('Settings');
   const [industry, setIndustry] = useState<LibraryIndustry>(initialIndustry);
   const list = libraryFor(industry);
 
   return (
-    <section aria-label="Ready-made templates" className="space-y-3">
+    <section aria-label={t('gallery.sectionLabel')} className="space-y-3">
       <div className={cn('flex items-center gap-2', hideHeading && 'hidden')}>
         <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#f5c451] to-[#e0a21c] text-white">
           <Sparkles className="size-4" aria-hidden />
         </span>
         <div>
-          <h2 className="text-sm font-semibold text-foreground">Ready-made templates</h2>
+          <h2 className="text-sm font-semibold text-foreground">{t('gallery.heading')}</h2>
           <p className="text-xs text-muted-foreground">
-            Pick one, change the words if you like, then send it to Meta for approval.
+            {t('gallery.subheading')}
           </p>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Business type">
+      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('gallery.businessType')}>
         {LIBRARY_INDUSTRIES.map((i) => (
           <button
             key={i.id}
@@ -132,7 +135,7 @@ export function TemplateGallery({
                 : 'border-border bg-card text-muted-foreground hover:text-foreground',
             )}
           >
-            {i.label}
+            {t(`gallery.industries.${i.id}`)}
           </button>
         ))}
       </div>

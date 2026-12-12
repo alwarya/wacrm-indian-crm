@@ -1664,6 +1664,17 @@
       "save": "Guardar",
       "descriptionPlaceholder": "Agrega una breve descripción (interna; los clientes no la ven)",
       "descriptionLabel": "Descripción del flujo"
+    },
+    "readyForms": {
+      "heading": "Formularios listos para usar",
+      "subheading": "Los clientes los completan dentro de WhatsApp. Recibes las respuestas en el chat.",
+      "use": "Usar este formulario",
+      "enquiryTitle": "Formulario de consulta",
+      "enquiryBlurb": "Recoge nombre, necesidad y presupuesto de cada nuevo contacto.",
+      "appointmentTitle": "Reserva de citas",
+      "appointmentBlurb": "El cliente elige día y hora; tú confirmas el horario.",
+      "feedbackTitle": "Formulario de opinión",
+      "feedbackBlurb": "Pregunta cómo fue tras una compra o visita."
     }
   },
   "Settings": {
@@ -2325,6 +2336,62 @@
       "textPlaceholder": "El texto del mensaje que se insertará",
       "cancel": "Cancelar",
       "save": "Guardar"
+    },
+    "gallery": {
+      "heading": "Plantillas listas para usar",
+      "subheading": "Elige una, cambia las palabras si quieres y envíala a Meta para su aprobación.",
+      "sectionLabel": "Plantillas listas para usar",
+      "businessType": "Tipo de negocio",
+      "use": "Usar esta plantilla",
+      "industries": {
+        "general": "Todos los negocios",
+        "coaching": "Clases particulares",
+        "food": "Panadería y comida",
+        "fashion": "Boutique",
+        "clinic": "Clínica",
+        "realestate": "Inmobiliaria",
+        "salon": "Salón de belleza"
+      },
+      "browse": "Ver",
+      "hide": "Ocultar"
+    },
+    "teamStepper": {
+      "title": "Configura tu equipo en 3 pasos",
+      "subtitle": "Ahora solo tú puedes responder. Añade a alguien para que ningún cliente espere.",
+      "stepsLabel": "Pasos para configurar el equipo",
+      "step1Title": "Invita a un compañero",
+      "step1Hint": "Elige un rol y crea un enlace",
+      "step2Title": "Abren el enlace",
+      "step2Hint": "Se registran y se unen a tu negocio",
+      "step3Title": "Equipo listo",
+      "step3Hint": "Compartan chats y seguimientos",
+      "inviteFirst": "Invita a tu primer compañero",
+      "waiting": "{count, plural, =1 {Hay 1 enlace de invitación} other {Hay # enlaces de invitación}} esperando. Envíalo por WhatsApp. Aparece abajo hasta que se unan."
+    },
+    "welcomeEditor": {
+      "title": "Mensaje de bienvenida",
+      "description": "Saluda a cada cliente nuevo en cuanto te escribe por primera vez.",
+      "statusOn": "El mensaje de bienvenida está ACTIVADO",
+      "statusOff": "El mensaje de bienvenida está DESACTIVADO",
+      "onHint": "Los clientes nuevos reciben esta respuesta automáticamente.",
+      "offHint": "Actívalo para responder automáticamente a los clientes nuevos.",
+      "toggleLabel": "Activar o desactivar el mensaje de bienvenida",
+      "loading": "Cargando…",
+      "loadFailed": "No se pudo cargar tu mensaje de bienvenida",
+      "startFrom": "Empieza con un mensaje listo",
+      "language": "Idioma",
+      "placeholder": "Elige un mensaje listo arriba o escribe el tuyo.",
+      "textLabel": "Texto del mensaje de bienvenida",
+      "addName": "+ Nombre del cliente",
+      "nameHelp": "se convierte en el nombre del cliente. Se envía solo en el primer mensaje de un cliente, como respuesta normal del chat (sin plantilla).",
+      "adminOnly": "Solo los administradores pueden cambiar esto.",
+      "saving": "Guardando…",
+      "save": "Guardar",
+      "saveFailed": "No se pudo guardar",
+      "savedOn": "El mensaje de bienvenida está ACTIVADO",
+      "savedOff": "Mensaje de bienvenida guardado (DESACTIVADO)",
+      "customerSees": "Lo que ve tu cliente",
+      "previewEmpty": "Tu mensaje aparecerá aquí mientras escribes."
     }
   },
   "SignupPage": {
@@ -3073,7 +3140,9 @@
     "moreDetails": "Más detalles — informes, equipo, campañas",
     "demoMyBusiness": "Demo de mi negocio — mira tu tienda en 5 segundos",
     "details": "Mostrar",
-    "detailsHide": "Ocultar"
+    "detailsHide": "Ocultar",
+    "reminderToast": "{count} clientes te están esperando",
+    "reminderToastDesc": "Recordatorio diario de seguimiento a las 10 AM (Asia/Kolkata)"
   },
   "DemoBanner": {
     "text": "DEMO - Tus datos reales se verán así",

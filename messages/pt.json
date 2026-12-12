@@ -1664,6 +1664,17 @@
       "save": "Salvar",
       "descriptionPlaceholder": "Adicione uma breve descrição (interna — os clientes não a veem)",
       "descriptionLabel": "Descrição do fluxo"
+    },
+    "readyForms": {
+      "heading": "Formulários prontos",
+      "subheading": "Os clientes preenchem dentro do WhatsApp. Você recebe as respostas no chat.",
+      "use": "Usar este formulário",
+      "enquiryTitle": "Formulário de consulta",
+      "enquiryBlurb": "Colete nome, necessidade e orçamento de cada novo lead.",
+      "appointmentTitle": "Agendamento",
+      "appointmentBlurb": "O cliente escolhe dia e horário; você confirma.",
+      "feedbackTitle": "Formulário de feedback",
+      "feedbackBlurb": "Pergunte como foi após uma compra ou visita."
     }
   },
   "Settings": {
@@ -2325,6 +2336,62 @@
       "textPlaceholder": "O texto da mensagem a inserir",
       "cancel": "Cancelar",
       "save": "Salvar"
+    },
+    "gallery": {
+      "heading": "Modelos prontos",
+      "subheading": "Escolha um, mude as palavras se quiser e envie à Meta para aprovação.",
+      "sectionLabel": "Modelos prontos",
+      "businessType": "Tipo de negócio",
+      "use": "Usar este modelo",
+      "industries": {
+        "general": "Todas as lojas",
+        "coaching": "Aulas particulares",
+        "food": "Padaria e comida",
+        "fashion": "Boutique",
+        "clinic": "Clínica",
+        "realestate": "Imobiliária",
+        "salon": "Salão de beleza"
+      },
+      "browse": "Ver",
+      "hide": "Ocultar"
+    },
+    "teamStepper": {
+      "title": "Configure sua equipe em 3 passos",
+      "subtitle": "Agora só você pode responder. Adicione alguém para nenhum cliente esperar.",
+      "stepsLabel": "Passos para configurar a equipe",
+      "step1Title": "Convide um colega",
+      "step1Hint": "Escolha uma função e crie um link",
+      "step2Title": "Eles abrem o link",
+      "step2Hint": "Eles se cadastram e entram na sua loja",
+      "step3Title": "Equipe pronta",
+      "step3Hint": "Compartilhem conversas e acompanhamentos",
+      "inviteFirst": "Convide seu primeiro colega",
+      "waiting": "{count, plural, =1 {Há 1 link de convite} other {Há # links de convite}} aguardando. Envie pelo WhatsApp. Ele aparece abaixo até a pessoa entrar."
+    },
+    "welcomeEditor": {
+      "title": "Mensagem de boas-vindas",
+      "description": "Cumprimente cada novo cliente assim que ele te escreve pela primeira vez.",
+      "statusOn": "A mensagem de boas-vindas está LIGADA",
+      "statusOff": "A mensagem de boas-vindas está DESLIGADA",
+      "onHint": "Novos clientes recebem esta resposta automaticamente.",
+      "offHint": "Ligue para responder automaticamente a novos clientes.",
+      "toggleLabel": "Ligar ou desligar a mensagem de boas-vindas",
+      "loading": "Carregando…",
+      "loadFailed": "Não foi possível carregar sua mensagem de boas-vindas",
+      "startFrom": "Comece com uma mensagem pronta",
+      "language": "Idioma",
+      "placeholder": "Escolha uma mensagem pronta acima ou escreva a sua.",
+      "textLabel": "Texto da mensagem de boas-vindas",
+      "addName": "+ Nome do cliente",
+      "nameHelp": "vira o nome do cliente. Enviada só na primeira mensagem do cliente, como resposta normal do chat (sem modelo).",
+      "adminOnly": "Somente administradores podem alterar isto.",
+      "saving": "Salvando…",
+      "save": "Salvar",
+      "saveFailed": "Falha ao salvar",
+      "savedOn": "A mensagem de boas-vindas está LIGADA",
+      "savedOff": "Mensagem de boas-vindas salva (DESLIGADA)",
+      "customerSees": "O que seu cliente vê",
+      "previewEmpty": "Sua mensagem aparecerá aqui enquanto você digita."
     }
   },
   "SignupPage": {
@@ -3073,7 +3140,9 @@
     "moreDetails": "Mais detalhes — relatórios, equipe, campanhas",
     "demoMyBusiness": "Demo do meu negócio — veja sua loja em 5 segundos",
     "details": "Mostrar",
-    "detailsHide": "Ocultar"
+    "detailsHide": "Ocultar",
+    "reminderToast": "{count} clientes estão esperando você",
+    "reminderToastDesc": "Lembrete diário de acompanhamento às 10h (Asia/Kolkata)"
   },
   "DemoBanner": {
     "text": "DEMO - Seus dados reais ficarão assim",
