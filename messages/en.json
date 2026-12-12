@@ -58,7 +58,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "language": "Language"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -348,7 +349,11 @@
       "clearAll": "Clear all",
       "noConversations": "No conversations found",
       "noMessagesYet": "No messages yet",
-      "unknown": "Unknown"
+      "unknown": "Unknown",
+      "filterAssignedToMe": "Assigned to me",
+      "filterMine": "Mine",
+      "filterMissedLeads": "Missed leads",
+      "filterArchived": "Archived"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -386,7 +391,19 @@
       "assigneeNoLongerMember": "That teammate is no longer a member of this account",
       "networkError": "network error",
       "documentFallback": "Document",
-      "you": "You"
+      "you": "You",
+      "aiReplying": "AI Replying",
+      "youTookOver": "You Took Over",
+      "aiPaused": "AI Paused",
+      "needsHuman": "Needs Human",
+      "resumeAi": "Resume AI",
+      "pauseAi": "Pause AI",
+      "testAi": "Test AI",
+      "testAiTitle": "Simulate an incoming WhatsApp message from this customer to test the AI",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "resolveTitle": "Resolve & archive conversation",
+      "reopenTitle": "Reopen conversation"
     },
     "sessionTimer": {
       "expired": "Expired",
@@ -437,7 +454,12 @@
         "document": "document",
         "audio": "audio"
       },
-      "uploadFailed": "Upload failed."
+      "uploadFailed": "Upload failed.",
+      "whatsappReply": "WhatsApp Reply",
+      "internalNote": "Internal Note (Team only)",
+      "catalogue": "Catalogue",
+      "paymentLink": "Payment Link",
+      "appointment": "Appointment"
     },
     "bubble": {
       "photo": "Photo",
@@ -2985,5 +3007,40 @@
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
     }
+  },
+  "Home": {
+    "greeting": "Namaste, {name}",
+    "greetingNoName": "Namaste",
+    "waitingTitle": "Customers waiting for a reply",
+    "waitingSub": "Reply now",
+    "waitingSubDone": "Everyone has been replied to",
+    "overdueTitle": "Follow-ups pending",
+    "overdueSub": "Message them before they go cold",
+    "hotTitle": "Hot leads",
+    "hotSub": "Unread WhatsApp enquiries",
+    "pipelineTitle": "{amount} in your pipeline",
+    "pipelineSub": "Deals about to close",
+    "earnedTitle": "Earned today: {amount}",
+    "earnedSub": "Closed deals from WhatsApp",
+    "offers": "Offers",
+    "diwaliTitle": "Send a Diwali offer",
+    "diwaliSub": "{days, plural, =1 {# day} other {# days}} to go · {count, plural, =1 {# customer} other {# customers}}",
+    "send": "Send",
+    "startMyDay": "Start My Day",
+    "moreDetails": "More details — reports, team, campaigns",
+    "demoMyBusiness": "Demo My Business — see your shop in 5 seconds",
+    "details": "Show",
+    "detailsHide": "Hide"
+  },
+  "DemoBanner": {
+    "text": "DEMO - Your Real Data Will Look Like This",
+    "textShort": "Demo mode",
+    "tryAnother": "Try Another Business",
+    "switchShop": "Switch shop",
+    "reset": "Reset Demo",
+    "resetting": "Resetting…",
+    "connectFull": "Clear Demo & Connect My Real WhatsApp",
+    "connectShort": "Connect WhatsApp",
+    "switching": "Switching…"
   }
 }

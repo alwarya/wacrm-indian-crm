@@ -58,7 +58,8 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "language": "Idioma"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -348,7 +349,11 @@
       "clearAll": "Limpiar todo",
       "noConversations": "No se encontraron conversaciones",
       "noMessagesYet": "Aún no hay mensajes",
-      "unknown": "Desconocido"
+      "unknown": "Desconocido",
+      "filterAssignedToMe": "Asignadas a mí",
+      "filterMine": "Mías",
+      "filterMissedLeads": "Leads perdidos",
+      "filterArchived": "Archivadas"
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -386,7 +391,19 @@
       "assigneeNoLongerMember": "Ese compañero ya no es miembro de esta cuenta",
       "networkError": "error de red",
       "documentFallback": "Documento",
-      "you": "Tú"
+      "you": "Tú",
+      "aiReplying": "IA respondiendo",
+      "youTookOver": "Tú tomaste el control",
+      "aiPaused": "IA en pausa",
+      "needsHuman": "Requiere a una persona",
+      "resumeAi": "Reanudar IA",
+      "pauseAi": "Pausar IA",
+      "testAi": "Probar IA",
+      "testAiTitle": "Simula un mensaje entrante de WhatsApp de este cliente para probar la IA",
+      "resolve": "Resolver",
+      "reopen": "Reabrir",
+      "resolveTitle": "Resolver y archivar la conversación",
+      "reopenTitle": "Reabrir la conversación"
     },
     "sessionTimer": {
       "expired": "Expirada",
@@ -437,7 +454,12 @@
         "document": "documento",
         "audio": "audio"
       },
-      "uploadFailed": "Falló la carga."
+      "uploadFailed": "Falló la carga.",
+      "whatsappReply": "Respuesta de WhatsApp",
+      "internalNote": "Nota interna (solo equipo)",
+      "catalogue": "Catálogo",
+      "paymentLink": "Enlace de pago",
+      "appointment": "Cita"
     },
     "bubble": {
       "photo": "Foto",
@@ -2985,5 +3007,40 @@
       "metaApiStatus": "Error de la API de Meta: {status}",
       "syncFailed": "Error al sincronizar las plantillas"
     }
+  },
+  "Home": {
+    "greeting": "Namaste, {name}",
+    "greetingNoName": "Namaste",
+    "waitingTitle": "Clientes esperando respuesta",
+    "waitingSub": "Responde ahora",
+    "waitingSubDone": "Todos han sido respondidos",
+    "overdueTitle": "Seguimientos pendientes",
+    "overdueSub": "Escríbeles antes de que se enfríen",
+    "hotTitle": "Leads calientes",
+    "hotSub": "Consultas de WhatsApp sin leer",
+    "pipelineTitle": "{amount} en tu embudo",
+    "pipelineSub": "Negocios a punto de cerrar",
+    "earnedTitle": "Ganado hoy: {amount}",
+    "earnedSub": "Negocios cerrados por WhatsApp",
+    "offers": "Ofertas",
+    "diwaliTitle": "Enviar una oferta de Diwali",
+    "diwaliSub": "{days, plural, =1 {# día} other {# días}} restantes · {count, plural, =1 {# cliente} other {# clientes}}",
+    "send": "Enviar",
+    "startMyDay": "Empezar mi día",
+    "moreDetails": "Más detalles — informes, equipo, campañas",
+    "demoMyBusiness": "Demo de mi negocio — mira tu tienda en 5 segundos",
+    "details": "Mostrar",
+    "detailsHide": "Ocultar"
+  },
+  "DemoBanner": {
+    "text": "DEMO - Tus datos reales se verán así",
+    "textShort": "Modo demo",
+    "tryAnother": "Probar otro negocio",
+    "switchShop": "Cambiar tienda",
+    "reset": "Restablecer demo",
+    "resetting": "Restableciendo…",
+    "connectFull": "Borrar demo y conectar mi WhatsApp real",
+    "connectShort": "Conectar WhatsApp",
+    "switching": "Cambiando…"
   }
 }

@@ -58,7 +58,8 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "language": "언어"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -348,7 +349,11 @@
       "clearAll": "모두 지우기",
       "noConversations": "대화를 찾을 수 없습니다",
       "noMessagesYet": "아직 메시지가 없습니다",
-      "unknown": "알 수 없음"
+      "unknown": "알 수 없음",
+      "filterAssignedToMe": "내게 할당됨",
+      "filterMine": "내 것",
+      "filterMissedLeads": "놓친 리드",
+      "filterArchived": "보관됨"
     },
     "messageThread": {
       "backToConversations": "대화 목록으로 돌아가기",
@@ -386,7 +391,19 @@
       "assigneeNoLongerMember": "해당 팀원은 더 이상 이 계정의 멤버가 아닙니다",
       "networkError": "네트워크 오류",
       "documentFallback": "문서",
-      "you": "나"
+      "you": "나",
+      "aiReplying": "AI 응답 중",
+      "youTookOver": "직접 응대 중",
+      "aiPaused": "AI 일시정지",
+      "needsHuman": "사람 필요",
+      "resumeAi": "AI 재개",
+      "pauseAi": "AI 일시정지",
+      "testAi": "AI 테스트",
+      "testAiTitle": "이 고객이 보낸 WhatsApp 메시지를 시뮬레이션하여 AI를 테스트합니다",
+      "resolve": "해결",
+      "reopen": "다시 열기",
+      "resolveTitle": "대화 해결 및 보관",
+      "reopenTitle": "대화 다시 열기"
     },
     "sessionTimer": {
       "expired": "만료됨",
@@ -437,7 +454,12 @@
         "document": "문서",
         "audio": "오디오"
       },
-      "uploadFailed": "업로드에 실패했습니다."
+      "uploadFailed": "업로드에 실패했습니다.",
+      "whatsappReply": "WhatsApp 답장",
+      "internalNote": "내부 메모 (팀 전용)",
+      "catalogue": "카탈로그",
+      "paymentLink": "결제 링크",
+      "appointment": "예약"
     },
     "bubble": {
       "photo": "사진",
@@ -2985,5 +3007,40 @@
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
     }
+  },
+  "Home": {
+    "greeting": "나마스테, {name}",
+    "greetingNoName": "나마스테",
+    "waitingTitle": "답장을 기다리는 고객",
+    "waitingSub": "지금 답장하기",
+    "waitingSubDone": "모든 고객에게 답장했습니다",
+    "overdueTitle": "밀린 후속 연락",
+    "overdueSub": "식기 전에 메시지를 보내세요",
+    "hotTitle": "핫 리드",
+    "hotSub": "읽지 않은 WhatsApp 문의",
+    "pipelineTitle": "파이프라인 {amount}",
+    "pipelineSub": "곧 성사될 거래",
+    "earnedTitle": "오늘 수익: {amount}",
+    "earnedSub": "WhatsApp으로 성사된 거래",
+    "offers": "프로모션",
+    "diwaliTitle": "디왈리 프로모션 보내기",
+    "diwaliSub": "{days, plural, other {#일}} 남음 · {count, plural, other {고객 #명}}",
+    "send": "보내기",
+    "startMyDay": "하루 시작하기",
+    "moreDetails": "더 보기 — 리포트, 팀, 캠페인",
+    "demoMyBusiness": "내 비즈니스 데모 — 5초 만에 내 가게 보기",
+    "details": "보기",
+    "detailsHide": "숨기기"
+  },
+  "DemoBanner": {
+    "text": "데모 - 실제 데이터는 이렇게 표시됩니다",
+    "textShort": "데모 모드",
+    "tryAnother": "다른 비즈니스 체험",
+    "switchShop": "가게 변경",
+    "reset": "데모 초기화",
+    "resetting": "초기화 중…",
+    "connectFull": "데모 지우고 실제 WhatsApp 연결",
+    "connectShort": "WhatsApp 연결",
+    "switching": "전환 중…"
   }
 }

@@ -68,10 +68,10 @@ export function ConversationList({
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
     { label: t("filterUnread"), value: "unread" },
-    { label: "Assigned to me", value: "assigned_to_me" },
+    { label: t("filterAssignedToMe"), value: "assigned_to_me" },
     { label: t("filterUnassigned"), value: "unassigned" },
-    { label: "Missed Leads", value: "missed_leads" },
-    { label: "Archived", value: "archived" },
+    { label: t("filterMissedLeads"), value: "missed_leads" },
+    { label: t("filterArchived"), value: "archived" },
     { label: t("filterWaiting"), value: "waiting" },
     { label: t("filterExpiring"), value: "expiring" },
     { label: t("filterOpen"), value: "open" },
@@ -81,14 +81,14 @@ export function ConversationList({
 
   const QUICK_TABS: { label: string; value: InboxFilter }[] = useMemo(
     () => [
-      { label: "All", value: "all" },
-      { label: "Unread", value: "unread" },
-      { label: "Mine", value: "assigned_to_me" },
-      { label: "Unassigned", value: "unassigned" },
-      { label: "Missed Leads", value: "missed_leads" },
-      { label: "Archived", value: "archived" },
+      { label: t("filterAll"), value: "all" },
+      { label: t("filterUnread"), value: "unread" },
+      { label: t("filterMine"), value: "assigned_to_me" },
+      { label: t("filterUnassigned"), value: "unassigned" },
+      { label: t("filterMissedLeads"), value: "missed_leads" },
+      { label: t("filterArchived"), value: "archived" },
     ],
-    [],
+    [t],
   );
 
   const [search, setSearch] = useState("");

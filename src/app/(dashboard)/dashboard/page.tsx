@@ -46,6 +46,7 @@ export default function DashboardPage() {
 
 function DashboardPageInner() {
   const t = useTranslations('Dashboard.overview')
+  const tHome = useTranslations('Home')
   const router = useRouter()
   const searchParams = useSearchParams()
   const range = parseOverviewRange(searchParams.get('range'))
@@ -153,9 +154,9 @@ function DashboardPageInner() {
         <>
           <details className="group rounded-2xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-sm font-semibold text-foreground">
-              <span>Aur details — reports, team, campaigns</span>
-              <span className="text-xs text-muted-foreground group-open:hidden">Show</span>
-              <span className="hidden text-xs text-muted-foreground group-open:inline">Hide</span>
+              <span>{tHome('moreDetails')}</span>
+              <span className="text-xs text-muted-foreground group-open:hidden">{tHome('details')}</span>
+              <span className="hidden text-xs text-muted-foreground group-open:inline">{tHome('detailsHide')}</span>
             </summary>
             <div className="space-y-4 px-4 pb-4">
               <OverviewHeader
@@ -189,9 +190,9 @@ function DashboardPageInner() {
 
       <details className="group rounded-2xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
         <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-xs font-semibold text-primary">
-          <span>Demo My Business — apni shop 5 second mein dekhein</span>
-          <span className="text-muted-foreground group-open:hidden">Expand</span>
-          <span className="hidden text-muted-foreground group-open:inline">Collapse</span>
+          <span>{tHome('demoMyBusiness')}</span>
+          <span className="text-muted-foreground group-open:hidden">{tHome('details')}</span>
+          <span className="hidden text-muted-foreground group-open:inline">{tHome('detailsHide')}</span>
         </summary>
         <div className="px-4 pb-4">
           <DemoMyBusinessCard compact onSuccess={() => window.location.reload()} />

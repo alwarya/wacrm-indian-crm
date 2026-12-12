@@ -610,7 +610,7 @@ export function MessageComposer({
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
             )}
           >
-            WhatsApp Reply
+            {t("whatsappReply")}
           </button>
           <button
             type="button"
@@ -623,7 +623,7 @@ export function MessageComposer({
             )}
           >
             <Lock className="h-3 w-3" />
-            Internal Note (Team only)
+            {t("internalNote")}
           </button>
 
           {!internalMode && (
@@ -636,7 +636,7 @@ export function MessageComposer({
                   className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
                 >
                   <ShoppingBag className="h-3 w-3 text-primary" />
-                  Catalogue
+                  {t("catalogue")}
                 </button>
               )}
               {onOpenPaymentLink && (
@@ -647,7 +647,7 @@ export function MessageComposer({
                   className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
                 >
                   <IndianRupee className="h-3 w-3 text-emerald-600" />
-                  Payment Link
+                  {t("paymentLink")}
                 </button>
               )}
               {onOpenAppointment && (
@@ -658,7 +658,7 @@ export function MessageComposer({
                   className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
                 >
                   <CalendarClock className="h-3 w-3 text-primary" />
-                  Appointment
+                  {t("appointment")}
                 </button>
               )}
             </div>

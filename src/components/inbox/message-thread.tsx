@@ -1377,7 +1377,7 @@ export function MessageThread({
               data-testid="needs-human-badge"
               className="inline-flex h-7 items-center gap-1 rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 text-[11px] font-semibold text-orange-700 dark:text-orange-300"
             >
-              ⚠️ Needs Human
+              ⚠️ {t("needsHuman")}
             </span>
           )}
 
@@ -1385,10 +1385,10 @@ export function MessageThread({
           <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 px-2 py-0.5 text-[11px]">
             <span className="font-semibold text-foreground" data-testid="ai-status-pill">
               {!aiPaused
-                ? "🤖 AI Replying"
+                ? `🤖 ${t("aiReplying")}`
                 : tookOverByHuman
-                  ? "🧑 You Took Over"
-                  : "⏸️ AI Paused"}
+                  ? `🧑 ${t("youTookOver")}`
+                  : `⏸️ ${t("aiPaused")}`}
             </span>
             <button
               type="button"
@@ -1396,7 +1396,7 @@ export function MessageThread({
               onClick={() => void handleToggleAi(!aiPaused, !aiPaused)}
               className="ml-1 rounded-full bg-background px-2 py-0.5 text-[10px] font-semibold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
             >
-              {aiPaused ? "Resume AI" : "Pause AI"}
+              {aiPaused ? t("resumeAi") : t("pauseAi")}
             </button>
           </div>
 
@@ -1407,10 +1407,10 @@ export function MessageThread({
                 setSimText("10% discount milega?");
                 setSimModalOpen(true);
               }}
-              title="Simulate incoming WhatsApp message from this customer to test AI"
+              title={t("testAiTitle")}
               className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
             >
-              <span>Test AI 🧪</span>
+              <span>{t("testAi")} 🧪</span>
             </button>
           )}
 
@@ -1424,8 +1424,8 @@ export function MessageThread({
             }
             title={
               conversation.status === "closed"
-                ? "Reopen conversation"
-                : "Resolve & archive conversation"
+                ? t("reopenTitle")
+                : t("resolveTitle")
             }
             className={cn(
               "inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors",
@@ -1437,12 +1437,12 @@ export function MessageThread({
             {conversation.status === "closed" ? (
               <>
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">Reopen</span>
+                <span className="hidden xl:inline">{t("reopen")}</span>
               </>
             ) : (
               <>
                 <CheckCircle2 className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">Resolve</span>
+                <span className="hidden xl:inline">{t("resolve")}</span>
               </>
             )}
           </button>

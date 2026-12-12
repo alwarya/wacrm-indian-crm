@@ -12,6 +12,9 @@ import { createTranslator } from 'next-intl';
 const MESSAGES_DIR = join(process.cwd(), 'messages');
 const SOURCE_LOCALE = 'en';
 const TRANSLATED_LOCALES = ['ko', 'pt', 'es'];
+// Hindi / Marathi are layered over English at runtime (src/i18n/request.ts),
+// so they may be partial — but whatever they define must be valid.
+const PARTIAL_LOCALES = ['hi', 'mr'];
 
 type Catalogue = Record<string, unknown>;
 
@@ -263,7 +266,7 @@ describe('message catalogue parity', () => {
     expect(missing, `${locale}.json is missing these keys`).toEqual([]);
   });
 
-  it.each(TRANSLATED_LOCALES)('%s.json has no orphaned keys', (locale) => {
+  it.each([...TRANSLATED_LOCALES, ...PARTIAL_LOCALES])('%s.json has no orphaned keys', (locale) => {
     const translated = loadKeys(locale);
     const orphaned = [...translated].filter((k) => !source.has(k)).sort();
     expect(orphaned, `${locale}.json has keys absent from en.json`).toEqual([]);
@@ -287,7 +290,7 @@ describe('message placeholder parity', () => {
     expect(withArgs.length).toBeGreaterThan(100);
   });
 
-  it.each(TRANSLATED_LOCALES)(
+  it.each([...TRANSLATED_LOCALES, ...PARTIAL_LOCALES])(
     '%s.json keeps every {argument}, plural branch and <tag> of en.json',
     (locale) => {
       const translated = loadLeaves(locale);

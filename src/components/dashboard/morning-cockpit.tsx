@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
+import { useLocale, useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { getDaysUntilNextDiwali } from '@/lib/festive-templates';
@@ -69,6 +70,8 @@ interface MorningCockpitProps {
 }
 
 export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
+  const t = useTranslations('Home');
+  const locale = useLocale();
   const { accountId, account, profile } = useAuth();
   const businessName = account?.name || 'Your Business';
 
@@ -377,7 +380,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     void loadMorningData();
   }, [loadMorningData]);
 
-  const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+  const inr = (n: number) => `₹${n.toLocaleString(locale === 'en' ? 'en-IN' : `${locale}-IN`)}`;
   const waiting = reminderBanner ?? 0;
   const rows: Array<{
     key: string;
@@ -393,8 +396,8 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       key: 'waiting',
       icon: MessageCircle,
       tint: 'bg-[#25d366]',
-      title: 'Customer wait kar rahe hain',
-      sub: waiting > 0 ? 'Abhi reply karein' : 'Sabko reply ho chuka ✅',
+      title: t('waitingTitle'),
+      sub: waiting > 0 ? t('waitingSub') : t('waitingSubDone'),
       badge: waiting,
       href: '/inbox',
     },
@@ -402,8 +405,8 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       key: 'overdue',
       icon: Clock,
       tint: 'bg-[#ef4444]',
-      title: 'Follow-up baaki hai',
-      sub: 'Thande hone se pehle message karein',
+      title: t('overdueTitle'),
+      sub: t('overdueSub'),
       badge: overdueCount,
       onClick: () => setModalOpen(true),
     },
@@ -411,8 +414,8 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       key: 'hot',
       icon: Flame,
       tint: 'bg-[#f97316]',
-      title: 'Hot leads',
-      sub: 'Unread WhatsApp inquiries',
+      title: t('hotTitle'),
+      sub: t('hotSub'),
       badge: hotLeadsCount,
       href: '/inbox',
     },
@@ -420,16 +423,16 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       key: 'pipeline',
       icon: IndianRupee,
       tint: 'bg-[#f5a623]',
-      title: `${inr(pipelineTotal)} pipeline mein`,
-      sub: 'Deals jo close hone wale hain',
+      title: t('pipelineTitle', { amount: inr(pipelineTotal) }),
+      sub: t('pipelineSub'),
       href: '/pipelines',
     },
     {
       key: 'earned',
       icon: BadgeCheck,
       tint: 'bg-[#008069]',
-      title: `Aaj ki kamai ${inr(todayEarned)}`,
-      sub: 'WhatsApp se closed deals',
+      title: t('earnedTitle', { amount: inr(todayEarned) }),
+      sub: t('earnedSub'),
       href: '/pipelines',
     },
   ];
@@ -470,7 +473,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         </span>
         <div className="min-w-0">
           <h2 className="truncate text-xl font-semibold leading-tight tracking-tight text-foreground">
-            Namaste{ownerFirst ? `, ${ownerFirst}` : ''}
+            {ownerFirst ? t('greeting', { name: ownerFirst }) : t('greetingNoName')}
           </h2>
           <p className="truncate text-[13px] text-muted-foreground">{businessName}</p>
         </div>
@@ -491,7 +494,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       </div>
 
       <p className="mb-2 mt-6 inline-block rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-[#008069] shadow-sm dark:text-[#25d366]">
-        Offers
+        {t('offers')}
       </p>
       <Link
         href="/broadcasts/new?festive=diwali"
@@ -502,14 +505,14 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] font-semibold tracking-tight text-foreground">
-            Diwali offer bhejein
+            {t('diwaliTitle')}
           </span>
           <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
-            {getDaysUntilNextDiwali()} din baaki · {optedInCount} customers
+            {t('diwaliSub', { days: getDaysUntilNextDiwali(), count: optedInCount })}
           </span>
         </span>
         <span className="rounded-full bg-[#008069] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#006b58]">
-          Send
+          {t('send')}
         </span>
       </Link>
 
@@ -520,7 +523,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
           onClick={() => setModalOpen(true)}
           className="h-[52px] w-full cursor-pointer gap-2 rounded-full bg-gradient-to-b from-[#09a37f] to-[#008069] text-base font-semibold text-white shadow-[0_10px_24px_-8px_rgba(0,128,105,0.7)] transition-all hover:brightness-110 active:scale-[0.99] motion-reduce:transition-none"
         >
-          Start My Day
+          {t('startMyDay')}
           <ArrowRight className="h-4 w-4" />
         </Button>
       </div>

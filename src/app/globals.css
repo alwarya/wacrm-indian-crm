@@ -245,3 +245,8 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+/* Hindi / Marathi: Inter has no Devanagari glyphs, so lead with Noto Sans Devanagari. */
+html[lang="hi"] body,
+html[lang="mr"] body {
+  font-family: var(--font-devanagari), var(--font-sans), system-ui, sans-serif;
+}
