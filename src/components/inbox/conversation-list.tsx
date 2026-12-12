@@ -399,25 +399,6 @@ export function ConversationList({
           )}
         </div>
 
-        {/* Quick view pills */}
-        <div className="flex flex-wrap items-center gap-1">
-          {QUICK_TABS.map((tab) => (
-            <button
-              key={tab.value}
-              type="button"
-              onClick={() => setFilter(tab.value)}
-              className={cn(
-                "rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors",
-                filter === tab.value
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
         {hasContactFilters && (
           <div className="flex flex-wrap items-center gap-1">
             {selectedTagIds.map((id) => {

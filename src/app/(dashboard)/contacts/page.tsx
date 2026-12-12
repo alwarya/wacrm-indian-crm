@@ -718,17 +718,19 @@ export default function ContactsPage() {
       </div>
 
       {/* Bulk action bar */}
-      {selected.size > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-muted/40 px-4 py-2">
+      {(
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/60 bg-card px-4 py-2 shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
           <p className="text-sm text-foreground">
-            {t('selectedCount', { count: selected.size })}
+            {selected.size > 0
+              ? t('selectedCount', { count: selected.size })
+              : 'Select contacts to tag, assign or delete them together.'}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             {allTags.length > 0 && (
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
-                    <Button variant="outline" size="sm" disabled={!canEdit || bulkBusy} />
+                    <Button variant="outline" size="sm" disabled={!canEdit || bulkBusy || selected.size === 0} />
                   }
                 >
                   <TagIcon className="size-4" />
@@ -755,7 +757,7 @@ export default function ContactsPage() {
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
-                    <Button variant="outline" size="sm" disabled={!canEdit || bulkBusy} />
+                    <Button variant="outline" size="sm" disabled={!canEdit || bulkBusy || selected.size === 0} />
                   }
                 >
                   <UserPlus className="size-4" />
@@ -788,6 +790,7 @@ export default function ContactsPage() {
               canAct={canEdit}
               gateReason={tGate('reasons.deleteContacts')}
               onClick={() => setBulkDeleteOpen(true)}
+              disabled={selected.size === 0}
             >
               <Trash2 className="size-4" />
               {t('deleteSelected')}
@@ -797,12 +800,13 @@ export default function ContactsPage() {
       )}
 
       {/* Table */}
-      <div className="rounded-lg border border-border overflow-hidden">
+      <div className="overflow-hidden rounded-2xl border border-border/60 shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
         <Table>
-          <TableHeader>
-            <TableRow className="border-border hover:bg-transparent">
+          <TableHeader className="bg-[#0b6b5a] [&_th]:text-white">
+            <TableRow className="border-transparent hover:bg-transparent">
               <TableHead className="w-10">
                 <Checkbox
+                  className="border-white/80 bg-white/10"
                   checked={allOnPageSelected}
                   indeterminate={!allOnPageSelected && someOnPageSelected}
                   onCheckedChange={toggleSelectAll}
@@ -810,15 +814,15 @@ export default function ContactsPage() {
                   aria-label={t('selectAllOnPage')}
                 />
               </TableHead>
-              <TableHead className="text-muted-foreground">{t('tableColumns.name')}</TableHead>
-              <TableHead className="text-muted-foreground">{t('tableColumns.phone')}</TableHead>
-              <TableHead className="text-muted-foreground hidden md:table-cell">City / Source</TableHead>
-              <TableHead className="text-muted-foreground hidden lg:table-cell">Stage / Lang</TableHead>
-              <TableHead className="text-muted-foreground hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
-              <TableHead className="text-muted-foreground hidden xl:table-cell">Spent / Last Order</TableHead>
-              <TableHead className="text-muted-foreground hidden md:table-cell">Lead Score</TableHead>
-              <TableHead className="text-muted-foreground hidden lg:table-cell">Last Contacted</TableHead>
-              <TableHead className="text-muted-foreground w-12" />
+              <TableHead className="">{t('tableColumns.name')}</TableHead>
+              <TableHead className="">{t('tableColumns.phone')}</TableHead>
+              <TableHead className="hidden md:table-cell">City / Source</TableHead>
+              <TableHead className="hidden lg:table-cell">Stage / Lang</TableHead>
+              <TableHead className="hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
+              <TableHead className="hidden xl:table-cell">Spent / Last Order</TableHead>
+              <TableHead className="hidden md:table-cell">Lead Score</TableHead>
+              <TableHead className="hidden lg:table-cell">Last Contacted</TableHead>
+              <TableHead className="w-12" />
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -832,27 +836,41 @@ export default function ContactsPage() {
                 </TableCell>
               </TableRow>
             ) : contacts.length === 0 ? (
-              <TableRow className="border-border">
-                <TableCell colSpan={8} className="text-center py-12">
-                  <div className="flex flex-col items-center gap-2">
-                    <Users className="size-8 text-muted-foreground" />
-                    <p className="text-sm text-muted-foreground">
-                      {hasActiveFilters
-                        ? t('noContactsMatch')
-                        : t('noContactsYet')}
+              <TableRow className="border-border hover:bg-transparent">
+                <TableCell colSpan={8} className="py-12 text-center">
+                  <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-4">
+                    <span className="flex size-14 items-center justify-center rounded-full bg-[#d9fdd3] text-[#0b6b5a]">
+                      <Users className="size-7" aria-hidden />
+                    </span>
+                    <p className="text-base font-semibold text-foreground">
+                      {hasActiveFilters ? t('noContactsMatch') : 'Add your first customers'}
                     </p>
                     {!hasActiveFilters && (
-                      <GatedButton
-                        canAct={canEdit}
-                        gateReason={tGate('reasons.addOrImportContacts')}
-                        variant="outline"
-                        size="sm"
-                        onClick={openAddForm}
-                        className="mt-2 border-border text-muted-foreground hover:bg-muted"
-                      >
-                        <Plus className="size-3.5" />
-                        {t('addFirstContact')}
-                      </GatedButton>
+                      <>
+                        <p className="text-sm text-muted-foreground">
+                          Bring in the people who already message you. It takes a minute.
+                        </p>
+                        <div className="mt-2 grid w-full gap-3 sm:grid-cols-2">
+                          <button
+                            type="button"
+                            disabled={!canEdit}
+                            onClick={() => setImportOpen(true)}
+                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#008069]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            <span className="block text-sm font-semibold text-foreground">Import from Excel / CSV</span>
+                            <span className="mt-1 block text-xs text-muted-foreground">Many customers at once, from your sheet.</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={!canEdit}
+                            onClick={openAddForm}
+                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#008069]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-60"
+                          >
+                            <span className="block text-sm font-semibold text-foreground">Add one customer</span>
+                            <span className="mt-1 block text-xs text-muted-foreground">Type a name and number.</span>
+                          </button>
+                        </div>
+                      </>
                     )}
                   </div>
                 </TableCell>

@@ -113,12 +113,12 @@ html[data-mode="dark"] {
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  /* WhatsApp-dark rail */
-  --sidebar: #111b21;
-  --sidebar-foreground: #e9edef;
-  --sidebar-accent: #202c33;
+  /* Deep-teal rail (dark) */
+  --sidebar: #032a25;
+  --sidebar-foreground: #e6f4f1;
+  --sidebar-accent: #0a403a;
   --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #222d34;
+  --sidebar-border: #0e4a43;
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;
@@ -147,12 +147,12 @@ html[data-mode="light"] {
   --chart-4: oklch(0.8 0.04 260);
   --chart-5: oklch(0.87 0.03 260);
   --radius: 0.625rem;
-  /* WhatsApp-web light rail */
-  --sidebar: #f0f2f5;
-  --sidebar-foreground: #111b21;
-  --sidebar-accent: #e1e5e8;
-  --sidebar-accent-foreground: #111b21;
-  --sidebar-border: #d1d7db;
+  /* Deep-teal rail (light theme keeps the same rail) */
+  --sidebar: #04403a;
+  --sidebar-foreground: #e6f4f1;
+  --sidebar-accent: #0a5a50;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #0b5248;
   --status-good: #0b7f0b;
   --status-warning: #946100;
   --status-serious: #c2532a;
