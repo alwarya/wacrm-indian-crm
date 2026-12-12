@@ -745,6 +745,28 @@ export function MessageThread({
             customerText: incomingText,
             businessName: account?.name || "our shop",
           });
+          // Safety rules decide hand-off first. When it's safe and an AI agent
+          // is configured, let the real LLM write the reply (falls back to
+          // the built-in rule reply if it isn't set up or the call fails).
+          if (!aiResult.needsHuman) {
+            try {
+              const ctrl = new AbortController();
+              const timer = setTimeout(() => ctrl.abort(), 20000);
+              const draftRes = await fetch("/api/ai/draft", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ conversation_id: conversation.id }),
+                signal: ctrl.signal,
+              });
+              clearTimeout(timer);
+              if (draftRes.ok) {
+                const d = (await draftRes.json()) as { draft?: string };
+                if (d.draft?.trim()) aiResult.reply = d.draft.trim();
+              }
+            } catch {
+              // keep rule-based reply
+            }
+          }
           const botTime = new Date(Date.now() + 250).toISOString();
           const { data: botMsg } = await supabase
             .from("messages")
