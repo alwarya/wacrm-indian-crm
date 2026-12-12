@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import type { Deal, PipelineStage } from "@/types";
 import { Bell, Calendar, Check, MessageSquare, X } from "lucide-react";
 import { formatCurrency } from "@/lib/currency";
@@ -27,17 +28,30 @@ function initials(name?: string, fallback?: string) {
   return source.charAt(0).toUpperCase();
 }
 
+const NOW_REFRESH_MS = 60_000;
+
+/** Current time held in state so render stays pure; refreshed every minute. */
+function useNow() {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), NOW_REFRESH_MS);
+    return () => window.clearInterval(id);
+  }, []);
+  return now;
+}
+
 export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
   const t = useTranslations("Pipelines.card");
   const { defaultCurrency } = useAuth();
   const locale = useLocale();
+  const now = useNow();
   const contactLabel = deal.contact?.name || deal.contact?.phone || t("noContact");
   const assigneeLabel = deal.assignee?.full_name || null;
   const currency = deal.currency || defaultCurrency || "INR";
 
   const followupTiming = deal.next_followup_at
     ? (() => {
-        const diffMs = new Date(deal.next_followup_at).getTime() - Date.now();
+        const diffMs = new Date(deal.next_followup_at).getTime() - now;
         if (diffMs < 0) return "overdue";
         if (diffMs < 24 * 60 * 60 * 1000) return "soon";
         return "scheduled";
