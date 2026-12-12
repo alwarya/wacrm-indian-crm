@@ -50,7 +50,7 @@ export interface SectionMeta {
   id: SettingsSection;
   label: string;
   icon: LucideIcon;
-  group: 'top' | 'account' | 'workspace';
+  group: 'top' | 'shop' | 'messages' | 'team' | 'account' | 'advanced';
 }
 
 export const SECTION_META: Record<SettingsSection, SectionMeta> = {
@@ -58,22 +58,25 @@ export const SECTION_META: Record<SettingsSection, SectionMeta> = {
   profile: { id: 'profile', label: 'Your profile', icon: User, group: 'account' },
   security: { id: 'security', label: 'Login & security', icon: Shield, group: 'account' },
   appearance: { id: 'appearance', label: 'Appearance', icon: Palette, group: 'account' },
-  business: { id: 'business', label: 'Business & branding', icon: Building2, group: 'workspace' },
-  whatsapp: { id: 'whatsapp', label: 'WhatsApp', icon: PlugZap, group: 'workspace' },
-  templates: { id: 'templates', label: 'Templates', icon: FileText, group: 'workspace' },
-  'lead-sources': { id: 'lead-sources', label: 'Lead sources', icon: Megaphone, group: 'workspace' },
-  'quick-replies': { id: 'quick-replies', label: 'Quick replies', icon: Zap, group: 'workspace' },
-  inbox: { id: 'inbox', label: 'Inbox', icon: Inbox, group: 'workspace' },
-  fields: { id: 'fields', label: 'Fields & tags', icon: Tags, group: 'workspace' },
-  deals: { id: 'deals', label: 'Deals & currency', icon: Coins, group: 'workspace' },
-  members: { id: 'members', label: 'Team members', icon: UsersRound, group: 'workspace' },
-  api: { id: 'api', label: 'API keys', icon: KeyRound, group: 'workspace' },
+  business: { id: 'business', label: 'Your shop', icon: Building2, group: 'shop' },
+  whatsapp: { id: 'whatsapp', label: 'WhatsApp number', icon: PlugZap, group: 'shop' },
+  templates: { id: 'templates', label: 'Message templates', icon: FileText, group: 'messages' },
+  'lead-sources': { id: 'lead-sources', label: 'Lead sources', icon: Megaphone, group: 'shop' },
+  'quick-replies': { id: 'quick-replies', label: 'Quick replies', icon: Zap, group: 'messages' },
+  inbox: { id: 'inbox', label: 'Inbox & auto-reply', icon: Inbox, group: 'messages' },
+  fields: { id: 'fields', label: 'Fields & tags', icon: Tags, group: 'advanced' },
+  deals: { id: 'deals', label: 'Payments & currency', icon: Coins, group: 'shop' },
+  members: { id: 'members', label: 'Team members', icon: UsersRound, group: 'team' },
+  api: { id: 'api', label: 'API keys (developers)', icon: KeyRound, group: 'advanced' },
 };
 
 export const RAIL_GROUPS: { label: string | null; group: SectionMeta['group'] }[] = [
   { label: null, group: 'top' },
+  { label: 'Your shop', group: 'shop' },
+  { label: 'Messages', group: 'messages' },
+  { label: 'Team', group: 'team' },
   { label: 'Account', group: 'account' },
-  { label: 'Workspace', group: 'workspace' },
+  { label: 'Advanced', group: 'advanced' },
 ];
 
 function isSection(value: string | null): value is SettingsSection {

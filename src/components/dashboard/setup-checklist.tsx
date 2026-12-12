@@ -5,7 +5,7 @@ import { Check } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { buttonVariants } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent } from '@/components/ui/card'
 import { setupSteps, type OverviewSetup } from '@/lib/dashboard/overview'
 import { cn } from '@/lib/utils'
 
@@ -16,23 +16,23 @@ export function SetupChecklist({ setup }: { setup: OverviewSetup }) {
   const nextId = steps.find((s) => !s.done)?.id
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('title')}</CardTitle>
-          <CardDescription>{t('progress', { done, total: steps.length })}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-1">
+    <div className="space-y-4">
+      <Card className="overflow-hidden rounded-3xl border-border/60 py-0 shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
+        <div className="bg-gradient-to-r from-[#0b6b5a] to-[#008069] px-5 py-4 text-white">
+          <h2 className="text-base font-semibold">{t('title')}</h2>
+          <p className="mt-0.5 text-xs text-white/80">{t('progress', { done, total: steps.length })}</p>
           <div
-            className="mb-3 h-1.5 overflow-hidden rounded-full bg-muted"
+            className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/25"
             role="progressbar"
             aria-valuemin={0}
             aria-valuemax={steps.length}
             aria-valuenow={done}
             aria-label={t('progress', { done, total: steps.length })}
           >
-            <div className="h-full rounded-full bg-status-good" style={{ width: `${(done / steps.length) * 100}%` }} />
+            <div className="h-full rounded-full bg-[#25d366]" style={{ width: `${(done / steps.length) * 100}%` }} />
           </div>
+        </div>
+        <CardContent className="space-y-1 px-5 pb-3">
           <ol className="divide-y divide-border">
             {steps.map((s) => (
               <li key={s.id} className="flex items-center gap-3 py-3">
