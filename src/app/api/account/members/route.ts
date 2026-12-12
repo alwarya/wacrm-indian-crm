@@ -17,9 +17,9 @@ import { NextResponse } from "next/server";
 import { getCurrentAccount, toErrorResponse } from "@/lib/auth/account";
 import { canManageMembers, isAccountRole } from "@/lib/auth/roles";
 import type { AccountMember } from "@/types";
-import { getT } from "@/lib/i18n/translate";
+import { getRequestT } from "@/lib/i18n/translate-request";
 
-const t = getT("Api");
+const t = getRequestT("Api");
 
 interface ProfileRow {
   user_id: string;

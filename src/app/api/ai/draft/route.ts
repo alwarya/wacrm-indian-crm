@@ -10,9 +10,9 @@ import { latestUserMessage } from '@/lib/ai/query'
 import { logAiUsage } from '@/lib/ai/usage'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
 import { AiError } from '@/lib/ai/types'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 /**
  * POST /api/ai/draft  (agent+)

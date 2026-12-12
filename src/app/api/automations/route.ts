@@ -8,9 +8,9 @@ import {
   validateStepsForActivation,
   validateTriggerForActivation,
 } from '@/lib/automations/validate'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 export async function GET() {
   const supabase = await createClient()

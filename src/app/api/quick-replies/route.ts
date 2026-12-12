@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server'
 import { getCurrentAccount, requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 // Quick replies — reusable snippets (plain text or a saved interactive
 // message) shared across the account. GET lists; POST creates. Mirrors

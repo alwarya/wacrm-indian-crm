@@ -3,9 +3,9 @@ import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { supabaseAdmin } from '@/lib/flows/admin-client'
 import { getFlowTemplate } from '@/lib/flows/templates'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 /**
  * GET /api/flows — list the caller's flows.

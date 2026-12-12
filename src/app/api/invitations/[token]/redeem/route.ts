@@ -28,9 +28,9 @@ import {
   RATE_LIMITS,
 } from "@/lib/rate-limit";
 import { createClient } from "@/lib/supabase/server";
-import { getT } from "@/lib/i18n/translate";
+import { getRequestT } from "@/lib/i18n/translate-request";
 
-const t = getT("Api");
+const t = getRequestT("Api");
 
 function rpcErrorToResponse(err: PostgrestError): NextResponse {
   if (err.code === "42501") {

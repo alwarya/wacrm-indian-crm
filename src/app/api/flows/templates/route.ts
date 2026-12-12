@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { listFlowTemplates } from '@/lib/flows/templates'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 /**
  * GET /api/flows/templates

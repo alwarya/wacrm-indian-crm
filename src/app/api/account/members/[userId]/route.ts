@@ -24,9 +24,9 @@ import {
   rateLimitResponse,
   RATE_LIMITS,
 } from "@/lib/rate-limit";
-import { getT } from "@/lib/i18n/translate";
+import { getRequestT } from "@/lib/i18n/translate-request";
 
-const t = getT("Api");
+const t = getRequestT("Api");
 
 // Map known SQLSTATEs from the RPCs (see migration 018) onto HTTP
 // statuses. The `error.code` field is the SQLSTATE; the `message`

@@ -13,9 +13,9 @@ import { normalizeOpenAiCompatibleBaseUrl } from '@/lib/ai/providers/openai-comp
 import { canReuseStoredAiKey } from '@/lib/ai/stored-key'
 import { isDemoModeServer } from '@/lib/demo/server-mode'
 import { clearDemoAiCookie, writeDemoAiCookie } from '@/lib/ai/demo-config-cookie'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 function bad(message: string) {
   return NextResponse.json({ error: message }, { status: 400 })

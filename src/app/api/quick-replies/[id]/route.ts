@@ -6,9 +6,9 @@ import {
   resolveQuickReplyPatch,
   type StoredQuickReply,
 } from '@/lib/quick-replies/patch'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 function notFound() {
   return NextResponse.json({ error: t('common.notFound') }, { status: 404 })

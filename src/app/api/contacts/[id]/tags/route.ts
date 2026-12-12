@@ -6,9 +6,9 @@ import {
   ContactTagWriteError,
   removeContactTag,
 } from '@/lib/contacts/tag-write';
-import { getT } from '@/lib/i18n/translate';
+import { getRequestT } from '@/lib/i18n/translate-request';
 
-const t = getT('Api');
+const t = getRequestT('Api');
 
 function tagWriteErrorResponse(error: ContactTagWriteError): NextResponse {
   return NextResponse.json({ error: error.message }, { status: error.status });

@@ -3,10 +3,10 @@ import { createClient } from '@/lib/supabase/server'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
-import { getT } from '@/lib/i18n/translate'
+import { getRequestT } from '@/lib/i18n/translate-request'
 import { mediaProxyHeaders } from '@/lib/media/proxy-response-headers'
 
-const t = getT('Api')
+const t = getRequestT('Api')
 
 export async function GET(
   request: Request,
