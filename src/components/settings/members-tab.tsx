@@ -73,6 +73,7 @@ import {
   PresenceDot,
 } from '@/components/presence/presence-dot';
 import { InviteMemberDialog } from './invite-member-dialog';
+import { TeamSetupStepper } from './team-setup-stepper';
 import { SettingsPanelHead } from './settings-panel-head';
 import { ROLE_META } from './role-meta';
 
@@ -294,6 +295,14 @@ export function MembersTab() {
           </RequireRole>
         }
       />
+
+      {members.length <= 1 && (
+        <TeamSetupStepper
+          pendingInvites={invitations.length}
+          canInvite={canManageMembers}
+          onInvite={() => setInviteOpen(true)}
+        />
+      )}
 
       {/* Live presence summary across the roster. Updates without a
           full refresh as heartbeats and the local re-derive tick land. */}
