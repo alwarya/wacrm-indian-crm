@@ -14,6 +14,7 @@ import { AppearancePanel } from '@/components/settings/appearance-panel';
 import { BusinessSettings } from '@/components/settings/business-settings';
 import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
 import { TemplateManager } from '@/components/settings/template-manager';
+import { LeadSourcesSettings } from '@/components/settings/lead-sources-settings';
 import { QuickRepliesManager } from '@/components/settings/quick-replies-manager';
 import { FieldsAndTagsPanel } from '@/components/settings/fields-and-tags-panel';
 import { DealsSettings } from '@/components/settings/deals-settings';
@@ -79,6 +80,7 @@ function SettingsPageInner() {
     business: <BusinessSettings />,
     whatsapp: <WhatsAppConfig />,
     templates: <TemplateManager />,
+    'lead-sources': <LeadSourcesSettings />,
     'quick-replies': <QuickRepliesManager />,
     fields: <FieldsAndTagsPanel />,
     inbox: <InboxSettings />,
