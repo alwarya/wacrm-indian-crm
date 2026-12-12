@@ -34,9 +34,9 @@ Either way set `DEMO_MODE=false` and `NEXT_PUBLIC_DEMO_MODE=false` on the live p
 ## 2. Database (Supabase)
 
 - [ ] Create the project; note the project URL, anon key and service-role key.
-- [ ] Apply **all migrations in order, `001` → `062`** (60 files in `supabase/migrations/`; numbers 050 and 056 don't exist upstream — that is expected):
+- [ ] Apply **all migrations in order, `001` → `063`** (61 files in `supabase/migrations/`; numbers 050 and 056 don't exist upstream — that is expected):
       Supabase CLI `supabase link` then `supabase db push`, or paste each into the SQL editor.
-      They are idempotent. `062_account_upi_id.sql` adds the UPI ID column.
+      They are idempotent. `062_account_upi_id.sql` adds the UPI ID column; `063_lead_sources.sql` adds lead-source tracking.
 - [ ] Check: Table editor shows `accounts`, `contacts`, `conversations`, `messages`,
       `whatsapp_config`, `message_templates`; `accounts` has `upi_id`.
 - [ ] Authentication → URL configuration: set **Site URL** to your deployed URL and add it to
@@ -133,7 +133,8 @@ else — follow-ups, WON thank-you after a few days, broadcasts, missed-lead off
        `/api/flows/cron`. No secret → `401`; secret unset on server → `503`.
 9. [ ] **Webhook security:** `curl -X POST https://<your-domain>/api/webhook/whatsapp -d '{}'`
        with no signature → `401`.
-10. [ ] **Isolation:** sign up a second business; confirm it cannot see the first one's contacts.
+10. [ ] **Lead source:** Settings → Lead sources → add "Shop Poster", copy its link, open it on a phone and send the pre-filled message. The new contact should show "Shop Poster" in Contacts and the inbox sidebar. (Needs migration 063.)
+11. [ ] **Isolation:** sign up a second business; confirm it cannot see the first one's contacts.
 
 If a step fails, Vercel → Project → Logs (filter `/api/webhook` or `/api/whatsapp`) and
 `docs/whatsapp-connection-troubleshooting.md` cover most causes.
