@@ -132,17 +132,6 @@ function DashboardPageInner() {
     [overview, now],
   )
 
-  if (failed && !data) {
-    return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border py-16 text-center">
-        <p className="text-sm text-muted-foreground">{t('loadFailed')}</p>
-        <Button variant="outline" size="sm" onClick={() => refresh(range)}>
-          {t('retry')}
-        </Button>
-      </div>
-    )
-  }
-
   const summaryStats = useMemo(() => {
     if (!data) return null
     if (data.summaryStats) return data.summaryStats
@@ -154,6 +143,17 @@ function DashboardPageInner() {
       avgResponseMinutes: data.replies.medianHuman,
     }
   }, [data])
+
+  if (failed && !data) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border py-16 text-center">
+        <p className="text-sm text-muted-foreground">{t('loadFailed')}</p>
+        <Button variant="outline" size="sm" onClick={() => refresh(range)}>
+          {t('retry')}
+        </Button>
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-4">
