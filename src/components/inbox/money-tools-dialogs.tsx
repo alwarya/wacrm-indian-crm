@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CalendarClock, IndianRupee, QrCode, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
@@ -276,17 +276,13 @@ export function AppointmentDialog({
   onSendAppointment,
 }: AppointmentDialogProps) {
   const { accountId, account, user } = useAuth();
-  const [date, setDate] = useState('');
+  // Default to tomorrow (IST-agnostic ISO date) once, when the dialog mounts.
+  const [date, setDate] = useState(() =>
+    new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+  );
   const [time, setTime] = useState('11:00');
   const [purpose, setPurpose] = useState('Shop Visit / Trial');
   const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    if (open && !date) {
-      const tomorrow = new Date(Date.now() + 24 * 60 * 60 * 1000);
-      setDate(tomorrow.toISOString().slice(0, 10));
-    }
-  }, [open, date]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
