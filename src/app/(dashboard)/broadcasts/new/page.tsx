@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { FESTIVE_TEMPLATES } from '@/lib/festive-templates';
@@ -24,6 +24,9 @@ const steps = [
   { label: 'personalize', key: 'personalize' },
   { label: 'send', key: 'send' },
 ] as const;
+
+// Fixed at module load so rendering stays pure.
+const FESTIVE_TEMPLATE_CREATED_AT = new Date().toISOString();
 
 export default function NewBroadcastPage() {
   return (
@@ -50,23 +53,28 @@ function NewBroadcastPageInner() {
   const [headerMediaUrl, setHeaderMediaUrl] = useState('');
   const [name, setName] = useState('');
 
-  useEffect(() => {
-    if (!festiveId) return;
+  // Apply a festive preset from the URL once per preset id. Done while
+  // rendering (React's "adjust state when a prop changes" pattern) instead of
+  // in an effect, which would cause a cascading re-render.
+  const [appliedFestiveId, setAppliedFestiveId] = useState<string | null>(null);
+  if (festiveId && festiveId !== appliedFestiveId) {
     const preset = FESTIVE_TEMPLATES.find((f) => f.id === festiveId);
-    if (!preset) return;
-    setName(preset.campaignName);
-    setTemplate({
-      id: `festive-${preset.id}`,
-      user_id: '',
-      name: preset.templateName,
-      category: 'Marketing',
-      language: 'en',
-      body_text: preset.hinglishBody,
-      status: 'APPROVED',
-      created_at: new Date().toISOString(),
-    });
-    setCurrentStep(1); // Jump straight to Step 2: Select Opt-in Audience
-  }, [festiveId, accountId]);
+    if (preset) {
+      setAppliedFestiveId(festiveId);
+      setName(preset.campaignName);
+      setTemplate({
+        id: `festive-${preset.id}`,
+        user_id: '',
+        name: preset.templateName,
+        category: 'Marketing',
+        language: 'en',
+        body_text: preset.hinglishBody,
+        status: 'APPROVED',
+        created_at: FESTIVE_TEMPLATE_CREATED_AT,
+      });
+      setCurrentStep(1); // Jump straight to Step 2: Select Opt-in Audience
+    }
+  }
 
   async function handleSend() {
     if (!template) return;
