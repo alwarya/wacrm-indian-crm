@@ -11,6 +11,9 @@ import {
   Bell,
   Bot,
   Crown,
+  CreditCard,
+  Gift,
+  Plug,
   GitBranch,
   LayoutDashboard,
   LogOut,
@@ -99,9 +102,12 @@ const navItems: NavItem[] = [
   { href: "/automations", labelKey: "automations", icon: Zap },
   { href: "/flows", labelKey: "flows", icon: Workflow, beta: true },
   { href: "/agents", labelKey: "aiAgents", icon: Bot },
+  { href: "/integrations", labelKey: "integrations", icon: Plug },
 ];
 
 const bottomNavItems = [
+  { href: "/billing", labelKey: "billing", icon: CreditCard },
+  { href: "/invite", labelKey: "invite", icon: Gift },
   { href: "/settings", labelKey: "settings", icon: Settings },
 ];
 
@@ -222,7 +228,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
         {/* Main navigation */}
         <nav className="flex-1 overflow-y-auto px-3 py-4 lg:px-2 lg:py-3">
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1 lg:gap-0.5">
             {navItems.map((item) => {
               const isActive =
                 pathname === item.href ||
@@ -245,7 +251,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     className={cn(
                       // Taller on mobile so fingers can hit the row reliably (≥44px).
                       "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-3 lg:text-center lg:text-xs lg:leading-tight",
+                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-1.5 lg:text-center lg:text-xs lg:leading-tight",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70",
                       isActive
                         ? "bg-white/12 text-white lg:border-white/20 lg:bg-sidebar-accent"
@@ -287,7 +293,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
 
           <div className="my-4 border-t border-sidebar-border lg:my-3" />
 
-          <ul className="flex flex-col gap-1">
+          <ul className="flex flex-col gap-1 lg:gap-0.5">
             {bottomNavItems.map((item) => {
               const isActive = pathname.startsWith(item.href);
               return (
@@ -296,7 +302,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                     href={item.href}
                     className={cn(
                       "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-3 lg:text-center lg:text-xs lg:leading-tight",
+                      "lg:flex-col lg:justify-center lg:gap-1 lg:rounded-xl lg:border lg:border-transparent lg:px-1 lg:py-1.5 lg:text-center lg:text-xs lg:leading-tight",
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70",
                       isActive
                         ? "bg-white/12 text-white lg:border-white/20 lg:bg-sidebar-accent"

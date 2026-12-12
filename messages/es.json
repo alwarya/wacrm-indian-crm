@@ -41,7 +41,10 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
-    "menuSignOut": "Cerrar sesión"
+    "menuSignOut": "Cerrar sesión",
+    "integrations": "Integraciones",
+    "invite": "Invitar y ganar",
+    "billing": "Facturas y pagos"
   },
   "Header": {
     "dashboard": "Panel",
@@ -76,7 +79,12 @@
         "RED": "Baja",
         "NA": "N/D"
       }
-    }
+    },
+    "integrations": "Integraciones",
+    "invite": "Invitar y ganar",
+    "billing": "Facturación y pagos",
+    "agents": "Agentes de IA",
+    "flows": "Flows"
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"
@@ -344,6 +352,16 @@
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
       }
+    },
+    "connect": {
+      "title": "Conecta la API de WhatsApp Business",
+      "subtitle": "API oficial de Meta Cloud, con tu propio número de empresa",
+      "stepsTitle": "La configuración tiene tres pasos",
+      "step1": "Copia el ID de tu cuenta de WhatsApp Business y el ID del número de teléfono desde Meta",
+      "step2": "Crea un token de acceso permanente para tu número",
+      "step3": "Pégalos en Ajustes y prueba la conexión",
+      "note": "Tus credenciales se guardan cifradas. No se envía nada desde un número personal.",
+      "cta": "Conectar WhatsApp"
     }
   },
   "Inbox": {
@@ -370,7 +388,8 @@
       "filterAssignedToMe": "Asignadas a mí",
       "filterMine": "Mías",
       "filterMissedLeads": "Leads perdidos",
-      "filterArchived": "Archivadas"
+      "filterArchived": "Archivadas",
+      "filterReplied": "Respondidas"
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -974,7 +993,8 @@
       "manageTemplates": "Gestionar plantillas",
       "colReplied": "Respondidos",
       "festiveSummary": "Ofertas festivas: plantillas listas para enviar",
-      "show": "Mostrar"
+      "show": "Mostrar",
+      "subtitleNote": "Plantillas oficiales de la Cloud API y cumplimiento automático de bajas"
     },
     "status": {
       "draft": "Borrador",
@@ -3214,5 +3234,108 @@
     "connectFull": "Borrar demo y conectar mi WhatsApp real",
     "connectShort": "Conectar WhatsApp",
     "switching": "Cambiando…"
+  },
+  "Integrations": {
+    "title": "Descubrir",
+    "subtitle": "Conecta tus otras herramientas a WhatsApp.",
+    "new": "Nuevo",
+    "shopify": {
+      "name": "Shopify",
+      "desc": "Ofrece chat en vivo a tus clientes y recupera más carritos"
+    },
+    "sheets": {
+      "name": "Google Sheets",
+      "desc": "Conecta una hoja y envía mensajes de WhatsApp automáticos: cumpleaños, seguimiento de leads, recordatorios de pago y más"
+    },
+    "comingSoon": "Próximamente",
+    "footnote": "Estas conexiones están en desarrollo. Mientras tanto, tus mensajes de WhatsApp siguen funcionando con la API oficial de Meta Cloud."
+  },
+  "Invite": {
+    "title": "Invita y gana",
+    "codeTitle": "Tu código de referido",
+    "codeDesc": "Compártelo con otros dueños de negocio",
+    "copyCode": "Copiar código",
+    "copyLink": "Copiar enlace",
+    "shareWhatsApp": "Compartir en WhatsApp",
+    "shareText": "Gestiona tu negocio en WhatsApp con WACRM: {link}",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo manualmente.",
+    "walletTitle": "Billetera",
+    "walletLabel": "Disponible para reclamar",
+    "walletNote": "Las recompensas por referidos aún no están activas. Tus ganancias aparecerán aquí cuando lo estén.",
+    "claim": "Reclamar ahora",
+    "statReferred": "Referidos",
+    "statPaid": "Pagaron",
+    "statConversion": "Conversión",
+    "statEarned": "Total ganado",
+    "tab": {
+      "referrals": "Referidos",
+      "rewards": "Recompensas",
+      "activity": "Actividad de la billetera"
+    },
+    "colName": "Nombre",
+    "colJoined": "Se unió",
+    "colStatus": "Estado",
+    "colEarned": "Ganado (Rs.)",
+    "empty": "Aún no hay referidos. ¡Comparte tu código para empezar!",
+    "howTitle": "Cómo funciona",
+    "how1": "Comparte tu código o enlace de referido con otros negocios",
+    "how2": "Se registran con tu enlace y empiezan a usar WACRM",
+    "how3": "El seguimiento de referidos y las recompensas llegarán pronto; esta página los mostrará cuando estén activos"
+  },
+  "Billing": {
+    "title": "Facturación y pagos",
+    "checkMeta": "Revisa tu factura de Meta",
+    "recharge": "Recargar créditos",
+    "soon": "Próximamente",
+    "previewNote": "Vista previa: los planes y el pago en línea aún no están activos. Meta factura directamente los cargos de conversaciones de WhatsApp.",
+    "currentPlan": "Plan actual",
+    "active": "Activo",
+    "creditBalance": "Saldo de créditos",
+    "creditNote": "Se mostrará aquí cuando los créditos estén activos",
+    "pricing": "Precios",
+    "perCredit": "{price} por crédito de conversación",
+    "metaVaries": "Los cargos de la API de Meta varían según el uso",
+    "tab": {
+      "choose": "Elegir plan",
+      "recharge": "Historial de recargas",
+      "invoices": "Facturas",
+      "history": "Historial de planes"
+    },
+    "nothingYet": "Todavía no hay nada aquí.",
+    "cycleLabel": "Ciclo de facturación",
+    "cycle": {
+      "monthly": "Mensual",
+      "quarterly": "Trimestral",
+      "yearly": "Anual"
+    },
+    "cycleNote": "Trimestral y anual se facturan por adelantado por todo el periodo. El ahorro se muestra en cada plan.",
+    "current": "Actual",
+    "plan": {
+      "starter": {
+        "name": "Starter",
+        "tagline": "Empieza gratis"
+      },
+      "pro": {
+        "name": "Pro",
+        "tagline": "Para negocios en crecimiento"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "tagline": "Para equipos a gran escala"
+      }
+    },
+    "free": "Gratis",
+    "perMonth": "/mes",
+    "billedUpfront": "{amount} facturados por adelantado por {months} meses",
+    "perConversation": "{price} por conversación + cargos de la API de Meta",
+    "freeCredits": "{count} créditos de mensajería gratis / año",
+    "unlimited": "Mensajería ilimitada",
+    "included": "Qué incluye",
+    "feat1": "Bandeja compartida para todo tu equipo",
+    "feat2": "Contactos, pipeline y tareas de seguimiento",
+    "feat3": "Difusiones con plantillas aprobadas",
+    "feat4": "Automatizaciones y WhatsApp Flows",
+    "feat5": "Interfaz en hindi, maratí e inglés"
   }
 }

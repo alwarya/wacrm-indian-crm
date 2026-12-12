@@ -41,7 +41,10 @@
     "defaultAvatar": "Avatar",
     "menuProfile": "Profile",
     "menuSettings": "Settings",
-    "menuSignOut": "Sign out"
+    "menuSignOut": "Sign out",
+    "integrations": "Integrations",
+    "invite": "Invite & Earn",
+    "billing": "Bill & Pay"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -76,7 +79,12 @@
         "RED": "Low",
         "NA": "N/A"
       }
-    }
+    },
+    "integrations": "Integrations",
+    "invite": "Invite & Earn",
+    "billing": "Billing & Payments",
+    "agents": "AI Agents",
+    "flows": "Flows"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -344,6 +352,16 @@
         "days": "{value} d {remainder} h",
         "daysOnly": "{value} d"
       }
+    },
+    "connect": {
+      "title": "Connect WhatsApp Business API",
+      "subtitle": "Official Meta Cloud API, set up with your own business number",
+      "stepsTitle": "Setup takes three steps",
+      "step1": "Copy your WhatsApp Business Account ID and Phone Number ID from Meta",
+      "step2": "Create a permanent access token for your number",
+      "step3": "Paste them in Settings and test the connection",
+      "note": "Your credentials are stored encrypted. Nothing is sent from a personal number.",
+      "cta": "Connect WhatsApp"
     }
   },
   "Inbox": {
@@ -370,7 +388,8 @@
       "filterAssignedToMe": "Assigned to me",
       "filterMine": "Mine",
       "filterMissedLeads": "Missed leads",
-      "filterArchived": "Archived"
+      "filterArchived": "Archived",
+      "filterReplied": "Replied"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -974,7 +993,8 @@
       "manageTemplates": "Manage Templates",
       "colReplied": "Replied",
       "festiveSummary": "Festive offers: ready-to-send Hinglish templates",
-      "show": "Show"
+      "show": "Show",
+      "subtitleNote": "Official Cloud API templates & automatic opt-out compliance"
     },
     "status": {
       "draft": "Draft",
@@ -3214,5 +3234,108 @@
     "connectFull": "Clear Demo & Connect My Real WhatsApp",
     "connectShort": "Connect WhatsApp",
     "switching": "Switching…"
+  },
+  "Integrations": {
+    "title": "Discover",
+    "subtitle": "Connect your other tools to WhatsApp.",
+    "new": "New",
+    "shopify": {
+      "name": "Shopify",
+      "desc": "Provide live chat support to your customers & boost cart recovery"
+    },
+    "sheets": {
+      "name": "Google Sheets",
+      "desc": "Connect a sheet and auto-send WhatsApp messages - birthday wishes, lead follow-ups, payment reminders & more"
+    },
+    "comingSoon": "Coming soon",
+    "footnote": "These connections are being built. Your WhatsApp messages keep working through the official Meta Cloud API in the meantime."
+  },
+  "Invite": {
+    "title": "Invite & Earn",
+    "codeTitle": "Your Referral Code",
+    "codeDesc": "Share it with other business owners",
+    "copyCode": "Copy code",
+    "copyLink": "Copy Link",
+    "shareWhatsApp": "Share on WhatsApp",
+    "shareText": "Run your business on WhatsApp with WACRM: {link}",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy. Select the text and copy it manually.",
+    "walletTitle": "Wallet",
+    "walletLabel": "Available to claim",
+    "walletNote": "Referral rewards are not live yet. Your earnings will show here once they are.",
+    "claim": "Claim Now",
+    "statReferred": "Referred",
+    "statPaid": "Paid",
+    "statConversion": "Conversion",
+    "statEarned": "Total Earned",
+    "tab": {
+      "referrals": "Referrals",
+      "rewards": "Rewards",
+      "activity": "Wallet Activity"
+    },
+    "colName": "Name",
+    "colJoined": "Joined",
+    "colStatus": "Status",
+    "colEarned": "Earned (Rs.)",
+    "empty": "No referrals yet. Share your code to get started!",
+    "howTitle": "How it works",
+    "how1": "Share your referral code or link with other businesses",
+    "how2": "They sign up through your link and start using WACRM",
+    "how3": "Referral tracking and rewards are coming soon; this page will show them as they go live"
+  },
+  "Billing": {
+    "title": "Billing & Payments",
+    "checkMeta": "Check Your Meta Bill",
+    "recharge": "Recharge Credits",
+    "soon": "Coming soon",
+    "previewNote": "Preview: plans and online payment are not live yet. Meta bills WhatsApp conversation charges to you directly.",
+    "currentPlan": "Current plan",
+    "active": "Active",
+    "creditBalance": "Credit balance",
+    "creditNote": "Shown here once credits go live",
+    "pricing": "Pricing",
+    "perCredit": "{price} per conversation credit",
+    "metaVaries": "Meta API charges vary by usage",
+    "tab": {
+      "choose": "Choose Plan",
+      "recharge": "Recharge history",
+      "invoices": "Invoices",
+      "history": "Plan History"
+    },
+    "nothingYet": "Nothing here yet.",
+    "cycleLabel": "Billing cycle",
+    "cycle": {
+      "monthly": "Monthly",
+      "quarterly": "Quarterly",
+      "yearly": "Yearly"
+    },
+    "cycleNote": "Quarterly and yearly are billed upfront for the full term. Savings are shown on each plan.",
+    "current": "Current",
+    "plan": {
+      "starter": {
+        "name": "Starter",
+        "tagline": "Start free"
+      },
+      "pro": {
+        "name": "Pro",
+        "tagline": "For growing shops"
+      },
+      "enterprise": {
+        "name": "Enterprise",
+        "tagline": "For teams at scale"
+      }
+    },
+    "free": "Free",
+    "perMonth": "/month",
+    "billedUpfront": "{amount} billed upfront for {months} months",
+    "perConversation": "{price} per conversation + Meta API charges",
+    "freeCredits": "{count} free messaging credits / year",
+    "unlimited": "Unlimited messaging",
+    "included": "What's included",
+    "feat1": "Shared inbox for your whole team",
+    "feat2": "Contacts, pipeline and follow-up tasks",
+    "feat3": "Broadcasts with approved templates",
+    "feat4": "Automations and WhatsApp Flows",
+    "feat5": "Hindi, Marathi and English interface"
   }
 }

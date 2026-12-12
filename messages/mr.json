@@ -24,7 +24,10 @@
     "defaultAvatar": "अवतार",
     "menuProfile": "प्रोफाइल",
     "menuSettings": "सेटिंग्ज",
-    "menuSignOut": "साइन आउट"
+    "menuSignOut": "साइन आउट",
+    "integrations": "इंटिग्रेशन",
+    "invite": "रेफर करा",
+    "billing": "बिल आणि पेमेंट"
   },
   "Header": {
     "dashboard": "डॅशबोर्ड",
@@ -59,7 +62,12 @@
         "RED": "कमी",
         "NA": "उपलब्ध नाही"
       }
-    }
+    },
+    "integrations": "इंटिग्रेशन",
+    "invite": "आमंत्रण आणि कमाई",
+    "billing": "बिलिंग आणि पेमेंट",
+    "agents": "AI एजंट",
+    "flows": "Flows"
   },
   "ModeToggle": {
     "switchMode": "{mode} मोडवर जा"
@@ -170,7 +178,8 @@
       "filterAssignedToMe": "मला नेमलेली",
       "filterMine": "माझी",
       "filterMissedLeads": "चुकलेले लीड",
-      "filterArchived": "संग्रहित"
+      "filterArchived": "संग्रहित",
+      "filterReplied": "उत्तर दिले"
     },
     "messageThread": {
       "backToConversations": "संभाषणांकडे परत",
@@ -1497,7 +1506,8 @@
       "manageTemplates": "टेम्पलेट सांभाळा",
       "colReplied": "उत्तर",
       "festiveSummary": "सण ऑफर: पाठवायला तयार हिंग्लिश टेम्पलेट",
-      "show": "दाखवा"
+      "show": "दाखवा",
+      "subtitleNote": "अधिकृत Cloud API टेम्पलेट आणि आपोआप ऑप्ट-आउट नियमांचे पालन"
     },
     "status": {
       "draft": "ड्राफ्ट",
@@ -2001,6 +2011,16 @@
         "days": "{value} दिवस {remainder} तास",
         "daysOnly": "{value} दिवस"
       }
+    },
+    "connect": {
+      "title": "WhatsApp Business API जोडा",
+      "subtitle": "तुमच्या स्वतःच्या बिझनेस नंबरने सेट होणारी अधिकृत Meta Cloud API",
+      "stepsTitle": "सेटअप तीन टप्प्यांत होतो",
+      "step1": "Meta मधून तुमचा WhatsApp Business Account ID आणि Phone Number ID कॉपी करा",
+      "step2": "तुमच्या नंबरसाठी कायमस्वरूपी ॲक्सेस टोकन तयार करा",
+      "step3": "हे सेटिंग्जमध्ये पेस्ट करा आणि कनेक्शन तपासा",
+      "note": "तुमचे क्रेडेंशियल एन्क्रिप्ट करून ठेवले जातात. वैयक्तिक नंबरवरून काहीही पाठवले जात नाही.",
+      "cta": "WhatsApp जोडा"
     }
   },
   "Flows": {
@@ -3214,5 +3234,108 @@
       "headerTooLong": "इंटरॅक्टिव्ह headerText {max} अक्षरांपेक्षा जास्त आहे.",
       "footerTooLong": "इंटरॅक्टिव्ह footerText {max} अक्षरांपेक्षा जास्त आहे."
     }
+  },
+  "Integrations": {
+    "title": "शोधा",
+    "subtitle": "तुमची इतर साधने WhatsApp शी जोडा.",
+    "new": "नवीन",
+    "shopify": {
+      "name": "Shopify",
+      "desc": "ग्राहकांना लाइव्ह चॅट सपोर्ट द्या आणि सोडून दिलेले कार्ट परत मिळवा"
+    },
+    "sheets": {
+      "name": "Google Sheets",
+      "desc": "एक शीट जोडा आणि WhatsApp मेसेज आपोआप पाठवा - वाढदिवसाच्या शुभेच्छा, लीड फॉलो-अप, पेमेंट रिमाइंडर आणि बरेच काही"
+    },
+    "comingSoon": "लवकरच येत आहे",
+    "footnote": "ही कनेक्शन्स तयार होत आहेत. तोपर्यंत तुमचे WhatsApp मेसेज अधिकृत Meta Cloud API वरून सुरू राहतील."
+  },
+  "Invite": {
+    "title": "आमंत्रित करा आणि कमवा",
+    "codeTitle": "तुमचा रेफरल कोड",
+    "codeDesc": "इतर व्यावसायिकांना शेअर करा",
+    "copyCode": "कोड कॉपी करा",
+    "copyLink": "लिंक कॉपी करा",
+    "shareWhatsApp": "WhatsApp वर शेअर करा",
+    "shareText": "WACRM सह तुमचा व्यवसाय WhatsApp वर चालवा: {link}",
+    "copied": "कॉपी झाले",
+    "copyFailed": "कॉपी करता आले नाही. मजकूर निवडून स्वतः कॉपी करा.",
+    "walletTitle": "वॉलेट",
+    "walletLabel": "क्लेमसाठी उपलब्ध",
+    "walletNote": "रेफरल रिवॉर्ड अजून सुरू झालेले नाहीत. सुरू झाल्यावर तुमची कमाई येथे दिसेल.",
+    "claim": "आता क्लेम करा",
+    "statReferred": "रेफर केलेले",
+    "statPaid": "पेड",
+    "statConversion": "कन्व्हर्जन",
+    "statEarned": "एकूण कमाई",
+    "tab": {
+      "referrals": "रेफरल",
+      "rewards": "रिवॉर्ड",
+      "activity": "वॉलेट व्यवहार"
+    },
+    "colName": "नाव",
+    "colJoined": "सामील झाले",
+    "colStatus": "स्थिती",
+    "colEarned": "कमाई (Rs.)",
+    "empty": "अजून रेफरल नाहीत. सुरुवात करण्यासाठी तुमचा कोड शेअर करा!",
+    "howTitle": "हे कसे चालते",
+    "how1": "तुमचा रेफरल कोड किंवा लिंक इतर व्यवसायांना शेअर करा",
+    "how2": "ते तुमच्या लिंकने साइन अप करून WACRM वापरू लागतात",
+    "how3": "रेफरल ट्रॅकिंग आणि रिवॉर्ड लवकरच येत आहेत; सुरू होताच हे पेज ते दाखवेल"
+  },
+  "Billing": {
+    "title": "बिलिंग आणि पेमेंट",
+    "checkMeta": "तुमचे Meta बिल पहा",
+    "recharge": "क्रेडिट रिचार्ज करा",
+    "soon": "लवकरच येत आहे",
+    "previewNote": "प्रीव्ह्यू: प्लॅन आणि ऑनलाइन पेमेंट अजून सुरू झालेले नाहीत. WhatsApp संभाषणाचे चार्ज Meta थेट तुमच्याकडून घेते.",
+    "currentPlan": "सध्याचा प्लॅन",
+    "active": "सक्रिय",
+    "creditBalance": "क्रेडिट शिल्लक",
+    "creditNote": "क्रेडिट सुरू झाल्यावर येथे दिसेल",
+    "pricing": "किंमत",
+    "perCredit": "प्रति संभाषण क्रेडिट {price}",
+    "metaVaries": "Meta API चे चार्ज वापरानुसार बदलतात",
+    "tab": {
+      "choose": "प्लॅन निवडा",
+      "recharge": "रिचार्ज इतिहास",
+      "invoices": "इनव्हॉइस",
+      "history": "प्लॅन इतिहास"
+    },
+    "nothingYet": "येथे अजून काही नाही.",
+    "cycleLabel": "बिलिंग सायकल",
+    "cycle": {
+      "monthly": "मासिक",
+      "quarterly": "त्रैमासिक",
+      "yearly": "वार्षिक"
+    },
+    "cycleNote": "त्रैमासिक आणि वार्षिकचे पूर्ण पैसे आधीच घेतले जातात. प्रत्येक प्लॅनवर बचत दाखवली जाते.",
+    "current": "सध्याचा",
+    "plan": {
+      "starter": {
+        "name": "स्टार्टर",
+        "tagline": "मोफत सुरू करा"
+      },
+      "pro": {
+        "name": "प्रो",
+        "tagline": "वाढत्या दुकानांसाठी"
+      },
+      "enterprise": {
+        "name": "एंटरप्राइझ",
+        "tagline": "मोठ्या टीमसाठी"
+      }
+    },
+    "free": "मोफत",
+    "perMonth": "/महिना",
+    "billedUpfront": "{months} महिन्यांचे {amount} आधीच घेतले जातात",
+    "perConversation": "प्रति संभाषण {price} + Meta API चार्ज",
+    "freeCredits": "वार्षिक {count} मोफत मेसेजिंग क्रेडिट",
+    "unlimited": "अमर्याद मेसेजिंग",
+    "included": "काय समाविष्ट आहे",
+    "feat1": "संपूर्ण टीमसाठी शेअर्ड इनबॉक्स",
+    "feat2": "संपर्क, पाइपलाइन आणि फॉलो-अप कामे",
+    "feat3": "मंजूर टेम्पलेटसह ब्रॉडकास्ट",
+    "feat4": "ऑटोमेशन आणि WhatsApp Flows",
+    "feat5": "हिंदी, मराठी आणि इंग्रजी इंटरफेस"
   }
 }

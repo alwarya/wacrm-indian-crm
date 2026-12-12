@@ -25,6 +25,7 @@ import { AttentionRow } from '@/components/dashboard/attention-row'
 import { CampaignsCard } from '@/components/dashboard/campaigns-card'
 import { KpiRow } from '@/components/dashboard/kpi-row'
 import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
+import { ConnectWhatsAppCard } from '@/components/dashboard/connect-whatsapp-card'
 import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
 import { DemoMyBusinessCard } from '@/components/demo/demo-my-business-card'
@@ -147,6 +148,8 @@ function DashboardPageInner() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4">
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
+
+      <ConnectWhatsAppCard />
 
       {data && needsSetup(data.setup) ? (
         <SetupChecklist setup={data.setup} />

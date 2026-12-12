@@ -68,6 +68,7 @@ export function ConversationList({
   const FILTER_OPTIONS: { label: string; value: InboxFilter }[] = useMemo(() => [
     { label: t("filterAll"), value: "all" },
     { label: t("filterUnread"), value: "unread" },
+    { label: t("filterReplied"), value: "replied" },
     { label: t("filterAssignedToMe"), value: "assigned_to_me" },
     { label: t("filterUnassigned"), value: "unassigned" },
     { label: t("filterMissedLeads"), value: "missed_leads" },
@@ -83,6 +84,7 @@ export function ConversationList({
     () => [
       { label: t("filterAll"), value: "all" },
       { label: t("filterUnread"), value: "unread" },
+      { label: t("filterReplied"), value: "replied" },
       { label: t("filterMine"), value: "assigned_to_me" },
       { label: t("filterUnassigned"), value: "unassigned" },
       { label: t("filterMissedLeads"), value: "missed_leads" },

@@ -77,6 +77,10 @@ describe("applyInboxFilter", () => {
     expect(applyInboxFilter(list, "waiting", NOW).map((c) => c.id)).toEqual(["old", "recent"]);
   });
 
+  it("lists chats where the last customer message already got a reply", () => {
+    expect(applyInboxFilter(list, "replied", NOW).map((c) => c.id)).toEqual(["answered"]);
+  });
+
   it("lists open chats nobody is assigned to", () => {
     expect(applyInboxFilter(list, "unassigned", NOW).map((c) => c.id)).toEqual(["recent", "answered"]);
   });

@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Radio, Plus, Loader2, FileText, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Radio, Plus, Loader2, FileText, Sparkles, Image as ImageIcon, Send, CheckCheck, Eye, MessageCircle, Mail } from 'lucide-react';
 import { FESTIVE_TEMPLATES } from '@/lib/festive-templates';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
@@ -164,21 +164,25 @@ export default function BroadcastsPage() {
   );
   const summary = [
     {
+      icon: Send,
       label: t('sumCampaigns'),
       value: String(broadcasts.length),
       hint: t('hintPlanned', { count: totals.recipients.toLocaleString('en-IN') }),
     },
     {
+      icon: CheckCheck,
       label: t('sumDelivered'),
       value: `${percent(totals.delivered, totals.recipients)}%`,
       hint: t('hintReached', { count: totals.delivered.toLocaleString('en-IN') }),
     },
     {
+      icon: Eye,
       label: t('sumRead'),
       value: `${percent(totals.read, totals.delivered)}%`,
       hint: t('hintOpened', { count: totals.read.toLocaleString('en-IN') }),
     },
     {
+      icon: MessageCircle,
       label: t('sumReplied'),
       value: totals.replied.toLocaleString('en-IN'),
       hint: totals.replied > 0 ? t('hintWroteBack') : t('hintNoReplies'),
@@ -219,7 +223,7 @@ export default function BroadcastsPage() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">{t('title')}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t('subtitle')} · Official Cloud API templates &amp; automatic opt-out compliance
+            {t('subtitle')} · {t('subtitleNote')}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -233,7 +237,7 @@ export default function BroadcastsPage() {
             canAct={canCreate}
             gateReason={tGate('reasons.createBroadcasts')}
             onClick={() => router.push('/broadcasts/new')}
-            className="bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
+            className="bg-primary text-primary-foreground hover:bg-primary-hover"
           >
             <Plus className="h-4 w-4" />
             {t('newBroadcast')}
@@ -243,17 +247,22 @@ export default function BroadcastsPage() {
 
       {broadcasts.length > 0 && (
         <section
-          aria-label="Campaign results"
+          aria-label={t('sumCampaigns')}
           className="grid grid-cols-2 gap-3 lg:grid-cols-4"
         >
           {summary.map((tile) => (
             <div
               key={tile.label}
-              className="rounded-2xl border border-border/60 bg-card px-4 py-3 shadow-[0_1px_2px_rgba(11,20,26,0.06)]"
+              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
             >
-              <p className="text-xs font-medium text-muted-foreground">{tile.label}</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{tile.value}</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">{tile.hint}</p>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <tile.icon className="size-6" strokeWidth={1.5} />
+              </span>
+              <div className="min-w-0">
+                <p className="text-sm text-muted-foreground">{tile.label}</p>
+                <p className="text-2xl font-bold leading-8 tabular-nums text-foreground">{tile.value}</p>
+                <p className="truncate text-xs text-muted-foreground">{tile.hint}</p>
+              </div>
             </div>
           ))}
         </section>
@@ -261,7 +270,7 @@ export default function BroadcastsPage() {
 
       {broadcasts.length === 0 ? (
         <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">
-          <Radio className="mb-3 h-10 w-10 text-muted-foreground" />
+          <Mail className="mb-3 h-12 w-12 text-muted-foreground/60" strokeWidth={1.5} />
           <p className="text-sm font-medium text-foreground">{t('noBroadcastsYet')}</p>
           <p className="mt-1 text-xs text-muted-foreground">
             {t('createFirst')}
@@ -277,7 +286,7 @@ export default function BroadcastsPage() {
           </GatedButton>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
+        <div className="overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
           <Table>
             <TableHeader className="bg-[#0b6b5a] [&_th]:text-white">
               <TableRow className="border-transparent hover:bg-transparent">

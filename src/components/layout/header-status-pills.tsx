@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 
-import type { PhoneHealth, QualityRating } from "@/lib/whatsapp/phone-health";
+import type { QualityRating } from "@/lib/whatsapp/phone-health";
+import { useWhatsAppHealth } from "@/hooks/use-whatsapp-health";
 import { useTotalUnread } from "@/hooks/use-total-unread";
 import { cn } from "@/lib/utils";
 
@@ -30,27 +30,6 @@ const QUALITY_TONE: Record<QualityRating, Tone> = {
   RED: "bad",
   UNKNOWN: "idle",
 };
-
-/** Same cached endpoint the dashboard chip uses (private, 5 min). */
-function useWhatsAppHealth(): PhoneHealth | null | undefined {
-  // undefined = still loading, null = request failed
-  const [health, setHealth] = useState<PhoneHealth | null | undefined>(undefined);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/whatsapp/health")
-      .then((res) => (res.ok ? (res.json() as Promise<PhoneHealth>) : null))
-      .then((body) => {
-        if (!cancelled) setHealth(body);
-      })
-      .catch(() => {
-        if (!cancelled) setHealth(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  return health;
-}
 
 function Pill({
   href,

@@ -41,7 +41,10 @@
     "defaultAvatar": "아바타",
     "menuProfile": "프로필",
     "menuSettings": "설정",
-    "menuSignOut": "로그아웃"
+    "menuSignOut": "로그아웃",
+    "integrations": "연동",
+    "invite": "초대·보상",
+    "billing": "결제"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -76,7 +79,12 @@
         "RED": "낮음",
         "NA": "해당 없음"
       }
-    }
+    },
+    "integrations": "연동",
+    "invite": "초대·보상",
+    "billing": "결제 및 요금",
+    "agents": "AI 에이전트",
+    "flows": "Flows"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -344,6 +352,16 @@
         "days": "{value}일 {remainder}시간",
         "daysOnly": "{value}일"
       }
+    },
+    "connect": {
+      "title": "WhatsApp Business API 연결",
+      "subtitle": "내 사업자 번호로 설정하는 공식 Meta Cloud API",
+      "stepsTitle": "설정은 세 단계입니다",
+      "step1": "Meta에서 WhatsApp 비즈니스 계정 ID와 전화번호 ID를 복사하세요",
+      "step2": "번호용 영구 액세스 토큰을 만드세요",
+      "step3": "설정에 붙여 넣고 연결을 테스트하세요",
+      "note": "자격 증명은 암호화되어 저장됩니다. 개인 번호로는 아무것도 발송되지 않습니다.",
+      "cta": "WhatsApp 연결"
     }
   },
   "Inbox": {
@@ -370,7 +388,8 @@
       "filterAssignedToMe": "내게 할당됨",
       "filterMine": "내 것",
       "filterMissedLeads": "놓친 리드",
-      "filterArchived": "보관됨"
+      "filterArchived": "보관됨",
+      "filterReplied": "답장 완료"
     },
     "messageThread": {
       "backToConversations": "대화 목록으로 돌아가기",
@@ -974,7 +993,8 @@
       "manageTemplates": "템플릿 관리",
       "colReplied": "답장",
       "festiveSummary": "축제 오퍼: 바로 보낼 수 있는 템플릿",
-      "show": "보기"
+      "show": "보기",
+      "subtitleNote": "공식 Cloud API 템플릿 및 자동 수신 거부 준수"
     },
     "status": {
       "draft": "초안",
@@ -3214,5 +3234,108 @@
     "connectFull": "데모 지우고 실제 WhatsApp 연결",
     "connectShort": "WhatsApp 연결",
     "switching": "전환 중…"
+  },
+  "Integrations": {
+    "title": "둘러보기",
+    "subtitle": "다른 도구를 WhatsApp과 연결하세요.",
+    "new": "신규",
+    "shopify": {
+      "name": "Shopify",
+      "desc": "고객에게 실시간 채팅 지원을 제공하고 장바구니 복구를 높이세요"
+    },
+    "sheets": {
+      "name": "Google Sheets",
+      "desc": "시트를 연결해 생일 인사, 리드 후속 연락, 결제 알림 등 WhatsApp 메시지를 자동 발송하세요"
+    },
+    "comingSoon": "곧 제공",
+    "footnote": "이 연동은 개발 중입니다. 그동안 WhatsApp 메시지는 공식 Meta Cloud API로 계속 작동합니다."
+  },
+  "Invite": {
+    "title": "친구 초대하고 보상받기",
+    "codeTitle": "내 추천 코드",
+    "codeDesc": "다른 사업자에게 공유하세요",
+    "copyCode": "코드 복사",
+    "copyLink": "링크 복사",
+    "shareWhatsApp": "WhatsApp으로 공유",
+    "shareText": "WACRM으로 WhatsApp에서 사업을 운영하세요: {link}",
+    "copied": "복사됨",
+    "copyFailed": "복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.",
+    "walletTitle": "지갑",
+    "walletLabel": "수령 가능 금액",
+    "walletNote": "추천 보상은 아직 시작되지 않았습니다. 시작되면 수익이 여기에 표시됩니다.",
+    "claim": "지금 수령",
+    "statReferred": "추천한 사람",
+    "statPaid": "결제 완료",
+    "statConversion": "전환율",
+    "statEarned": "총 수익",
+    "tab": {
+      "referrals": "추천",
+      "rewards": "보상",
+      "activity": "지갑 내역"
+    },
+    "colName": "이름",
+    "colJoined": "가입일",
+    "colStatus": "상태",
+    "colEarned": "수익 (Rs.)",
+    "empty": "아직 추천이 없습니다. 코드를 공유해 시작하세요!",
+    "howTitle": "이용 방법",
+    "how1": "다른 사업체에 추천 코드나 링크를 공유하세요",
+    "how2": "상대방이 링크로 가입해 WACRM을 사용하기 시작합니다",
+    "how3": "추천 추적과 보상은 곧 제공됩니다. 시작되면 이 페이지에 표시됩니다"
+  },
+  "Billing": {
+    "title": "결제 및 요금",
+    "checkMeta": "Meta 청구서 확인",
+    "recharge": "크레딧 충전",
+    "soon": "곧 제공",
+    "previewNote": "미리보기: 요금제와 온라인 결제는 아직 제공되지 않습니다. WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
+    "currentPlan": "현재 요금제",
+    "active": "사용 중",
+    "creditBalance": "크레딧 잔액",
+    "creditNote": "크레딧이 시작되면 여기에 표시됩니다",
+    "pricing": "요금",
+    "perCredit": "대화 크레딧당 {price}",
+    "metaVaries": "Meta API 요금은 사용량에 따라 다릅니다",
+    "tab": {
+      "choose": "요금제 선택",
+      "recharge": "충전 내역",
+      "invoices": "청구서",
+      "history": "요금제 내역"
+    },
+    "nothingYet": "아직 내역이 없습니다.",
+    "cycleLabel": "결제 주기",
+    "cycle": {
+      "monthly": "월간",
+      "quarterly": "분기",
+      "yearly": "연간"
+    },
+    "cycleNote": "분기·연간 요금은 전체 기간분을 미리 청구합니다. 절약 금액은 각 요금제에 표시됩니다.",
+    "current": "현재",
+    "plan": {
+      "starter": {
+        "name": "스타터",
+        "tagline": "무료로 시작"
+      },
+      "pro": {
+        "name": "프로",
+        "tagline": "성장하는 가게를 위해"
+      },
+      "enterprise": {
+        "name": "엔터프라이즈",
+        "tagline": "대규모 팀을 위해"
+      }
+    },
+    "free": "무료",
+    "perMonth": "/월",
+    "billedUpfront": "{months}개월분 {amount}을 미리 청구",
+    "perConversation": "대화당 {price} + Meta API 요금",
+    "freeCredits": "연간 무료 메시지 크레딧 {count}개",
+    "unlimited": "무제한 메시지",
+    "included": "포함 항목",
+    "feat1": "팀 전체를 위한 공유 받은편지함",
+    "feat2": "연락처, 파이프라인, 후속 작업",
+    "feat3": "승인된 템플릿으로 일괄 발송",
+    "feat4": "자동화 및 WhatsApp Flows",
+    "feat5": "힌디어, 마라티어, 영어 인터페이스"
   }
 }

@@ -3,6 +3,7 @@ import type { Conversation, ConversationStatus } from "@/types";
 export const INBOX_FILTERS = [
   "all",
   "unread",
+  "replied",
   "assigned_to_me",
   "unassigned",
   "missed_leads",
@@ -74,6 +75,15 @@ export function applyInboxFilter(
       return conversations;
     case "unread":
       return conversations.filter((c) => c.unread_count > 0);
+    case "replied":
+      return conversations.filter(
+        (c) =>
+          !!c.last_inbound_at &&
+          !!c.last_reply_at &&
+          !c.is_archived &&
+          c.status !== "closed" &&
+          !isAwaitingReply(c),
+      );
     case "assigned_to_me":
       return conversations.filter(
         (c) =>
