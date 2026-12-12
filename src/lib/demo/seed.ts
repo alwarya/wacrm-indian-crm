@@ -107,6 +107,7 @@ export function createDemoSeed(): DemoDatabaseState {
         logo_url: null,
         primary_color: '#7c3aed',
         whatsapp_display_number: '+91 98230 11223',
+        upi_id: 'demoshop@okhdfcbank',
         timezone: 'Asia/Kolkata',
         business_hours_start: '09:00',
         business_hours_end: '20:00',

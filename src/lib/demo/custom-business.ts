@@ -657,6 +657,7 @@ export function createCustomBusinessDemoSeed(
       primary_color: blueprint.primaryColor,
       logo_url: null,
       whatsapp_display_number: '+91 98230 00108',
+      upi_id: 'demoshop@okhdfcbank',
       timezone: 'Asia/Kolkata',
       default_currency: 'INR',
       reply_target_minutes: 5,

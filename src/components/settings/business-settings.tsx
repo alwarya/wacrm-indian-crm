@@ -6,6 +6,7 @@ import {
   Building2,
   Clock,
   Download,
+  IndianRupee,
   Loader2,
   Palette,
   Phone,
@@ -15,6 +16,7 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { CURRENCIES } from '@/lib/currency';
+import { isValidUpiId, normalizeUpiId } from '@/lib/upi';
 import { uploadAccountMedia } from '@/lib/storage/upload-media';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -80,6 +82,7 @@ export function BusinessSettings() {
   const [logoUrl, setLogoUrl] = useState('');
   const [primaryColor, setPrimaryColor] = useState('#7c3aed');
   const [waNumber, setWaNumber] = useState('');
+  const [upiId, setUpiId] = useState('');
   const [timezone, setTimezone] = useState('Asia/Kolkata');
   const [hoursStart, setHoursStart] = useState('09:00');
   const [hoursEnd, setHoursEnd] = useState('20:00');
@@ -95,6 +98,7 @@ export function BusinessSettings() {
     setLogoUrl(account.logo_url || '');
     setPrimaryColor(account.primary_color || '#7c3aed');
     setWaNumber(account.whatsapp_display_number || '');
+    setUpiId(account.upi_id || '');
     setTimezone(account.timezone || 'Asia/Kolkata');
     setHoursStart(account.business_hours_start || '09:00');
     setHoursEnd(account.business_hours_end || '20:00');
@@ -133,6 +137,11 @@ export function BusinessSettings() {
       toast.error('Business name is required');
       return;
     }
+    const normalizedUpi = normalizeUpiId(upiId);
+    if (normalizedUpi && !isValidUpiId(normalizedUpi)) {
+      toast.error('UPI ID galat hai — format: name@bank (e.g. sharma@okhdfcbank)');
+      return;
+    }
     setSaving(true);
     const supabase = createClient();
     const { error } = await supabase
@@ -144,6 +153,7 @@ export function BusinessSettings() {
           ? primaryColor.trim()
           : '#7c3aed',
         whatsapp_display_number: waNumber.trim() || null,
+        upi_id: normalizedUpi || null,
         timezone,
         business_hours_start: hoursStart || '09:00',
         business_hours_end: hoursEnd || '20:00',
@@ -442,6 +452,25 @@ export function BusinessSettings() {
                 disabled={!canEditSettings}
                 placeholder="+91 98230 11223"
               />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="biz-upi-id" className="flex items-center gap-1.5">
+                <IndianRupee className="size-3.5 text-muted-foreground" />
+                UPI ID (for Payment Links)
+              </Label>
+              <Input
+                id="biz-upi-id"
+                value={upiId}
+                onChange={(e) => setUpiId(e.target.value)}
+                disabled={!canEditSettings}
+                placeholder="yourshop@okhdfcbank"
+                autoCapitalize="none"
+                autoCorrect="off"
+              />
+              <p className="text-[11px] text-muted-foreground">
+                Customer ka payment seedha isi UPI ID par jayega. Double-check kar lo.
+              </p>
             </div>
 
             <div className="space-y-2">

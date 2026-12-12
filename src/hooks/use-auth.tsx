@@ -47,6 +47,7 @@ interface AccountSummary {
   logo_url?: string | null;
   primary_color?: string | null;
   whatsapp_display_number?: string | null;
+  upi_id?: string | null;
   timezone?: string | null;
   business_hours_start?: string | null;
   business_hours_end?: string | null;
@@ -291,6 +292,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               business_hours_start: ext.business_hours_start ?? "09:00",
               business_hours_end: ext.business_hours_end ?? "20:00",
             };
+            // upi_id (migration 062) is fetched separately and best-effort so
+            // an un-migrated database never drops the branding fields above.
+            const upiRes = await supabase
+              .from("accounts")
+              .select("upi_id")
+              .eq("id", account.id)
+              .maybeSingle();
+            if (!upiRes.error) {
+              accountRow.upi_id =
+                (upiRes.data as { upi_id?: string | null } | null)?.upi_id ?? null;
+            }
           }
         }
 

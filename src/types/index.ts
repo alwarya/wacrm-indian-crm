@@ -61,6 +61,8 @@ export interface Account {
   logo_url?: string | null;
   primary_color?: string | null;
   whatsapp_display_number?: string | null;
+  /** Business UPI VPA used for payment links (migration 062). */
+  upi_id?: string | null;
   timezone?: string | null;
   business_hours_start?: string | null;
   business_hours_end?: string | null;

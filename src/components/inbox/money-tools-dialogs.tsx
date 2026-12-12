@@ -5,6 +5,8 @@ import { CalendarClock, IndianRupee, QrCode, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
+import { isDemoModeBrowser } from '@/lib/demo/mode';
+import { buildUpiLink, isValidUpiId, normalizeUpiId } from '@/lib/upi';
 import {
   BUSINESS_BLUEPRINTS,
 } from '@/lib/demo/custom-business';
@@ -147,11 +149,19 @@ export function PaymentLinkDialog({
 
   const numericAmount = Math.max(1, Number(amount) || 0);
   const businessName = account?.name || 'WACRM Shop';
-  const upiLink = `upi://pay?pa=merchant@upi&pn=${encodeURIComponent(businessName)}&am=${numericAmount}&cu=INR&tn=${encodeURIComponent(note || 'Payment')}`;
+  // Demo Mode keeps working without setup; live mode requires the business's
+  // own UPI ID so payments never go to a placeholder address.
+  const configuredUpi = normalizeUpiId(account?.upi_id);
+  const upiId =
+    configuredUpi || (isDemoModeBrowser() ? 'demoshop@okhdfcbank' : '');
+  const upiReady = isValidUpiId(upiId);
+  const upiLink = upiReady
+    ? buildUpiLink({ upiId, payeeName: businessName, amount: numericAmount, note })
+    : '';
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (submitting || numericAmount <= 0) return;
+    if (submitting || numericAmount <= 0 || !upiReady) return;
     setSubmitting(true);
     const badge = status === 'Paid' ? '✅ Paid' : '⏳ Pending';
     const text = `💳 *UPI Payment Link — ${businessName}*\n👤 Customer: ${contactName}\n💰 Amount: ₹${numericAmount.toLocaleString('en-IN')}\n📝 For: ${note || 'Order'}\n📌 Status: ${badge}\n🔗 Pay via GPay / PhonePe / Paytm: ${upiLink}`;
@@ -215,6 +225,13 @@ export function PaymentLinkDialog({
             />
           </div>
 
+          {!upiReady && (
+            <div className="rounded-xl border border-orange-500/40 bg-orange-500/10 p-3 text-xs text-orange-700 dark:text-orange-300">
+              ⚠️ Pehle apna UPI ID set karo — Settings → Business → <b>UPI ID</b>.
+              Bina UPI ID ke payment link nahi bhej sakte.
+            </div>
+          )}
+
           <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-border bg-white text-slate-900">
               <QrCode className="h-9 w-9" />
@@ -223,7 +240,9 @@ export function PaymentLinkDialog({
               <p className="font-semibold text-foreground">
                 ₹{numericAmount.toLocaleString('en-IN')} • UPI QR Ready
               </p>
-              <p className="truncate text-muted-foreground">{upiLink}</p>
+              <p className="truncate text-muted-foreground">
+                {upiReady ? `Pay to: ${upiId}` : 'UPI ID not set'}
+              </p>
             </div>
           </div>
 
@@ -231,7 +250,7 @@ export function PaymentLinkDialog({
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <Button type="submit" disabled={submitting} className="bg-emerald-600 text-white hover:bg-emerald-700">
+            <Button type="submit" disabled={submitting || !upiReady} className="bg-emerald-600 text-white hover:bg-emerald-700">
               Send Payment Link
             </Button>
           </DialogFooter>
