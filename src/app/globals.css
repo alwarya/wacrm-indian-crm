@@ -113,11 +113,12 @@ html[data-mode="dark"] {
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.16 0.01 260);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.22 0.01 260);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(0.28 0.01 260);
+  /* WhatsApp-dark rail */
+  --sidebar: #111b21;
+  --sidebar-foreground: #e9edef;
+  --sidebar-accent: #202c33;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #222d34;
   --status-good: #0ca30c;
   --status-warning: #fab219;
   --status-serious: #ec835a;
@@ -146,11 +147,12 @@ html[data-mode="light"] {
   --chart-4: oklch(0.8 0.04 260);
   --chart-5: oklch(0.87 0.03 260);
   --radius: 0.625rem;
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: #1e293b;
+  /* WhatsApp-web light rail */
+  --sidebar: #f0f2f5;
+  --sidebar-foreground: #111b21;
+  --sidebar-accent: #e1e5e8;
+  --sidebar-accent-foreground: #111b21;
+  --sidebar-border: #d1d7db;
   --status-good: #0b7f0b;
   --status-warning: #946100;
   --status-serious: #c2532a;

@@ -144,7 +144,7 @@ function DashboardPageInner() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-5 sm:max-w-3xl">
+    <div className="mx-auto w-full max-w-xl space-y-5">
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       {data && needsSetup(data.setup) ? (

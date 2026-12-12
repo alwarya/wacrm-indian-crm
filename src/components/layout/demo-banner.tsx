@@ -103,27 +103,27 @@ export function DemoBanner() {
       <div
         role="status"
         data-testid="demo-mode-banner"
-        className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-950 dark:text-amber-200"
+        className="flex items-center justify-between gap-3 border-b border-[#d1d7db] bg-[#d9fdd3] px-3 py-1.5 text-xs text-[#111b21] dark:border-[#222d34] dark:bg-[#005c4b] dark:text-[#e9edef] sm:px-4"
       >
-        <div className="flex items-center gap-2 font-medium">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-          <span>{DEMO_BANNER_TEXT}</span>
+        <div className="flex min-w-0 items-center gap-2 font-medium">
+          <AlertTriangle className="h-4 w-4 shrink-0 text-[#008069] dark:text-[#25d366]" />
+          <span className="truncate"><span className="sm:hidden">Demo mode</span><span className="hidden sm:inline">{DEMO_BANNER_TEXT}</span></span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 overflow-x-auto">
           {isDemoMode && (
             <>
               <button
                 type="button"
                 onClick={() => setTryAnotherOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
+                className="inline-flex items-center gap-1 rounded-md border border-[#008069]/40 bg-white/70 px-2.5 py-1 text-xs font-semibold text-[#008069] transition-colors hover:bg-white dark:bg-white/10 dark:text-[#25d366]"
               >
                 <Store className="h-3.5 w-3.5" />
-                Try Another Business
+                <span className="whitespace-nowrap"><span className="sm:hidden">Switch shop</span><span className="hidden sm:inline">Try Another Business</span></span>
               </button>
 
-              <div className="flex items-center gap-1 rounded-md border border-amber-500/30 bg-background/60 px-2 py-0.5">
-                <UserCog className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+              <div className="hidden items-center gap-1 rounded-md border border-[#008069]/25 sm:flex bg-white/70 dark:bg-white/10 px-2 py-0.5">
+                <UserCog className="h-3.5 w-3.5 text-[#008069] dark:text-[#25d366]" />
                 <label htmlFor="demo-role-switcher" className="sr-only">
                   Demo Role
                 </label>
@@ -145,7 +145,7 @@ export function DemoBanner() {
                 type="button"
                 onClick={() => void handleResetDemo()}
                 disabled={resetting}
-                className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-background/60 px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-background disabled:opacity-50"
+                className="hidden items-center gap-1 rounded-md border border-[#008069]/25 bg-white/70 dark:bg-white/10 px-2 py-1 sm:inline-flex text-xs font-medium text-foreground transition-colors hover:bg-background disabled:opacity-50"
               >
                 <RotateCcw className="h-3 w-3" />
                 {resetting ? 'Resetting…' : 'Reset Demo'}
@@ -157,10 +157,10 @@ export function DemoBanner() {
             type="button"
             onClick={() => void handleClearDemoAndConnect()}
             disabled={clearing}
-            className="inline-flex items-center gap-1 rounded-md bg-amber-600 px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-amber-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-md bg-[#008069] px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#006b58] disabled:opacity-50"
           >
             <PlugZap className="h-3.5 w-3.5" />
-            {clearing ? 'Switching…' : 'Clear Demo & Connect My Real WhatsApp'}
+            {clearing ? 'Switching…' : (<><span className="sm:hidden">Connect WhatsApp</span><span className="hidden sm:inline">Clear Demo &amp; Connect My Real WhatsApp</span></>)}
           </button>
         </div>
       </div>

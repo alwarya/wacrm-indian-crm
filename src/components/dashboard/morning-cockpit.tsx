@@ -424,21 +424,13 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       sub: 'WhatsApp se closed deals',
       href: '/pipelines',
     },
-    {
-      key: 'festive',
-      emoji: '🪔',
-      tint: 'bg-amber-500/15',
-      title: `Diwali ${getDaysUntilNextDiwali()} din mein`,
-      sub: `${optedInCount} customers ko offer bhejein`,
-      href: '/broadcasts/new?festive=diwali',
-    },
   ];
 
   const rowClass =
     'flex w-full items-center gap-3 border-b border-border/60 px-4 py-3 text-left last:border-0 hover:bg-muted/50';
   const rowBody = (r: (typeof rows)[number]) => (
     <>
-      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl ${r.tint}`}>
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl sm:h-12 sm:w-12 ${r.tint}`}>
         {r.emoji}
       </span>
       <span className="min-w-0 flex-1">
@@ -476,15 +468,40 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         )}
       </div>
 
-      <Button
-        type="button"
-        size="lg"
-        onClick={() => setModalOpen(true)}
-        className="mt-4 h-12 w-full gap-2 rounded-full bg-primary text-base text-primary-foreground shadow-md hover:bg-primary/90"
+      <p className="px-1 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-primary">
+        Offers
+      </p>
+      <Link
+        href="/broadcasts/new?festive=diwali"
+        className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 hover:bg-muted/50"
       >
-        Start My Day
-        <ArrowRight className="h-4 w-4" />
-      </Button>
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">
+          🪔
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] font-medium text-foreground">
+            Diwali offer bhejein
+          </span>
+          <span className="block truncate text-sm text-muted-foreground">
+            {getDaysUntilNextDiwali()} din baaki · {optedInCount} customers
+          </span>
+        </span>
+        <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+          Send
+        </span>
+      </Link>
+
+      <div className="sticky bottom-3 z-10 mt-5 sm:static">
+        <Button
+          type="button"
+          size="lg"
+          onClick={() => setModalOpen(true)}
+          className="h-12 w-full gap-2 rounded-full bg-primary text-base text-primary-foreground shadow-lg hover:bg-primary/90"
+        >
+          Start My Day
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </div>
 
       <StartMyDayModal
         open={modalOpen}
