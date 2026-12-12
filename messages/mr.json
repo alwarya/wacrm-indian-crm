@@ -42,7 +42,24 @@
     "menuProfile": "प्रोफाइल",
     "menuSettings": "सेटिंग्ज",
     "menuSignOut": "साइन आउट",
-    "language": "भाषा"
+    "language": "भाषा",
+    "status": {
+      "group": "खात्याची स्थिती",
+      "apiStatus": "WhatsApp",
+      "connected": "जोडलेले",
+      "notConnected": "जोडलेले नाही",
+      "checking": "तपासत आहे…",
+      "unavailable": "तपासता आले नाही",
+      "conversations": "वाट पाहत आहेत",
+      "conversationsTitle": "{count, plural, one {# संभाषण उत्तराची वाट पाहत आहे} other {# संभाषणे उत्तराची वाट पाहत आहेत}}",
+      "qualityLabel": "दर्जा",
+      "quality": {
+        "GREEN": "चांगला",
+        "YELLOW": "मध्यम",
+        "RED": "कमी",
+        "NA": "उपलब्ध नाही"
+      }
+    }
   },
   "ModeToggle": {
     "switchMode": "{mode} मोडवर जा"

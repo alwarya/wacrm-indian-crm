@@ -39,7 +39,7 @@ export function LanguageSwitcher() {
         className="flex h-10 cursor-pointer items-center gap-1.5 rounded-md px-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
       >
         <Languages className="h-4 w-4" />
-        <span className="hidden sm:inline">{LOCALE_LABELS[locale] ?? LOCALE_LABELS.en}</span>
+        <span className="hidden sm:max-xl:hidden xl:inline">{LOCALE_LABELS[locale] ?? LOCALE_LABELS.en}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={6} className="min-w-36">
         {SWITCHER_LOCALES.map((code) => (

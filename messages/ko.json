@@ -59,7 +59,24 @@
     "menuProfile": "프로필",
     "menuSettings": "설정",
     "menuSignOut": "로그아웃",
-    "language": "언어"
+    "language": "언어",
+    "status": {
+      "group": "계정 상태",
+      "apiStatus": "WhatsApp",
+      "connected": "연결됨",
+      "notConnected": "연결 안 됨",
+      "checking": "확인 중…",
+      "unavailable": "확인 불가",
+      "conversations": "대기 중",
+      "conversationsTitle": "답장을 기다리는 대화 {count}개",
+      "qualityLabel": "품질",
+      "quality": {
+        "GREEN": "높음",
+        "YELLOW": "보통",
+        "RED": "낮음",
+        "NA": "해당 없음"
+      }
+    }
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"

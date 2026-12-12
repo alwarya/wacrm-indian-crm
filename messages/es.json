@@ -59,7 +59,24 @@
     "menuProfile": "Perfil",
     "menuSettings": "Configuración",
     "menuSignOut": "Cerrar sesión",
-    "language": "Idioma"
+    "language": "Idioma",
+    "status": {
+      "group": "Estado de la cuenta",
+      "apiStatus": "WhatsApp",
+      "connected": "Conectado",
+      "notConnected": "No conectado",
+      "checking": "Comprobando…",
+      "unavailable": "No se pudo comprobar",
+      "conversations": "Pendientes",
+      "conversationsTitle": "{count, plural, one {# conversación esperando respuesta} other {# conversaciones esperando respuesta}}",
+      "qualityLabel": "Calidad",
+      "quality": {
+        "GREEN": "Alta",
+        "YELLOW": "Media",
+        "RED": "Baja",
+        "NA": "N/D"
+      }
+    }
   },
   "ModeToggle": {
     "switchMode": "Cambiar al modo {mode}"

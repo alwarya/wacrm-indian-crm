@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { ModeToggle } from "@/components/layout/mode-toggle";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { HeaderStatusPills } from "@/components/layout/header-status-pills";
 
 const pageTitles: Record<string, string> = {
   "/dashboard": "dashboard",
@@ -75,6 +76,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
       </div>
 
       <div className="flex items-center gap-1 sm:gap-2">
+        <HeaderStatusPills />
         <LanguageSwitcher />
         <ModeToggle />
 
@@ -94,7 +96,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
               {initial}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden text-sm font-medium text-foreground sm:inline">
+          <span className="hidden text-sm font-medium text-foreground sm:max-xl:hidden xl:inline">
             {profile?.full_name ?? t("defaultUser")}
           </span>
         </DropdownMenuTrigger>
