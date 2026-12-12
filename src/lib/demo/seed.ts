@@ -4,6 +4,7 @@ import {
   DEMO_AGENT_ID,
   DEMO_OWNER_ID,
 } from './mode';
+import { withDemoLeadSources } from './lead-sources-seed';
 
 export interface DemoDatabaseState {
   accounts: Record<string, unknown>[];
@@ -94,7 +95,7 @@ export const DEMO_CONV_IDS = {
   ananya: '77777777-7777-4777-8777-777777777707',
 } as const;
 
-export function createDemoSeed(): DemoDatabaseState {
+function buildBaseDemoSeed(): DemoDatabaseState {
   const createdAt = isoAgo(60 * 24 * 6);
 
   return {
@@ -1360,4 +1361,8 @@ export function createDemoSeed(): DemoDatabaseState {
       },
     ],
   };
+}
+
+export function createDemoSeed(): DemoDatabaseState {
+  return withDemoLeadSources(buildBaseDemoSeed());
 }

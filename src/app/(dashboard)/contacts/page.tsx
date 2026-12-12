@@ -435,6 +435,7 @@ export default function ContactsPage() {
       'City',
       'Company',
       'Source',
+      'Lead Source',
       'Language',
       'Lifecycle Stage',
       'Opted In',
@@ -452,6 +453,7 @@ export default function ContactsPage() {
       c.city ?? '',
       c.company ?? '',
       c.source ?? 'manual',
+      c.lead_source ?? '',
       c.language ?? 'English',
       c.lifecycle_stage ?? 'lead',
       c.opted_in === false ? 'No' : 'Yes',
@@ -896,8 +898,11 @@ export default function ContactsPage() {
                   <TableCell className="text-muted-foreground hidden md:table-cell text-xs">
                     <div>
                       <span className="text-foreground">{contact.city || '—'}</span>
-                      <p className="text-[11px] capitalize text-muted-foreground">
-                        {contact.source || 'manual'}
+                      <p
+                        className="text-[11px] capitalize text-muted-foreground"
+                        title={contact.lead_source ? `Lead source: ${contact.lead_source}` : undefined}
+                      >
+                        {contact.lead_source || contact.source || 'manual'}
                       </p>
                     </div>
                   </TableCell>

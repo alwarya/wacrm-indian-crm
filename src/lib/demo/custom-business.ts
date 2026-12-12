@@ -12,6 +12,7 @@ import {
   DEMO_STAGE_IDS,
   type DemoDatabaseState,
 } from './seed';
+import { withDemoLeadSources } from './lead-sources-seed';
 
 export interface BusinessBlueprint {
   type: DemoBusinessType;
@@ -997,5 +998,5 @@ export function createCustomBusinessDemoSeed(
   // Store custom business metadata on the demo state for serverless re-hydration
   (base as Record<string, unknown>).__customBusinessMeta = JSON.stringify(config);
 
-  return base;
+  return withDemoLeadSources(base);
 }

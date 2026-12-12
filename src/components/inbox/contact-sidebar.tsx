@@ -282,6 +282,15 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                     {contact.lifecycle_stage}
                   </span>
                 )}
+                {contact.lead_source && (
+                  <span
+                    className="inline-flex max-w-full items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300"
+                    title="Lead source"
+                  >
+                    <span aria-hidden>📍</span>
+                    <span className="truncate">{contact.lead_source}</span>
+                  </span>
+                )}
                 <span
                   className={cn(
                     "rounded-md px-2 py-0.5 text-[11px] font-medium",
