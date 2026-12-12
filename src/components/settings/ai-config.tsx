@@ -140,6 +140,17 @@ export function AiConfig() {
     if (isDefaultModel) setModel(next === 'openai_compatible' ? '' : AI_PROVIDER_DEFAULT_MODEL[next]);
   };
 
+  // One-click Groq (free tier) preset. Only prefills the endpoint + model;
+  // the user pastes their own key, which is stored per business (never in code).
+  const applyGroqPreset = () => {
+    setProvider('openai_compatible');
+    setBaseUrl('https://api.groq.com/openai/v1');
+    setModel('openai/gpt-oss-120b');
+    setIsActive(true);
+    toast.success('Groq set ho gaya ✅ Ab neeche apni Groq API key paste karke Save dabaiye.');
+    setTimeout(() => document.getElementById('ai-key')?.focus(), 50);
+  };
+
   const keyPayload = () => (keyEdited ? apiKey.trim() : undefined);
 
   // undefined = leave unchanged; '' typed = null (clear); text = set.
@@ -282,6 +293,18 @@ export function AiConfig() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed border-primary/40 bg-primary/5 p-3">
+              <div className="min-w-0 flex-1 text-sm">
+                <p className="font-medium">⚡ Free mein try karein — Groq</p>
+                <p className="text-xs text-muted-foreground">
+                  Ek click mein Base URL + model set. Bas apni free key paste karein
+                  (<a className="underline" href="https://console.groq.com/keys" target="_blank" rel="noreferrer">console.groq.com/keys</a>).
+                </p>
+              </div>
+              <Button type="button" size="sm" onClick={applyGroqPreset} disabled={disabled}>
+                Use Groq (1 click)
+              </Button>
+            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>{t('provider')}</Label>

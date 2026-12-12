@@ -11,6 +11,8 @@ import { embedTexts } from '@/lib/ai/embeddings'
 import { AiError, type AiProvider } from '@/lib/ai/types'
 import { normalizeOpenAiCompatibleBaseUrl } from '@/lib/ai/providers/openai-compatible'
 import { canReuseStoredAiKey } from '@/lib/ai/stored-key'
+import { isDemoModeServer } from '@/lib/demo/server-mode'
+import { clearDemoAiCookie, writeDemoAiCookie } from '@/lib/ai/demo-config-cookie'
 import { getT } from '@/lib/i18n/translate'
 
 const t = getT('Api')
@@ -269,6 +271,15 @@ export async function POST(request: Request) {
       }
     }
 
+    if (await isDemoModeServer()) {
+      const { data: saved } = await supabase
+        .from('ai_configs')
+        .select('*')
+        .eq('account_id', accountId)
+        .maybeSingle()
+      if (saved) await writeDemoAiCookie(saved as Record<string, unknown>)
+    }
+
     return NextResponse.json({ success: true })
   } catch (err) {
     return toErrorResponse(err)
@@ -295,6 +306,7 @@ export async function DELETE() {
         { status: 500 },
       )
     }
+    if (await isDemoModeServer()) await clearDemoAiCookie()
     return NextResponse.json({ success: true })
   } catch (err) {
     return toErrorResponse(err)

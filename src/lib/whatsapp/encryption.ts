@@ -1,4 +1,5 @@
 import crypto from 'crypto'
+import { isDemoEnvForced, isSupabaseConfigured } from '@/lib/demo/mode'
 
 /**
  * WhatsApp token encryption.
@@ -26,7 +27,25 @@ import crypto from 'crypto'
  *   `src/app/api/whatsapp/send/route.ts`.
  */
 
-const ENCRYPTION_KEY = process.env.ENCRYPTION_KEY!
+/**
+ * Resolve the AES key lazily. Real deployments MUST set `ENCRYPTION_KEY`
+ * (64 hex chars). The public demo (Supabase not configured) has no secrets
+ * worth protecting at rest, so there we derive a stable key instead of
+ * crashing — otherwise saving an AI key in the demo would 500.
+ */
+function resolveKey(): Buffer {
+  const raw = process.env.ENCRYPTION_KEY
+  if (raw && /^[0-9a-fA-F]{64}$/.test(raw)) return Buffer.from(raw, 'hex')
+  if (!isSupabaseConfigured() || isDemoEnvForced()) {
+    return crypto
+      .createHash('sha256')
+      .update(
+        `wacrm-demo:${process.env.VERCEL_PROJECT_ID ?? ''}:${raw ?? ''}`,
+      )
+      .digest()
+  }
+  return Buffer.from(raw ?? '', 'hex')
+}
 // 12 bytes is the NIST-recommended IV length for GCM — keeps the
 // counter block well below 2^32 and matches the default web-crypto
 // behaviour, so any future port is straightforward.
@@ -38,7 +57,7 @@ export function encrypt(text: string): string {
   const iv = crypto.randomBytes(GCM_IV_LENGTH)
   const cipher = crypto.createCipheriv(
     'aes-256-gcm',
-    Buffer.from(ENCRYPTION_KEY, 'hex'),
+    resolveKey(),
     iv,
   )
   let encrypted = cipher.update(text, 'utf8', 'hex')
@@ -67,7 +86,7 @@ export function decrypt(encryptedText: string): string {
     }
     const decipher = crypto.createDecipheriv(
       'aes-256-gcm',
-      Buffer.from(ENCRYPTION_KEY, 'hex'),
+      resolveKey(),
       iv,
     )
     decipher.setAuthTag(authTag)
@@ -87,7 +106,7 @@ export function decrypt(encryptedText: string): string {
     }
     const decipher = crypto.createDecipheriv(
       'aes-256-cbc',
-      Buffer.from(ENCRYPTION_KEY, 'hex'),
+      resolveKey(),
       iv,
     )
     let decrypted = decipher.update(ctHex, 'hex', 'utf8')
