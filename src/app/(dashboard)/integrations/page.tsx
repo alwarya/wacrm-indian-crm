@@ -1,15 +1,33 @@
 "use client";
 
-import { Link2, ShoppingBag, Table2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, KeyRound, Link2, MessageCircle, QrCode, ShoppingBag, Table2 } from "lucide-react";
+import type { ComponentType } from "react";
 import { useTranslations } from "next-intl";
 
-const CARDS = [
+import { useWhatsAppHealth } from "@/hooks/use-whatsapp-health";
+
+const CARD =
+  "flex flex-col items-center rounded-2xl border border-border bg-card p-8 text-center shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";
+
+type Icon = ComponentType<{ className?: string; strokeWidth?: number; "aria-hidden"?: boolean }>;
+
+const LIVE: ReadonlyArray<{ key: "whatsapp" | "leads" | "api"; icon: Icon; href: string }> = [
+  { key: "whatsapp", icon: MessageCircle, href: "/settings?tab=whatsapp" },
+  { key: "leads", icon: QrCode, href: "/settings?tab=lead-sources" },
+  { key: "api", icon: KeyRound, href: "/settings?tab=api" },
+];
+
+const SOON: ReadonlyArray<{ key: "shopify" | "sheets"; icon: Icon; isNew: boolean }> = [
   { key: "shopify", icon: ShoppingBag, isNew: false },
   { key: "sheets", icon: Table2, isNew: true },
-] as const;
+];
 
 export default function IntegrationsPage() {
   const t = useTranslations("Integrations");
+  const health = useWhatsAppHealth();
+  const connected = health != null && health.state !== "disconnected";
+
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6">
       <div>
@@ -17,11 +35,37 @@ export default function IntegrationsPage() {
         <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        {CARDS.map(({ key, icon: Icon, isNew }) => (
-          <article
-            key={key}
-            className="flex flex-col items-center rounded-2xl border border-border bg-card p-8 text-center shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
-          >
+        {LIVE.map(({ key, icon: Icon, href }) => (
+          <article key={key} className={CARD}>
+            <span className="flex h-20 items-center justify-center text-primary">
+              <Icon className="size-16" strokeWidth={1.25} aria-hidden />
+            </span>
+            <h2 className="mt-2 flex items-center gap-2 text-xl font-bold text-foreground">
+              {t(`${key}.name`)}
+              {key === "whatsapp" && health !== undefined ? (
+                <span
+                  className={
+                    connected
+                      ? "rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary"
+                      : "rounded-full bg-[#fef3c7] px-2.5 py-0.5 text-xs font-semibold text-[#7a4a00]"
+                  }
+                >
+                  {connected ? t("connected") : t("notConnected")}
+                </span>
+              ) : null}
+            </h2>
+            <p className="mt-2 max-w-sm text-[15px] leading-6 text-muted-foreground">{t(`${key}.desc`)}</p>
+            <Link
+              href={href}
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-[10px] border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {t("manage")}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </article>
+        ))}
+        {SOON.map(({ key, icon: Icon, isNew }) => (
+          <article key={key} className={CARD}>
             <span className="flex h-20 items-center justify-center text-primary">
               <Icon className="size-16" strokeWidth={1.25} aria-hidden />
             </span>

@@ -362,6 +362,35 @@
       "step3": "설정에 붙여 넣고 연결을 테스트하세요",
       "note": "자격 증명은 암호화되어 저장됩니다. 개인 번호로는 아무것도 발송되지 않습니다.",
       "cta": "WhatsApp 연결"
+    },
+    "resources": {
+      "heading": "리소스",
+      "comingSoon": "곧 제공",
+      "credits": {
+        "title": "대화 크레딧",
+        "desc": "요금제에 대화 크레딧이 포함됩니다. 추가 크레딧은 개당 ₹{price}입니다.",
+        "cta": "요금제 보기"
+      },
+      "tutorials": {
+        "title": "튜토리얼 영상",
+        "desc": "모든 기능 사용법을 알려주는 짧은 영상입니다.",
+        "cta": "영상 보기"
+      },
+      "training": {
+        "title": "교육 세션",
+        "desc": "나와 팀을 위한 라이브 안내를 예약하세요.",
+        "cta": "세션 예약"
+      },
+      "invite": {
+        "title": "친구 초대하고 보상받기",
+        "desc": "추천 코드를 다른 사업자에게 공유하세요.",
+        "cta": "내 코드 받기"
+      },
+      "feedback": {
+        "title": "피드백 및 크레딧",
+        "desc": "개선할 점을 알려주세요. 유용한 피드백은 크레딧으로 보상받을 수 있습니다.",
+        "cta": "피드백 보내기"
+      }
     }
   },
   "Inbox": {
@@ -3248,7 +3277,22 @@
       "desc": "시트를 연결해 생일 인사, 리드 후속 연락, 결제 알림 등 WhatsApp 메시지를 자동 발송하세요"
     },
     "comingSoon": "곧 제공",
-    "footnote": "이 연동은 개발 중입니다. 그동안 WhatsApp 메시지는 공식 Meta Cloud API로 계속 작동합니다."
+    "footnote": "이 연동은 개발 중입니다. 그동안 WhatsApp 메시지는 공식 Meta Cloud API로 계속 작동합니다.",
+    "connected": "연결됨",
+    "notConnected": "연결 안 됨",
+    "manage": "관리",
+    "whatsapp": {
+      "name": "WhatsApp Cloud API",
+      "desc": "메시지를 주고받는 공식 Meta 번호"
+    },
+    "leads": {
+      "name": "리드 소스",
+      "desc": "WhatsApp 채팅을 시작하고 리드 출처를 표시하는 QR 코드와 링크"
+    },
+    "api": {
+      "name": "API 키 및 웹훅",
+      "desc": "내 도구를 연결하고 다른 시스템의 리드를 가져오세요"
+    }
   },
   "Invite": {
     "title": "친구 초대하고 보상받기",
@@ -3281,7 +3325,8 @@
     "howTitle": "이용 방법",
     "how1": "다른 사업체에 추천 코드나 링크를 공유하세요",
     "how2": "상대방이 링크로 가입해 WACRM을 사용하기 시작합니다",
-    "how3": "추천 추적과 보상은 곧 제공됩니다. 시작되면 이 페이지에 표시됩니다"
+    "how3": "추천 가입은 위 표에 표시됩니다. 보상은 곧 제공되며 지갑에 표시됩니다",
+    "signedUp": "가입함"
   },
   "Billing": {
     "title": "결제 및 요금",
@@ -3291,8 +3336,6 @@
     "previewNote": "미리보기: 요금제와 온라인 결제는 아직 제공되지 않습니다. WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
     "currentPlan": "현재 요금제",
     "active": "사용 중",
-    "creditBalance": "크레딧 잔액",
-    "creditNote": "크레딧이 시작되면 여기에 표시됩니다",
     "pricing": "요금",
     "perCredit": "대화 크레딧당 {price}",
     "metaVaries": "Meta API 요금은 사용량에 따라 다릅니다",
@@ -3336,6 +3379,8 @@
     "feat2": "연락처, 파이프라인, 후속 작업",
     "feat3": "승인된 템플릿으로 일괄 발송",
     "feat4": "자동화 및 WhatsApp Flows",
-    "feat5": "힌디어, 마라티어, 영어 인터페이스"
+    "feat5": "힌디어, 마라티어, 영어 인터페이스",
+    "usageTitle": "이번 달 발송 메시지",
+    "usageNote": "팀과 AI가 보낸 수입니다. 크레딧 잔액은 크레딧 출시 후 표시됩니다."
   }
 }

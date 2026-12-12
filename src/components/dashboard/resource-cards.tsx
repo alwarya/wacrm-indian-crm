@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import type { ComponentType } from "react";
+import { Coins, Gift, GraduationCap, MessageSquareHeart, PlayCircle } from "lucide-react";
+import { useTranslations } from "next-intl";
+
+import { CREDIT_PRICE_INR } from "@/lib/billing/plans";
+import { RESOURCE_LINKS } from "@/lib/dashboard/resources";
+
+const CTA =
+  "inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+const CTA_OFF =
+  "inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-[10px] bg-[#e9ecec] px-5 text-[15px] font-semibold text-[#9aa5a0]";
+
+interface CardDef {
+  key: "credits" | "tutorials" | "training" | "invite" | "feedback";
+  icon: ComponentType<{ className?: string; strokeWidth?: number }>;
+  href: string;
+  external: boolean;
+}
+
+const CARDS: ReadonlyArray<CardDef> = [
+  { key: "credits", icon: Coins, href: "/billing", external: false },
+  { key: "tutorials", icon: PlayCircle, href: RESOURCE_LINKS.tutorialVideosUrl, external: true },
+  { key: "training", icon: GraduationCap, href: RESOURCE_LINKS.trainingSessionUrl, external: true },
+  { key: "invite", icon: Gift, href: "/invite", external: false },
+  { key: "feedback", icon: MessageSquareHeart, href: RESOURCE_LINKS.feedbackUrl, external: true },
+];
+
+export function ResourceCards() {
+  const t = useTranslations("Dashboard.resources");
+
+  return (
+    <section aria-label={t("heading")} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {CARDS.map(({ key, icon: Icon, href, external }) => {
+        const live = href !== "";
+        return (
+          <article
+            key={key}
+            className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
+          >
+            <span className="flex size-12 items-center justify-center rounded-xl bg-[#e6f2ed] text-primary">
+              <Icon className="size-6" strokeWidth={1.5} />
+            </span>
+            <div className="flex-1 space-y-1">
+              <h3 className="text-base font-bold text-foreground">{t(`${key}.title`)}</h3>
+              <p className="text-sm text-muted-foreground">
+                {key === "credits"
+                  ? t("credits.desc", { price: CREDIT_PRICE_INR.toFixed(2) })
+                  : t(`${key}.desc`)}
+              </p>
+            </div>
+            {live ? (
+              external ? (
+                <a href={href} target="_blank" rel="noopener noreferrer" className={CTA}>
+                  {t(`${key}.cta`)}
+                </a>
+              ) : (
+                <Link href={href} className={CTA}>
+                  {t(`${key}.cta`)}
+                </Link>
+              )
+            ) : (
+              <span role="note" aria-disabled="true" className={CTA_OFF}>
+                {t("comingSoon")}
+              </span>
+            )}
+          </article>
+        );
+      })}
+    </section>
+  );
+}

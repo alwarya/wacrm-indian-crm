@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, CreditCard, ExternalLink, Plus } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 
 import { CREDIT_PRICE_INR, CYCLES, PLANS, type BillingCycle, type Plan } from "@/lib/billing/plans";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const CARD = "rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";
@@ -17,6 +18,24 @@ export default function BillingPage() {
   const format = useFormatter();
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const [tab, setTab] = useState<(typeof TABS)[number]>("choose");
+  const [sent, setSent] = useState<number | null>(null);
+  useEffect(() => {
+    const start = new Date();
+    start.setDate(1);
+    start.setHours(0, 0, 0, 0);
+    let cancelled = false;
+    createClient()
+      .from("messages")
+      .select("id", { count: "exact", head: true })
+      .in("sender_type", ["agent", "bot"])
+      .gte("created_at", start.toISOString())
+      .then(({ count, error }) => {
+        if (!cancelled) setSent(error ? null : (count ?? 0));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
   const features = ["feat1", "feat2", "feat3", "feat4", "feat5"] as const;
@@ -64,9 +83,9 @@ export default function BillingPage() {
           </p>
         </div>
         <div className="p-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("creditBalance")}</p>
-          <p className="mt-1 text-[32px] font-bold leading-10 text-primary tabular-nums">—</p>
-          <p className="text-[13px] text-muted-foreground">{t("creditNote")}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("usageTitle")}</p>
+          <p className="mt-1 text-[32px] font-bold leading-10 text-primary tabular-nums">{sent === null ? "—" : format.number(sent)}</p>
+          <p className="text-[13px] text-muted-foreground">{t("usageNote")}</p>
         </div>
         <div className="p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("pricing")}</p>

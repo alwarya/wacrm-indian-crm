@@ -29,6 +29,7 @@ import { ConnectWhatsAppCard } from '@/components/dashboard/connect-whatsapp-car
 import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
 import { DemoMyBusinessCard } from '@/components/demo/demo-my-business-card'
+import { ResourceCards } from '@/components/dashboard/resource-cards'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
 import { SetupChecklist } from '@/components/dashboard/setup-checklist'
@@ -150,6 +151,8 @@ function DashboardPageInner() {
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       <ConnectWhatsAppCard />
+
+      <ResourceCards />
 
       {data && needsSetup(data.setup) ? (
         <SetupChecklist setup={data.setup} />

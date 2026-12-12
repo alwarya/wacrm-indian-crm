@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Gift, IndianRupee, Share2, TrendingUp, UserPlus, Wallet } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { useFormatter } from "next-intl";
 
 import { useAuth } from "@/hooks/use-auth";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,23 @@ export default function InvitePage() {
   const [copied, setCopied] = useState<"code" | "link" | null>(null);
   const [tab, setTab] = useState<"referrals" | "rewards" | "activity">("referrals");
 
-  const code = useMemo(() => referralCode(account?.id, account?.name), [account?.id, account?.name]);
+  const format = useFormatter();
+  const [server, setServer] = useState<{ code: string | null; referrals: Array<{ id: string; name: string; joinedAt: string }> } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/referrals")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => {
+        if (!cancelled && body) setServer(body);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const fallbackCode = useMemo(() => referralCode(account?.id, account?.name), [account?.id, account?.name]);
+  const code = server?.code ?? fallbackCode;
+  const referrals = server?.referrals ?? [];
   const link = typeof window === "undefined" ? "" : `${window.location.origin}/signup?ref=${code}`;
 
   async function copy(kind: "code" | "link") {
@@ -43,10 +60,10 @@ export default function InvitePage() {
   };
 
   const stats = [
-    { icon: UserPlus, label: t("statReferred"), tone: "text-primary" },
-    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]" },
-    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6d5ef0]", suffix: "%" },
-    { icon: Wallet, label: t("statEarned"), tone: "text-[#e8a020]", prefix: "₹" },
+    { icon: UserPlus, label: t("statReferred"), tone: "text-primary", value: String(referrals.length) },
+    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", value: "0" },
+    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6d5ef0]", value: "0%" },
+    { icon: Wallet, label: t("statEarned"), tone: "text-[#e8a020]", value: "₹0" },
   ];
   const tabs = ["referrals", "rewards", "activity"] as const;
 
@@ -119,7 +136,7 @@ export default function InvitePage() {
           <div key={s.label} className={cn(CARD, "flex flex-col items-center p-5 text-center")}>
             <s.icon className={cn("size-6", s.tone)} strokeWidth={1.5} aria-hidden />
             <p className={cn("mt-2 text-[28px] font-bold leading-9 tabular-nums", s.tone)}>
-              {s.prefix}0{s.suffix}
+              {s.value}
             </p>
             <p className="text-[13px] text-muted-foreground">{s.label}</p>
           </div>
@@ -151,7 +168,22 @@ export default function InvitePage() {
           <span>{t("colStatus")}</span>
           <span className="text-right">{t("colEarned")}</span>
         </div>
-        <p className="px-5 py-8 text-center text-[15px] text-muted-foreground">{t("empty")}</p>
+        {referrals.length === 0 ? (
+          <p className="px-5 py-8 text-center text-[15px] text-muted-foreground">{t("empty")}</p>
+        ) : (
+          <ul>
+            {referrals.map((r) => (
+              <li key={r.id} className="grid grid-cols-4 items-center border-b border-border px-5 py-3.5 text-sm last:border-0">
+                <span className="truncate font-medium text-foreground">{r.name}</span>
+                <span className="text-muted-foreground">{format.dateTime(new Date(r.joinedAt), { dateStyle: "medium" })}</span>
+                <span>
+                  <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{t("signedUp")}</span>
+                </span>
+                <span className="text-right tabular-nums text-muted-foreground">₹0</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       <section className={cn(CARD, "p-6")}>

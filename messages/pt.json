@@ -362,6 +362,35 @@
       "step3": "Cole em Configurações e teste a conexão",
       "note": "Suas credenciais ficam armazenadas criptografadas. Nada é enviado de um número pessoal.",
       "cta": "Conectar WhatsApp"
+    },
+    "resources": {
+      "heading": "Recursos",
+      "comingSoon": "Em breve",
+      "credits": {
+        "title": "Créditos de conversa",
+        "desc": "Os planos incluem créditos de conversa. Cada crédito extra custa ₹{price}.",
+        "cta": "Ver planos"
+      },
+      "tutorials": {
+        "title": "Vídeos tutoriais",
+        "desc": "Vídeos curtos que mostram como usar cada recurso.",
+        "cta": "Assistir vídeos"
+      },
+      "training": {
+        "title": "Sessão de treinamento",
+        "desc": "Agende uma demonstração ao vivo para você e sua equipe.",
+        "cta": "Agendar sessão"
+      },
+      "invite": {
+        "title": "Convide e ganhe",
+        "desc": "Compartilhe seu código de indicação com outros donos de negócio.",
+        "cta": "Obter meu código"
+      },
+      "feedback": {
+        "title": "Feedback e créditos",
+        "desc": "Diga o que melhorar. Feedbacks úteis podem render créditos.",
+        "cta": "Enviar feedback"
+      }
     }
   },
   "Inbox": {
@@ -3248,7 +3277,22 @@
       "desc": "Conecte uma planilha e envie mensagens de WhatsApp automáticas: aniversários, acompanhamento de leads, lembretes de pagamento e mais"
     },
     "comingSoon": "Em breve",
-    "footnote": "Estas conexões estão em desenvolvimento. Enquanto isso, suas mensagens de WhatsApp continuam funcionando pela API oficial da Meta Cloud."
+    "footnote": "Estas conexões estão em desenvolvimento. Enquanto isso, suas mensagens de WhatsApp continuam funcionando pela API oficial da Meta Cloud.",
+    "connected": "Conectado",
+    "notConnected": "Não conectado",
+    "manage": "Gerenciar",
+    "whatsapp": {
+      "name": "WhatsApp Cloud API",
+      "desc": "Seu número oficial da Meta para enviar e receber mensagens"
+    },
+    "leads": {
+      "name": "Fontes de leads",
+      "desc": "QR codes e links que iniciam uma conversa no WhatsApp e marcam a origem de cada lead"
+    },
+    "api": {
+      "name": "Chaves de API e webhooks",
+      "desc": "Conecte suas próprias ferramentas e receba leads de outros sistemas"
+    }
   },
   "Invite": {
     "title": "Convide e ganhe",
@@ -3281,7 +3325,8 @@
     "howTitle": "Como funciona",
     "how1": "Compartilhe seu código ou link de indicação com outros negócios",
     "how2": "Eles se cadastram pelo seu link e começam a usar o WACRM",
-    "how3": "O acompanhamento de indicações e as recompensas chegarão em breve; esta página os mostrará quando estiverem ativos"
+    "how3": "Os cadastros por indicação aparecem na tabela acima. As recompensas chegarão em breve e aparecerão na sua carteira",
+    "signedUp": "Cadastrado"
   },
   "Billing": {
     "title": "Cobrança e pagamentos",
@@ -3291,8 +3336,6 @@
     "previewNote": "Prévia: os planos e o pagamento online ainda não estão ativos. A Meta cobra diretamente as conversas do WhatsApp.",
     "currentPlan": "Plano atual",
     "active": "Ativo",
-    "creditBalance": "Saldo de créditos",
-    "creditNote": "Será exibido aqui quando os créditos estiverem ativos",
     "pricing": "Preços",
     "perCredit": "{price} por crédito de conversa",
     "metaVaries": "As cobranças da API da Meta variam conforme o uso",
@@ -3336,6 +3379,8 @@
     "feat2": "Contatos, funil e tarefas de acompanhamento",
     "feat3": "Transmissões com modelos aprovados",
     "feat4": "Automações e WhatsApp Flows",
-    "feat5": "Interface em hindi, marathi e inglês"
+    "feat5": "Interface em hindi, marathi e inglês",
+    "usageTitle": "Mensagens enviadas este mês",
+    "usageNote": "Pela sua equipe e IA. O saldo de créditos aparece quando forem ativados."
   }
 }

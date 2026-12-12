@@ -362,6 +362,35 @@
       "step3": "Paste them in Settings and test the connection",
       "note": "Your credentials are stored encrypted. Nothing is sent from a personal number.",
       "cta": "Connect WhatsApp"
+    },
+    "resources": {
+      "heading": "Resources",
+      "comingSoon": "Coming soon",
+      "credits": {
+        "title": "Conversation Credits",
+        "desc": "Plans include credits for conversations. Extra credits cost ₹{price} each.",
+        "cta": "View plans"
+      },
+      "tutorials": {
+        "title": "Tutorial Videos",
+        "desc": "Short videos that show how to use every feature.",
+        "cta": "Watch videos"
+      },
+      "training": {
+        "title": "Training Session",
+        "desc": "Book a live walkthrough for you and your team.",
+        "cta": "Book a session"
+      },
+      "invite": {
+        "title": "Invite & Earn",
+        "desc": "Share your referral code with other business owners.",
+        "cta": "Get my code"
+      },
+      "feedback": {
+        "title": "Feedback & Credits",
+        "desc": "Tell us what to improve. Helpful feedback can earn you credits.",
+        "cta": "Share feedback"
+      }
     }
   },
   "Inbox": {
@@ -3248,7 +3277,22 @@
       "desc": "Connect a sheet and auto-send WhatsApp messages - birthday wishes, lead follow-ups, payment reminders & more"
     },
     "comingSoon": "Coming soon",
-    "footnote": "These connections are being built. Your WhatsApp messages keep working through the official Meta Cloud API in the meantime."
+    "footnote": "These connections are being built. Your WhatsApp messages keep working through the official Meta Cloud API in the meantime.",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "manage": "Manage",
+    "whatsapp": {
+      "name": "WhatsApp Cloud API",
+      "desc": "Your official Meta number for sending and receiving messages"
+    },
+    "leads": {
+      "name": "Lead sources",
+      "desc": "QR codes and links that start a WhatsApp chat and tag where each lead came from"
+    },
+    "api": {
+      "name": "API keys & webhooks",
+      "desc": "Connect your own tools and send leads in from other systems"
+    }
   },
   "Invite": {
     "title": "Invite & Earn",
@@ -3281,7 +3325,8 @@
     "howTitle": "How it works",
     "how1": "Share your referral code or link with other businesses",
     "how2": "They sign up through your link and start using WACRM",
-    "how3": "Referral tracking and rewards are coming soon; this page will show them as they go live"
+    "how3": "Referral sign-ups appear in the table above. Rewards are coming soon and will show in your wallet",
+    "signedUp": "Signed up"
   },
   "Billing": {
     "title": "Billing & Payments",
@@ -3291,8 +3336,6 @@
     "previewNote": "Preview: plans and online payment are not live yet. Meta bills WhatsApp conversation charges to you directly.",
     "currentPlan": "Current plan",
     "active": "Active",
-    "creditBalance": "Credit balance",
-    "creditNote": "Shown here once credits go live",
     "pricing": "Pricing",
     "perCredit": "{price} per conversation credit",
     "metaVaries": "Meta API charges vary by usage",
@@ -3336,6 +3379,8 @@
     "feat2": "Contacts, pipeline and follow-up tasks",
     "feat3": "Broadcasts with approved templates",
     "feat4": "Automations and WhatsApp Flows",
-    "feat5": "Hindi, Marathi and English interface"
+    "feat5": "Hindi, Marathi and English interface",
+    "usageTitle": "Messages sent this month",
+    "usageNote": "By your team and AI. Credit balance shows once credits go live."
   }
 }
