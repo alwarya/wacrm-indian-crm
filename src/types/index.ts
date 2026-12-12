@@ -134,6 +134,9 @@ export interface Contact {
   company?: string;
   city?: string | null;
   source?: ContactSource;
+  /** Where the lead came from (QR/link/ad), label snapshot — migration 063. */
+  lead_source?: string | null;
+  lead_source_code?: string | null;
   language?: ContactLanguage;
   lifecycle_stage?: ContactLifecycleStage;
   opted_in?: boolean;

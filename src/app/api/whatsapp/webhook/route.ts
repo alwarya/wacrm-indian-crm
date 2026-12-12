@@ -4,6 +4,7 @@ import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { mirrorInboundMedia } from '@/lib/whatsapp/mirror-inbound-media'
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
+import { applyLeadSource, type MetaReferral } from '@/lib/leads/lead-source'
 import {
   hasUsableIdentity,
   identityDisplayName,
@@ -98,6 +99,8 @@ interface WhatsAppMessage {
   button?: { text?: string; payload?: string }
   /** Present when the customer swipe-replies to one of our messages. */
   context?: { id: string }
+  /** Set on the first message from a click-to-WhatsApp ad or post. */
+  referral?: MetaReferral
   /**
    * Why Meta could not hand this message over. Set on a `type:
    * 'unsupported'` delivery — a view-once photo, a poll, a disappearing
@@ -627,6 +630,13 @@ async function processMessage(
   )
   if (!contactOutcome) return
   const contactRecord = contactOutcome.contact
+
+  // First-touch lead source (`#code` from a QR/link, or a click-to-WhatsApp
+  // ad referral). Best-effort: never blocks message handling.
+  await applyLeadSource(supabaseAdmin(), accountId, contactRecord, {
+    text: message.text?.body,
+    referral: message.referral,
+  })
 
   // Find or create conversation
   const convResult = await findOrCreateConversation(
@@ -1352,6 +1362,7 @@ async function findOrCreateContact(
     .insert({
       account_id: accountId,
       user_id: configOwnerUserId,
+      source: 'whatsapp',
       phone: identity.phone,
       name: identityDisplayName(identity),
       wa_user_id: identity.waUserId,

@@ -12,6 +12,7 @@ import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { runAutomationsForTrigger } from '@/lib/automations/engine'
 import { isWithinTimeWindow } from '@/lib/automations/time-of-day'
 import { verifyMetaWebhookSignature } from '@/lib/whatsapp/webhook-signature'
+import { applyLeadSource, type MetaReferral } from '@/lib/leads/lead-source'
 import {
   applyOptChanges,
   extractOptChanges,
@@ -30,6 +31,7 @@ interface ExtractedInbound {
   text: string
   metaMessageId?: string
   simulateAfterHours?: boolean
+  referral?: MetaReferral
 }
 
 function extractInboundMessages(body: Record<string, unknown>): ExtractedInbound[] {
@@ -72,6 +74,10 @@ function extractInboundMessages(body: Record<string, unknown>): ExtractedInbound
             name: profileName,
             text: textBody,
             metaMessageId: typeof msg.id === 'string' ? msg.id : undefined,
+            referral:
+              msg.referral && typeof msg.referral === 'object'
+                ? (msg.referral as MetaReferral)
+                : undefined,
             simulateAfterHours: Boolean(body.simulate_after_hours),
           })
         }
@@ -266,6 +272,12 @@ export async function POST(request: Request) {
         .update({ last_contacted_at: now })
         .eq('id', contact.id)
     }
+
+    // First-touch lead source: `#code` in the text (QR / link) or an ad referral.
+    await applyLeadSource(demo, accountId, contact as { id: string }, {
+      text: item.text,
+      referral: item.referral,
+    })
 
     const contactId = String(contact.id)
 
