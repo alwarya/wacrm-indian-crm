@@ -4,7 +4,13 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
+  BadgeCheck,
+  Clock,
+  Flame,
+  IndianRupee,
+  MessageCircle,
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -373,7 +379,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   const waiting = reminderBanner ?? 0;
   const rows: Array<{
     key: string;
-    emoji: string;
+    icon: LucideIcon;
     tint: string;
     title: string;
     sub: string;
@@ -383,8 +389,8 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   }> = [
     {
       key: 'waiting',
-      emoji: '💬',
-      tint: 'bg-emerald-500/15',
+      icon: MessageCircle,
+      tint: 'bg-[#25d366]',
       title: 'Customer wait kar rahe hain',
       sub: waiting > 0 ? 'Abhi reply karein' : 'Sabko reply ho chuka ✅',
       badge: waiting,
@@ -392,8 +398,8 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     },
     {
       key: 'overdue',
-      emoji: '⏰',
-      tint: 'bg-red-500/15',
+      icon: Clock,
+      tint: 'bg-[#ef4444]',
       title: 'Follow-up baaki hai',
       sub: 'Thande hone se pehle message karein',
       badge: overdueCount,
@@ -401,8 +407,8 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     },
     {
       key: 'hot',
-      emoji: '🔥',
-      tint: 'bg-orange-500/15',
+      icon: Flame,
+      tint: 'bg-[#f97316]',
       title: 'Hot leads',
       sub: 'Unread WhatsApp inquiries',
       badge: hotLeadsCount,
@@ -410,16 +416,16 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     },
     {
       key: 'pipeline',
-      emoji: '💰',
-      tint: 'bg-amber-500/15',
+      icon: IndianRupee,
+      tint: 'bg-[#f5a623]',
       title: `${inr(pipelineTotal)} pipeline mein`,
       sub: 'Deals jo close hone wale hain',
       href: '/pipelines',
     },
     {
       key: 'earned',
-      emoji: '✅',
-      tint: 'bg-emerald-500/15',
+      icon: BadgeCheck,
+      tint: 'bg-[#008069]',
       title: `Aaj ki kamai ${inr(todayEarned)}`,
       sub: 'WhatsApp se closed deals',
       href: '/pipelines',
@@ -430,15 +436,15 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     'flex w-full items-center gap-3 border-b border-border/60 px-4 py-3 text-left last:border-0 hover:bg-muted/50';
   const rowBody = (r: (typeof rows)[number]) => (
     <>
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-xl sm:h-12 sm:w-12 ${r.tint}`}>
-        {r.emoji}
+      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white sm:h-12 sm:w-12 ${r.tint}`}>
+        <r.icon className="h-5 w-5" strokeWidth={2.25} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15px] font-medium text-foreground">{r.title}</span>
         <span className="block truncate text-sm text-muted-foreground">{r.sub}</span>
       </span>
       {r.badge !== undefined && r.badge > 0 && (
-        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#25d366] px-1.5 text-xs font-bold text-[#111b21]">
           {r.badge}
         </span>
       )}
