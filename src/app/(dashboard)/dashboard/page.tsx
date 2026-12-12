@@ -151,7 +151,7 @@ function DashboardPageInner() {
         <SetupChecklist setup={data.setup} />
       ) : (
         <>
-          <details className="group rounded-xl border border-border bg-card/60">
+          <details className="group rounded-xl border border-border bg-card">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-foreground">
               <span>📊 Aur details (reports, team, campaigns)</span>
               <span className="text-xs text-muted-foreground group-open:hidden">Show</span>
@@ -187,7 +187,7 @@ function DashboardPageInner() {
         </>
       )}
 
-      <details className="group rounded-xl border border-primary/20 bg-card/60">
+      <details className="group rounded-xl border border-primary/20 bg-card">
         <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-xs font-semibold text-primary">
           <span>✨ Demo My Business — See YOUR Shop in 5 Seconds (Switch Shop / Industry)</span>
           <span className="text-muted-foreground group-open:hidden">Expand</span>

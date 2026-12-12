@@ -453,7 +453,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
 
   return (
     <section aria-label="Morning Cockpit" className="mx-auto w-full max-w-xl">
-      <div className="px-1 pb-3 pt-1">
+      <div className="mb-3 inline-block rounded-2xl bg-card/90 px-4 py-2 shadow-sm">
         <h2 className="text-2xl font-semibold tracking-tight text-foreground">
           Namaste 👋
         </h2>
@@ -474,7 +474,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         )}
       </div>
 
-      <p className="px-1 pb-2 pt-5 text-xs font-semibold uppercase tracking-wide text-primary">
+      <p className="mb-2 mt-5 inline-block rounded-full bg-card/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary shadow-sm">
         Offers
       </p>
       <Link
