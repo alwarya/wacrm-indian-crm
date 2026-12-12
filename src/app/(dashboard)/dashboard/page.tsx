@@ -145,14 +145,14 @@ function DashboardPageInner() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-5">
+    <div className="mx-auto w-full max-w-5xl space-y-4">
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       {data && needsSetup(data.setup) ? (
         <SetupChecklist setup={data.setup} />
       ) : (
         <>
-          <details className="group rounded-2xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
+          <details className="group rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-sm font-semibold text-foreground">
               <span>{tHome('moreDetails')}</span>
               <span className="text-xs text-muted-foreground group-open:hidden">{tHome('details')}</span>
@@ -188,7 +188,7 @@ function DashboardPageInner() {
         </>
       )}
 
-      <details className="group rounded-2xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
+      <details className="group rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
         <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-xs font-semibold text-primary">
           <span>{tHome('demoMyBusiness')}</span>
           <span className="text-muted-foreground group-open:hidden">{tHome('details')}</span>
