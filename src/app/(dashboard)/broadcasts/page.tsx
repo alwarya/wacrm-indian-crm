@@ -164,24 +164,24 @@ export default function BroadcastsPage() {
   );
   const summary = [
     {
-      label: 'Campaigns',
+      label: t('sumCampaigns'),
       value: String(broadcasts.length),
-      hint: `${totals.recipients.toLocaleString('en-IN')} messages planned`,
+      hint: t('hintPlanned', { count: totals.recipients.toLocaleString('en-IN') }),
     },
     {
-      label: 'Delivered',
+      label: t('sumDelivered'),
       value: `${percent(totals.delivered, totals.recipients)}%`,
-      hint: `${totals.delivered.toLocaleString('en-IN')} reached`,
+      hint: t('hintReached', { count: totals.delivered.toLocaleString('en-IN') }),
     },
     {
-      label: 'Read',
+      label: t('sumRead'),
       value: `${percent(totals.read, totals.delivered)}%`,
-      hint: `${totals.read.toLocaleString('en-IN')} opened`,
+      hint: t('hintOpened', { count: totals.read.toLocaleString('en-IN') }),
     },
     {
-      label: 'Replied',
+      label: t('sumReplied'),
       value: totals.replied.toLocaleString('en-IN'),
-      hint: totals.replied > 0 ? 'customers wrote back' : 'no replies yet',
+      hint: totals.replied > 0 ? t('hintWroteBack') : t('hintNoReplies'),
     },
   ];
 
@@ -226,7 +226,7 @@ export default function BroadcastsPage() {
           <Link href="/settings?tab=templates">
             <Button variant="outline" className="border-border text-foreground hover:bg-muted">
               <FileText className="h-4 w-4" />
-              Manage Templates
+              {t('manageTemplates')}
             </Button>
           </Link>
           <GatedButton
@@ -288,7 +288,7 @@ export default function BroadcastsPage() {
                 </TableHead>
                 <TableHead className="hidden lg:table-cell">{t('table.delivery')}</TableHead>
                 <TableHead className="hidden lg:table-cell">{t('table.read')}</TableHead>
-                <TableHead className="hidden 2xl:table-cell">Replied</TableHead>
+                <TableHead className="hidden 2xl:table-cell">{t('colReplied')}</TableHead>
                 <TableHead className="text-muted-foreground">{t('table.status')}</TableHead>
                 <TableHead className="hidden sm:table-cell">{t('table.date')}</TableHead>
               </TableRow>
@@ -357,7 +357,7 @@ export default function BroadcastsPage() {
       )}
 
       {/* Module 6: Festive Templates (Indian Sale Triggers) */}
-      <details open={broadcasts.length === 0} className="group"><summary className="mb-3 cursor-pointer list-none text-sm font-semibold text-foreground">Festive offers: ready-to-send Hinglish templates <span className="text-xs font-normal text-primary group-open:hidden">Show</span></summary>
+      <details open={broadcasts.length === 0} className="group"><summary className="mb-3 cursor-pointer list-none text-sm font-semibold text-foreground">{t('festiveSummary')} <span className="text-xs font-normal text-primary group-open:hidden">{t('show')}</span></summary>
       <section aria-label="Festive Templates" className="rounded-2xl border border-border/60 bg-card p-4 shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">

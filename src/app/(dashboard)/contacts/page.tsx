@@ -521,7 +521,7 @@ export default function ContactsPage() {
             className="border-border text-muted-foreground hover:bg-muted"
           >
             <Download className="size-4" />
-            Export CSV
+            {t('exportCsv')}
           </Button>
           {canEditSettings && (
             <Button
@@ -643,12 +643,12 @@ export default function ContactsPage() {
             }}
             className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
           >
-            <option value="all">All Stages</option>
-            <option value="lead">Lead</option>
-            <option value="prospect">Prospect</option>
-            <option value="customer">Customer</option>
-            <option value="repeat">Repeat</option>
-            <option value="churned">Churned</option>
+            <option value="all">{t('filterAllStages')}</option>
+            <option value="lead">{t('stageLead')}</option>
+            <option value="prospect">{t('stageProspect')}</option>
+            <option value="customer">{t('stageCustomer')}</option>
+            <option value="repeat">{t('stageRepeat')}</option>
+            <option value="churned">{t('stageChurned')}</option>
           </select>
 
           <select
@@ -660,7 +660,7 @@ export default function ContactsPage() {
             }}
             className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
           >
-            <option value="all">All Languages</option>
+            <option value="all">{t('filterAllLanguages')}</option>
             <option value="English">English</option>
             <option value="Hindi">Hindi</option>
             <option value="Hinglish">Hinglish</option>
@@ -675,9 +675,9 @@ export default function ContactsPage() {
             }}
             className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
           >
-            <option value="all">All Consent</option>
-            <option value="opted_in">Opted In</option>
-            <option value="opted_out">Opted Out</option>
+            <option value="all">{t('filterAllConsent')}</option>
+            <option value="opted_in">{t('consentIn')}</option>
+            <option value="opted_out">{t('consentOut')}</option>
           </select>
         </div>
 
@@ -723,7 +723,7 @@ export default function ContactsPage() {
           <p className="text-sm text-foreground">
             {selected.size > 0
               ? t('selectedCount', { count: selected.size })
-              : 'Select contacts to tag, assign or delete them together.'}
+              : t('bulkHint')}
           </p>
           <div className="flex flex-wrap items-center gap-2">
             {allTags.length > 0 && (
@@ -734,7 +734,7 @@ export default function ContactsPage() {
                   }
                 >
                   <TagIcon className="size-4" />
-                  Bulk Tag
+                  {t('bulkTag')}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-48">
                   {allTags.map((tg) => (
@@ -761,7 +761,7 @@ export default function ContactsPage() {
                   }
                 >
                   <UserPlus className="size-4" />
-                  Bulk Assign
+                  {t('bulkAssign')}
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-52">
                   {members.map((m) => (
@@ -816,12 +816,12 @@ export default function ContactsPage() {
               </TableHead>
               <TableHead className="">{t('tableColumns.name')}</TableHead>
               <TableHead className="">{t('tableColumns.phone')}</TableHead>
-              <TableHead className="hidden md:table-cell">City / Source</TableHead>
-              <TableHead className="hidden lg:table-cell">Stage / Lang</TableHead>
+              <TableHead className="hidden md:table-cell">{t('colCitySource')}</TableHead>
+              <TableHead className="hidden lg:table-cell">{t('colStageLang')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
-              <TableHead className="hidden xl:table-cell">Spent / Last Order</TableHead>
-              <TableHead className="hidden md:table-cell">Lead Score</TableHead>
-              <TableHead className="hidden lg:table-cell">Last Contacted</TableHead>
+              <TableHead className="hidden xl:table-cell">{t('colSpentLastOrder')}</TableHead>
+              <TableHead className="hidden md:table-cell">{t('colLeadScore')}</TableHead>
+              <TableHead className="hidden lg:table-cell">{t('colLastContacted')}</TableHead>
               <TableHead className="w-12" />
             </TableRow>
           </TableHeader>
@@ -843,12 +843,12 @@ export default function ContactsPage() {
                       <Users className="size-7" aria-hidden />
                     </span>
                     <p className="text-base font-semibold text-foreground">
-                      {hasActiveFilters ? t('noContactsMatch') : 'Add your first customers'}
+                      {hasActiveFilters ? t('noContactsMatch') : t('emptyTitle')}
                     </p>
                     {!hasActiveFilters && (
                       <>
                         <p className="text-sm text-muted-foreground">
-                          Bring in the people who already message you. It takes a minute.
+                          {t('emptyDesc')}
                         </p>
                         <div className="mt-2 grid w-full gap-3 sm:grid-cols-2">
                           <button
@@ -857,8 +857,8 @@ export default function ContactsPage() {
                             onClick={() => setImportOpen(true)}
                             className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#008069]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-60"
                           >
-                            <span className="block text-sm font-semibold text-foreground">Import from Excel / CSV</span>
-                            <span className="mt-1 block text-xs text-muted-foreground">Many customers at once, from your sheet.</span>
+                            <span className="block text-sm font-semibold text-foreground">{t('importCardTitle')}</span>
+                            <span className="mt-1 block text-xs text-muted-foreground">{t('importCardDesc')}</span>
                           </button>
                           <button
                             type="button"
@@ -866,8 +866,8 @@ export default function ContactsPage() {
                             onClick={openAddForm}
                             className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#008069]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-60"
                           >
-                            <span className="block text-sm font-semibold text-foreground">Add one customer</span>
-                            <span className="mt-1 block text-xs text-muted-foreground">Type a name and number.</span>
+                            <span className="block text-sm font-semibold text-foreground">{t('addOneTitle')}</span>
+                            <span className="mt-1 block text-xs text-muted-foreground">{t('addOneDesc')}</span>
                           </button>
                         </div>
                       </>
@@ -909,7 +909,7 @@ export default function ContactsPage() {
                             : 'inline-block w-fit rounded bg-emerald-500/15 px-1.5 py-px font-sans text-[10px] font-medium text-emerald-700 dark:text-emerald-300'
                         }
                       >
-                        {contact.opted_in === false ? 'Opted Out' : 'Opted In'}
+                        {contact.opted_in === false ? t('consentOut') : t('consentIn')}
                       </span>
                     </div>
                   </TableCell>
