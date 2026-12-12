@@ -39,7 +39,7 @@ export const BUSINESS_BLUEPRINTS: Record<DemoBusinessType, BusinessBlueprint> = 
     type: 'coaching',
     label: 'Coaching Center',
     emoji: '🎓',
-    primaryColor: '#0a5c42',
+    primaryColor: '#0b5d4f',
     products: [
       { name: 'Class 10 Board Batch', price: 12000 },
       { name: 'NEET 2026 Target Batch', price: 45000 },

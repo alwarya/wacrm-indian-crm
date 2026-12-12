@@ -44,7 +44,18 @@
     "menuSignOut": "Sign out",
     "integrations": "Integrations",
     "invite": "Invite & Earn",
-    "billing": "Bill & Pay"
+    "billing": "Bill & Pay",
+    "liveChat": "Live Chat",
+    "templates": "Templates",
+    "campaigns": "Campaigns",
+    "whatsappForms": "WhatsApp Forms",
+    "aiChatbot": "AI Chatbot",
+    "role": "Role",
+    "allProjects": "All Projects",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -84,7 +95,9 @@
     "invite": "Invite & Earn",
     "billing": "Billing & Payments",
     "agents": "AI Agents",
-    "flows": "Flows"
+    "flows": "Flows",
+    "toggleMenu": "Collapse or expand menu",
+    "help": "Help"
   },
   "ModeToggle": {
     "switchMode": "Switch to {mode} mode"
@@ -361,7 +374,8 @@
       "step2": "Create a permanent access token for your number",
       "step3": "Paste them in Settings and test the connection",
       "note": "Your credentials are stored encrypted. Nothing is sent from a personal number.",
-      "cta": "Connect WhatsApp"
+      "cta": "Connect WhatsApp",
+      "learnHow": "Learn how"
     },
     "resources": {
       "heading": "Resources",
@@ -2608,11 +2622,11 @@
     "unread": "Unread"
   },
   "Agents": {
-    "title": "AI Agents",
+    "title": "AI Chatbot",
     "description": "Your bring-your-own-key AI agent — set it up, then test it in the playground before it replies to customers in the inbox.",
-    "tabPlayground": "Playground",
-    "tabSetup": "Setup",
-    "tabUsage": "Usage",
+    "tabPlayground": "Conversations",
+    "tabSetup": "Chatbots",
+    "tabUsage": "Executions",
     "playground": {
       "title": "Playground",
       "subtitle": "— test replies as if you were a customer",
@@ -3382,5 +3396,61 @@
     "feat5": "Hindi, Marathi and English interface",
     "usageTitle": "Messages sent this month",
     "usageNote": "By your team and AI. Credit balance shows once credits go live."
+  },
+  "Role": {
+    "title": "Role",
+    "stepsLabel": "Steps",
+    "step1": {
+      "title": "Create Agent",
+      "heading": "Add a team member",
+      "hint": "Who is joining your team?"
+    },
+    "step2": {
+      "title": "Assign Permissions",
+      "heading": "Choose what they can do",
+      "hint": "You can change this later."
+    },
+    "step3": {
+      "title": "All Done",
+      "heading": "Invite link is ready",
+      "hint": "Send this link to {name}. It works for 7 days."
+    },
+    "name": "Name",
+    "namePlaceholder": "e.g. Priya Sharma",
+    "email": "Email (optional)",
+    "passwordNote": "No password to share. Your teammate opens the link and sets their own password.",
+    "next": "Next",
+    "back": "Back",
+    "createInvite": "Create invite",
+    "creating": "Creating…",
+    "createFailed": "Could not create the invite",
+    "copy": "Copy",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy. Select the link and copy it manually.",
+    "addAnother": "Add another member",
+    "team": "Your team",
+    "roles": {
+      "agent": {
+        "name": "Agent",
+        "desc": "Chats with customers and manages contacts."
+      },
+      "admin": {
+        "name": "Admin",
+        "desc": "Everything an agent can do, plus settings and team."
+      },
+      "viewer": {
+        "name": "Viewer",
+        "desc": "Can look but not change anything."
+      }
+    }
+  },
+  "Projects": {
+    "title": "All Projects",
+    "create": "Create project",
+    "soon": "Coming soon",
+    "noNumber": "No WhatsApp number yet",
+    "current": "Current project",
+    "open": "Open dashboard",
+    "note": "Each project is one business with its own WhatsApp number. Multiple projects per login are coming soon."
   }
 }

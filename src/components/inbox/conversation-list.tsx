@@ -608,7 +608,7 @@ function ConversationItem({
       )}
     >
       {/* Avatar */}
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0a5c42] text-base font-semibold text-white">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b5d4f] text-base font-semibold text-white">
         {contact?.avatar_url ? (
           <img
             src={contact.avatar_url}

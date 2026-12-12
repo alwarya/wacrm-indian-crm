@@ -72,7 +72,7 @@ export default function IntegrationsPage() {
             <h2 className="mt-2 flex items-center gap-2 text-xl font-bold text-foreground">
               {t(`${key}.name`)}
               {isNew ? (
-                <span className="rounded-full bg-[#033e2e] px-2.5 py-0.5 text-xs font-semibold text-white">{t("new")}</span>
+                <span className="rounded-full bg-[#023d39] px-2.5 py-0.5 text-xs font-semibold text-white">{t("new")}</span>
               ) : null}
             </h2>
             <p className="mt-2 max-w-sm text-[15px] leading-6 text-muted-foreground">{t(`${key}.desc`)}</p>

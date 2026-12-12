@@ -34,9 +34,9 @@ Either way set `DEMO_MODE=false` and `NEXT_PUBLIC_DEMO_MODE=false` on the live p
 ## 2. Database (Supabase)
 
 - [ ] Create the project; note the project URL, anon key and service-role key.
-- [ ] Apply **all migrations in order, `001` → `065`** (63 files in `supabase/migrations/`; numbers 050 and 056 don't exist upstream — that is expected):
+- [ ] Apply **all migrations in order, `001` → `066`** (64 files in `supabase/migrations/`; numbers 050 and 056 don't exist upstream — that is expected):
       Supabase CLI `supabase link` then `supabase db push`, or paste each into the SQL editor.
-      They are idempotent. `062_account_upi_id.sql` adds the UPI ID column; `063_lead_sources.sql` adds lead-source tracking. `064_default_brand_green.sql` makes new accounts start with the mint-green brand colour (existing accounts keep theirs). `065_referrals.sql` adds referral codes for Invite & Earn.
+      They are idempotent. `062_account_upi_id.sql` adds the UPI ID column; `063_lead_sources.sql` adds lead-source tracking. `064_default_brand_green.sql` makes new accounts start with the mint-green brand colour (existing accounts keep theirs). `065_referrals.sql` adds referral codes for Invite & Earn. `066_default_brand_palette.sql` moves the new-account default colour to #0b5d4f.
 - [ ] Check: Table editor shows `accounts`, `contacts`, `conversations`, `messages`,
       `whatsapp_config`, `message_templates`; `accounts` has `upi_id`.
 - [ ] Authentication → URL configuration: set **Site URL** to your deployed URL and add it to

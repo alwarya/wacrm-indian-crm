@@ -44,7 +44,18 @@
     "menuSignOut": "로그아웃",
     "integrations": "연동",
     "invite": "초대·보상",
-    "billing": "결제"
+    "billing": "결제",
+    "liveChat": "라이브 채팅",
+    "templates": "템플릿",
+    "campaigns": "캠페인",
+    "whatsappForms": "WhatsApp 양식",
+    "aiChatbot": "AI 챗봇",
+    "role": "역할",
+    "allProjects": "모든 프로젝트",
+    "collapse": "메뉴 접기",
+    "expand": "메뉴 펼치기",
+    "home": "홈",
+    "breadcrumb": "현재 위치"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -84,7 +95,9 @@
     "invite": "초대·보상",
     "billing": "결제 및 요금",
     "agents": "AI 에이전트",
-    "flows": "Flows"
+    "flows": "Flows",
+    "toggleMenu": "메뉴 접기/펼치기",
+    "help": "도움말"
   },
   "ModeToggle": {
     "switchMode": "{mode} 모드로 전환"
@@ -361,7 +374,8 @@
       "step2": "번호용 영구 액세스 토큰을 만드세요",
       "step3": "설정에 붙여 넣고 연결을 테스트하세요",
       "note": "자격 증명은 암호화되어 저장됩니다. 개인 번호로는 아무것도 발송되지 않습니다.",
-      "cta": "WhatsApp 연결"
+      "cta": "WhatsApp 연결",
+      "learnHow": "방법 보기"
     },
     "resources": {
       "heading": "리소스",
@@ -2608,11 +2622,11 @@
     "unread": "읽지 않음"
   },
   "Agents": {
-    "title": "AI 에이전트",
+    "title": "AI 챗봇",
     "description": "직접 키를 가져오는 AI 에이전트입니다 — 설정을 마친 뒤, 받은 편지함에서 고객에게 답하기 전에 플레이그라운드에서 테스트해 보세요.",
-    "tabPlayground": "플레이그라운드",
-    "tabSetup": "설정",
-    "tabUsage": "사용량",
+    "tabPlayground": "대화",
+    "tabSetup": "챗봇",
+    "tabUsage": "실행 내역",
     "playground": {
       "title": "플레이그라운드",
       "subtitle": "— 고객 입장에서 답변을 테스트하세요",
@@ -3382,5 +3396,61 @@
     "feat5": "힌디어, 마라티어, 영어 인터페이스",
     "usageTitle": "이번 달 발송 메시지",
     "usageNote": "팀과 AI가 보낸 수입니다. 크레딧 잔액은 크레딧 출시 후 표시됩니다."
+  },
+  "Role": {
+    "title": "역할",
+    "stepsLabel": "단계",
+    "step1": {
+      "title": "상담원 만들기",
+      "heading": "팀원 추가",
+      "hint": "누가 팀에 합류하나요?"
+    },
+    "step2": {
+      "title": "권한 지정",
+      "heading": "할 수 있는 작업 선택",
+      "hint": "나중에 변경할 수 있습니다."
+    },
+    "step3": {
+      "title": "완료",
+      "heading": "초대 링크가 준비되었습니다",
+      "hint": "{name}님에게 이 링크를 보내세요. 7일간 유효합니다."
+    },
+    "name": "이름",
+    "namePlaceholder": "예: Priya Sharma",
+    "email": "이메일 (선택)",
+    "passwordNote": "공유할 비밀번호가 없습니다. 팀원이 링크를 열어 직접 비밀번호를 설정합니다.",
+    "next": "다음",
+    "back": "이전",
+    "createInvite": "초대 만들기",
+    "creating": "만드는 중…",
+    "createFailed": "초대를 만들 수 없습니다",
+    "copy": "복사",
+    "copied": "링크 복사됨",
+    "copyFailed": "복사할 수 없습니다. 링크를 선택해 복사하세요.",
+    "addAnother": "다른 팀원 추가",
+    "team": "우리 팀",
+    "roles": {
+      "agent": {
+        "name": "상담원",
+        "desc": "고객과 채팅하고 연락처를 관리합니다."
+      },
+      "admin": {
+        "name": "관리자",
+        "desc": "상담원 권한에 설정과 팀 관리가 추가됩니다."
+      },
+      "viewer": {
+        "name": "조회자",
+        "desc": "볼 수만 있고 변경할 수 없습니다."
+      }
+    }
+  },
+  "Projects": {
+    "title": "모든 프로젝트",
+    "create": "프로젝트 만들기",
+    "soon": "곧 제공",
+    "noNumber": "아직 WhatsApp 번호 없음",
+    "current": "현재 프로젝트",
+    "open": "대시보드 열기",
+    "note": "각 프로젝트는 고유한 WhatsApp 번호를 가진 하나의 비즈니스입니다. 한 계정에서 여러 프로젝트는 곧 지원됩니다."
   }
 }

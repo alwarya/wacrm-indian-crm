@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
-import { LogOut, Menu, Settings as SettingsIcon, User } from "lucide-react";
+import { Bell, LogOut, Menu, Settings as SettingsIcon, User } from "lucide-react";
 import {
   Avatar,
   AvatarFallback,
@@ -16,33 +15,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { ModeToggle } from "@/components/layout/mode-toggle";
+import { useSidebarCollapsed } from "@/hooks/use-sidebar-collapsed";
+import { useUnreadNotifications } from "@/hooks/use-unread-notifications";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { HeaderStatusPills } from "@/components/layout/header-status-pills";
-
-const pageTitles: Record<string, string> = {
-  "/dashboard": "dashboard",
-  "/inbox": "inbox",
-  "/notifications": "notifications",
-  "/contacts": "contacts",
-  "/pipelines": "pipelines",
-  "/broadcasts": "broadcasts",
-  "/automations": "automations",
-  "/flows": "flows",
-  "/agents": "agents",
-  "/integrations": "integrations",
-  "/invite": "invite",
-  "/billing": "billing",
-  "/settings": "settings",
-};
-
-function getPageTitleKey(pathname: string): string {
-  if (pageTitles[pathname]) return pageTitles[pathname];
-  const match = Object.entries(pageTitles).find(([path]) =>
-    pathname.startsWith(path),
-  );
-  return match ? match[1] : "dashboard";
-}
 
 interface HeaderProps {
   /** Wired to the shell's drawer state. Used only on mobile — the
@@ -54,9 +30,10 @@ import { useTranslations } from "next-intl";
 
 export function Header({ onOpenSidebar }: HeaderProps) {
   const t = useTranslations("Header");
-  const pathname = usePathname();
   const { profile, signOut } = useAuth();
-  const titleKey = getPageTitleKey(pathname);
+  const [, toggleCollapsed] = useSidebarCollapsed();
+  const unreadNotifications = useUnreadNotifications();
+  const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE;
 
   const initial =
     profile?.full_name?.charAt(0)?.toUpperCase() ??
@@ -64,46 +41,64 @@ export function Header({ onOpenSidebar }: HeaderProps) {
     "U";
 
   return (
-    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-background px-4 lg:px-6">
+    <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 lg:h-20 lg:px-8">
       <div className="flex min-w-0 items-center gap-2">
-        {/* Hamburger — mobile only. 44×44 hit target per Apple HIG. */}
         <button
           type="button"
           onClick={onOpenSidebar}
           aria-label={t("openMenu")}
-          className="flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
+          className="flex size-10 items-center justify-center rounded-md text-foreground/70 transition-colors hover:bg-muted hover:text-foreground lg:hidden"
         >
-          <Menu className="h-5 w-5" />
+          <Menu className="size-6" />
         </button>
-        <h1 className="truncate text-base font-semibold text-foreground sm:text-lg">
-          {t(titleKey as string)}
-        </h1>
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-label={t("toggleMenu")}
+          className="hidden size-10 items-center justify-center rounded-md text-foreground/70 transition-colors hover:bg-muted hover:text-foreground lg:flex"
+        >
+          <Menu className="size-6" />
+        </button>
       </div>
 
+      <HeaderStatusPills />
+
       <div className="flex items-center gap-1 sm:gap-2">
-        <HeaderStatusPills />
+        {supportPhone ? (
+          <span className="hidden text-sm text-muted-foreground xl:inline">
+            {t("help")}: <strong className="font-bold text-primary">{supportPhone}</strong>
+          </span>
+        ) : null}
         <LanguageSwitcher />
-        <ModeToggle />
+        <Link
+          href="/notifications"
+          aria-label={t("notifications")}
+          className="relative flex size-10 items-center justify-center rounded-full text-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+        >
+          <Bell className="size-5" strokeWidth={1.5} />
+          {unreadNotifications > 0 ? (
+            <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-[#f5a623] text-[10px] font-bold text-white">
+              {unreadNotifications > 9 ? "9+" : unreadNotifications}
+            </span>
+          ) : null}
+        </Link>
 
         <DropdownMenu>
         <DropdownMenuTrigger
           className="flex items-center gap-2 rounded-md px-1 py-1 transition-colors hover:bg-muted/70 focus:bg-muted/70 focus:outline-none data-popup-open:bg-muted/70 sm:gap-3 sm:pl-1 sm:pr-3"
           aria-label={t("openAccountMenu")}
         >
-          <Avatar className="size-8">
+          <Avatar className="size-11">
             {profile?.avatar_url ? (
               <AvatarImage
                 src={profile.avatar_url}
                 alt={profile.full_name ?? t("defaultAvatar")}
               />
             ) : null}
-            <AvatarFallback className="bg-primary/10 text-sm font-medium text-primary">
+            <AvatarFallback className="bg-[#023d39] text-base font-semibold text-white">
               {initial}
             </AvatarFallback>
           </Avatar>
-          <span className="hidden text-sm font-medium text-foreground sm:max-xl:hidden xl:inline">
-            {profile?.full_name ?? t("defaultUser")}
-          </span>
         </DropdownMenuTrigger>
         <DropdownMenuContent
           align="end"

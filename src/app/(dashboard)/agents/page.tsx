@@ -45,9 +45,9 @@ export default function AgentsPage() {
 
   return (
     <div>
-      <div className="flex items-center gap-2">
-        <Bot className="h-6 w-6 text-primary" />
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+      <div className="flex items-center gap-3">
+        <Bot className="size-7 text-primary" strokeWidth={1.5} />
+        <h1 className="text-[28px] font-semibold tracking-tight text-primary">
           {t('title')}
         </h1>
       </div>
@@ -60,7 +60,7 @@ export default function AgentsPage() {
           <span className="flex size-16 items-center justify-center rounded-full bg-[#d9fdd3] text-[#0b6b5a]">
             <Bot className="size-8" aria-hidden />
           </span>
-          <h2 className="mt-5 text-lg font-semibold text-foreground">
+          <h2 className="mt-5 text-2xl font-bold text-foreground">
             Create your first AI assistant
           </h2>
           <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
@@ -69,7 +69,7 @@ export default function AgentsPage() {
           <button
             type="button"
             onClick={() => setStarted(true)}
-            className="mt-6 cursor-pointer rounded-xl bg-gradient-to-b from-[#09a37f] to-[#008069] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_1px_2px_rgba(11,20,26,0.2)] transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 focus-visible:ring-offset-2"
+            className="mt-6 cursor-pointer rounded-lg bg-primary px-6 h-12 text-[15px] font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             Set up my assistant
           </button>
@@ -83,11 +83,11 @@ export default function AgentsPage() {
           className="mt-6"
         >
           <TabsList>
-            <TabsTrigger value="playground">
-              <Sparkles className="mr-1.5 h-4 w-4" /> {t('tabPlayground')}
-            </TabsTrigger>
             <TabsTrigger value="setup">
               <Settings2 className="mr-1.5 h-4 w-4" /> {t('tabSetup')}
+            </TabsTrigger>
+            <TabsTrigger value="playground">
+              <Sparkles className="mr-1.5 h-4 w-4" /> {t('tabPlayground')}
             </TabsTrigger>
             {canViewUsage && (
               <TabsTrigger value="usage">

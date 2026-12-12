@@ -44,7 +44,18 @@
     "menuSignOut": "Sair",
     "integrations": "Integrações",
     "invite": "Convidar e ganhar",
-    "billing": "Cobrança"
+    "billing": "Cobrança",
+    "liveChat": "Chat ao vivo",
+    "templates": "Modelos",
+    "campaigns": "Campanhas",
+    "whatsappForms": "Formulários do WhatsApp",
+    "aiChatbot": "Chatbot de IA",
+    "role": "Função",
+    "allProjects": "Todos os projetos",
+    "collapse": "Recolher menu",
+    "expand": "Expandir menu",
+    "home": "Início",
+    "breadcrumb": "Trilha de navegação"
   },
   "Header": {
     "dashboard": "Painel",
@@ -84,7 +95,9 @@
     "invite": "Convidar e ganhar",
     "billing": "Cobrança e pagamentos",
     "agents": "Agentes de IA",
-    "flows": "Flows"
+    "flows": "Flows",
+    "toggleMenu": "Recolher ou expandir o menu",
+    "help": "Ajuda"
   },
   "ModeToggle": {
     "switchMode": "Mudar para o modo {mode}"
@@ -361,7 +374,8 @@
       "step2": "Crie um token de acesso permanente para o seu número",
       "step3": "Cole em Configurações e teste a conexão",
       "note": "Suas credenciais ficam armazenadas criptografadas. Nada é enviado de um número pessoal.",
-      "cta": "Conectar WhatsApp"
+      "cta": "Conectar WhatsApp",
+      "learnHow": "Saiba como"
     },
     "resources": {
       "heading": "Recursos",
@@ -2608,11 +2622,11 @@
     "unread": "Não lidas"
   },
   "Agents": {
-    "title": "Agentes de IA",
+    "title": "Chatbot de IA",
     "description": "Seu agente de IA com chave própria — configure-o e experimente na Área de testes antes que ele responda aos clientes na caixa de entrada.",
-    "tabPlayground": "Área de testes",
-    "tabSetup": "Configuração",
-    "tabUsage": "Uso",
+    "tabPlayground": "Conversas",
+    "tabSetup": "Chatbots",
+    "tabUsage": "Execuções",
     "playground": {
       "title": "Área de testes",
       "subtitle": "— teste respostas como se você fosse um cliente",
@@ -3382,5 +3396,61 @@
     "feat5": "Interface em hindi, marathi e inglês",
     "usageTitle": "Mensagens enviadas este mês",
     "usageNote": "Pela sua equipe e IA. O saldo de créditos aparece quando forem ativados."
+  },
+  "Role": {
+    "title": "Função",
+    "stepsLabel": "Etapas",
+    "step1": {
+      "title": "Criar agente",
+      "heading": "Adicione um membro da equipe",
+      "hint": "Quem está entrando na sua equipe?"
+    },
+    "step2": {
+      "title": "Atribuir permissões",
+      "heading": "Escolha o que podem fazer",
+      "hint": "Você pode mudar depois."
+    },
+    "step3": {
+      "title": "Tudo pronto",
+      "heading": "O link de convite está pronto",
+      "hint": "Envie este link para {name}. Vale por 7 dias."
+    },
+    "name": "Nome",
+    "namePlaceholder": "ex.: Priya Sharma",
+    "email": "E-mail (opcional)",
+    "passwordNote": "Sem senha para compartilhar. Seu colega abre o link e cria a própria senha.",
+    "next": "Próximo",
+    "back": "Voltar",
+    "createInvite": "Criar convite",
+    "creating": "Criando…",
+    "createFailed": "Não foi possível criar o convite",
+    "copy": "Copiar",
+    "copied": "Link copiado",
+    "copyFailed": "Não foi possível copiar. Selecione o link e copie.",
+    "addAnother": "Adicionar outro membro",
+    "team": "Sua equipe",
+    "roles": {
+      "agent": {
+        "name": "Agente",
+        "desc": "Conversa com clientes e gerencia contatos."
+      },
+      "admin": {
+        "name": "Administrador",
+        "desc": "Tudo do agente, mais configurações e equipe."
+      },
+      "viewer": {
+        "name": "Leitor",
+        "desc": "Pode ver, mas não alterar nada."
+      }
+    }
+  },
+  "Projects": {
+    "title": "Todos os projetos",
+    "create": "Criar projeto",
+    "soon": "Em breve",
+    "noNumber": "Ainda sem número de WhatsApp",
+    "current": "Projeto atual",
+    "open": "Abrir painel",
+    "note": "Cada projeto é um negócio com seu próprio número de WhatsApp. Vários projetos por login chegam em breve."
   }
 }

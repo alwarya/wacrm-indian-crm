@@ -106,7 +106,7 @@ function buildBaseDemoSeed(): DemoDatabaseState {
         owner_user_id: DEMO_OWNER_ID,
         default_currency: 'INR',
         logo_url: null,
-        primary_color: '#0a5c42',
+        primary_color: '#0b5d4f',
         whatsapp_display_number: '+91 98230 11223',
         upi_id: 'demoshop@okhdfcbank',
         timezone: 'Asia/Kolkata',

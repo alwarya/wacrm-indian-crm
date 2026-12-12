@@ -163,41 +163,41 @@ html[data-mode="light"] {
 
 :root,
 html[data-theme="mint"] {
-  --primary: #0a5c42;
+  --primary: #0b5d4f;
   --primary-foreground: #ffffff;
-  --primary-hover: #084a35;
-  --primary-soft: #e6f2ed;
+  --primary-hover: #094c40;
+  --primary-soft: #eaf4f1;
   --primary-soft-2: #cfe6dc;
-  --ring: #0a5c42;
-  --chart-1: #0a5c42;
+  --ring: #0b5d4f;
+  --chart-1: #0b5d4f;
   --chart-2: #e8a020;
   --sidebar-primary: #25d366;
-  --sidebar-primary-foreground: #033e2e;
+  --sidebar-primary-foreground: #023d39;
   --sidebar-ring: #25d366;
 }
 
 /* Mint, light mode: pale mint page, white mint-bordered cards, green-tinted
  * text. Scoped to this theme so the other accents keep their neutral greys. */
 html[data-theme="mint"][data-mode="light"] {
-  --background: #f2f7f5;
+  --background: #f2f6f7;
   --foreground: #162d28;
   --card: #ffffff;
-  --card-2: #f7faf9;
+  --card-2: #f7fafa;
   --card-foreground: #162d28;
   --popover: #ffffff;
   --popover-foreground: #162d28;
-  --secondary: #edf3f0;
+  --secondary: #eef3f3;
   --secondary-foreground: #162d28;
-  --muted: #edf3f0;
-  --muted-foreground: #5a6b66;
-  --accent: #e6f2ed;
-  --accent-foreground: #0a5c42;
-  --border: #e3edea;
+  --muted: #eef3f3;
+  --muted-foreground: #6b7280;
+  --accent: #eaf4f1;
+  --accent-foreground: #0b5d4f;
+  --border: #e4ecec;
   --input: #c9dad3;
   --radius: 0.75rem;
-  --sidebar: #033e2e;
-  --sidebar-accent: #0a4a34;
-  --sidebar-border: #0a4633;
+  --sidebar: #023d39;
+  --sidebar-accent: #0f5a54;
+  --sidebar-border: #0a4742;
 }
 
 html[data-theme="violet"] {

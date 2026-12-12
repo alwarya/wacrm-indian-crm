@@ -44,7 +44,7 @@ export default function BillingPage() {
     <div className="mx-auto w-full max-w-6xl space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-foreground">
-          <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#033e2e] text-white">
+          <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#023d39] text-white">
             <CreditCard className="size-5" strokeWidth={1.5} aria-hidden />
           </span>
           {t("title")}
@@ -135,7 +135,7 @@ export default function BillingPage() {
                   onClick={() => setCycle(c)}
                   className={cn(
                     "h-10 cursor-pointer rounded-full px-5 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    cycle === c ? "bg-[#033e2e] text-white" : "text-muted-foreground hover:text-foreground",
+                    cycle === c ? "bg-[#023d39] text-white" : "text-muted-foreground hover:text-foreground",
                   )}
                 >
                   {t(`cycle.${c}`)}
@@ -175,7 +175,7 @@ export default function BillingPage() {
                     {plan.freeCredits ? <p>{t("freeCredits", { count: format.number(plan.freeCredits) })}</p> : null}
                     {plan.unlimited ? (
                       <p>
-                        <span className="rounded-full bg-[#033e2e] px-3 py-1 text-xs font-semibold text-white">{t("unlimited")}</span>
+                        <span className="rounded-full bg-[#023d39] px-3 py-1 text-xs font-semibold text-white">{t("unlimited")}</span>
                       </p>
                     ) : null}
                   </div>

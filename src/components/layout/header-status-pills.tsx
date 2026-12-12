@@ -50,12 +50,12 @@ function Pill({
     <Link
       href={href}
       title={title}
-      className="group inline-flex h-8 items-center gap-2 rounded-full border border-border bg-card pl-3 pr-1 text-[13px] text-muted-foreground shadow-[0_1px_2px_rgba(3,62,46,0.05)] transition-[border-color,box-shadow,color] duration-150 hover:border-primary/30 hover:text-foreground hover:shadow-[0_2px_8px_rgba(3,62,46,0.08)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="group inline-flex h-9 items-center gap-2 px-4 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <span className="whitespace-nowrap">{label}</span>
       <span
         className={cn(
-          "inline-flex h-6 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-semibold tabular-nums",
+          "inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold tabular-nums",
           BADGE[tone],
         )}
       >
@@ -96,7 +96,7 @@ export function HeaderStatusPills() {
   const qualityValue = connected && quality !== "UNKNOWN" ? t(`quality.${quality}`) : t("quality.NA");
 
   return (
-    <div className="hidden items-center gap-2 md:flex" aria-label={t("group")}>
+    <div className="hidden items-center divide-x divide-border md:flex" aria-label={t("group")}>
       <Pill
         href="/settings?tab=whatsapp"
         label={t("apiStatus")}

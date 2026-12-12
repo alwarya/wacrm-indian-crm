@@ -76,7 +76,7 @@ export default function InvitePage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={cn(CARD, "overflow-hidden")}>
-          <header className="bg-[#033e2e] px-5 py-4 text-white">
+          <header className="bg-[#023d39] px-5 py-4 text-white">
             <h2 className="text-lg font-bold">{t("codeTitle")}</h2>
             <p className="text-[13px] text-white/80">{t("codeDesc")}</p>
           </header>
@@ -153,7 +153,7 @@ export default function InvitePage() {
             onClick={() => setTab(k)}
             className={cn(
               "h-9 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              tab === k ? "bg-[#033e2e] text-white" : "text-muted-foreground hover:text-foreground",
+              tab === k ? "bg-[#023d39] text-white" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t(`tab.${k}`)}

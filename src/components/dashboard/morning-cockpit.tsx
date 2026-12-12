@@ -430,7 +430,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     {
       key: 'earned',
       icon: BadgeCheck,
-      tint: 'bg-[#0a5c42]',
+      tint: 'bg-[#0b5d4f]',
       title: t('earnedTitle', { amount: inr(todayEarned) }),
       sub: t('earnedSub'),
       href: '/pipelines',

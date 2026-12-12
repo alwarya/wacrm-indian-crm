@@ -31,7 +31,7 @@ import {
 import { SettingsPanelHead } from './settings-panel-head';
 
 const COLOR_PRESETS = [
-  { name: 'Mint Green', hex: '#0a5c42' },
+  { name: 'Mint Green', hex: '#0b5d4f' },
   { name: 'Royal Violet', hex: '#7c3aed' },
   { name: 'WhatsApp Emerald', hex: '#059669' },
   { name: 'Zoho Blue', hex: '#2563eb' },
@@ -81,7 +81,7 @@ export function BusinessSettings() {
 
   const [name, setName] = useState('');
   const [logoUrl, setLogoUrl] = useState('');
-  const [primaryColor, setPrimaryColor] = useState('#0a5c42');
+  const [primaryColor, setPrimaryColor] = useState('#0b5d4f');
   const [waNumber, setWaNumber] = useState('');
   const [upiId, setUpiId] = useState('');
   const [timezone, setTimezone] = useState('Asia/Kolkata');
@@ -97,7 +97,7 @@ export function BusinessSettings() {
     if (!account) return;
     setName(account.name || '');
     setLogoUrl(account.logo_url || '');
-    setPrimaryColor(account.primary_color || '#0a5c42');
+    setPrimaryColor(account.primary_color || '#0b5d4f');
     setWaNumber(account.whatsapp_display_number || '');
     setUpiId(account.upi_id || '');
     setTimezone(account.timezone || 'Asia/Kolkata');
@@ -152,7 +152,7 @@ export function BusinessSettings() {
         logo_url: logoUrl.trim() || null,
         primary_color: /^#[0-9a-fA-F]{6}$/.test(primaryColor.trim())
           ? primaryColor.trim()
-          : '#0a5c42',
+          : '#0b5d4f',
         whatsapp_display_number: waNumber.trim() || null,
         upi_id: normalizedUpi || null,
         timezone,
@@ -395,7 +395,7 @@ export function BusinessSettings() {
                 <input
                   type="color"
                   aria-label="Primary Brand Colour"
-                  value={/^#[0-9a-fA-F]{6}$/.test(primaryColor) ? primaryColor : '#0a5c42'}
+                  value={/^#[0-9a-fA-F]{6}$/.test(primaryColor) ? primaryColor : '#0b5d4f'}
                   onChange={(e) => setPrimaryColor(e.target.value)}
                   disabled={!canEditSettings}
                   className="h-9 w-12 cursor-pointer rounded border border-border bg-transparent p-0.5"
