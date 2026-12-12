@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { isDemoModeBrowser } from '@/lib/demo/mode';
+import { WINDOW_CLOSED_CODE, WINDOW_CLOSED_MESSAGE_HINGLISH } from '@/lib/whatsapp/service-window';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -255,6 +256,10 @@ export function WonCelebrationModal({
         }),
       });
       if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        if (err?.code === WINDOW_CLOSED_CODE) {
+          throw new Error(WINDOW_CLOSED_MESSAGE_HINGLISH);
+        }
         throw new Error('Could not send - conversation not found. Try opening this chat in Inbox.');
       }
       setSent(true);

@@ -17,6 +17,11 @@ import { useAuth } from "@/hooks/use-auth";
 import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
+import {
+  getServiceWindow,
+  WINDOW_CLOSED_CODE,
+  WINDOW_CLOSED_MESSAGE_HINGLISH,
+} from "@/lib/whatsapp/service-window";
 import { Input } from "@/components/ui/input";
 import {
   DropdownMenu,
@@ -571,6 +576,11 @@ function ConversationItem({
         return;
       }
 
+      if (!getServiceWindow(conversation.last_inbound_at).open) {
+        toast.error(WINDOW_CLOSED_MESSAGE_HINGLISH);
+        return;
+      }
+
       const res = await fetch("/api/whatsapp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -581,7 +591,14 @@ function ConversationItem({
           content_text: MISSED_LEAD_SORRY_OFFER,
         }),
       });
-      if (!res.ok) throw new Error("Failed");
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        if (err?.code === WINDOW_CLOSED_CODE) {
+          toast.error(WINDOW_CLOSED_MESSAGE_HINGLISH);
+          return;
+        }
+        throw new Error("Failed");
+      }
       onOfferSent?.(conversation.id, MISSED_LEAD_SORRY_OFFER, nowIso);
       toast.success("Sorry + Offer sent on WhatsApp!");
     } catch {

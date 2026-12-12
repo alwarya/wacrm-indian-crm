@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { isDemoModeBrowser } from '@/lib/demo/mode';
+import { WINDOW_CLOSED_CODE, WINDOW_CLOSED_MESSAGE_HINGLISH } from '@/lib/whatsapp/service-window';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -283,6 +284,9 @@ export function StartMyDayModal({
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
         const rawErr = String(err?.error ?? '');
+        if (err?.code === WINDOW_CLOSED_CODE) {
+          throw new Error(WINDOW_CLOSED_MESSAGE_HINGLISH);
+        }
         if (
           res.status === 400 ||
           res.status === 404 ||
