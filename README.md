@@ -122,7 +122,8 @@ npm run dev
 1. Push your repository to GitHub / GitLab.
 2. Import the repository in Vercel and configure all variables from `.env.example` (including `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `ENCRYPTION_KEY`, `META_APP_SECRET`).
 3. Ensure Node.js `22.x` is selected in Project Settings → General.
-4. Configure a Vercel Cron (or external scheduler) targeting `GET /api/automations/cron` with header `Authorization: Bearer $AUTOMATION_CRON_SECRET` if using Wait/Delay steps.
+4. **Scheduled jobs (Wait/Delay steps + flow timeouts):** `vercel.json` registers two Vercel Crons — `GET /api/automations/cron` (03:00 UTC) and `GET /api/flows/cron` (03:30 UTC). Set `CRON_SECRET` in Vercel project settings (same value as `AUTOMATION_CRON_SECRET` is fine); Vercel sends it as `Authorization: Bearer …` and both routes accept it. Both return `503` until a secret is set.
+   - **Hobby plan:** Vercel only allows cron jobs that run once per day, so Wait steps can fire up to a day late. On **Pro**, change the automations schedule in `vercel.json` to `*/5 * * * *`. Any external pinger also works — `GET` the same URLs with an `x-cron-secret: $AUTOMATION_CRON_SECRET` header.
 
 ### Option B: Hostinger VPS with Docker
 
