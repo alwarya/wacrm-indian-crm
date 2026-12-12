@@ -212,11 +212,15 @@ interface CapturedWrites {
 function sendPathDb(
   templateRows: unknown[],
   captured: CapturedWrites,
-  contact: Record<string, unknown> = { id: 'ct-1', phone: '+15551234567' }
+  contact: Record<string, unknown> = { id: 'ct-1', phone: '+15551234567' },
+  conversationOverrides: Record<string, unknown> = {}
 ): SupabaseClient {
   const conversation = {
     id: 'cv-1',
     contact,
+    // Customer wrote just now, so the 24h service window is open.
+    last_inbound_at: new Date().toISOString(),
+    ...conversationOverrides,
   };
   const config = {
     id: 'cfg-1',
@@ -528,5 +532,57 @@ describe('sendMessageToConversation — statuses that beat the insert', () => {
       'acct-1',
       'wamid.text'
     );
+  });
+});
+
+describe('sendMessageToConversation — 24h service window', () => {
+  const hoursAgo = (h: number) => new Date(Date.now() - h * 3600_000).toISOString();
+  const text = { conversationId: 'cv-1', messageType: 'text', contentText: 'Hi' };
+  const contact = { id: 'ct-1', phone: '+15551234567' };
+
+  it('blocks free-form text when the last inbound is older than 24h', async () => {
+    const captured: CapturedWrites = {};
+    const db = sendPathDb([], captured, contact, { last_inbound_at: hoursAgo(30) });
+    const err = await sendMessageToConversation(db, 'acct-1', text).catch((e) => e);
+    expect(err).toBeInstanceOf(SendMessageError);
+    expect(err.code).toBe('window_closed');
+    expect(err.status).toBe(422);
+    expect(captured.message).toBeUndefined();
+  });
+
+  it('blocks free-form text when the customer never wrote', async () => {
+    const db = sendPathDb([], {}, contact, { last_inbound_at: null });
+    await expect(sendMessageToConversation(db, 'acct-1', text)).rejects.toMatchObject({
+      code: 'window_closed',
+    });
+  });
+
+  it('blocks media and interactive too', async () => {
+    const db = sendPathDb([], {}, contact, { last_inbound_at: hoursAgo(25) });
+    await expect(
+      sendMessageToConversation(db, 'acct-1', {
+        conversationId: 'cv-1',
+        messageType: 'image',
+        mediaUrl: 'https://example.com/a.png',
+      })
+    ).rejects.toMatchObject({ code: 'window_closed' });
+  });
+
+  it('allows free-form text inside the window', async () => {
+    const captured: CapturedWrites = {};
+    const db = sendPathDb([], captured, contact, { last_inbound_at: hoursAgo(23) });
+    await sendMessageToConversation(db, 'acct-1', text);
+    expect(captured.message).toBeDefined();
+  });
+
+  it('never blocks a template, even with a closed window', async () => {
+    const captured: CapturedWrites = {};
+    const db = sendPathDb([TEMPLATE_ROW], captured, contact, { last_inbound_at: hoursAgo(200) });
+    await sendMessageToConversation(db, 'acct-1', {
+      conversationId: 'cv-1',
+      messageType: 'template',
+      templateName: TEMPLATE_ROW.name as string,
+    });
+    expect(captured.message).toBeDefined();
   });
 });

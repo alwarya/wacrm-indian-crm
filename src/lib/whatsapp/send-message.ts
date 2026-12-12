@@ -43,6 +43,12 @@ import {
 import { resolveContactSendTarget } from '@/lib/whatsapp/wa-identity';
 import { applyPendingMessageStatuses } from '@/lib/whatsapp/message-status-sync';
 import { isDemoClient } from '@/lib/demo/mode';
+import {
+  getServiceWindow,
+  requiresOpenWindow,
+  WINDOW_CLOSED_CODE,
+  WINDOW_CLOSED_MESSAGE_EN,
+} from '@/lib/whatsapp/service-window';
 import type { MessageTemplate } from '@/types';
 import {
   resolveTemplateRow,
@@ -273,6 +279,18 @@ export async function sendMessageToConversation(
       'WhatsApp not configured. Please set up your WhatsApp integration first.',
       400
     );
+  }
+
+  // Meta rejects free-form messages outside the 24h customer service
+  // window (error 131047), so refuse them here with a clear code instead
+  // of a late Meta failure. Templates are exempt; the Demo simulator never
+  // hits Meta, so it is exempt too.
+  if (
+    !simulateInDemo &&
+    requiresOpenWindow(messageType) &&
+    !getServiceWindow(conversation.last_inbound_at).open
+  ) {
+    throw new SendMessageError(WINDOW_CLOSED_CODE, WINDOW_CLOSED_MESSAGE_EN, 422);
   }
 
   const accessToken = simulateInDemo ? 'demo-token' : decrypt(config.access_token);
