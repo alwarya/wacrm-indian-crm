@@ -162,6 +162,44 @@ html[data-mode="light"] {
 /* ---- ACCENT: primary color ---- */
 
 :root,
+html[data-theme="mint"] {
+  --primary: #0a5c42;
+  --primary-foreground: #ffffff;
+  --primary-hover: #084a35;
+  --primary-soft: #e6f2ed;
+  --primary-soft-2: #cfe6dc;
+  --ring: #0a5c42;
+  --chart-1: #0a5c42;
+  --chart-2: #e8a020;
+  --sidebar-primary: #25d366;
+  --sidebar-primary-foreground: #033e2e;
+  --sidebar-ring: #25d366;
+}
+
+/* Mint, light mode: pale mint page, white mint-bordered cards, green-tinted
+ * text. Scoped to this theme so the other accents keep their neutral greys. */
+html[data-theme="mint"][data-mode="light"] {
+  --background: #f2f7f5;
+  --foreground: #162d28;
+  --card: #ffffff;
+  --card-2: #f7faf9;
+  --card-foreground: #162d28;
+  --popover: #ffffff;
+  --popover-foreground: #162d28;
+  --secondary: #edf3f0;
+  --secondary-foreground: #162d28;
+  --muted: #edf3f0;
+  --muted-foreground: #5a6b66;
+  --accent: #e6f2ed;
+  --accent-foreground: #0a5c42;
+  --border: #e3edea;
+  --input: #c9dad3;
+  --radius: 0.75rem;
+  --sidebar: #033e2e;
+  --sidebar-accent: #0a4a34;
+  --sidebar-border: #0a4633;
+}
+
 html[data-theme="violet"] {
   --primary: oklch(0.526 0.247 293);
   --primary-foreground: oklch(0.985 0 0);

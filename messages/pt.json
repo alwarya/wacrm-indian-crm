@@ -2164,9 +2164,13 @@
         "dark": "escuro"
       },
       "themes": {
+        "mint": {
+          "name": "Menta",
+          "tagline": "O padrão: verde profundo sobre menta clara, familiar para quem usa um CRM de WhatsApp."
+        },
         "violet": {
           "name": "Violeta",
-          "tagline": "O padrão — transmite confiança com um toque descontraído."
+          "tagline": "Transmite confiança com um toque descontraído."
         },
         "emerald": {
           "name": "Esmeralda",

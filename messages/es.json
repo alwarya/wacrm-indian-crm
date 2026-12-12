@@ -2164,9 +2164,13 @@
         "dark": "oscuro"
       },
       "themes": {
+        "mint": {
+          "name": "Menta",
+          "tagline": "Predeterminado: verde profundo sobre menta clara, familiar para quien usa un CRM de WhatsApp."
+        },
         "violet": {
           "name": "Violeta",
-          "tagline": "El predeterminado: transmite confianza con un toque divertido."
+          "tagline": "Transmite confianza con un toque divertido."
         },
         "emerald": {
           "name": "Esmeralda",

@@ -2164,9 +2164,13 @@
         "dark": "다크"
       },
       "themes": {
+        "mint": {
+          "name": "민트",
+          "tagline": "기본값 — 연한 민트 위의 깊은 초록, WhatsApp CRM 사용자에게 익숙한 색."
+        },
         "violet": {
           "name": "바이올렛",
-          "tagline": "자신감에 경쾌함을 더한 기본 테마입니다."
+          "tagline": "자신감에 경쾌함을 더한 테마입니다."
         },
         "emerald": {
           "name": "에메랄드",
