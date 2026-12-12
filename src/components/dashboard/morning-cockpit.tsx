@@ -5,10 +5,12 @@ import Link from 'next/link';
 import {
   ArrowRight,
   BadgeCheck,
+  ChevronRight,
   Clock,
   Flame,
   IndianRupee,
   MessageCircle,
+  Sparkles,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { toast } from 'sonner';
@@ -67,7 +69,7 @@ interface MorningCockpitProps {
 }
 
 export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
-  const { accountId, account } = useAuth();
+  const { accountId, account, profile } = useAuth();
   const businessName = account?.name || 'Your Business';
 
   const [pipelineTotal, setPipelineTotal] = useState(0);
@@ -432,35 +434,49 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     },
   ];
 
+  const CARD_SHADOW =
+    'shadow-[0_1px_2px_rgba(11,20,26,0.06),0_12px_32px_-12px_rgba(11,20,26,0.18)]';
   const rowClass =
-    'flex w-full items-center gap-3 border-b border-border/60 px-4 py-3 text-left last:border-0 hover:bg-muted/50';
+    'group flex w-full cursor-pointer items-center gap-3.5 border-b border-border/50 px-4 py-3.5 text-left transition-colors last:border-0 hover:bg-primary/[0.04] active:bg-primary/[0.08] focus-visible:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50';
   const rowBody = (r: (typeof rows)[number]) => (
     <>
-      <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white sm:h-12 sm:w-12 ${r.tint}`}>
+      <span
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_8px_-2px_rgba(0,0,0,0.25)] sm:h-12 sm:w-12 ${r.tint}`}
+      >
         <r.icon className="h-5 w-5" strokeWidth={2.25} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-medium text-foreground">{r.title}</span>
-        <span className="block truncate text-sm text-muted-foreground">{r.sub}</span>
+        <span className="block truncate text-[15px] font-semibold tracking-tight text-foreground">
+          {r.title}
+        </span>
+        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{r.sub}</span>
       </span>
       {r.badge !== undefined && r.badge > 0 && (
-        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#25d366] px-1.5 text-xs font-bold text-[#111b21]">
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-[#25d366] px-1.5 text-xs font-bold tabular-nums text-[#0b141a]">
           {r.badge}
         </span>
       )}
+      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5" />
     </>
   );
 
+  const ownerFirst = (profile?.full_name ?? '').trim().split(' ')[0];
+
   return (
     <section aria-label="Morning Cockpit" className="mx-auto w-full max-w-xl">
-      <div className="mb-3 inline-block rounded-2xl bg-card/90 px-4 py-2 shadow-sm">
-        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
-          Namaste 👋
-        </h2>
-        <p className="text-sm text-muted-foreground">{businessName}</p>
+      <div className={`mb-4 flex items-center gap-3 rounded-3xl bg-card/95 p-3 pr-5 backdrop-blur ${CARD_SHADOW}`}>
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#25d366] to-[#008069] text-lg font-bold text-white shadow-[0_6px_14px_-4px_rgba(0,128,105,0.6)]">
+          {businessName.trim().charAt(0).toUpperCase()}
+        </span>
+        <div className="min-w-0">
+          <h2 className="truncate text-xl font-semibold leading-tight tracking-tight text-foreground">
+            Namaste{ownerFirst ? `, ${ownerFirst}` : ''}
+          </h2>
+          <p className="truncate text-[13px] text-muted-foreground">{businessName}</p>
+        </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-border bg-card">
+      <div className={`overflow-hidden rounded-3xl border border-border/60 bg-card ${CARD_SHADOW}`}>
         {rows.map((r) =>
           r.href ? (
             <Link key={r.key} href={r.href} className={rowClass}>
@@ -474,35 +490,35 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         )}
       </div>
 
-      <p className="mb-2 mt-5 inline-block rounded-full bg-card/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-primary shadow-sm">
+      <p className="mb-2 mt-6 inline-block rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-[#008069] shadow-sm dark:text-[#25d366]">
         Offers
       </p>
       <Link
         href="/broadcasts/new?festive=diwali"
-        className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 hover:bg-muted/50"
+        className={`group flex cursor-pointer items-center gap-3.5 rounded-3xl border border-border/60 bg-card px-4 py-3.5 transition-colors hover:bg-primary/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${CARD_SHADOW}`}
       >
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-amber-500/15 text-xl">
-          🪔
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#fbbf24] to-[#f59e0b] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_3px_8px_-2px_rgba(245,158,11,0.5)] sm:h-12 sm:w-12">
+          <Sparkles className="h-5 w-5" strokeWidth={2.25} />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-medium text-foreground">
+          <span className="block truncate text-[15px] font-semibold tracking-tight text-foreground">
             Diwali offer bhejein
           </span>
-          <span className="block truncate text-sm text-muted-foreground">
+          <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
             {getDaysUntilNextDiwali()} din baaki · {optedInCount} customers
           </span>
         </span>
-        <span className="rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+        <span className="rounded-full bg-[#008069] px-3.5 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-[#006b58]">
           Send
         </span>
       </Link>
 
-      <div className="sticky bottom-3 z-10 mt-5 sm:static">
+      <div className="sticky bottom-3 z-10 mt-6 sm:static">
         <Button
           type="button"
           size="lg"
           onClick={() => setModalOpen(true)}
-          className="h-12 w-full gap-2 rounded-full bg-primary text-base text-primary-foreground shadow-lg hover:bg-primary/90"
+          className="h-[52px] w-full cursor-pointer gap-2 rounded-full bg-gradient-to-b from-[#09a37f] to-[#008069] text-base font-semibold text-white shadow-[0_10px_24px_-8px_rgba(0,128,105,0.7)] transition-all hover:brightness-110 active:scale-[0.99] motion-reduce:transition-none"
         >
           Start My Day
           <ArrowRight className="h-4 w-4" />
