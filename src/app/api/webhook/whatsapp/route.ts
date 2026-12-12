@@ -11,14 +11,18 @@ import { createDemoServerClient } from '@/lib/demo/server-client'
 import { supabaseAdmin } from '@/lib/automations/admin-client'
 import { runAutomationsForTrigger } from '@/lib/automations/engine'
 import { isWithinTimeWindow } from '@/lib/automations/time-of-day'
+import { verifyMetaWebhookSignature } from '@/lib/whatsapp/webhook-signature'
+import {
+  applyOptChanges,
+  extractOptChanges,
+  OPT_IN_REGEX,
+  OPT_OUT_REGEX,
+} from '@/lib/whatsapp/opt-status'
 import {
   normalizePhone,
   parseIndianOrInternationalPhone,
-  sanitizePhoneForMeta,
 } from '@/lib/whatsapp/phone-utils'
 
-const OPT_OUT_REGEX = /^(stop|unsubscribe|opt\s*out|cancel|band\s*karo)\b/i
-const OPT_IN_REGEX = /^(start|subscribe|opt\s*in|resume)\b/i
 
 interface ExtractedInbound {
   from: string
@@ -140,31 +144,24 @@ export async function POST(request: Request) {
   const rawBody = await request.text()
 
   if (!(await isDemoModeServer())) {
-    let parsedLive: Record<string, unknown> | null = null
-    try {
-      parsedLive = JSON.parse(rawBody) as Record<string, unknown>
-    } catch {
-      parsedLive = null
-    }
-    if (parsedLive) {
-      const inboundList = extractInboundMessages(parsedLive)
-      const optChanges = inboundList.filter(
-        (m) => OPT_OUT_REGEX.test(m.text.trim()) || OPT_IN_REGEX.test(m.text.trim()),
-      )
+    // Opt-out / opt-in changes are applied ONLY for requests carrying a valid
+    // Meta signature, and only to the business that owns the receiving
+    // phone_number_id. Unsigned requests fall through to liveWebhookPost,
+    // which rejects them with 401.
+    if (verifyMetaWebhookSignature(rawBody, request.headers.get('x-hub-signature-256'))) {
+      let parsedLive: Record<string, unknown> | null = null
+      try {
+        parsedLive = JSON.parse(rawBody) as Record<string, unknown>
+      } catch {
+        parsedLive = null
+      }
+      const optChanges = parsedLive ? extractOptChanges(parsedLive) : []
       if (optChanges.length > 0) {
         after(async () => {
-          const admin = supabaseAdmin()
-          for (const item of optChanges) {
-            const digits = sanitizePhoneForMeta(item.from)
-            if (!digits) continue
-            const optedOut = OPT_OUT_REGEX.test(item.text.trim())
-            await admin
-              .from('contacts')
-              .update({
-                opted_in: !optedOut,
-                opted_out_at: optedOut ? new Date().toISOString() : null,
-              })
-              .eq('phone_normalized', digits)
+          try {
+            await applyOptChanges(supabaseAdmin(), optChanges)
+          } catch (error) {
+            console.error('[webhook] opt-in/out update failed:', error)
           }
         })
       }
