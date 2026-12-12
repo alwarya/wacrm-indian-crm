@@ -15,7 +15,7 @@ WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner
 - Tables have dark green header with white uppercase text.
 - Chat uses WhatsApp beige doodle background, NOT plain white.
 - No gradients, no purple/blue AI slop, no glassmorphism, no emoji as UI icons (emoji only inside template message previews).
-- No lorem ipsum. Use real data: Indian names, +91 numbers, INR, DD/MM/YYYY.
+- No lorem ipsum. Every visible string is translatable (English/Hindi/Marathi, see section 7). Use real data: Indian names, +91 numbers, INR, DD/MM/YYYY.
 - Icons: Lucide only, except ChatMitra uses outline icons in sidebar. 1.5px stroke.
 
 ## 2. Tokens - Matched from Screenshots
@@ -230,7 +230,7 @@ WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner
 - Phone: +91 98765 43210 format. Always show country code.
 - Money: Rs. with Indian grouping: Rs.1,25,000, Rs.0.20 per credit, Rs.917 /month, Rs.1,999 /month. ChatMitra uses Rs.0.20, keep it.
 - Date: 12 Dec 2026. Time: 4:00 pm lower-case pm in chat, 4:30 PM in tables.
-- Language: English UI, template previews can be Hinglish / Hindi.
+- Language: UI supports English, Hindi (hi) and Marathi (mr) per the user's selection (cookie `wacrm_locale`, header switcher). Never hardcode UI text: add keys to `messages/*.json` and use `useTranslations` / `getTranslations`; API errors use `getT` from `@/lib/i18n/translate-request`. en/es/pt/ko keep key parity; hi/mr must stay complete. Layouts must survive longer Devanagari strings (no fixed-width labels, allow wrapping, min 12px, line-height 1.5 for Devanagari). Template previews can stay Hinglish / Hindi / Marathi. Numbers stay Indian-grouped (Rs.1,25,000) in every language; dates DD/MM/YYYY style via locale-aware formatting.
 - Examples: Priya Sharma, Example Customer 1-5, Sharma Coaching, Bakehouse by Priya, Meera Boutique, City Dental Clinic. No John Doe / Acme Corp.
 - WhatsApp status: "Connected - +91 98765 43210" with green dot. If not connected, show Connect card, not modal, except first-time onboarding modal.
 - Referral code format: CM-XXX-XXXXX uppercase, e.g. CM-ASH-GJ0X9I.
