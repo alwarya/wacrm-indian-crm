@@ -2002,7 +2002,11 @@
     },
     "groups": {
       "account": "Cuenta",
-      "workspace": "Espacio de trabajo"
+      "workspace": "Espacio de trabajo",
+      "shop": "Tu negocio",
+      "messages": "Mensajes",
+      "team": "Equipo",
+      "advanced": "Avanzado"
     },
     "profile": {
       "title": "Tu perfil",

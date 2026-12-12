@@ -1989,20 +1989,24 @@
       "profile": "Your profile",
       "security": "Login & security",
       "appearance": "Appearance",
-      "business": "Business & branding",
-      "whatsapp": "WhatsApp",
-      "templates": "Templates",
+      "business": "Your shop",
+      "whatsapp": "WhatsApp number",
+      "templates": "Message templates",
       "lead-sources": "Lead sources",
       "quick-replies": "Quick replies",
       "fields": "Fields & tags",
-      "deals": "Deals & currency",
-      "inbox": "Inbox",
+      "deals": "Payments & currency",
+      "inbox": "Inbox & auto-reply",
       "members": "Team members",
-      "api": "API keys"
+      "api": "API keys (developers)"
     },
     "groups": {
       "account": "Account",
-      "workspace": "Workspace"
+      "workspace": "Workspace",
+      "shop": "Your shop",
+      "messages": "Messages",
+      "team": "Team",
+      "advanced": "Advanced"
     },
     "profile": {
       "title": "Your profile",

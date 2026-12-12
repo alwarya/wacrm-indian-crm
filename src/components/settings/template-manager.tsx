@@ -34,6 +34,8 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
+import { TemplateGallery } from './template-gallery';
+import type { LibraryTemplate } from '@/lib/templates/library';
 import {
   Dialog,
   DialogContent,
@@ -290,6 +292,21 @@ export function TemplateManager() {
   function openCreate() {
     setEditingId(null);
     setForm(emptyForm);
+    setDialogOpen(true);
+  }
+
+  function useLibraryTemplate(tpl: LibraryTemplate) {
+    setEditingId(null);
+    setForm({
+      ...emptyForm,
+      name: tpl.name,
+      category: tpl.category,
+      language: 'en',
+      body_text: tpl.body,
+      body_samples: tpl.samples,
+      footer_text: tpl.footer ?? '',
+      buttons: tpl.buttons ?? [],
+    });
     setDialogOpen(true);
   }
 
@@ -570,6 +587,21 @@ export function TemplateManager() {
           </div>
         }
       />
+
+      {templates.length === 0 ? (
+        <TemplateGallery onUse={useLibraryTemplate} />
+      ) : (
+        <details className="group rounded-2xl border border-border/60 bg-card p-4 shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
+          <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
+            <span>Ready-made templates</span>
+            <span className="text-xs font-normal text-primary group-open:hidden">Browse</span>
+            <span className="hidden text-xs font-normal text-muted-foreground group-open:inline">Hide</span>
+          </summary>
+          <div className="mt-4">
+            <TemplateGallery onUse={useLibraryTemplate} hideHeading />
+          </div>
+        </details>
+      )}
 
       {templates.length === 0 ? (
         <Card>

@@ -322,5 +322,21 @@
       "updateError": "AI असिस्टंट अपडेट करता आला नाही.",
       "networkError": "सर्व्हरपर्यंत पोहोचता आले नाही."
     }
+  },
+  "Settings": {
+    "groups": {
+      "shop": "तुमचे दुकान",
+      "messages": "मेसेज",
+      "team": "टीम",
+      "advanced": "अ‍ॅडव्हान्स्ड"
+    },
+    "sections": {
+      "business": "तुमचे दुकान",
+      "whatsapp": "WhatsApp नंबर",
+      "templates": "मेसेज टेम्पलेट",
+      "deals": "पेमेंट आणि चलन",
+      "inbox": "इनबॉक्स आणि ऑटो-रिप्लाय",
+      "api": "API की (डेव्हलपर)"
+    }
   }
 }
