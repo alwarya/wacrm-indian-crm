@@ -61,7 +61,7 @@ export interface FlowTemplate {
   name: string;
   description: string;
   /** Used by the gallery to surface a relevant icon. lucide-react name. */
-  icon: "MessageSquare" | "HelpCircle" | "UserPlus";
+  icon: "MessageSquare" | "HelpCircle" | "UserPlus" | "ClipboardList" | "CalendarCheck" | "Star";
   trigger_type: "keyword" | "first_inbound_message" | "manual";
   trigger_config: KeywordTriggerConfig | Record<string, unknown>;
   entry_node_id: string;
@@ -298,6 +298,156 @@ const LEAD_CAPTURE: FlowTemplate = {
 };
 
 // ============================================================
+// 4-6. Ready-made forms (Hinglish). Run inside the WhatsApp chat, so no
+// Meta approval is needed: the customer started the conversation.
+// ============================================================
+const ENQUIRY_FORM: FlowTemplate = {
+  slug: "enquiry_form",
+  name: "Enquiry form",
+  description: "Asks name, what they need and budget, then hands the chat to you with all answers in a note.",
+  icon: "ClipboardList",
+  trigger_type: "keyword",
+  trigger_config: { keywords: ["enquiry", "inquiry", "details", "price"], match_type: "contains" },
+  entry_node_id: "start",
+  nodes: [
+    { node_key: "start", node_type: "start", config: { next_node_key: "intro" } },
+    {
+      node_key: "intro",
+      node_type: "send_message",
+      config: {
+        text: "Namaste! 🙏 Aapki madad ke liye 3 chhote sawal poochh rahe hain.",
+        next_node_key: "ask_name",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_name",
+      node_type: "collect_input",
+      config: { prompt_text: "Aapka naam kya hai?", var_key: "name", next_node_key: "ask_need" } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_need",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Dhanyavaad {{vars.name}} ji! Aapko kis cheez ki zaroorat hai?",
+        var_key: "need",
+        next_node_key: "ask_budget",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_budget",
+      node_type: "collect_input",
+      config: { prompt_text: "Aapka approx budget kitna hai?", var_key: "budget", next_node_key: "thanks" } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "thanks",
+      node_type: "send_message",
+      config: {
+        text: "Shukriya {{vars.name}} ji! 🙏 Hamari team jaldi aapse baat karegi.",
+        next_node_key: "handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "handoff",
+      node_type: "handoff",
+      config: { note: "Enquiry: {{vars.name}} wants {{vars.need}}, budget {{vars.budget}}" } as HandoffNodeConfig,
+    },
+  ],
+};
+
+const APPOINTMENT_FORM: FlowTemplate = {
+  slug: "appointment_form",
+  name: "Appointment booking form",
+  description: "Asks name, preferred day and time, then hands over to you to confirm the slot.",
+  icon: "CalendarCheck",
+  trigger_type: "keyword",
+  trigger_config: { keywords: ["appointment", "booking", "book", "slot"], match_type: "contains" },
+  entry_node_id: "start",
+  nodes: [
+    { node_key: "start", node_type: "start", config: { next_node_key: "intro" } },
+    {
+      node_key: "intro",
+      node_type: "send_message",
+      config: {
+        text: "Namaste! 📅 Appointment book karne ke liye 3 baatein bata dijiye.",
+        next_node_key: "ask_name",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "ask_name",
+      node_type: "collect_input",
+      config: { prompt_text: "Aapka naam?", var_key: "name", next_node_key: "ask_day" } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_day",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "{{vars.name}} ji, kaunsa din suit karega? (jaise: kal, Sunday, 15 Dec)",
+        var_key: "day",
+        next_node_key: "ask_time",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "ask_time",
+      node_type: "collect_input",
+      config: { prompt_text: "Kaunsa time theek rahega? (jaise: 5 PM)", var_key: "time", next_node_key: "thanks" } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "thanks",
+      node_type: "send_message",
+      config: {
+        text: "Noted ✅ {{vars.day}}, {{vars.time}}. Hum slot confirm karke aapko message karenge.",
+        next_node_key: "handoff",
+      } as SendMessageNodeConfig,
+    },
+    {
+      node_key: "handoff",
+      node_type: "handoff",
+      config: { note: "Appointment request: {{vars.name}}, {{vars.day}} at {{vars.time}}. Please confirm." } as HandoffNodeConfig,
+    },
+  ],
+};
+
+const FEEDBACK_FORM: FlowTemplate = {
+  slug: "feedback_form",
+  name: "Feedback form",
+  description: "Asks how it went with three buttons, then one line of feedback.",
+  icon: "Star",
+  trigger_type: "keyword",
+  trigger_config: { keywords: ["feedback", "review"], match_type: "contains" },
+  entry_node_id: "start",
+  nodes: [
+    { node_key: "start", node_type: "start", config: { next_node_key: "rate" } },
+    {
+      node_key: "rate",
+      node_type: "send_buttons",
+      config: {
+        text: "Aapka experience kaisa raha? Aapki raay humare liye zaroori hai 🙏",
+        buttons: [
+          { reply_id: "great", title: "Bahut accha 😍", next_node_key: "ask_comment" },
+          { reply_id: "ok", title: "Theek tha 🙂", next_node_key: "ask_comment" },
+          { reply_id: "bad", title: "Accha nahi 😕", next_node_key: "ask_comment" },
+        ],
+      } as SendButtonsNodeConfig,
+    },
+    {
+      node_key: "ask_comment",
+      node_type: "collect_input",
+      config: {
+        prompt_text: "Shukriya! Ek line mein bata dijiye, hum aur behtar kaise kar sakte hain?",
+        var_key: "comment",
+        next_node_key: "thanks",
+      } as CollectInputNodeConfig,
+    },
+    {
+      node_key: "thanks",
+      node_type: "send_message",
+      config: { text: "Aapka feedback mil gaya. Dhanyavaad! 🙏", next_node_key: "end" } as SendMessageNodeConfig,
+    },
+    { node_key: "end", node_type: "end", config: {} },
+  ],
+};
+
+// ============================================================
 // Registry
 // ============================================================
 
@@ -305,6 +455,9 @@ const TEMPLATES: Record<string, FlowTemplate> = {
   welcome_menu: WELCOME_MENU,
   faq_bot: FAQ_BOT,
   lead_capture: LEAD_CAPTURE,
+  enquiry_form: ENQUIRY_FORM,
+  appointment_form: APPOINTMENT_FORM,
+  feedback_form: FEEDBACK_FORM,
 };
 
 export function getFlowTemplate(slug: string): FlowTemplate | null {

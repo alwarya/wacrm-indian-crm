@@ -10,6 +10,9 @@ import {
   Pencil,
   Loader2,
   MessageSquare,
+  ClipboardList,
+  CalendarCheck,
+  Star,
   PlayCircle,
   PauseCircle,
   Archive,
@@ -17,6 +20,7 @@ import {
   UserPlus,
   FileText,
 } from "lucide-react";
+import { ReadyMadeForms } from "@/components/flows/ready-made-forms";
 
 import { useTranslations } from "next-intl";
 import { useCan } from "@/hooks/use-can";
@@ -71,7 +75,7 @@ interface TemplateSummary {
   slug: string;
   name: string;
   description: string;
-  icon: "MessageSquare" | "HelpCircle" | "UserPlus";
+  icon: "MessageSquare" | "HelpCircle" | "UserPlus" | "ClipboardList" | "CalendarCheck" | "Star";
   trigger_type: string;
   node_count: number;
 }
@@ -80,6 +84,9 @@ const TEMPLATE_ICONS = {
   MessageSquare,
   HelpCircle,
   UserPlus,
+  ClipboardList,
+  CalendarCheck,
+  Star,
 } as const;
 
 export default function FlowsPage() {
@@ -223,6 +230,8 @@ export default function FlowsPage() {
           {t("newFlow")}
         </GatedButton>
       </header>
+
+      <ReadyMadeForms onUse={handleUseTemplate} disabled={creating || !canCreate} />
 
       {flows.length === 0 ? (
         <EmptyState
