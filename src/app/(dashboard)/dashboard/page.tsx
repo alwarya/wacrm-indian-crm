@@ -144,31 +144,30 @@ function DashboardPageInner() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto w-full max-w-xl space-y-5 sm:max-w-3xl">
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
-
-      <OverviewHeader
-        data={data}
-        now={now}
-        name={profile?.full_name ?? null}
-        range={range}
-        onRangeChange={handleRangeChange}
-      />
 
       {data && needsSetup(data.setup) ? (
         <SetupChecklist setup={data.setup} />
       ) : (
         <>
-          <AttentionRow data={data} now={now} onlineCount={onlineCount} />
-          <KpiRow data={data} currency={defaultCurrency} />
-
           <details className="group rounded-xl border border-border bg-card/60">
             <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 text-sm font-semibold text-foreground">
-              <span>📊 Aur details dekhein (charts, team, campaigns, activity)</span>
+              <span>📊 Aur details (reports, team, campaigns)</span>
               <span className="text-xs text-muted-foreground group-open:hidden">Show</span>
               <span className="hidden text-xs text-muted-foreground group-open:inline">Hide</span>
             </summary>
             <div className="space-y-4 px-4 pb-4">
+              <OverviewHeader
+                data={data}
+                now={now}
+                name={profile?.full_name ?? null}
+                range={range}
+                onRangeChange={handleRangeChange}
+              />
+
+              <AttentionRow data={data} now={now} onlineCount={onlineCount} />
+              <KpiRow data={data} currency={defaultCurrency} />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <MessageVolumeCard data={data} />
             <ReplyQueueCard data={data} now={now} />

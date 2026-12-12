@@ -4,12 +4,6 @@ import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  BellRing,
-  Clock,
-  Flame,
-  IndianRupee,
-  Sparkles,
-  TrendingUp,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
@@ -375,110 +369,122 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     void loadMorningData();
   }, [loadMorningData]);
 
-  return (
-    <section
-      aria-label="Morning Cockpit"
-      className="rounded-2xl border border-primary/25 bg-gradient-to-br from-primary/10 via-card to-amber-500/5 p-4 sm:p-5"
-    >
-      {reminderBanner !== null && reminderBanner > 0 && (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-950 dark:text-amber-200">
-          <div className="flex items-center gap-2 font-medium">
-            <BellRing className="h-4 w-4 text-amber-600 dark:text-amber-400" />
-            <span>
-              10 AM Reminder: <strong>{reminderBanner} customers are waiting for you</strong>
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="font-semibold text-primary hover:underline"
-          >
-            Reply Now →
-          </button>
-        </div>
+  const inr = (n: number) => `₹${n.toLocaleString('en-IN')}`;
+  const waiting = reminderBanner ?? 0;
+  const rows: Array<{
+    key: string;
+    emoji: string;
+    tint: string;
+    title: string;
+    sub: string;
+    badge?: number;
+    href?: string;
+    onClick?: () => void;
+  }> = [
+    {
+      key: 'waiting',
+      emoji: '💬',
+      tint: 'bg-emerald-500/15',
+      title: 'Customer wait kar rahe hain',
+      sub: waiting > 0 ? 'Abhi reply karein' : 'Sabko reply ho chuka ✅',
+      badge: waiting,
+      href: '/inbox',
+    },
+    {
+      key: 'overdue',
+      emoji: '⏰',
+      tint: 'bg-red-500/15',
+      title: 'Follow-up baaki hai',
+      sub: 'Thande hone se pehle message karein',
+      badge: overdueCount,
+      onClick: () => setModalOpen(true),
+    },
+    {
+      key: 'hot',
+      emoji: '🔥',
+      tint: 'bg-orange-500/15',
+      title: 'Hot leads',
+      sub: 'Unread WhatsApp inquiries',
+      badge: hotLeadsCount,
+      href: '/inbox',
+    },
+    {
+      key: 'pipeline',
+      emoji: '💰',
+      tint: 'bg-amber-500/15',
+      title: `${inr(pipelineTotal)} pipeline mein`,
+      sub: 'Deals jo close hone wale hain',
+      href: '/pipelines',
+    },
+    {
+      key: 'earned',
+      emoji: '✅',
+      tint: 'bg-emerald-500/15',
+      title: `Aaj ki kamai ${inr(todayEarned)}`,
+      sub: 'WhatsApp se closed deals',
+      href: '/pipelines',
+    },
+    {
+      key: 'festive',
+      emoji: '🪔',
+      tint: 'bg-amber-500/15',
+      title: `Diwali ${getDaysUntilNextDiwali()} din mein`,
+      sub: `${optedInCount} customers ko offer bhejein`,
+      href: '/broadcasts/new?festive=diwali',
+    },
+  ];
+
+  const rowClass =
+    'flex w-full items-center gap-3 border-b border-border/60 px-4 py-3 text-left last:border-0 hover:bg-muted/50';
+  const rowBody = (r: (typeof rows)[number]) => (
+    <>
+      <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl ${r.tint}`}>
+        {r.emoji}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-[15px] font-medium text-foreground">{r.title}</span>
+        <span className="block truncate text-sm text-muted-foreground">{r.sub}</span>
+      </span>
+      {r.badge !== undefined && r.badge > 0 && (
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
+          {r.badge}
+        </span>
       )}
+    </>
+  );
 
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="mt-0.5 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            Good Morning, {businessName} 👋
-          </h2>
-        </div>
-
-        <Button
-          type="button"
-          size="lg"
-          onClick={() => setModalOpen(true)}
-          className="gap-2 bg-primary text-primary-foreground shadow-sm hover:bg-primary/90"
-        >
-          Start My Day
-          <ArrowRight className="h-4 w-4" />
-        </Button>
+  return (
+    <section aria-label="Morning Cockpit" className="mx-auto w-full max-w-xl">
+      <div className="px-1 pb-3 pt-1">
+        <h2 className="text-2xl font-semibold tracking-tight text-foreground">
+          Namaste 👋
+        </h2>
+        <p className="text-sm text-muted-foreground">{businessName}</p>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-card/90 px-4 py-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-600">
-            <IndianRupee className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-lg font-bold tabular-nums text-foreground">
-              ₹{pipelineTotal.toLocaleString('en-IN')} in Pipeline Today
-            </p>
-            <p className="text-xs text-muted-foreground">Active deals ready to close</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-card/90 px-4 py-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-500/15 text-orange-600">
-            <Flame className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-lg font-bold tabular-nums text-foreground">
-              {hotLeadsCount} Hot Leads Waiting
-            </p>
-            <p className="text-xs text-muted-foreground">Unread WhatsApp inquiries</p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 rounded-xl border border-border bg-card/90 px-4 py-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-500/15 text-red-600">
-            <Clock className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-lg font-bold tabular-nums text-foreground">
-              {overdueCount} Follow-ups Overdue
-            </p>
-            <p className="text-xs text-muted-foreground">Reply before they go cold ❄️</p>
-          </div>
-        </div>
+      <div className="overflow-hidden rounded-2xl border border-border bg-card">
+        {rows.map((r) =>
+          r.href ? (
+            <Link key={r.key} href={r.href} className={rowClass}>
+              {rowBody(r)}
+            </Link>
+          ) : (
+            <button key={r.key} type="button" onClick={r.onClick} className={rowClass}>
+              {rowBody(r)}
+            </button>
+          ),
+        )}
       </div>
 
-      {/* Today's earnings — one calm line */}
-      <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm">
-        <TrendingUp className="h-4 w-4 shrink-0 text-emerald-600" />
-        <p className="font-semibold tabular-nums text-foreground">
-          Aaj WhatsApp se kamai: ₹{todayEarned.toLocaleString('en-IN')}
-        </p>
-      </div>
-
-      {/* Festive Trigger: Diwali Countdown */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5">
-        <div className="flex items-center gap-2.5 text-sm">
-          <span className="text-xl">🪔</span>
-          <p className="font-semibold text-foreground">
-            Diwali in {getDaysUntilNextDiwali()} days — Send offer to{' '}
-            <span className="text-primary">{optedInCount} opted-in customers</span>?
-          </p>
-        </div>
-        <Link
-          href="/broadcasts/new?festive=diwali"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-sm hover:bg-primary/90"
-        >
-          <Sparkles className="h-3.5 w-3.5" />
-          Send Now
-        </Link>
-      </div>
+      <Button
+        type="button"
+        size="lg"
+        onClick={() => setModalOpen(true)}
+        className="mt-4 h-12 w-full gap-2 rounded-full bg-primary text-base text-primary-foreground shadow-md hover:bg-primary/90"
+      >
+        Start My Day
+        <ArrowRight className="h-4 w-4" />
+      </Button>
 
       <StartMyDayModal
         open={modalOpen}
