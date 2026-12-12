@@ -1970,7 +1970,9 @@
         "Marketing": "Marketing",
         "Utility": "Utility",
         "Authentication": "Authentication"
-      }
+      },
+      "filterLabel": "Filter templates by status",
+      "filterAll": "All"
     },
     "roles": {
       "admin": "Admin",

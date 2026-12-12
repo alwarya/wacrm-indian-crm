@@ -1970,7 +1970,9 @@
         "Marketing": "마케팅",
         "Utility": "유틸리티",
         "Authentication": "인증"
-      }
+      },
+      "filterLabel": "상태별 템플릿 필터",
+      "filterAll": "전체"
     },
     "roles": {
       "admin": "관리자",

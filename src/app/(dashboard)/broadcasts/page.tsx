@@ -322,7 +322,7 @@ export default function BroadcastsPage() {
                       <RateCell
                         value={broadcast.read_count}
                         total={broadcast.total_recipients}
-                        color="bg-blue-500"
+                        color="bg-[#e8a020]"
                       />
                     </TableCell>
                     <TableCell className="hidden 2xl:table-cell">

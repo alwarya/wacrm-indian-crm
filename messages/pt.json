@@ -1970,7 +1970,9 @@
         "Marketing": "Marketing",
         "Utility": "Utilidade",
         "Authentication": "Autenticação"
-      }
+      },
+      "filterLabel": "Filtrar modelos por status",
+      "filterAll": "Todos"
     },
     "roles": {
       "admin": "Administrador",

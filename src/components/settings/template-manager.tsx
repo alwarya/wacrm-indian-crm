@@ -134,9 +134,19 @@ function emptyButton(type: TemplateButton['type']): TemplateButton {
   }
 }
 
+type StatusFilter = 'ALL' | 'PENDING' | 'APPROVED' | 'REJECTED';
+
+const STATUS_GROUPS: Record<Exclude<StatusFilter, 'ALL'>, ReadonlyArray<string>> = {
+  PENDING: ['PENDING', 'IN_APPEAL'],
+  APPROVED: ['APPROVED'],
+  REJECTED: ['REJECTED', 'DISABLED', 'PAUSED'],
+};
+
 export function TemplateManager() {
   const t = useTranslations('Settings.templates');
   const tg = useTranslations('Settings');
+  const tStatus = useTranslations('TemplateStatus');
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   // Meta's category ids (stored as-is) → display label in the UI language.
   const categoryLabel = (category: string) =>
     t.has(`categoryLabels.${category}`) ? t(`categoryLabels.${category}`) : category;
@@ -604,6 +614,45 @@ export function TemplateManager() {
         </details>
       )}
 
+      {templates.length > 0 ? (
+        <div
+          role="tablist"
+          aria-label={t('filterLabel')}
+          className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-[0_1px_3px_rgba(3,62,46,0.06)]"
+        >
+          {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((key) => {
+            const count =
+              key === 'ALL'
+                ? templates.length
+                : templates.filter((x) => STATUS_GROUPS[key].includes(x.status || 'DRAFT')).length;
+            const active = statusFilter === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setStatusFilter(key)}
+                className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  active
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-primary-soft hover:text-foreground'
+                }`}
+              >
+                {key === 'ALL' ? t('filterAll') : tStatus(key)}
+                <span
+                  className={`rounded-full px-2 text-xs tabular-nums ${
+                    active ? 'bg-white/20' : 'bg-muted'
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
       {templates.length === 0 ? (
         <Card>
           <CardContent className="flex flex-col items-center justify-center py-12 text-center">
@@ -615,7 +664,13 @@ export function TemplateManager() {
         </Card>
       ) : (
         <div className="grid gap-3 xl:grid-cols-2">
-          {templates.map((template) => {
+          {templates
+            .filter(
+              (x) =>
+                statusFilter === 'ALL' ||
+                STATUS_GROUPS[statusFilter].includes(x.status || 'DRAFT'),
+            )
+            .map((template) => {
             const statusKey = template.status || 'DRAFT';
             const status = templateStatusConfig[statusKey];
             return (

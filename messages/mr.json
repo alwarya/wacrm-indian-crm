@@ -639,7 +639,9 @@
         "Marketing": "मार्केटिंग",
         "Utility": "युटिलिटी",
         "Authentication": "ऑथेंटिकेशन"
-      }
+      },
+      "filterLabel": "स्टेटसनुसार टेम्पलेट निवडा",
+      "filterAll": "सर्व"
     },
     "roles": {
       "admin": "अॅडमिन",

@@ -1970,7 +1970,9 @@
         "Marketing": "Marketing",
         "Utility": "Utilidad",
         "Authentication": "Autenticación"
-      }
+      },
+      "filterLabel": "Filtrar plantillas por estado",
+      "filterAll": "Todas"
     },
     "roles": {
       "admin": "Administrador",
