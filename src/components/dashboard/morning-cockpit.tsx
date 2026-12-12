@@ -9,9 +9,7 @@ import {
   Flame,
   IndianRupee,
   Sparkles,
-  Sun,
   TrendingUp,
-  Trophy,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
@@ -76,9 +74,9 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   const [hotLeadsCount, setHotLeadsCount] = useState(0);
   const [overdueCount, setOverdueCount] = useState(0);
   const [todayEarned, setTodayEarned] = useState(0);
-  const [replyStreak, setReplyStreak] = useState(0);
+  const [, setReplyStreak] = useState(0);
   const [optedInCount, setOptedInCount] = useState(0);
-  const [leaderboard, setLeaderboard] = useState<StaffRankEntry[]>([]);
+  const [, setLeaderboard] = useState<StaffRankEntry[]>([]);
   const [stories, setStories] = useState<FollowUpStoryItem[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
   const [reminderBanner, setReminderBanner] = useState<number | null>(null);
@@ -402,10 +400,6 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary">
-            <Sun className="h-3.5 w-3.5" />
-            <span>Morning Business Pulse</span>
-          </div>
           <h2 className="mt-0.5 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
             Good Morning, {businessName} 👋
           </h2>
@@ -460,39 +454,16 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         </div>
       </div>
 
-      {/* Wins & Streaks Row */}
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex items-center gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-amber-500/20 text-amber-600">
-            <Flame className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-bold text-foreground">
-              🔥 {replyStreak} Day Reply Streak — You replied to all customers!
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Keep replying daily to maintain your streak
-            </p>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-600">
-            <TrendingUp className="h-5 w-5" />
-          </div>
-          <div>
-            <p className="text-sm font-bold tabular-nums text-foreground">
-              Today you earned ₹{todayEarned.toLocaleString('en-IN')} from WhatsApp
-            </p>
-            <p className="text-xs text-muted-foreground">
-              Closed WON deals credited today
-            </p>
-          </div>
-        </div>
+      {/* Today's earnings — one calm line */}
+      <div className="mt-3 flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-sm">
+        <TrendingUp className="h-4 w-4 shrink-0 text-emerald-600" />
+        <p className="font-semibold tabular-nums text-foreground">
+          Aaj WhatsApp se kamai: ₹{todayEarned.toLocaleString('en-IN')}
+        </p>
       </div>
 
       {/* Festive Trigger: Diwali Countdown */}
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-card px-4 py-3">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5">
         <div className="flex items-center gap-2.5 text-sm">
           <span className="text-xl">🪔</span>
           <p className="font-semibold text-foreground">
@@ -508,47 +479,6 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
           Send Now
         </Link>
       </div>
-
-      {/* Staff Leaderboard (only when team size > 1) */}
-      {leaderboard.length > 1 && (
-        <div className="mt-3 rounded-xl border border-border bg-card/90 p-3.5">
-          <div className="mb-2 flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              <Trophy className="h-3.5 w-3.5 text-amber-500" />
-              <span>Staff Leaderboard</span>
-            </div>
-            <span className="text-[11px] text-muted-foreground">
-              Deals Won • Replies • Response Speed
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {leaderboard.map((member, idx) => (
-              <div
-                key={member.userId}
-                className="flex items-center justify-between rounded-lg border border-border/70 bg-background/70 px-3 py-2 text-xs"
-              >
-                <div className="flex min-w-0 items-center gap-2">
-                  <span className="text-sm font-bold">
-                    {idx === 0 ? '🏆' : `#${idx + 1}`}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-semibold text-foreground">{member.name}</p>
-                    <p className="text-[10px] capitalize text-muted-foreground">{member.role}</p>
-                  </div>
-                </div>
-                <div className="shrink-0 text-right tabular-nums">
-                  <p className="font-semibold text-foreground">
-                    {member.dealsWon} won • {member.repliesSent} replies
-                  </p>
-                  <p className="text-[10px] text-emerald-600">
-                    {member.avgResponseMinutes != null ? `${member.avgResponseMinutes}m avg` : '—'}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
 
       <StartMyDayModal
         open={modalOpen}
