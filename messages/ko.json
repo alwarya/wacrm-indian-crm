@@ -1410,6 +1410,43 @@
         "when": "{subject} 조건",
         "noUrl": "URL 없음"
       }
+    },
+    "page": {
+      "subtitleSuffix": "WHEN → IF → THEN 규칙을 시각적으로 구성",
+      "hideTemplates": "템플릿 5개 숨기기",
+      "showTemplates": "소상공인 템플릿 5개",
+      "templatesSuffix": "(바로 쓰는 소상공인 플로우 5개)",
+      "test": "테스트",
+      "testTitle": "자동화 테스트: {name}",
+      "testDesc": "가상의 수신 메시지로 이 규칙을 실행해 트리거와 동작을 확인하세요.",
+      "testMessageLabel": "테스트 메시지 내용",
+      "simulateOffHours": "영업시간 외 시뮬레이션 (IST 업무 외 시간)",
+      "matched": "일치 및 실행됨 ({status})",
+      "close": "닫기",
+      "runTest": "테스트 실행",
+      "testFailed": "테스트 실행 실패",
+      "tpl": {
+        "welcome_message": {
+          "name": "환영 메시지",
+          "description": "처음 연락한 고객에게 인사말로 자동 답장합니다."
+        },
+        "out_of_office": {
+          "name": "부재중",
+          "description": "업무 외 시간에 자동 답장해 아무도 기다리지 않게 합니다."
+        },
+        "lead_qualifier": {
+          "name": "수강료/가격표 자동 답장",
+          "description": "고객이 수강료, 가격, 수업 시간을 묻거나 인사할 때 자동으로 답장합니다."
+        },
+        "follow_up_reminder": {
+          "name": "놓친 문의 후속 조치 (24시간)",
+          "description": "24시간 내 답장이 없으면 알림 메시지를 보냅니다."
+        },
+        "baker_order_confirmation": {
+          "name": "주문 확인 (홈 베이커)",
+          "description": "맞춤 케이크 주문을 자동 확인하고 UPI 선금 수령을 사장님께 알립니다."
+        }
+      }
     }
   },
   "Flows": {

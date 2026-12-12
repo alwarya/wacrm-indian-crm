@@ -1410,6 +1410,43 @@
         "when": "when {subject}",
         "noUrl": "no url"
       }
+    },
+    "page": {
+      "subtitleSuffix": "Visual WHEN → IF → THEN rule builder",
+      "hideTemplates": "Hide 5 Templates",
+      "showTemplates": "5 SMB Templates",
+      "templatesSuffix": "(5 Ready-Made SMB Flows)",
+      "test": "Test",
+      "testTitle": "Test Automation: {name}",
+      "testDesc": "Run a simulated inbound message against this automation rule to verify trigger & actions.",
+      "testMessageLabel": "Test Message Text",
+      "simulateOffHours": "Simulate outside business hours (IST off-hours)",
+      "matched": "Matched & Executed ({status})",
+      "close": "Close",
+      "runTest": "Run Test",
+      "testFailed": "Test execution failed",
+      "tpl": {
+        "welcome_message": {
+          "name": "Welcome Message",
+          "description": "Auto-reply to first-time contacts with a greeting."
+        },
+        "out_of_office": {
+          "name": "Out of Office",
+          "description": "Auto-reply during off-hours so nobody is left waiting."
+        },
+        "lead_qualifier": {
+          "name": "Fees / Price List Auto-Reply",
+          "description": "Auto-reply when customer asks about fees, pricing, batch timings, or says hi."
+        },
+        "follow_up_reminder": {
+          "name": "Missed Lead Follow-up (24h)",
+          "description": "Send a nudge if a contact has not replied within 24 hours."
+        },
+        "baker_order_confirmation": {
+          "name": "Order Confirmation (Home Bakers)",
+          "description": "Confirm custom cake orders automatically and alert owner to collect UPI advance."
+        }
+      }
     }
   },
   "Flows": {

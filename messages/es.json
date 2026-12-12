@@ -1410,6 +1410,43 @@
         "when": "cuando {subject}",
         "noUrl": "sin URL"
       }
+    },
+    "page": {
+      "subtitleSuffix": "Constructor visual de reglas CUANDO → SI → ENTONCES",
+      "hideTemplates": "Ocultar 5 plantillas",
+      "showTemplates": "5 plantillas para pymes",
+      "templatesSuffix": "(5 flujos listos para pymes)",
+      "test": "Probar",
+      "testTitle": "Probar automatización: {name}",
+      "testDesc": "Ejecuta un mensaje entrante simulado contra esta regla para verificar el disparador y las acciones.",
+      "testMessageLabel": "Texto del mensaje de prueba",
+      "simulateOffHours": "Simular fuera del horario laboral (fuera de horario IST)",
+      "matched": "Coincidió y ejecutado ({status})",
+      "close": "Cerrar",
+      "runTest": "Ejecutar prueba",
+      "testFailed": "La ejecución de la prueba falló",
+      "tpl": {
+        "welcome_message": {
+          "name": "Mensaje de bienvenida",
+          "description": "Responde automáticamente con un saludo a los contactos nuevos."
+        },
+        "out_of_office": {
+          "name": "Fuera de la oficina",
+          "description": "Respuesta automática fuera de horario para que nadie espere."
+        },
+        "lead_qualifier": {
+          "name": "Respuesta automática de tarifas / lista de precios",
+          "description": "Responde automáticamente cuando el cliente pregunta por tarifas, precios, horarios de grupo o saluda."
+        },
+        "follow_up_reminder": {
+          "name": "Seguimiento de contacto perdido (24 h)",
+          "description": "Envía un recordatorio si un contacto no responde en 24 horas."
+        },
+        "baker_order_confirmation": {
+          "name": "Confirmación de pedido (pastelería casera)",
+          "description": "Confirma pedidos de tartas personalizadas y avisa al dueño para cobrar el anticipo por UPI."
+        }
+      }
     }
   },
   "Flows": {

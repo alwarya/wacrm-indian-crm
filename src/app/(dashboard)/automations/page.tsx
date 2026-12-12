@@ -75,6 +75,7 @@ export default function AutomationsPage() {
   const router = useRouter()
   const canCreate = useCan("send-messages")
   const t = useTranslations("Automations.list")
+  const tp = useTranslations("Automations.page")
   const tGate = useTranslations("GatedButton")
   const [automations, setAutomations] = useState<Automation[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -197,14 +198,14 @@ export default function AutomationsPage() {
         }),
       })
       const json = await res.json()
-      if (!res.ok) throw new Error(json?.error || "Test execution failed")
+      if (!res.ok) throw new Error(json?.error || tp("testFailed"))
       setTestResult(json)
       if (json.matched) {
         toast.success(`Executed "${testingAutomation.name}"`)
         load()
       }
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Test execution failed")
+      toast.error(err instanceof Error ? err.message : tp("testFailed"))
     } finally {
       setRunningTest(false)
     }
@@ -218,7 +219,7 @@ export default function AutomationsPage() {
         <div>
           <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t("subtitle")} · Visual WHEN → IF → THEN rule builder
+            {t("subtitle")} · {tp("subtitleSuffix")}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -229,7 +230,7 @@ export default function AutomationsPage() {
             className="border-border text-foreground hover:bg-muted"
           >
             <Sparkles className="h-4 w-4 text-primary" />
-            {templatesOpen ? "Hide 5 Templates" : "5 SMB Templates"}
+            {templatesOpen ? tp("hideTemplates") : tp("showTemplates")}
           </Button>
           <GatedButton
             canAct={canCreate}
@@ -246,11 +247,11 @@ export default function AutomationsPage() {
       {showTemplates && (
         <section>
           <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
-            {t("templatesTitle")} (5 Ready-Made SMB Flows)
+            {t("templatesTitle")} {tp("templatesSuffix")}
           </h2>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
             {TEMPLATE_ORDER.map((slug) => {
-              const t = AUTOMATION_TEMPLATES[slug]
+              const def = AUTOMATION_TEMPLATES[slug]
               const Icon = TEMPLATE_ICON[slug]
               return (
                 <button
@@ -261,8 +262,8 @@ export default function AutomationsPage() {
                   <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/15">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <div className="text-sm font-semibold text-foreground">{t.name}</div>
-                  <p className="mt-1 text-xs text-muted-foreground">{t.description}</p>
+                  <div className="text-sm font-semibold text-foreground">{tp(`tpl.${def.slug}.name`)}</div>
+                  <p className="mt-1 text-xs text-muted-foreground">{tp(`tpl.${def.slug}.description`)}</p>
                 </button>
               )
             })}
@@ -340,15 +341,15 @@ export default function AutomationsPage() {
       >
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Test Automation: {testingAutomation?.name}</DialogTitle>
+            <DialogTitle>{tp("testTitle", { name: testingAutomation?.name ?? "" })}</DialogTitle>
             <DialogDescription>
-              Run a simulated inbound message against this automation rule to verify trigger &amp; actions.
+              {tp("testDesc")}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 py-2">
             <div>
               <label className="mb-1 block text-xs font-medium text-muted-foreground">
-                Test Message Text
+                {tp("testMessageLabel")}
               </label>
               <Input
                 value={testMessage}
@@ -364,7 +365,7 @@ export default function AutomationsPage() {
                 onChange={(e) => setTestAfterHours(e.target.checked)}
                 className="rounded border-border"
               />
-              Simulate outside business hours (IST off-hours)
+              {tp("simulateOffHours")}
             </label>
             {testResult && (
               <div className="rounded-lg border border-border bg-muted/40 p-3 text-xs space-y-2">
@@ -373,7 +374,7 @@ export default function AutomationsPage() {
                     <>
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                       <span className="text-emerald-700">
-                        Matched &amp; Executed ({testResult.log?.status ?? "done"})
+                        {tp("matched", { status: testResult.log?.status ?? "done" })}
                       </span>
                     </>
                   ) : (
@@ -400,11 +401,11 @@ export default function AutomationsPage() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setTestingAutomation(null)}>
-              Close
+              {tp("close")}
             </Button>
             <Button onClick={runAutomationTest} disabled={runningTest}>
               {runningTest ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
-              Run Test
+              {tp("runTest")}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -434,6 +435,7 @@ function AutomationCard({
 }) {
   const tTriggers = useTranslations("Automations.builder.triggers")
   const tRelative = useTranslations("Automations.relative")
+  const tp = useTranslations("Automations.page")
   const meta = triggerMeta(automation.trigger_type)
   const triggerLabel = isKnownTrigger(automation.trigger_type)
     ? safeTriggerLabel(
@@ -498,7 +500,7 @@ function AutomationCard({
             className="h-7 px-2.5 text-xs border-border text-foreground hover:bg-muted"
           >
             <Play className="h-3 w-3" />
-            Test
+            {tp("test")}
           </Button>
           <Switch
             checked={automation.is_active}

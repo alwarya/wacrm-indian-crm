@@ -1410,6 +1410,43 @@
         "when": "quando {subject}",
         "noUrl": "sem URL"
       }
+    },
+    "page": {
+      "subtitleSuffix": "Construtor visual de regras QUANDO → SE → ENTÃO",
+      "hideTemplates": "Ocultar 5 modelos",
+      "showTemplates": "5 modelos para pequenos negócios",
+      "templatesSuffix": "(5 fluxos prontos para pequenos negócios)",
+      "test": "Testar",
+      "testTitle": "Testar automação: {name}",
+      "testDesc": "Execute uma mensagem recebida simulada nesta regra para verificar o gatilho e as ações.",
+      "testMessageLabel": "Texto da mensagem de teste",
+      "simulateOffHours": "Simular fora do horário comercial (fora do expediente IST)",
+      "matched": "Correspondeu e executado ({status})",
+      "close": "Fechar",
+      "runTest": "Executar teste",
+      "testFailed": "Falha na execução do teste",
+      "tpl": {
+        "welcome_message": {
+          "name": "Mensagem de boas-vindas",
+          "description": "Responda automaticamente com uma saudação a novos contatos."
+        },
+        "out_of_office": {
+          "name": "Fora do escritório",
+          "description": "Resposta automática fora do expediente para ninguém ficar esperando."
+        },
+        "lead_qualifier": {
+          "name": "Resposta automática de mensalidades / tabela de preços",
+          "description": "Responde automaticamente quando o cliente pergunta sobre mensalidades, preços, horários das turmas ou diz oi."
+        },
+        "follow_up_reminder": {
+          "name": "Acompanhamento de lead perdido (24h)",
+          "description": "Envie um lembrete se um contato não responder em 24 horas."
+        },
+        "baker_order_confirmation": {
+          "name": "Confirmação de pedido (confeiteiros caseiros)",
+          "description": "Confirma pedidos de bolos personalizados e avisa o dono para cobrar o adiantamento por UPI."
+        }
+      }
     }
   },
   "Flows": {
