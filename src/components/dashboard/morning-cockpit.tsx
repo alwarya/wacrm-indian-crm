@@ -371,6 +371,9 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   }, [accountId, businessName]);
 
   useEffect(() => {
+    // loadMorningData is async and only sets state after its first `await`
+    // (data fetch), so this is not a synchronous cascading render.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadMorningData();
   }, [loadMorningData]);
 
