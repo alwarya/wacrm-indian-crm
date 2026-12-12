@@ -68,22 +68,20 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
         e.stopPropagation();
         onEdit(deal);
       }}
-      className={`group relative w-full cursor-pointer rounded-xl border border-border/50 bg-muted/70 pl-4 pr-3 py-3 text-left shadow-sm transition-all ${
+      className={`group relative w-full cursor-pointer rounded-2xl border border-border/60 bg-card px-3.5 py-3 text-left shadow-[0_1px_2px_rgba(11,20,26,0.08),0_6px_16px_-10px_rgba(11,20,26,0.25)] transition-all ${
         isOverlay
           ? "shadow-xl"
-          : "hover:-translate-y-0.5 hover:border-border hover:bg-muted hover:shadow-lg"
+          : "hover:-translate-y-0.5 hover:border-border hover:shadow-[0_2px_4px_rgba(11,20,26,0.1),0_12px_24px_-10px_rgba(11,20,26,0.3)]"
       }`}
     >
-      {/* 4px left accent bar using stage color */}
-      <span
-        aria-hidden
-        className="absolute left-0 top-0 h-full w-1 rounded-l-xl"
-        style={{ backgroundColor: stage?.color ?? "#94a3b8" }}
-      />
-
       <div className="flex items-start justify-between gap-2">
-        <h4 className="flex-1 text-sm font-semibold leading-snug text-foreground break-words">
-          {deal.title}
+        <h4 className="flex flex-1 items-start gap-2 text-sm font-semibold leading-snug text-foreground break-words">
+          <span
+            aria-hidden
+            className="mt-1.5 size-2 shrink-0 rounded-full"
+            style={{ backgroundColor: stage?.color ?? "#94a3b8" }}
+          />
+          <span className="min-w-0">{deal.title}</span>
         </h4>
         {deal.status === "won" && (
           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-semibold text-green-600">

@@ -153,6 +153,38 @@ export default function BroadcastsPage() {
     );
   }
 
+  const totals = broadcasts.reduce(
+    (a, b) => ({
+      recipients: a.recipients + (b.total_recipients || 0),
+      delivered: a.delivered + (b.delivered_count || 0),
+      read: a.read + (b.read_count || 0),
+      replied: a.replied + (b.replied_count || 0),
+    }),
+    { recipients: 0, delivered: 0, read: 0, replied: 0 },
+  );
+  const summary = [
+    {
+      label: 'Campaigns',
+      value: String(broadcasts.length),
+      hint: `${totals.recipients.toLocaleString('en-IN')} messages planned`,
+    },
+    {
+      label: 'Delivered',
+      value: `${percent(totals.delivered, totals.recipients)}%`,
+      hint: `${totals.delivered.toLocaleString('en-IN')} reached`,
+    },
+    {
+      label: 'Read',
+      value: `${percent(totals.read, totals.delivered)}%`,
+      hint: `${totals.read.toLocaleString('en-IN')} opened`,
+    },
+    {
+      label: 'Replied',
+      value: totals.replied.toLocaleString('en-IN'),
+      hint: totals.replied > 0 ? 'customers wrote back' : 'no replies yet',
+    },
+  ];
+
   return (
     <div className="space-y-6">
       {/* Top indeterminate progress bar: only visible while a broadcast
@@ -201,7 +233,7 @@ export default function BroadcastsPage() {
             canAct={canCreate}
             gateReason={tGate('reasons.createBroadcasts')}
             onClick={() => router.push('/broadcasts/new')}
-            className="bg-primary text-primary-foreground hover:bg-primary/90"
+            className="bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
           >
             <Plus className="h-4 w-4" />
             {t('newBroadcast')}
@@ -209,8 +241,124 @@ export default function BroadcastsPage() {
         </div>
       </div>
 
+      {broadcasts.length > 0 && (
+        <section
+          aria-label="Campaign results"
+          className="grid grid-cols-2 gap-3 lg:grid-cols-4"
+        >
+          {summary.map((tile) => (
+            <div
+              key={tile.label}
+              className="rounded-2xl border border-border/60 bg-card px-4 py-3 shadow-[0_1px_2px_rgba(11,20,26,0.06)]"
+            >
+              <p className="text-xs font-medium text-muted-foreground">{tile.label}</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums text-foreground">{tile.value}</p>
+              <p className="mt-0.5 text-xs text-muted-foreground">{tile.hint}</p>
+            </div>
+          ))}
+        </section>
+      )}
+
+      {broadcasts.length === 0 ? (
+        <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">
+          <Radio className="mb-3 h-10 w-10 text-muted-foreground" />
+          <p className="text-sm font-medium text-foreground">{t('noBroadcastsYet')}</p>
+          <p className="mt-1 text-xs text-muted-foreground">
+            {t('createFirst')}
+          </p>
+          <GatedButton
+            canAct={canCreate}
+            gateReason={tGate('reasons.createBroadcasts')}
+            onClick={() => router.push('/broadcasts/new')}
+            className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90"
+          >
+            <Plus className="h-4 w-4" />
+            {t('newBroadcast')}
+          </GatedButton>
+        </div>
+      ) : (
+        <div className="overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
+          <Table>
+            <TableHeader className="bg-[#0b6b5a] [&_th]:text-white">
+              <TableRow className="border-transparent hover:bg-transparent">
+                <TableHead className="text-muted-foreground">{t('table.name')}</TableHead>
+                <TableHead className="hidden md:table-cell">{t('table.template')}</TableHead>
+                <TableHead className="hidden text-right sm:table-cell">
+                  {t('table.recipients')}
+                </TableHead>
+                <TableHead className="hidden lg:table-cell">{t('table.delivery')}</TableHead>
+                <TableHead className="hidden lg:table-cell">{t('table.read')}</TableHead>
+                <TableHead className="hidden 2xl:table-cell">Replied</TableHead>
+                <TableHead className="text-muted-foreground">{t('table.status')}</TableHead>
+                <TableHead className="hidden sm:table-cell">{t('table.date')}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {broadcasts.map((broadcast) => {
+                const status = getBroadcastStatus(broadcast.status);
+                return (
+                  <TableRow
+                    key={broadcast.id}
+                    className="cursor-pointer border-border hover:bg-muted/50"
+                    onClick={() => router.push(`/broadcasts/${broadcast.id}`)}
+                  >
+                    <TableCell className="font-medium text-foreground">
+                      {broadcast.name}
+                    </TableCell>
+                    <TableCell className="hidden text-muted-foreground md:table-cell">
+                      {broadcast.template_name}
+                    </TableCell>
+                    <TableCell className="hidden text-right text-muted-foreground tabular-nums sm:table-cell">
+                      {broadcast.total_recipients}
+                    </TableCell>
+                    <TableCell className="hidden lg:table-cell">
+                      <RateCell
+                        value={broadcast.delivered_count}
+                        total={broadcast.total_recipients}
+                        color="bg-primary"
+                      />
+                    </TableCell>
+                    <TableCell className="hidden lg:table-cell">
+                      <RateCell
+                        value={broadcast.read_count}
+                        total={broadcast.total_recipients}
+                        color="bg-blue-500"
+                      />
+                    </TableCell>
+                    <TableCell className="hidden 2xl:table-cell">
+                      <RateCell
+                        value={broadcast.replied_count}
+                        total={broadcast.total_recipients}
+                        color="bg-amber-500"
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium ${status.classes}`}
+                      >
+                        {status.pulse && (
+                          <span className="relative flex h-1.5 w-1.5">
+                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-75" />
+                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-yellow-400" />
+                          </span>
+                        )}
+                        {tStatus(status.label)}
+                      </span>
+                    </TableCell>
+                    <TableCell className="hidden text-muted-foreground sm:table-cell">
+                      {new Date(broadcast.created_at).toLocaleDateString()}
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+            </TableBody>
+          </Table>
+        </div>
+      )}
+
       {/* Module 6: Festive Templates (Indian Sale Triggers) */}
-      <section aria-label="Festive Templates" className="rounded-xl border border-border bg-card p-4">
+      <details open={broadcasts.length === 0} className="group"><summary className="mb-3 cursor-pointer list-none text-sm font-semibold text-foreground">Festive offers: ready-to-send Hinglish templates <span className="text-xs font-normal text-primary group-open:hidden">Show</span></summary>
+      <section aria-label="Festive Templates" className="rounded-2xl border border-border/60 bg-card p-4 shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-amber-500" />
@@ -259,95 +407,7 @@ export default function BroadcastsPage() {
           ))}
         </div>
       </section>
-
-      {broadcasts.length === 0 ? (
-        <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">
-          <Radio className="mb-3 h-10 w-10 text-muted-foreground" />
-          <p className="text-sm font-medium text-foreground">{t('noBroadcastsYet')}</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t('createFirst')}
-          </p>
-          <GatedButton
-            canAct={canCreate}
-            gateReason={tGate('reasons.createBroadcasts')}
-            onClick={() => router.push('/broadcasts/new')}
-            className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90"
-          >
-            <Plus className="h-4 w-4" />
-            {t('newBroadcast')}
-          </GatedButton>
-        </div>
-      ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-card">
-          <Table>
-            <TableHeader>
-              <TableRow className="border-border hover:bg-transparent">
-                <TableHead className="text-muted-foreground">{t('table.name')}</TableHead>
-                <TableHead className="hidden text-muted-foreground md:table-cell">{t('table.template')}</TableHead>
-                <TableHead className="hidden text-right text-muted-foreground sm:table-cell">
-                  {t('table.recipients')}
-                </TableHead>
-                <TableHead className="hidden text-muted-foreground lg:table-cell">{t('table.delivery')}</TableHead>
-                <TableHead className="hidden text-muted-foreground lg:table-cell">{t('table.read')}</TableHead>
-                <TableHead className="text-muted-foreground">{t('table.status')}</TableHead>
-                <TableHead className="hidden text-muted-foreground sm:table-cell">{t('table.date')}</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {broadcasts.map((broadcast) => {
-                const status = getBroadcastStatus(broadcast.status);
-                return (
-                  <TableRow
-                    key={broadcast.id}
-                    className="cursor-pointer border-border hover:bg-muted/50"
-                    onClick={() => router.push(`/broadcasts/${broadcast.id}`)}
-                  >
-                    <TableCell className="font-medium text-foreground">
-                      {broadcast.name}
-                    </TableCell>
-                    <TableCell className="hidden text-muted-foreground md:table-cell">
-                      {broadcast.template_name}
-                    </TableCell>
-                    <TableCell className="hidden text-right text-muted-foreground tabular-nums sm:table-cell">
-                      {broadcast.total_recipients}
-                    </TableCell>
-                    <TableCell className="hidden lg:table-cell">
-                      <RateCell
-                        value={broadcast.delivered_count}
-                        total={broadcast.total_recipients}
-                        color="bg-primary"
-                      />
-                    </TableCell>
-                    <TableCell className="hidden lg:table-cell">
-                      <RateCell
-                        value={broadcast.read_count}
-                        total={broadcast.total_recipients}
-                        color="bg-blue-500"
-                      />
-                    </TableCell>
-                    <TableCell>
-                      <span
-                        className={`inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-medium ${status.classes}`}
-                      >
-                        {status.pulse && (
-                          <span className="relative flex h-1.5 w-1.5">
-                            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-75" />
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-yellow-400" />
-                          </span>
-                        )}
-                        {tStatus(status.label)}
-                      </span>
-                    </TableCell>
-                    <TableCell className="hidden text-muted-foreground sm:table-cell">
-                      {new Date(broadcast.created_at).toLocaleDateString()}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </div>
-      )}
+      </details>
     </div>
   );
 }
