@@ -113,7 +113,14 @@ export function encodeCustomDemoConfig(cfg: CustomDemoBusinessConfig): string {
 export function decodeCustomDemoConfig(raw: string | null | undefined): CustomDemoBusinessConfig | null {
   if (!raw) return null;
   try {
-    const parsed = JSON.parse(decodeURIComponent(raw)) as Partial<CustomDemoBusinessConfig>;
+    // The value can arrive percent-encoded once (server cookie jar) or twice
+    // (raw document.cookie, since Set-Cookie already encodes it). Decode
+    // until it is JSON.
+    let text = raw;
+    for (let i = 0; i < 3 && !text.trim().startsWith('{'); i++) {
+      text = decodeURIComponent(text);
+    }
+    const parsed = JSON.parse(text) as Partial<CustomDemoBusinessConfig>;
     if (!parsed.businessName || !parsed.businessType) return null;
     return {
       businessName: String(parsed.businessName).slice(0, 80),

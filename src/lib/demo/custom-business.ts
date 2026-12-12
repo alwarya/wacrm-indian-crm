@@ -639,6 +639,10 @@ function makeUuid(prefix: string, index: number): string {
   return `${prefix}-0000-4000-8000-00000000${hex}`;
 }
 
+function emojiOf(b: BusinessBlueprint): string {
+  return b.emoji;
+}
+
 export function createCustomBusinessDemoSeed(
   config: CustomDemoBusinessConfig,
 ): DemoDatabaseState {
@@ -648,6 +652,51 @@ export function createCustomBusinessDemoSeed(
   const ownerName = config.ownerName.trim() || 'Rajesh Sharma';
   const city = config.city.trim() || 'Nagpur';
   const nowIso = new Date().toISOString();
+
+  // 0. Templates must match the chosen business (not the coaching/bakery
+  // defaults from the base seed), otherwise the picker looks broken.
+  const topProduct = blueprint.products[0];
+  const tplBase = { user_id: DEMO_OWNER_ID, account_id: DEMO_ACCOUNT_ID, category: 'Utility', language: 'en', status: 'APPROVED', created_at: nowIso };
+  base.message_templates = [
+    {
+      ...tplBase,
+      id: 'dddddddd-dddd-4ddd-8ddd-dddddddddd01',
+      name: 'welcome_hinglish',
+      header_type: 'text',
+      header_content: businessName,
+      body_text: `Namaste {{1}} ji! ${businessName} (${city}) mein aapka swagat hai 🙏 Aap kis cheez ke baare mein jaanna chahte hain?`,
+      footer_text: 'Reply STOP to opt out',
+      sample_values: { body: ['Aarav'] },
+      meta_template_id: 'meta_tpl_welcome_01',
+    },
+    {
+      ...tplBase,
+      id: 'dddddddd-dddd-4ddd-8ddd-dddddddddd02',
+      name: 'offer_details',
+      body_text: `Hi {{1}}, ${topProduct.name} ka price ₹{{2}} hai. Details ya booking ke liye reply karein, hum aapki madad karenge. ${emojiOf(blueprint)}`,
+      footer_text: `${businessName} · Reply STOP to opt out`,
+      sample_values: { body: ['Aarav', String(topProduct.price)] },
+      meta_template_id: 'meta_tpl_offer_02',
+    },
+    {
+      ...tplBase,
+      id: 'dddddddd-dddd-4ddd-8ddd-dddddddddd03',
+      name: 'follow_up_reminder',
+      body_text: `Namaste {{1}}, ${businessName} se follow-up: kya aap ${topProduct.name} ke liye ready hain? Koi sawal ho to bataiye 🙏`,
+      footer_text: 'Reply STOP to opt out',
+      sample_values: { body: ['Aarav'] },
+      meta_template_id: 'meta_tpl_followup_03',
+    },
+    {
+      ...tplBase,
+      id: 'dddddddd-dddd-4ddd-8ddd-dddddddddd04',
+      name: 'payment_reminder_upi',
+      body_text: `Hi {{1}}, ₹{{2}} ka payment pending hai. UPI se pay karein: demoshop@okhdfcbank. Thank you! 🙏`,
+      footer_text: 'Reply STOP to opt out',
+      sample_values: { body: ['Aarav', '5000'] },
+      meta_template_id: 'meta_tpl_pay_04',
+    },
+  ];
 
   // 1. Update Account & Profiles with custom shop branding
   base.accounts = [
