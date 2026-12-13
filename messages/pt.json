@@ -2106,7 +2106,8 @@
       "filterAll": "Todos",
       "filtersTitle": "Filtros",
       "filterStatus": "Status",
-      "filterCategory": "Setor / categoria"
+      "filterCategory": "Setor / categoria",
+      "yourTemplates": "Seus modelos"
     },
     "roles": {
       "admin": "Administrador",
@@ -2574,7 +2575,9 @@
         "salon": "Salão de beleza"
       },
       "browse": "Ver",
-      "hide": "Ocultar"
+      "hide": "Ocultar",
+      "language": "Idioma do modelo",
+      "showFor": "Mostrar modelos para"
     },
     "teamStepper": {
       "title": "Configure sua equipe em 3 passos",
@@ -3426,7 +3429,7 @@
   "Invite": {
     "title": "Convide e ganhe",
     "codeTitle": "Seu código de indicação",
-    "codeDesc": "Compartilhe com outros donos de negócio",
+    "codeDesc": "Ganhe {credits} créditos (equivalentes a {amount}) por cada negócio que entrar com seu código",
     "copyCode": "Copiar código",
     "copyLink": "Copiar link",
     "shareWhatsApp": "Compartilhar no WhatsApp",
@@ -3434,8 +3437,8 @@
     "copied": "Copiado",
     "copyFailed": "Não foi possível copiar. Selecione o texto e copie manualmente.",
     "walletTitle": "Carteira",
-    "walletLabel": "Disponível para resgatar",
-    "walletNote": "As recompensas de indicação ainda não estão ativas. Seus ganhos aparecerão aqui quando estiverem.",
+    "walletLabel": "Ganho com indicações",
+    "walletNote": "Os créditos de cada cadastro são registrados aqui. Em breve eles serão somados ao seu saldo.",
     "claim": "Resgatar agora",
     "statReferred": "Indicados",
     "statPaid": "Pagaram",
@@ -3449,14 +3452,16 @@
     "colName": "Nome",
     "colJoined": "Entrou",
     "colStatus": "Status",
-    "colEarned": "Ganho (Rs.)",
+    "colEarned": "Ganho",
     "empty": "Ainda não há indicações. Compartilhe seu código para começar!",
     "howTitle": "Como funciona",
     "how1": "Compartilhe seu código ou link de indicação com outros negócios",
-    "how2": "Eles se cadastram pelo seu link e começam a usar o WACRM",
-    "how3": "Os cadastros por indicação aparecem na tabela acima. As recompensas chegarão em breve e aparecerão na sua carteira",
+    "how2": "Quando um negócio se cadastra pelo seu link, você ganha {credits} créditos (equivalentes a {amount})",
+    "how3": "Seus créditos aparecem na carteira acima. 1 crédito = {price}.",
     "signedUp": "Cadastrado",
-    "walletProgress": "Parcela de indicados que pagaram"
+    "walletProgress": "Parcela de indicados que pagaram",
+    "credits": "{credits} créditos",
+    "worth": "equivalentes a {amount}"
   },
   "Billing": {
     "title": "Cobrança e pagamentos",
@@ -3482,7 +3487,7 @@
       "quarterly": "Trimestral",
       "yearly": "Anual"
     },
-    "cycleNote": "Trimestral e anual são cobrados antecipadamente pelo período todo. A economia aparece em cada plano.",
+    "cycleNote": "Os planos trimestral e anual são cobrados antecipadamente pelo período todo.",
     "current": "Atual",
     "plan": {
       "starter": {
@@ -3499,10 +3504,7 @@
       }
     },
     "free": "Grátis",
-    "perMonth": "/mês",
-    "billedUpfront": "{amount} cobrados antecipadamente por {months} meses",
     "perConversation": "{price} por conversa + cobranças da API da Meta",
-    "freeCredits": "{count} créditos de mensagens grátis / ano",
     "unlimited": "Mensagens ilimitadas",
     "included": "O que está incluído",
     "feat1": "Caixa de entrada compartilhada para toda a equipe",
@@ -3511,7 +3513,18 @@
     "feat4": "Automações e WhatsApp Flows",
     "feat5": "Interface em hindi, marathi e inglês",
     "usageTitle": "Mensagens enviadas este mês",
-    "usageNote": "Pela sua equipe e IA. O saldo de créditos aparece quando forem ativados."
+    "usageNote": "Pela sua equipe e IA. O saldo de créditos aparece quando forem ativados.",
+    "per": {
+      "monthly": "/mês",
+      "quarterly": "/trimestre",
+      "yearly": "/ano"
+    },
+    "equivalent": "Equivale a {amount}/mês, cobrado antecipadamente",
+    "freeCreditsPer": {
+      "monthly": "{count} créditos de mensagens grátis / mês",
+      "quarterly": "{count} créditos de mensagens grátis / trimestre",
+      "yearly": "{count} créditos de mensagens grátis / ano"
+    }
   },
   "Role": {
     "title": "Função",
@@ -3709,6 +3722,30 @@
       "emptyTitle": "Nenhum produto ainda",
       "emptyDesc": "Adicione seus produtos com preço e envie-os daqui como cartões.",
       "addProducts": "Adicionar produtos"
+    }
+  },
+  "DemoMyBusiness": {
+    "title": "Demo do meu negócio",
+    "desc": "Veja o WACRM pronto para o seu tipo de negócio, com clientes e conversas de exemplo.",
+    "name": "Nome do negócio",
+    "namePlaceholder": "ex.: Sharma Boutique",
+    "type": "Tipo de negócio",
+    "create": "Criar minha demo",
+    "creating": "Criando sua demo…",
+    "ready": "A demo de {name} está pronta",
+    "failed": "Não foi possível criar a demo. Tente novamente.",
+    "nameRequired": "Digite o nome do seu negócio",
+    "types": {
+      "boutique": "Boutique e roupas tradicionais",
+      "coaching": "Centro de aulas",
+      "bakery": "Confeitaria caseira",
+      "salon": "Salão de beleza",
+      "clinic": "Clínica e diagnóstico",
+      "jewellery": "Joalheria",
+      "gym": "Academia",
+      "restaurant": "Restaurante e buffet",
+      "mobile_shop": "Loja de celulares e eletrônicos",
+      "real_estate": "Imobiliária"
     }
   }
 }

@@ -162,17 +162,22 @@ export default function BillingPage() {
                   </div>
                   <p className="mt-1 text-[15px] font-semibold text-primary">{t(`plan.${plan.id}.tagline`)}</p>
                   <p className="mt-4 text-5xl font-bold leading-[3.25rem] tracking-tight text-primary tabular-nums">
-                    {free ? t("free") : inr(plan.monthlyInr)}
-                    {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t("perMonth")}</span>}
+                    {free ? t("free") : inr(plan.monthlyInr * TERM_MONTHS[cycle])}
+                    {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t(`per.${cycle}`)}</span>}
                   </p>
                   {!free && cycle !== "monthly" ? (
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {t("billedUpfront", { amount: inr(plan.monthlyInr * TERM_MONTHS[cycle]), months: TERM_MONTHS[cycle] })}
-                    </p>
+                    <p className="mt-1 text-sm text-muted-foreground">{t("equivalent", { amount: inr(plan.monthlyInr) })}</p>
                   ) : null}
                   <div className="mt-4 space-y-2 text-sm font-semibold text-primary">
                     <p>{t("perConversation", { price: format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}</p>
-                    {plan.freeCredits ? <p>{t("freeCredits", { count: format.number(plan.freeCredits) })}</p> : null}
+                    {plan.freeCredits ? (
+                      <p>
+                        {t(`freeCreditsPer.${cycle}`, {
+                          // freeCredits is per year; show it for the selected term.
+                          count: format.number(Math.round((plan.freeCredits / 12) * TERM_MONTHS[cycle])),
+                        })}
+                      </p>
+                    ) : null}
                     {plan.unlimited ? (
                       <p>
                         <span className="rounded-full bg-[#023d39] px-3 py-1 text-xs font-semibold text-white">{t("unlimited")}</span>

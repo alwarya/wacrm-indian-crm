@@ -1,0 +1,12 @@
+import { CREDIT_PRICE_INR } from '@/lib/billing/plans'
+
+/** Conversation credits a business earns for each business that signs up
+ *  with its referral code. Change it here only. */
+export const REFERRAL_REWARD_CREDITS = 2000
+
+/** Rupee value of a number of credits (1 credit = CREDIT_PRICE_INR). */
+export const creditsToInr = (credits: number): number =>
+  Math.round(credits * CREDIT_PRICE_INR * 100) / 100
+
+/** Credits earned for `signups` referral sign-ups. */
+export const referralCredits = (signups: number): number => signups * REFERRAL_REWARD_CREDITS

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { useFormatter } from "next-intl";
 
 import { useAuth } from "@/hooks/use-auth";
+import { REFERRAL_REWARD_CREDITS, creditsToInr, referralCredits } from "@/lib/referrals/reward";
 import { cn } from "@/lib/utils";
 
 const CARD = "rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";
@@ -42,6 +43,11 @@ export default function InvitePage() {
   const code = server?.code ?? fallbackCode;
   const referrals = server?.referrals ?? [];
   const link = typeof window === "undefined" ? "" : `${window.location.origin}/signup?ref=${code}`;
+  const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+  const rewardCredits = format.number(REFERRAL_REWARD_CREDITS);
+  const rewardInr = inr(creditsToInr(REFERRAL_REWARD_CREDITS));
+  const earnedCredits = referralCredits(referrals.length);
+  const earnedInr = inr(creditsToInr(earnedCredits));
 
   async function copy(kind: "code" | "link") {
     try {
@@ -63,7 +69,7 @@ export default function InvitePage() {
     { icon: UserPlus, label: t("statReferred"), tone: "text-primary", chip: "bg-[#eaf4f1]", value: String(referrals.length) },
     { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", chip: "bg-[#e3f6ec]", value: "0" },
     { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6366f1]", chip: "bg-[#eceefe]", value: "0%" },
-    { icon: Wallet, label: t("statEarned"), tone: "text-[#f5a623]", chip: "bg-[#fef3dc]", value: "₹0" },
+    { icon: Wallet, label: t("statEarned"), tone: "text-[#f5a623]", chip: "bg-[#fef3dc]", value: earnedInr },
   ];
   const tabs = ["referrals", "rewards", "activity"] as const;
 
@@ -78,7 +84,7 @@ export default function InvitePage() {
         <section className={cn(CARD, "overflow-hidden")}>
           <header className="bg-[#023d39] px-5 py-4 text-white">
             <h2 className="text-lg font-bold">{t("codeTitle")}</h2>
-            <p className="text-[13px] text-white/80">{t("codeDesc")}</p>
+            <p className="text-[13px] text-white/80">{t("codeDesc", { credits: rewardCredits, amount: rewardInr })}</p>
           </header>
           <div className="space-y-4 p-5">
             <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-[#eaf4f1] px-4 py-3">
@@ -118,7 +124,10 @@ export default function InvitePage() {
           </header>
           <div className="space-y-3 p-5">
             <p className="text-[13px] text-muted-foreground">{t("walletLabel")}</p>
-            <p className="text-[32px] font-bold leading-10 text-primary tabular-nums">₹0</p>
+            <p className="text-[32px] font-bold leading-10 text-primary tabular-nums">
+              {t("credits", { credits: format.number(earnedCredits) })}
+            </p>
+            <p className="text-[15px] font-semibold text-muted-foreground tabular-nums">{t("worth", { amount: earnedInr })}</p>
             <div>
               <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec]" role="progressbar" aria-valuenow={0} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
                 <div className="h-full w-0 rounded-full bg-primary" />
@@ -187,7 +196,10 @@ export default function InvitePage() {
                 <span>
                   <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{t("signedUp")}</span>
                 </span>
-                <span className="text-right tabular-nums text-muted-foreground">₹0</span>
+                <span className="text-right tabular-nums text-foreground">
+                  {t("credits", { credits: rewardCredits })}
+                  <span className="block text-xs text-muted-foreground">{t("worth", { amount: rewardInr })}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -198,8 +210,8 @@ export default function InvitePage() {
         <h2 className="text-lg font-bold text-foreground">{t("howTitle")}</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] text-muted-foreground marker:font-semibold marker:text-primary">
           <li>{t("how1")}</li>
-          <li>{t("how2")}</li>
-          <li>{t("how3")}</li>
+          <li>{t("how2", { credits: rewardCredits, amount: rewardInr })}</li>
+          <li>{t("how3", { price: format.number(creditsToInr(1), { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}</li>
         </ol>
       </section>
     </div>
