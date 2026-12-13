@@ -3806,6 +3806,70 @@
       "note2": "WhatsApp conversation charges are billed by Meta directly.",
       "note3": "Pay securely by UPI, card, net banking or wallet through Razorpay.",
       "refundLink": "Read our refund and cancellation policy"
+    },
+    "footer": {
+      "phone": "Phone",
+      "email": "Email",
+      "copyright": "© {year} {name}. All rights reserved."
+    }
+  },
+  "Landing": {
+    "nav": {
+      "pricing": "Pricing",
+      "login": "Log in"
+    },
+    "hero": {
+      "title": "Sell more on WhatsApp, without losing a single customer",
+      "subtitle": "One shared WhatsApp inbox for your whole team, with customer records, broadcasts, AI replies and GST invoices. Made for Indian shops, clinics, coaching classes and service businesses.",
+      "cta": "Start free",
+      "pricing": "See pricing",
+      "note": "Free plan available. Works with your own WhatsApp Business number."
+    },
+    "features": {
+      "title": "Everything you need to sell on WhatsApp",
+      "inbox": {
+        "title": "Shared team inbox",
+        "desc": "Every chat in one place. Assign customers to staff and never miss a reply."
+      },
+      "contacts": {
+        "title": "Customers and follow-ups",
+        "desc": "Tags, notes, deal stages and reminders so every lead gets a follow-up."
+      },
+      "broadcasts": {
+        "title": "Broadcasts",
+        "desc": "Send offers and reminders to the right customers with Meta-approved templates."
+      },
+      "ai": {
+        "title": "AI replies",
+        "desc": "Answer product and price questions instantly in English, Hindi or Marathi, even at night."
+      },
+      "invoices": {
+        "title": "GST invoices in chat",
+        "desc": "Create a GST-ready invoice or quotation and send the PDF in the same chat."
+      },
+      "automations": {
+        "title": "Automations",
+        "desc": "Welcome messages, auto-replies and WhatsApp forms that work while you're busy."
+      }
+    },
+    "steps": {
+      "title": "Get started in three steps",
+      "one": {
+        "title": "Create your account",
+        "desc": "Sign up free and add your business details and products."
+      },
+      "two": {
+        "title": "Connect WhatsApp",
+        "desc": "Link your WhatsApp Business number through Meta's official Cloud API."
+      },
+      "three": {
+        "title": "Start selling",
+        "desc": "Reply from one inbox, send broadcasts and turn chats into orders."
+      }
+    },
+    "cta": {
+      "title": "Ready to grow on WhatsApp?",
+      "subtitle": "Start on the free plan and upgrade when your team needs more."
     }
   },
   "LowCredits": {

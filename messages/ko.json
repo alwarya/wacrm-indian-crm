@@ -3806,6 +3806,70 @@
       "note2": "WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
       "note3": "Razorpay를 통해 UPI, 카드, 인터넷 뱅킹, 지갑으로 안전하게 결제하세요.",
       "refundLink": "환불 및 취소 정책 보기"
+    },
+    "footer": {
+      "phone": "전화",
+      "email": "이메일",
+      "copyright": "© {year} {name}. All rights reserved."
+    }
+  },
+  "Landing": {
+    "nav": {
+      "pricing": "요금",
+      "login": "로그인"
+    },
+    "hero": {
+      "title": "고객을 놓치지 않고 WhatsApp으로 더 많이 판매하세요",
+      "subtitle": "팀 전체가 함께 쓰는 WhatsApp 받은편지함과 고객 기록, 단체 메시지, AI 답장, GST 인보이스. 인도의 상점, 병원, 학원, 서비스 업체를 위해 만들었습니다.",
+      "cta": "무료로 시작",
+      "pricing": "요금 보기",
+      "note": "무료 요금제가 있습니다. 내 WhatsApp Business 번호로 사용합니다."
+    },
+    "features": {
+      "title": "WhatsApp 판매에 필요한 모든 것",
+      "inbox": {
+        "title": "공유 받은편지함",
+        "desc": "모든 대화를 한곳에서. 고객을 직원에게 배정하고 답장을 놓치지 마세요."
+      },
+      "contacts": {
+        "title": "고객 관리와 후속 조치",
+        "desc": "태그, 메모, 거래 단계, 알림으로 모든 리드를 챙기세요."
+      },
+      "broadcasts": {
+        "title": "단체 메시지",
+        "desc": "Meta 승인 템플릿으로 알맞은 고객에게 할인과 알림을 보내세요."
+      },
+      "ai": {
+        "title": "AI 답장",
+        "desc": "상품과 가격 문의에 영어, 힌디어, 마라티어로 밤에도 바로 답합니다."
+      },
+      "invoices": {
+        "title": "채팅 속 GST 인보이스",
+        "desc": "GST 인보이스나 견적서를 만들어 같은 대화에서 PDF로 보내세요."
+      },
+      "automations": {
+        "title": "자동화",
+        "desc": "환영 메시지, 자동 답장, WhatsApp 양식이 바쁠 때도 일합니다."
+      }
+    },
+    "steps": {
+      "title": "세 단계로 시작하세요",
+      "one": {
+        "title": "계정 만들기",
+        "desc": "무료로 가입하고 사업 정보와 상품을 추가하세요."
+      },
+      "two": {
+        "title": "WhatsApp 연결",
+        "desc": "Meta 공식 Cloud API로 WhatsApp Business 번호를 연결하세요."
+      },
+      "three": {
+        "title": "판매 시작",
+        "desc": "하나의 받은편지함에서 답하고, 단체 메시지를 보내고, 대화를 주문으로 바꾸세요."
+      }
+    },
+    "cta": {
+      "title": "WhatsApp으로 성장할 준비가 되셨나요?",
+      "subtitle": "무료 요금제로 시작하고 팀에 필요할 때 업그레이드하세요."
     }
   },
   "LowCredits": {
