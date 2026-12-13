@@ -177,8 +177,15 @@ export function WhatsAppConfig() {
         setMirrorMedia(data.mirror_inbound_media !== false);
       } else {
         setConfig(null);
-        setPhoneNumberId('');
-        setWabaId('');
+        // The dashboard Connect popup can hand over the two public IDs.
+        let prefill: { phoneNumberId?: string; wabaId?: string } = {};
+        try {
+          prefill = JSON.parse(window.sessionStorage.getItem('wacrm.connect-prefill') ?? '{}');
+        } catch {
+          prefill = {};
+        }
+        setPhoneNumberId(META_ID_RE.test(prefill.phoneNumberId ?? '') ? (prefill.phoneNumberId as string) : '');
+        setWabaId(META_ID_RE.test(prefill.wabaId ?? '') ? (prefill.wabaId as string) : '');
         setAccessToken('');
         setVerifyToken('');
         setPin('');

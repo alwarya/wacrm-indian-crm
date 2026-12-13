@@ -353,7 +353,14 @@
       "removeTag": "{tag} हटाएँ",
       "tagUpdateFailed": "संपर्क के टैग अपडेट नहीं हो सके।",
       "noDeals": "कोई डील नहीं",
-      "addNotePlaceholder": "नोट जोड़ें..."
+      "addNotePlaceholder": "नोट जोड़ें...",
+      "orderHistory": "ऑर्डर हिस्ट्री",
+      "noOrders": "अभी कोई ऑर्डर नहीं। जीती हुई डील यहाँ दिखेंगी।",
+      "blockAction": "मैसेज ब्लॉक करें (ऑप्ट-आउट)",
+      "unblockAction": "मैसेज फिर से अनुमति दें",
+      "blocked": "कॉन्टैक्ट ऑप्ट-आउट हुआ। कैंपेन नहीं भेजे जाएँगे।",
+      "unblocked": "कॉन्टैक्ट को फिर से मैसेज मिल सकते हैं।",
+      "blockFailed": "कॉन्टैक्ट अपडेट नहीं हो सका।"
     },
     "aiBanner": {
       "pausedTitle": "यहाँ AI असिस्टेंट रुका हुआ है",
@@ -1122,7 +1129,10 @@
       "savedOn": "स्वागत संदेश चालू हो गया",
       "savedOff": "स्वागत संदेश सेव हुआ (बंद)",
       "customerSees": "आपका ग्राहक क्या देखता है",
-      "previewEmpty": "आप जैसे-जैसे लिखेंगे, आपका मैसेज यहाँ दिखेगा।"
+      "previewEmpty": "आप जैसे-जैसे लिखेंगे, आपका मैसेज यहाँ दिखेगा।",
+      "messageN": "मैसेज {n}",
+      "removeMessage": "हटाएँ",
+      "addMessage": "एक और मैसेज जोड़ें (अधिकतम 3)"
     },
     "webhooks": {
       "title": "वेबहुक",
@@ -1213,7 +1223,8 @@
       "addOneDesc": "नाम और नंबर लिखें।",
       "colEmail": "ईमेल",
       "rowsPerPage": "प्रति पेज पंक्तियाँ",
-      "broadcast": "ब्रॉडकास्ट"
+      "broadcast": "ब्रॉडकास्ट",
+      "colNotes": "नोट्स"
     },
     "form": {
       "addTitle": "संपर्क जोड़ें",
@@ -1313,7 +1324,8 @@
       "toastCustomFieldsFailed": "कस्टम फ़ील्ड सेव नहीं हो सके",
       "toastTemplateSent": "टेम्पलेट \"{name}\" भेज दिया गया",
       "toastTemplateFailed": "टेम्पलेट नहीं भेजा जा सका: {reason}",
-      "networkError": "नेटवर्क में दिक़्क़त"
+      "networkError": "नेटवर्क में दिक़्क़त",
+      "address": "पता"
     },
     "importModal": {
       "title": "संपर्क इम्पोर्ट करें",
@@ -1385,6 +1397,14 @@
       "toastRenameFailed": "फ़ील्ड का नाम नहीं बदला जा सका।",
       "toastDeleteFailed": "फ़ील्ड डिलीट नहीं हो सका।",
       "toastDeleted": "\"{name}\" डिलीट हो गया।"
+    },
+    "gettingStarted": {
+      "title": "शुरुआत करें",
+      "desc": "अपने ग्राहक जोड़ें, फिर कैंपेन या इनबॉक्स से उन्हें मैसेज करें।",
+      "import": "कॉन्टैक्ट इम्पोर्ट करें",
+      "add": "कॉन्टैक्ट जोड़ें",
+      "qr": "QR कोड पाएँ",
+      "dismiss": "बंद करें"
     }
   },
   "Pipelines": {
@@ -2068,7 +2088,13 @@
       "close": "बंद करें",
       "setupHeading": "WhatsApp API सेटअप",
       "learnHowConnect": "कनेक्ट करना सीखें",
-      "connectNow": "अभी कनेक्ट करें"
+      "connectNow": "अभी कनेक्ट करें",
+      "wabaIdLabel": "WhatsApp Business अकाउंट ID",
+      "wabaIdPlaceholder": "जैसे 1234567890",
+      "phoneIdLabel": "Phone Number ID",
+      "phoneIdPlaceholder": "जैसे 1098765432",
+      "idsNumeric": "ID में केवल अंक होते हैं।",
+      "idsHint": "दोनों ID Meta for Developers में WhatsApp, API setup के अंतर्गत मिलते हैं। एक्सेस टोकन अगली स्क्रीन पर जोड़ें।"
     },
     "resources": {
       "heading": "संसाधन",
@@ -3509,5 +3535,17 @@
     "current": "वर्तमान प्रोजेक्ट",
     "open": "डैशबोर्ड खोलें",
     "note": "हर प्रोजेक्ट एक बिज़नेस है जिसका अपना WhatsApp नंबर होता है। एक लॉगिन पर कई प्रोजेक्ट जल्द आ रहे हैं।"
+  },
+  "PlanGate": {
+    "banner": {
+      "text": "आप फ्री प्लान पर हैं। ज़्यादा मैसेज भेजने के लिए क्रेडिट जोड़ें या अपग्रेड करें।",
+      "cta": "प्लान देखें",
+      "dismiss": "बंद करें"
+    },
+    "locked": {
+      "title": "एक और प्रोजेक्ट जोड़ें",
+      "desc": "ज़्यादा प्रोजेक्ट पेड प्लान में शामिल हैं।",
+      "cta": "प्लान देखें"
+    }
   }
 }

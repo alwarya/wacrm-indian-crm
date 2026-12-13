@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, KeyRound, Link2, MessageCircle, QrCode, ShoppingBag, Table2 } from "lucide-react";
+import { ArrowRight, KeyRound, Link2, MessageCircle, QrCode } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTranslations } from "next-intl";
 
@@ -18,9 +18,30 @@ const LIVE: ReadonlyArray<{ key: "whatsapp" | "leads" | "api"; icon: Icon; href:
   { key: "api", icon: KeyRound, href: "/settings?tab=api" },
 ];
 
+function ShopifyMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <path d="M14 22h36l-3 32H17z" fill="#95bf47" />
+      <path d="M24 22v-4a8 8 0 0 1 16 0v4" fill="none" stroke="#5e8e3e" strokeWidth="3.5" strokeLinecap="round" />
+      <path d="M26 32q6 6 12 0" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function SheetsMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden>
+      <path d="M16 6h22l14 14v36a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#0f9d58" />
+      <path d="M38 6l14 14H40a2 2 0 0 1-2-2z" fill="#87ceac" />
+      <rect x="21" y="30" width="22" height="18" rx="1.5" fill="#fff" />
+      <path d="M21 36h22M21 42h22M30 30v18" stroke="#0f9d58" strokeWidth="2" />
+    </svg>
+  );
+}
+
 const SOON: ReadonlyArray<{ key: "shopify" | "sheets"; icon: Icon; isNew: boolean }> = [
-  { key: "shopify", icon: ShoppingBag, isNew: false },
-  { key: "sheets", icon: Table2, isNew: true },
+  { key: "shopify", icon: ShopifyMark as Icon, isNew: false },
+  { key: "sheets", icon: SheetsMark as Icon, isNew: true },
 ];
 
 export default function IntegrationsPage() {

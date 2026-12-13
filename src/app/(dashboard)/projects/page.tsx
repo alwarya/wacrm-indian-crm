@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FolderKanban, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { LockedFeatureCard } from "@/components/billing/locked-feature-card";
 import { useAuth } from "@/hooks/use-auth";
 
 const CARD =
@@ -11,6 +12,7 @@ const CARD =
 
 export default function ProjectsPage() {
   const t = useTranslations("Projects");
+  const tg = useTranslations("PlanGate");
   const { account, accountRole } = useAuth();
 
   return (
@@ -57,6 +59,7 @@ export default function ProjectsPage() {
             {t("open")}
           </Link>
         </article>
+        <LockedFeatureCard title={tg("locked.title")} description={tg("locked.desc")} cta={tg("locked.cta")} />
       </div>
       <p className="text-sm text-muted-foreground">{t("note")}</p>
     </div>

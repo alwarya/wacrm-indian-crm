@@ -379,7 +379,13 @@
       "close": "Cerrar",
       "setupHeading": "Configuración de la API de WhatsApp",
       "learnHowConnect": "Aprende cómo conectar",
-      "connectNow": "Conectar ahora"
+      "connectNow": "Conectar ahora",
+      "wabaIdLabel": "ID de cuenta de WhatsApp Business",
+      "wabaIdPlaceholder": "p. ej. 1234567890",
+      "phoneIdLabel": "ID del número de teléfono",
+      "phoneIdPlaceholder": "p. ej. 1098765432",
+      "idsNumeric": "Los IDs solo contienen números.",
+      "idsHint": "Ambos IDs están en Meta for Developers, WhatsApp, configuración de la API. El token se añade en la siguiente pantalla."
     },
     "resources": {
       "heading": "Recursos",
@@ -628,7 +634,14 @@
       "removeTag": "Quitar {tag}",
       "tagUpdateFailed": "No se pudieron actualizar las etiquetas del contacto.",
       "noDeals": "Sin negocios",
-      "addNotePlaceholder": "Agregar una nota..."
+      "addNotePlaceholder": "Agregar una nota...",
+      "orderHistory": "Historial de pedidos",
+      "noOrders": "Aún no hay pedidos. Los tratos ganados aparecen aquí.",
+      "blockAction": "Bloquear mensajes (baja)",
+      "unblockAction": "Permitir mensajes de nuevo",
+      "blocked": "Contacto dado de baja. No recibirá campañas.",
+      "unblocked": "El contacto vuelve a recibir mensajes.",
+      "blockFailed": "No se pudo actualizar el contacto."
     },
     "aiBanner": {
       "pausedTitle": "El asistente de IA está en pausa aquí",
@@ -715,7 +728,8 @@
       "addOneDesc": "Escribe un nombre y número.",
       "colEmail": "Correo",
       "rowsPerPage": "Filas por página",
-      "broadcast": "Difusión"
+      "broadcast": "Difusión",
+      "colNotes": "Notas"
     },
     "form": {
       "addTitle": "Agregar contacto",
@@ -815,7 +829,8 @@
       "toastCustomFieldsFailed": "Error al guardar los campos personalizados",
       "toastTemplateSent": "Plantilla \"{name}\" enviada",
       "toastTemplateFailed": "Error al enviar la plantilla: {reason}",
-      "networkError": "error de red"
+      "networkError": "error de red",
+      "address": "Dirección"
     },
     "importModal": {
       "title": "Importar contactos",
@@ -887,6 +902,14 @@
       "toastRenameFailed": "No se pudo renombrar el campo.",
       "toastDeleteFailed": "No se pudo eliminar el campo.",
       "toastDeleted": "\"{name}\" eliminado."
+    },
+    "gettingStarted": {
+      "title": "Primeros pasos",
+      "desc": "Trae a tus clientes y escríbeles desde Campañas o la Bandeja.",
+      "import": "Importar contactos",
+      "add": "Añadir contacto",
+      "qr": "Obtener código QR",
+      "dismiss": "Cerrar"
     }
   },
   "Pipelines": {
@@ -2552,7 +2575,10 @@
       "savedOn": "El mensaje de bienvenida está ACTIVADO",
       "savedOff": "Mensaje de bienvenida guardado (DESACTIVADO)",
       "customerSees": "Lo que ve tu cliente",
-      "previewEmpty": "Tu mensaje aparecerá aquí mientras escribes."
+      "previewEmpty": "Tu mensaje aparecerá aquí mientras escribes.",
+      "messageN": "Mensaje {n}",
+      "removeMessage": "Quitar",
+      "addMessage": "Añadir otro mensaje (hasta 3)"
     },
     "webhooks": {
       "title": "Webhooks",
@@ -3509,5 +3535,17 @@
     "current": "Proyecto actual",
     "open": "Abrir panel",
     "note": "Cada proyecto es un negocio con su propio número de WhatsApp. Varios proyectos por cuenta llegarán pronto."
+  },
+  "PlanGate": {
+    "banner": {
+      "text": "Estás en el plan gratuito. Añade créditos o mejora tu plan para enviar más mensajes.",
+      "cta": "Ver planes",
+      "dismiss": "Cerrar"
+    },
+    "locked": {
+      "title": "Añadir otro proyecto",
+      "desc": "Más proyectos forman parte de los planes de pago.",
+      "cta": "Ver planes"
+    }
   }
 }

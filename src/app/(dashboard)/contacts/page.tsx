@@ -57,6 +57,7 @@ import {
   UserPlus,
   Radio,
 } from 'lucide-react';
+import { ContactsGettingStarted } from '@/components/contacts/getting-started-card';
 import { ContactForm } from '@/components/contacts/contact-form';
 import { ContactDetailView } from '@/components/contacts/contact-detail-view';
 import { ImportModal } from '@/components/contacts/import-modal';
@@ -85,6 +86,7 @@ export default function ContactsPage() {
   const canEditSettings = useCan('edit-settings');
 
   const [contacts, setContacts] = useState<ContactWithTags[]>([]);
+  const [notesMap, setNotesMap] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
@@ -224,7 +226,7 @@ export default function ContactsPage() {
 
     // Fetch tags and deals for these contacts in parallel
     const contactIds = contactRows.map((c) => c.id);
-    const [{ data: contactTags }, { data: contactDeals }] = await Promise.all([
+    const [{ data: contactTags }, { data: contactDeals }, { data: noteRows }] = await Promise.all([
       supabase
         .from('contact_tags')
         .select('contact_id, tag_id')
@@ -234,8 +236,19 @@ export default function ContactsPage() {
         .select('contact_id, title, value, status, created_at')
         .in('contact_id', contactIds)
         .order('created_at', { ascending: false }),
+      supabase
+        .from('contact_notes')
+        .select('contact_id, note_text, created_at')
+        .in('contact_id', contactIds)
+        .order('created_at', { ascending: false }),
     ]);
     if (seq !== fetchSeq.current) return; // superseded by a newer fetch
+
+    const latestNotes: Record<string, string> = {};
+    (noteRows ?? []).forEach((n: { contact_id: string; note_text: string | null }) => {
+      if (n.note_text && !latestNotes[n.contact_id]) latestNotes[n.contact_id] = n.note_text;
+    });
+    setNotesMap(latestNotes);
 
     const dealsByContact: Record<string, Array<{ title?: string | null; value?: number | null; status?: string | null; created_at?: string | null }>> = {};
     (contactDeals ?? []).forEach((d: { contact_id?: string | null; title?: string | null; value?: number | null; status?: string | null; created_at?: string | null }) => {
@@ -558,6 +571,10 @@ export default function ContactsPage() {
         </div>
       </div>
 
+      {canEdit && totalCount < 10 && !hasActiveFilters && (
+        <ContactsGettingStarted onImport={() => setImportOpen(true)} onAdd={openAddForm} />
+      )}
+
       {/* Search + tag filter */}
       <div className="space-y-2">
         <div className="flex flex-col sm:flex-row gap-2">
@@ -827,6 +844,7 @@ export default function ContactsPage() {
               <TableHead className="">{t('tableColumns.name')}</TableHead>
               <TableHead className="">{t('tableColumns.phone')}</TableHead>
               <TableHead className="hidden xl:table-cell">{t('colEmail')}</TableHead>
+              <TableHead className="hidden 2xl:table-cell">{t('colNotes')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('colCitySource')}</TableHead>
               <TableHead className="hidden lg:table-cell">{t('colStageLang')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
@@ -839,7 +857,7 @@ export default function ContactsPage() {
           <TableBody>
             {loading ? (
               <TableRow className="border-border">
-                <TableCell colSpan={9} className="text-center py-12">
+                <TableCell colSpan={10} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Loader2 className="size-6 animate-spin text-primary" />
                     <p className="text-sm text-muted-foreground">{t('loading')}</p>
@@ -848,7 +866,7 @@ export default function ContactsPage() {
               </TableRow>
             ) : contacts.length === 0 ? (
               <TableRow className="border-border hover:bg-transparent">
-                <TableCell colSpan={9} className="py-12 text-center">
+                <TableCell colSpan={10} className="py-12 text-center">
                   <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-4">
                     <span className="flex size-14 items-center justify-center rounded-full bg-[#eaf4f1] text-[#0b5d4f]">
                       <Users className="size-7" aria-hidden />
@@ -926,6 +944,12 @@ export default function ContactsPage() {
                   </TableCell>
                   <TableCell className="hidden max-w-48 truncate text-xs text-muted-foreground xl:table-cell">
                     {contact.email || '—'}
+                  </TableCell>
+                  <TableCell
+                    className="hidden max-w-56 truncate text-xs text-muted-foreground 2xl:table-cell"
+                    title={notesMap[contact.id] ?? undefined}
+                  >
+                    {notesMap[contact.id] || '—'}
                   </TableCell>
                   <TableCell className="text-muted-foreground hidden md:table-cell text-xs">
                     <div>

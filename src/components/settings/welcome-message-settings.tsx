@@ -24,6 +24,7 @@ import {
 import { cn } from '@/lib/utils';
 import { SettingsPanelHead } from './settings-panel-head';
 
+const WELCOME_MAX_MESSAGES = 3;
 const AUTOMATION_NAME = 'Welcome message';
 
 interface AutomationRow {
@@ -57,7 +58,8 @@ export function WelcomeMessageSettings() {
   const [automationId, setAutomationId] = useState<string | null>(null);
   const [enabled, setEnabled] = useState(false);
   const [text, setText] = useState('');
-  const [saved, setSaved] = useState<{ enabled: boolean; text: string } | null>(null);
+  const [extra, setExtra] = useState<string[]>([]);
+  const [saved, setSaved] = useState<{ enabled: boolean; text: string; extra: string[] } | null>(null);
   const [saving, setSaving] = useState(false);
   const [lang, setLang] = useState<WelcomeLang>('hinglish');
   const industry = useMemo(() => demoIndustry(), []);
@@ -72,16 +74,18 @@ export function WelcomeMessageSettings() {
       );
       if (row) {
         const detail = await (await fetch(`/api/automations/${row.id}`)).json();
-        const step = (detail.steps ?? []).find(
+        const sends = (detail.steps ?? []).filter(
           (s: { step_type: string }) => s.step_type === 'send_message',
-        );
-        const existing = String(step?.step_config?.text ?? '');
+        ) as { step_config?: { text?: string } }[];
+        const existing = String(sends[0]?.step_config?.text ?? '');
+        const more = sends.slice(1, WELCOME_MAX_MESSAGES).map((s) => String(s.step_config?.text ?? ''));
+        setExtra(more);
         setAutomationId(row.id);
         setEnabled(row.is_active);
         setText(existing);
-        setSaved({ enabled: row.is_active, text: existing });
+        setSaved({ enabled: row.is_active, text: existing, extra: more });
       } else {
-        setSaved({ enabled: false, text: '' });
+        setSaved({ enabled: false, text: '', extra: [] });
       }
     } catch {
       toast.error(t('loadFailed'));
@@ -94,9 +98,12 @@ export function WelcomeMessageSettings() {
     void load();
   }, [load]);
 
-  const dirty = saved !== null && (saved.enabled !== enabled || saved.text !== text);
-  const tooLong = text.length > WELCOME_MAX;
-  const canSave = canEditSettings && dirty && !tooLong && !saving && (!enabled || text.trim().length > 0);
+  const dirty =
+    saved !== null &&
+    (saved.enabled !== enabled || saved.text !== text || JSON.stringify(saved.extra) !== JSON.stringify(extra));
+  const tooLong = text.length > WELCOME_MAX || extra.some((x) => x.length > WELCOME_MAX);
+  const extraBlank = extra.some((x) => x.trim().length === 0);
+  const canSave = canEditSettings && dirty && !tooLong && !saving && !extraBlank && (!enabled || text.trim().length > 0);
 
   function applyPreset(next: WelcomeLang) {
     setLang(next);
@@ -106,7 +113,7 @@ export function WelcomeMessageSettings() {
   async function handleSave() {
     setSaving(true);
     try {
-      const steps = [{ step_type: 'send_message', step_config: { text: text.trim() } }];
+      const steps = [text, ...extra].map((m) => ({ step_type: 'send_message', step_config: { text: m.trim() } }));
       const res = automationId
         ? await fetch(`/api/automations/${automationId}`, {
             method: 'PATCH',
@@ -128,8 +135,9 @@ export function WelcomeMessageSettings() {
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error ?? t('saveFailed'));
       if (!automationId && json.automation?.id) setAutomationId(json.automation.id);
-      setSaved({ enabled, text: text.trim() });
+      setSaved({ enabled, text: text.trim(), extra: extra.map((x) => x.trim()) });
       setText(text.trim());
+      setExtra(extra.map((x) => x.trim()));
       toast.success(enabled ? t('savedOn') : t('savedOff'));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t('saveFailed'));
@@ -216,6 +224,40 @@ export function WelcomeMessageSettings() {
                   {text.length}/{WELCOME_MAX}
                 </span>
               </div>
+              {extra.map((m, i) => (
+                <div key={i} className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <p className="text-xs font-medium text-muted-foreground">{t('messageN', { n: i + 2 })}</p>
+                    <button
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => setExtra((xs) => xs.filter((_, j) => j !== i))}
+                      className="cursor-pointer text-xs font-medium text-destructive hover:underline disabled:opacity-50"
+                    >
+                      {t('removeMessage')}
+                    </button>
+                  </div>
+                  <Textarea
+                    value={m}
+                    onChange={(e) => setExtra((xs) => xs.map((x, j) => (j === i ? e.target.value : x)))}
+                    disabled={disabled}
+                    rows={3}
+                    placeholder={t('placeholder')}
+                    aria-label={t('messageN', { n: i + 2 })}
+                    aria-invalid={m.length > WELCOME_MAX}
+                  />
+                </div>
+              ))}
+              {extra.length + 1 < WELCOME_MAX_MESSAGES && (
+                <button
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => setExtra((xs) => [...xs, ''])}
+                  className="cursor-pointer rounded-lg border border-dashed border-primary/50 px-3 py-2 text-sm font-semibold text-primary hover:bg-primary-soft disabled:opacity-50"
+                >
+                  + {t('addMessage')}
+                </button>
+              )}
               <p className="text-xs text-muted-foreground">
                 <code className="rounded bg-muted px-1">{'{{name}}'}</code> {t('nameHelp')}
               </p>
@@ -246,6 +288,13 @@ export function WelcomeMessageSettings() {
                   Hi
                   <p className="text-right text-xs text-[#667781]">10:30</p>
                 </div>
+                {extra.map((m, i) =>
+                  m.trim() ? (
+                    <div key={i} className="mt-2 max-w-[88%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
+                      <p className="whitespace-pre-wrap">{previewWelcome(m)}</p>
+                    </div>
+                  ) : null,
+                )}
                 {text.trim() ? (
                   <div className="max-w-[88%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
                     <p className="whitespace-pre-wrap">{previewWelcome(text)}</p>

@@ -379,7 +379,13 @@
       "close": "닫기",
       "setupHeading": "WhatsApp API 설정",
       "learnHowConnect": "연결 방법 보기",
-      "connectNow": "지금 연결"
+      "connectNow": "지금 연결",
+      "wabaIdLabel": "WhatsApp Business 계정 ID",
+      "wabaIdPlaceholder": "예: 1234567890",
+      "phoneIdLabel": "전화번호 ID",
+      "phoneIdPlaceholder": "예: 1098765432",
+      "idsNumeric": "ID는 숫자만 포함합니다.",
+      "idsHint": "두 ID는 Meta for Developers의 WhatsApp, API 설정에 있습니다. 액세스 토큰은 다음 화면에서 추가합니다."
     },
     "resources": {
       "heading": "리소스",
@@ -628,7 +634,14 @@
       "removeTag": "{tag} 태그 제거",
       "tagUpdateFailed": "연락처 태그를 업데이트하지 못했습니다.",
       "noDeals": "딜 없음",
-      "addNotePlaceholder": "메모 추가..."
+      "addNotePlaceholder": "메모 추가...",
+      "orderHistory": "주문 내역",
+      "noOrders": "아직 주문이 없습니다. 성사된 거래가 여기에 표시됩니다.",
+      "blockAction": "메시지 차단 (수신 거부)",
+      "unblockAction": "메시지 다시 허용",
+      "blocked": "연락처가 수신 거부되었습니다. 캠페인이 발송되지 않습니다.",
+      "unblocked": "연락처가 다시 메시지를 받을 수 있습니다.",
+      "blockFailed": "연락처를 업데이트할 수 없습니다."
     },
     "aiBanner": {
       "pausedTitle": "이 대화에서 AI 어시스턴트가 일시 중지됨",
@@ -715,7 +728,8 @@
       "addOneDesc": "이름과 번호를 입력하세요.",
       "colEmail": "이메일",
       "rowsPerPage": "페이지당 행",
-      "broadcast": "브로드캐스트"
+      "broadcast": "브로드캐스트",
+      "colNotes": "메모"
     },
     "form": {
       "addTitle": "연락처 추가",
@@ -815,7 +829,8 @@
       "toastCustomFieldsFailed": "커스텀 필드를 저장하지 못했습니다",
       "toastTemplateSent": "\"{name}\" 템플릿을 보냈습니다",
       "toastTemplateFailed": "템플릿을 보내지 못했습니다: {reason}",
-      "networkError": "네트워크 오류"
+      "networkError": "네트워크 오류",
+      "address": "주소"
     },
     "importModal": {
       "title": "연락처 가져오기",
@@ -887,6 +902,14 @@
       "toastRenameFailed": "필드 이름을 변경할 수 없습니다.",
       "toastDeleteFailed": "필드를 삭제할 수 없습니다.",
       "toastDeleted": "\"{name}\"을(를) 삭제했습니다."
+    },
+    "gettingStarted": {
+      "title": "시작하기",
+      "desc": "고객을 불러온 뒤 캠페인이나 받은편지함에서 메시지를 보내세요.",
+      "import": "연락처 가져오기",
+      "add": "연락처 추가",
+      "qr": "QR 코드 받기",
+      "dismiss": "닫기"
     }
   },
   "Pipelines": {
@@ -2552,7 +2575,10 @@
       "savedOn": "환영 메시지가 켜졌습니다",
       "savedOff": "환영 메시지가 저장되었습니다(꺼짐)",
       "customerSees": "고객에게 보이는 화면",
-      "previewEmpty": "입력하는 대로 여기에 메시지가 표시됩니다."
+      "previewEmpty": "입력하는 대로 여기에 메시지가 표시됩니다.",
+      "messageN": "메시지 {n}",
+      "removeMessage": "삭제",
+      "addMessage": "메시지 추가 (최대 3개)"
     },
     "webhooks": {
       "title": "웹훅",
@@ -3509,5 +3535,17 @@
     "current": "현재 프로젝트",
     "open": "대시보드 열기",
     "note": "각 프로젝트는 고유한 WhatsApp 번호를 가진 하나의 비즈니스입니다. 한 계정에서 여러 프로젝트는 곧 지원됩니다."
+  },
+  "PlanGate": {
+    "banner": {
+      "text": "무료 플랜을 사용 중입니다. 크레딧을 추가하거나 업그레이드하세요.",
+      "cta": "플랜 보기",
+      "dismiss": "닫기"
+    },
+    "locked": {
+      "title": "프로젝트 추가",
+      "desc": "추가 프로젝트는 유료 플랜에 포함됩니다.",
+      "cta": "플랜 보기"
+    }
   }
 }

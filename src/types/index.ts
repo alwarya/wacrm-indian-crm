@@ -133,6 +133,8 @@ export interface Contact {
   email?: string;
   company?: string;
   city?: string | null;
+  /** Free-text delivery address (migration 067). */
+  address?: string | null;
   source?: ContactSource;
   /** Where the lead came from (QR/link/ad), label snapshot — migration 063. */
   lead_source?: string | null;

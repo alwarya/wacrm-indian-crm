@@ -25,6 +25,7 @@ import { AttentionRow } from '@/components/dashboard/attention-row'
 import { CampaignsCard } from '@/components/dashboard/campaigns-card'
 import { KpiRow } from '@/components/dashboard/kpi-row'
 import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
+import { FreePlanBanner } from '@/components/billing/free-plan-banner'
 import { ConnectWhatsAppModal } from '@/components/dashboard/connect-whatsapp-modal'
 import { ConnectWhatsAppCard } from '@/components/dashboard/connect-whatsapp-card'
 import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
@@ -152,6 +153,7 @@ function DashboardPageInner() {
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       <ConnectWhatsAppModal />
+      <FreePlanBanner />
       <ConnectWhatsAppCard />
 
       <ResourceCards />

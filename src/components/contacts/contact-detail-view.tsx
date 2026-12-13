@@ -79,6 +79,7 @@ export function ContactDetailView({
   const [editEmail, setEditEmail] = useState('');
   const [editCompany, setEditCompany] = useState('');
   const [editCity, setEditCity] = useState('');
+  const [editAddress, setEditAddress] = useState('');
   const [editLanguage, setEditLanguage] = useState<ContactLanguage>('English');
   const [editStage, setEditStage] = useState<ContactLifecycleStage>('lead');
   const [editOptedIn, setEditOptedIn] = useState(true);
@@ -122,6 +123,7 @@ export function ContactDetailView({
       setEditEmail(data.email ?? '');
       setEditCompany(data.company ?? '');
       setEditCity(data.city ?? '');
+      setEditAddress(data.address ?? '');
       setEditLanguage((data.language as ContactLanguage) ?? 'English');
       setEditStage((data.lifecycle_stage as ContactLifecycleStage) ?? 'lead');
       setEditOptedIn(data.opted_in !== false);
@@ -235,6 +237,7 @@ export function ContactDetailView({
         email: editEmail.trim() || null,
         company: editCompany.trim() || null,
         city: editCity.trim() || null,
+        address: editAddress.trim() || null,
         language: editLanguage,
         lifecycle_stage: editStage,
         opted_in: editOptedIn,
@@ -546,6 +549,14 @@ export function ContactDetailView({
                     <Input
                       value={editCompany}
                       onChange={(e) => setEditCompany(e.target.value)}
+                      className="bg-muted border-border text-foreground h-8 text-sm"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label className="text-muted-foreground text-xs">{t('address')}</Label>
+                    <Input
+                      value={editAddress}
+                      onChange={(e) => setEditAddress(e.target.value)}
                       className="bg-muted border-border text-foreground h-8 text-sm"
                     />
                   </div>

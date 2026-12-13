@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ArrowRight, Info, MessageCircle, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { Input } from "@/components/ui/input";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useWhatsAppHealth } from "@/hooks/use-whatsapp-health";
 
@@ -40,6 +41,23 @@ export function ConnectWhatsAppModal() {
     }
   }
 
+  const [wabaId, setWabaId] = useState("");
+  const [phoneNumberId, setPhoneNumberId] = useState("");
+  const idsValid = (v: string) => v === "" || /^\d+$/.test(v.trim());
+  const invalid = !idsValid(wabaId) || !idsValid(phoneNumberId);
+
+  function saveIds() {
+    try {
+      window.sessionStorage.setItem(
+        "wacrm.connect-prefill",
+        JSON.stringify({ wabaId: wabaId.trim(), phoneNumberId: phoneNumberId.trim() }),
+      );
+    } catch {
+      /* ignore: Settings just opens empty */
+    }
+    close();
+  }
+
   const steps = ["step1", "step2", "step3"] as const;
 
   return (
@@ -71,6 +89,35 @@ export function ConnectWhatsAppModal() {
               ))}
             </ol>
           </div>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <label className="grid gap-1.5 text-sm font-medium text-foreground">
+              {t("wabaIdLabel")}
+              <Input
+                inputMode="numeric"
+                value={wabaId}
+                onChange={(e) => setWabaId(e.target.value)}
+                placeholder={t("wabaIdPlaceholder")}
+                aria-invalid={!idsValid(wabaId)}
+              />
+            </label>
+            <label className="grid gap-1.5 text-sm font-medium text-foreground">
+              {t("phoneIdLabel")}
+              <Input
+                inputMode="numeric"
+                value={phoneNumberId}
+                onChange={(e) => setPhoneNumberId(e.target.value)}
+                placeholder={t("phoneIdPlaceholder")}
+                aria-invalid={!idsValid(phoneNumberId)}
+              />
+            </label>
+          </div>
+          {invalid ? (
+            <p role="alert" className="mt-2 text-sm text-destructive">
+              {t("idsNumeric")}
+            </p>
+          ) : (
+            <p className="mt-2 text-xs text-muted-foreground">{t("idsHint")}</p>
+          )}
           <hr className="my-6 border-border" />
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <a
@@ -83,7 +130,8 @@ export function ConnectWhatsAppModal() {
             </a>
             <Link
               href="/settings?tab=whatsapp"
-              onClick={close}
+              onClick={(e) => (invalid ? e.preventDefault() : saveIds())}
+              aria-disabled={invalid}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {t("connectNow")}

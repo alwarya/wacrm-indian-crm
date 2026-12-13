@@ -54,6 +54,8 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
   const canManageContactTags = accountRole ? canSendMessages(accountRole) : false;
   const [copied, setCopied] = useState(false);
   const [deals, setDeals] = useState<Deal[]>([]);
+  const [optOverride, setOptOverride] = useState<{ id: string; optedIn: boolean } | null>(null);
+  const [blockBusy, setBlockBusy] = useState(false);
   const [notes, setNotes] = useState<ContactNote[]>([]);
   const [tags, setTags] = useState<(Tag & { contact_tag_id: string })[]>([]);
   const [allTags, setAllTags] = useState<Tag[]>([]);
@@ -205,6 +207,25 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
     );
   }
 
+  const optedIn = optOverride?.id === contact.id ? optOverride.optedIn : contact.opted_in !== false;
+
+  async function toggleBlock() {
+    if (!contact) return;
+    setBlockBusy(true);
+    const next = !optedIn;
+    const { error } = await createClient()
+      .from("contacts")
+      .update({ opted_in: next, opted_out_at: next ? null : new Date().toISOString() })
+      .eq("id", contact.id);
+    setBlockBusy(false);
+    if (error) {
+      toast.error(tSidebar("blockFailed"));
+      return;
+    }
+    setOptOverride({ id: contact.id, optedIn: next });
+    toast.success(tSidebar(next ? "unblocked" : "blocked"));
+  }
+
   const displayName = contact.name || contactHandle(contact);
   const initials = displayName.charAt(0).toUpperCase();
   const crmMetrics = computeContactCrmMetrics({
@@ -263,6 +284,13 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               </div>
             )}
 
+            {contact.address && (
+              <div className="flex items-start gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+                <span className="break-words">{contact.address}</span>
+              </div>
+            )}
+
             {(contact.city || contact.language || contact.source) && (
               <div className="flex flex-wrap items-center gap-1.5 px-2 pt-1">
                 {contact.city && (
@@ -294,12 +322,12 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 <span
                   className={cn(
                     "rounded-md px-2 py-0.5 text-xs font-medium",
-                    contact.opted_in === false
+                    !optedIn
                       ? "bg-red-500/15 text-red-600 dark:text-red-300"
                       : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
                   )}
                 >
-                  {contact.opted_in === false ? "Opted Out" : "Opted In"}
+                  {!optedIn ? "Opted Out" : "Opted In"}
                 </span>
               </div>
             )}
@@ -441,6 +469,49 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                     )}
                   </span>
                 ))
+              )}
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="my-4 border-t border-border" />
+
+          {canManageContactTags && (
+            <button
+              type="button"
+              onClick={toggleBlock}
+              disabled={blockBusy}
+              className={cn(
+                "mt-3 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+                optedIn
+                  ? "border-red-300 text-red-600 hover:bg-red-50"
+                  : "border-primary text-primary hover:bg-primary-soft",
+              )}
+            >
+              {optedIn ? tSidebar("blockAction") : tSidebar("unblockAction")}
+            </button>
+          )}
+
+          {/* Order history: deals the customer has already won */}
+          <div>
+            <div className="flex items-center gap-2 px-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
+              <DollarSign className="h-3 w-3" />
+              {tSidebar("orderHistory")}
+            </div>
+            <div className="mt-2 space-y-1.5">
+              {deals.filter((d) => d.status === "won").length === 0 ? (
+                <p className="px-1 text-xs text-muted-foreground">{tSidebar("noOrders")}</p>
+              ) : (
+                deals
+                  .filter((d) => d.status === "won")
+                  .map((d) => (
+                    <div key={d.id} className="flex items-center justify-between rounded-lg bg-muted px-3 py-2 text-sm">
+                      <span className="min-w-0 truncate font-medium text-foreground">{d.title}</span>
+                      <span className="ml-2 shrink-0 font-semibold text-foreground">
+                        ₹{d.value.toLocaleString("en-IN")}
+                      </span>
+                    </div>
+                  ))
               )}
             </div>
           </div>
