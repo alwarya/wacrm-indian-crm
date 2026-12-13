@@ -130,7 +130,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         <div className="flex h-20 shrink-0 items-center justify-between gap-2 px-4 lg:justify-center lg:px-2">
           <Link
             href="/dashboard"
-            title={account?.name || "WACRM"}
+            title={account?.name || "FolloUp"}
             className="flex min-w-0 items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70"
           >
             {account?.logo_url ? (
@@ -141,7 +141,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                 {account?.name ? account.name.trim().charAt(0).toUpperCase() : <MessageSquare className="size-5" />}
               </div>
             )}
-            <span className="min-w-0 truncate text-sm font-semibold text-white lg:hidden">{account?.name || "WACRM"}</span>
+            <span className="min-w-0 truncate text-sm font-semibold text-white lg:hidden">{account?.name || "FolloUp"}</span>
           </Link>
           <button
             type="button"

@@ -1,5 +1,5 @@
 /**
- * The business behind WACRM, as printed on the public policy pages
+ * The business behind FolloUp, as printed on the public policy pages
  * (/terms, /privacy, /refund-policy, /contact). Razorpay and Meta both
  * check these pages, so the details must match the KYC documents.
  *
