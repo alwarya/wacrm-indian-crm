@@ -2498,7 +2498,8 @@
           "newer_inbound": "Skipped: a newer message arrived, so a later reply covers it.",
           "claim_failed": "Skipped: could not reserve a reply slot.",
           "sent": "Reply sent.",
-          "holding_sent": "Handed to your team; the customer got a holding reply."
+          "holding_sent": "Handed to your team; the customer got a holding reply.",
+          "proforma_sent": "Proforma (quotation) PDF sent from your product list."
         }
       },
       "contextEmptyHint": "Add your hours, products and prices so the AI can answer questions.",

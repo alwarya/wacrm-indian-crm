@@ -56,6 +56,11 @@ export interface ProviderResult {
   usage: AiUsage | null
 }
 
+/** A proforma the model asked for: catalogue codes ("P1") and quantities. */
+export interface ProformaRequest {
+  items: { ref: string; quantity: number }[]
+}
+
 /** Outcome of a generation call. */
 export interface GenerateResult {
   /** The reply text, with any handoff sentinel stripped. */
@@ -64,6 +69,11 @@ export interface GenerateResult {
   handoff: boolean
   /** Provider token usage for this call, or null when unavailable. */
   usage: AiUsage | null
+  /** Set when the model asked to send a proforma (auto-reply only). A
+   *  malformed request is reported as a handoff instead. */
+  proforma?: ProformaRequest | null
+  /** The model asked for a proforma but its request couldn't be read. */
+  proformaInvalid?: boolean
 }
 
 /**

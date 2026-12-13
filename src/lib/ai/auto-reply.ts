@@ -3,6 +3,7 @@ import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
 import { loadBusinessGrounding } from './catalogue'
+import { resolveProformaItems, sendAutoProforma } from './proforma'
 import { generateReply } from './generate'
 import { buildSystemPrompt, buildTurnReminder } from './defaults'
 import { buildHandoffSummary } from './handoff'
@@ -33,6 +34,7 @@ export type AutoReplyStatus =
   | 'claim_failed'
   | 'sent'
   | 'holding_sent'
+  | 'proforma_sent'
 
 interface DispatchArgs {
   /** Tenancy key — drives config, contact, and whatsapp_config lookups. */
@@ -205,16 +207,21 @@ export async function dispatchInboundToAiReply(
       loadBusinessGrounding(db, accountId),
     ])
 
+    // Proformas can only be priced from a catalogue, so they're offered
+    // only when the business has products.
+    const proformaEnabled = grounding.catalogue.products.length > 0
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
       catalogue: grounding.catalogueText,
       businessName: grounding.businessName,
+      proforma: proformaEnabled,
     })
     const reminder = buildTurnReminder({
       businessName: grounding.businessName,
       hasCatalogue: grounding.catalogueText.length > 0,
+      proforma: proformaEnabled,
     })
 
     let generated: Awaited<ReturnType<typeof generateReply>>
@@ -227,7 +234,17 @@ export async function dispatchInboundToAiReply(
       await record(code === 'empty_response' ? 'empty_response' : 'provider_error', message)
       return
     }
-    const { text, handoff, usage } = generated
+    const { text, usage } = generated
+    let { handoff } = generated
+    // A proforma request is priced from the catalogue here; a code that
+    // matches no product goes to a human rather than being guessed.
+    let proformaItems: ReturnType<typeof resolveProformaItems> = null
+    if (generated.proforma) {
+      proformaItems = proformaEnabled
+        ? resolveProformaItems(grounding.catalogue, generated.proforma)
+        : null
+      if (!proformaItems) handoff = true
+    }
 
     // Record token spend on the account's BYO key. Awaited: this runs inside
     // after(), where a floating promise can be cut off when the function
@@ -242,7 +259,10 @@ export async function dispatchInboundToAiReply(
       usage,
     })
 
-    if (handoff || !text) {
+    // Flag the chat for a human and (throttled) tell the customer someone
+    // will reply. Used when the model hands off, and when an automatic
+    // proforma could not be sent (`failure` says why).
+    const handOff = async (failure?: string): Promise<void> => {
       // The model can't (or shouldn't) answer. This is NOT a permanent
       // pause: we flag the chat for a human (summary, plus assignment when a
       // handoff agent is set) and tell the customer someone will reply, then
@@ -274,7 +294,20 @@ export async function dispatchInboundToAiReply(
         maxReplies: config.autoReplyMaxPerConversation,
         latestText: latestUserMessage(messages),
       })
-      await record(sentHolding ? 'holding_sent' : text ? 'handed_off' : 'empty_response')
+      await record(
+        sentHolding ? 'holding_sent' : text || failure ? 'handed_off' : 'empty_response',
+        failure,
+      )
+    }
+
+    if (handoff || (!text && !proformaItems)) {
+      await handOff(
+        generated.proformaInvalid
+          ? 'The AI asked for a proforma in an unreadable form'
+          : generated.proforma && !proformaItems
+            ? 'The AI asked for a proforma with a product that is not in the catalogue'
+            : undefined,
+      )
       return
     }
 
@@ -309,6 +342,28 @@ export async function dispatchInboundToAiReply(
     }
     if (claimed !== true) {
       await record('claim_failed')
+      return
+    }
+
+    if (proformaItems) {
+      try {
+        const result = await sendAutoProforma({
+          db,
+          accountId,
+          conversationId,
+          contactId,
+          configOwnerUserId,
+          items: proformaItems,
+        })
+        if (result.sent) {
+          await record('proforma_sent')
+          return
+        }
+        await handOff(`Proforma ${result.invoiceNumber} was created but not sent: ${result.sendError?.message ?? 'unknown error'}`)
+      } catch (err) {
+        console.error('[ai auto-reply] automatic proforma failed:', err)
+        await handOff(`Automatic proforma failed: ${err instanceof Error ? err.message : String(err)}`)
+      }
       return
     }
 

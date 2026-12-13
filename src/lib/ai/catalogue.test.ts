@@ -35,9 +35,9 @@ describe('formatCatalogue', () => {
     })
     expect(text).toBe(
       [
-        '- Titan analog watch (Black Strap) (SKU TTN-500): ₹5,000.00 per pcs + 18% GST',
-        '- Gift box: ₹150.00 per pcs no GST',
-        '- Cake 1kg: ₹590.00 per kg incl. 5% GST',
+        '- [P1] Titan analog watch (Black Strap) (SKU TTN-500): ₹5,000.00 per pcs + 18% GST',
+        '- [P2] Gift box: ₹150.00 per pcs no GST',
+        '- [P3] Cake 1kg: ₹590.00 per kg incl. 5% GST',
       ].join('\n'),
     )
   })
@@ -69,7 +69,7 @@ describe('buildSystemPrompt with a catalogue', () => {
       catalogue: formatCatalogue({ products: [watch], truncated: false }),
     })
     expect(prompt).toContain('Product catalogue')
-    expect(prompt).toContain('Titan analog watch (Black Strap) (SKU TTN-500): ₹5,000.00 per pcs + 18% GST')
+    expect(prompt).toContain('[P1] Titan analog watch (Black Strap) (SKU TTN-500): ₹5,000.00 per pcs + 18% GST')
     expect(prompt).toContain('this list is current and takes priority')
     expect(prompt).toContain('Do not offer, invent or describe products that are not in this list')
   })

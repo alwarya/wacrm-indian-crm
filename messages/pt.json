@@ -2498,7 +2498,8 @@
           "newer_inbound": "Ignorado: chegou uma mensagem mais nova; uma resposta posterior a cobre.",
           "claim_failed": "Ignorado: não foi possível reservar um espaço de resposta.",
           "sent": "Resposta enviada.",
-          "holding_sent": "Passado à sua equipe; o cliente recebeu uma resposta de espera."
+          "holding_sent": "Passado à sua equipe; o cliente recebeu uma resposta de espera.",
+          "proforma_sent": "PDF proforma (orçamento) enviado a partir da sua lista de produtos."
         }
       },
       "contextEmptyHint": "Adicione seus horários, produtos e preços para a IA poder responder perguntas.",

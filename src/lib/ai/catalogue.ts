@@ -10,8 +10,10 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 export const MAX_CATALOGUE_PRODUCTS = 100
 
 export interface CatalogueProduct {
+  id?: string
   name: string
   sku: string | null
+  hsn_sac?: string | null
   unit: string
   unit_price: number | string
   gst_rate: number | string
@@ -33,7 +35,7 @@ export async function loadCatalogue(db: SupabaseClient, accountId: string): Prom
   try {
     const { data, error } = await db
       .from('products')
-      .select('name, sku, unit, unit_price, gst_rate, price_includes_gst')
+      .select('id, name, sku, hsn_sac, unit, unit_price, gst_rate, price_includes_gst')
       .eq('account_id', accountId)
       .eq('is_active', true)
       .order('name')
@@ -52,14 +54,24 @@ export async function loadCatalogue(db: SupabaseClient, accountId: string): Prom
 const rupees = (v: number | string) =>
   `₹${Number(v).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
-/** One line per product, e.g. "- Titan watch (SKU TTN-1): ₹5,000.00 per pcs + 18% GST". */
+/** The code the AI uses to refer to the n-th product (0-based): "P1", "P2", … */
+export const catalogueRef = (index: number): string => `P${index + 1}`
+
+/** The product a code like "P2" (any case, optional brackets) refers to, or null. */
+export function resolveCatalogueRef(catalogue: Catalogue, ref: string): CatalogueProduct | null {
+  const m = /^\[?p(\d{1,4})\]?$/i.exec(ref.trim())
+  if (!m) return null
+  return catalogue.products[Number(m[1]) - 1] ?? null
+}
+
+/** One line per product, e.g. "- [P1] Titan watch (SKU TTN-1): ₹5,000.00 per pcs + 18% GST". */
 export function formatCatalogue(catalogue: Catalogue): string {
-  const lines = catalogue.products.map((p) => {
+  const lines = catalogue.products.map((p, i) => {
     const rate = Number(p.gst_rate)
     const gst =
       rate === 0 ? 'no GST' : p.price_includes_gst ? `incl. ${rate}% GST` : `+ ${rate}% GST`
     const sku = p.sku ? ` (SKU ${p.sku})` : ''
-    return `- ${p.name}${sku}: ${rupees(p.unit_price)} per ${p.unit || 'pcs'} ${gst}`
+    return `- [${catalogueRef(i)}] ${p.name}${sku}: ${rupees(p.unit_price)} per ${p.unit || 'pcs'} ${gst}`
   })
   if (catalogue.truncated) {
     lines.push(`- …and more products not listed here (only the first ${MAX_CATALOGUE_PRODUCTS} are shown).`)
@@ -90,10 +102,10 @@ export async function loadBusinessName(db: SupabaseClient, accountId: string): P
 export async function loadBusinessGrounding(
   db: SupabaseClient,
   accountId: string,
-): Promise<{ businessName: string | null; catalogueText: string }> {
+): Promise<{ businessName: string | null; catalogue: Catalogue; catalogueText: string }> {
   const [businessName, catalogue] = await Promise.all([
     loadBusinessName(db, accountId),
     loadCatalogue(db, accountId),
   ])
-  return { businessName, catalogueText: formatCatalogue(catalogue) }
+  return { businessName, catalogue, catalogueText: formatCatalogue(catalogue) }
 }

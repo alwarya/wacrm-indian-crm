@@ -37,6 +37,8 @@ export interface CreateInvoiceInput {
   send?: boolean
   /** Save the buyer's address / GSTIN back onto the contact. */
   saveBuyerToContact?: boolean
+  /** Issued by the AI auto-reply: the chat message is marked as the bot's. */
+  sentByAi?: boolean
 }
 
 export interface CreateInvoiceResult {
@@ -280,6 +282,7 @@ export async function createInvoice(
       mediaUrl: pdfUrl,
       filename: fileName,
       senderId: userId,
+      sentByAi: input.sentByAi === true,
     })
     await db
       .from('invoices')

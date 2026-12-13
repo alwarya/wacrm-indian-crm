@@ -97,6 +97,9 @@ export interface SendMessageParams {
   interactivePayload?: InteractiveMessagePayload | null;
   replyToMessageId?: string | null;
   senderId?: string | null;
+  /** Persist as sent by the AI bot (sender_type 'bot', ai_generated)
+   *  rather than by an agent. Default false. */
+  sentByAi?: boolean;
 }
 
 export interface SendMessageResult {
@@ -207,6 +210,7 @@ export async function sendMessageToConversation(
     templateName,
     templateLanguage,
     senderId,
+    sentByAi,
     templateParams,
     templateMessageParams,
     interactivePayload,
@@ -505,8 +509,9 @@ export async function sendMessageToConversation(
     .from('messages')
     .insert({
       conversation_id: conversationId,
-      sender_type: 'agent',
-      sender_id: senderId ?? null,
+      sender_type: sentByAi ? 'bot' : 'agent',
+      sender_id: sentByAi ? null : (senderId ?? null),
+      ...(sentByAi ? { ai_generated: true } : {}),
       content_type: messageType,
       content_text: persistedText,
       media_url:
@@ -549,26 +554,29 @@ export async function sendMessageToConversation(
     .eq('id', conversationId);
 
   // Pause any active Flow run for this contact — the agent stepping in
-  // is the strongest "yield, human is here" signal. Best-effort.
-  try {
-    const { error: pauseErr } = await supabaseAdmin()
-      .from('flow_runs')
-      .update({
-        status: 'paused_by_agent',
-        ended_at: new Date().toISOString(),
-        end_reason: 'agent_replied',
-      })
-      .eq('account_id', accountId)
-      .eq('contact_id', contact.id)
-      .eq('status', 'active');
-    if (pauseErr) {
-      console.error('[flows] pause-on-agent-send failed:', pauseErr.message);
+  // is the strongest "yield, human is here" signal. Best-effort. Not for
+  // the AI bot's own sends: no human has stepped in.
+  if (!sentByAi) {
+    try {
+      const { error: pauseErr } = await supabaseAdmin()
+        .from('flow_runs')
+        .update({
+          status: 'paused_by_agent',
+          ended_at: new Date().toISOString(),
+          end_reason: 'agent_replied',
+        })
+        .eq('account_id', accountId)
+        .eq('contact_id', contact.id)
+        .eq('status', 'active');
+      if (pauseErr) {
+        console.error('[flows] pause-on-agent-send failed:', pauseErr.message);
+      }
+    } catch (err) {
+      console.error(
+        '[flows] pause-on-agent-send threw:',
+        err instanceof Error ? err.message : err
+      );
     }
-  } catch (err) {
-    console.error(
-      '[flows] pause-on-agent-send threw:',
-      err instanceof Error ? err.message : err
-    );
   }
 
   return { messageId: messageRecord.id, whatsappMessageId: waMessageId };

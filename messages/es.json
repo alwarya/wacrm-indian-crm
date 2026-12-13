@@ -2498,7 +2498,8 @@
           "newer_inbound": "Omitido: llegó un mensaje más nuevo; una respuesta posterior lo cubre.",
           "claim_failed": "Omitido: no se pudo reservar un espacio de respuesta.",
           "sent": "Respuesta enviada.",
-          "holding_sent": "Pasado a tu equipo; el cliente recibió una respuesta de espera."
+          "holding_sent": "Pasado a tu equipo; el cliente recibió una respuesta de espera.",
+          "proforma_sent": "Se envió un PDF proforma (presupuesto) con tu lista de productos."
         }
       },
       "contextEmptyHint": "Añade tu horario, productos y precios para que la IA pueda responder preguntas.",
