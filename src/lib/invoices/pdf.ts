@@ -192,8 +192,8 @@ export async function renderInvoicePdf(inv: InvoiceDocument): Promise<Uint8Array
   const bold = await doc.embedFont(boldBytes, { subset: true })
   doc.setTitle(`${INVOICE_KIND_TITLES[inv.kind]} ${inv.number}`)
   doc.setAuthor(inv.seller.name)
-  doc.setCreator('WACRM')
-  doc.setProducer('WACRM')
+  doc.setCreator('FolloUp')
+  doc.setProducer('FolloUp')
 
   const w = new Writer(doc, regular, bold)
   const { totals } = inv

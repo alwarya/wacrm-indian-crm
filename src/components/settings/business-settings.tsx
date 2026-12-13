@@ -173,7 +173,7 @@ export function BusinessSettings() {
       if (error) throw error;
       const rows = (data ?? []) as Array<Record<string, unknown>>;
       downloadCsv(
-        `wacrm-contacts-${new Date().toISOString().slice(0, 10)}.csv`,
+        `folloup-contacts-${new Date().toISOString().slice(0, 10)}.csv`,
         [
           'Name',
           'Phone',
@@ -230,7 +230,7 @@ export function BusinessSettings() {
       }
       const messages = (msgRes.data ?? []) as Array<Record<string, unknown>>;
       downloadCsv(
-        `wacrm-conversations-${new Date().toISOString().slice(0, 10)}.csv`,
+        `folloup-conversations-${new Date().toISOString().slice(0, 10)}.csv`,
         [
           'Conversation ID',
           'Contact Name',
