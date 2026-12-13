@@ -160,9 +160,15 @@ AS $$
 DECLARE
   v_next INTEGER;
 BEGIN
-  -- The service role (auth.uid() IS NULL) may call it for any account;
-  -- a signed-in user only for an account they belong to.
-  IF auth.uid() IS NOT NULL AND NOT is_account_member(p_account_id) THEN
+  -- A signed-in user may number invoices only for an account they belong
+  -- to; the service role may for any account. Anyone else (anon) is
+  -- refused here as well as by the grants below, so a stray grant can
+  -- never let an outsider burn numbers and leave gaps in the series.
+  IF auth.uid() IS NULL THEN
+    IF coalesce(auth.role(), '') <> 'service_role' THEN
+      RAISE EXCEPTION 'Not allowed' USING ERRCODE = '42501';
+    END IF;
+  ELSIF NOT is_account_member(p_account_id) THEN
     RAISE EXCEPTION 'Not a member of this account' USING ERRCODE = '42501';
   END IF;
 
@@ -177,7 +183,9 @@ END;
 $$;
 
 ALTER FUNCTION public.next_invoice_number(UUID, TEXT, TEXT) OWNER TO postgres;
-REVOKE ALL ON FUNCTION public.next_invoice_number(UUID, TEXT, TEXT) FROM PUBLIC;
+-- Supabase's default privileges grant EXECUTE on new public functions to
+-- anon explicitly, so revoking from PUBLIC alone is not enough.
+REVOKE ALL ON FUNCTION public.next_invoice_number(UUID, TEXT, TEXT) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.next_invoice_number(UUID, TEXT, TEXT) TO authenticated, service_role;
 
 -- ---------- Keep redeem_invitation aligned ------------------------------
