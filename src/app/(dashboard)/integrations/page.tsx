@@ -31,7 +31,7 @@ export default function IntegrationsPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-6">
       <div>
-        <h1 className="text-[28px] font-bold leading-9 tracking-tight text-foreground">{t("title")}</h1>
+        <h1 className="text-[28px] font-semibold leading-9 tracking-tight text-primary">{t("title")}</h1>
         <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">

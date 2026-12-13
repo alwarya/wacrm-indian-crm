@@ -375,7 +375,11 @@
       "step3": "설정에 붙여 넣고 연결을 테스트하세요",
       "note": "자격 증명은 암호화되어 저장됩니다. 개인 번호로는 아무것도 발송되지 않습니다.",
       "cta": "WhatsApp 연결",
-      "learnHow": "방법 보기"
+      "learnHow": "방법 보기",
+      "close": "닫기",
+      "setupHeading": "WhatsApp API 설정",
+      "learnHowConnect": "연결 방법 보기",
+      "connectNow": "지금 연결"
     },
     "resources": {
       "heading": "리소스",

@@ -375,7 +375,11 @@
       "step3": "Paste them in Settings and test the connection",
       "note": "Your credentials are stored encrypted. Nothing is sent from a personal number.",
       "cta": "Connect WhatsApp",
-      "learnHow": "Learn how"
+      "learnHow": "Learn how",
+      "close": "Close",
+      "setupHeading": "WhatsApp API Setup",
+      "learnHowConnect": "Learn how to connect",
+      "connectNow": "Connect now"
     },
     "resources": {
       "heading": "Resources",

@@ -43,7 +43,7 @@ export default function BillingPage() {
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-foreground">
+        <h1 className="flex items-center gap-3 text-[28px] font-semibold tracking-tight text-primary">
           <span className="flex size-10 items-center justify-center rounded-lg bg-[#023d39] text-white">
             <CreditCard className="size-5" strokeWidth={1.5} aria-hidden />
           </span>

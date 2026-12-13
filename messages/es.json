@@ -375,7 +375,11 @@
       "step3": "Pégalos en Ajustes y prueba la conexión",
       "note": "Tus credenciales se guardan cifradas. No se envía nada desde un número personal.",
       "cta": "Conectar WhatsApp",
-      "learnHow": "Cómo hacerlo"
+      "learnHow": "Cómo hacerlo",
+      "close": "Cerrar",
+      "setupHeading": "Configuración de la API de WhatsApp",
+      "learnHowConnect": "Aprende cómo conectar",
+      "connectNow": "Conectar ahora"
     },
     "resources": {
       "heading": "Recursos",

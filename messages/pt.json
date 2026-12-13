@@ -375,7 +375,11 @@
       "step3": "Cole em Configurações e teste a conexão",
       "note": "Suas credenciais ficam armazenadas criptografadas. Nada é enviado de um número pessoal.",
       "cta": "Conectar WhatsApp",
-      "learnHow": "Saiba como"
+      "learnHow": "Saiba como",
+      "close": "Fechar",
+      "setupHeading": "Configuração da API do WhatsApp",
+      "learnHowConnect": "Saiba como conectar",
+      "connectNow": "Conectar agora"
     },
     "resources": {
       "heading": "Recursos",
