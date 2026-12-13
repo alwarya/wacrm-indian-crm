@@ -19,6 +19,7 @@ const h = vi.hoisted(() => ({
     rpcCalls: [] as { name: string; args: unknown }[],
     latestInbound: [] as { message_id: string }[],
     holdingWon: true as boolean,
+    chatStatuses: [] as Record<string, unknown>[],
     handoffMessage: null as string | null,
     contactLanguage: null as string | null,
   },
@@ -89,6 +90,10 @@ vi.mock('./admin-client', () => ({
           }),
         }),
         update: (payload: Record<string, unknown>) => {
+          if ('last_autoreply_status' in payload) {
+            h.state.chatStatuses.push(payload)
+            return { eq: () => Promise.resolve({ error: null }) }
+          }
           if ('ai_handoff_notified_at' in payload) {
             h.state.updates.push({ payload, isNull: [] })
             return {
@@ -160,6 +165,7 @@ beforeEach(() => {
   h.state.rpcCalls = []
   h.state.latestInbound = [{ message_id: 'wamid.inbound-1' }]
   h.state.holdingWon = true
+  h.state.chatStatuses = []
   h.state.handoffMessage = null
   h.state.contactLanguage = null
   h.loadAiConfig.mockResolvedValue(aiConfig())
@@ -428,5 +434,22 @@ describe('dispatchInboundToAiReply — handoff', () => {
     h.engineSendText.mockClear()
     await dispatchInboundToAiReply(ARGS)
     expect(h.engineSendText).toHaveBeenCalledWith(expect.objectContaining({ text: 'Hello!' }))
+  })
+})
+
+describe('dispatchInboundToAiReply — per-chat outcome', () => {
+  it('records the outcome on the conversation as well', async () => {
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.state.chatStatuses.at(-1)).toMatchObject({ last_autoreply_status: 'sent', last_autoreply_error: null })
+  })
+  it('records why a chat was skipped', async () => {
+    h.state.conv = { assigned_agent_id: 'agent-1', ai_autoreply_disabled: false, ai_reply_count: 0 }
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.state.chatStatuses.at(-1)).toMatchObject({ last_autoreply_status: 'agent_assigned' })
+  })
+  it('records holding_sent on handoff', async () => {
+    h.generateReply.mockResolvedValue({ text: '', handoff: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.state.chatStatuses.at(-1)).toMatchObject({ last_autoreply_status: 'holding_sent' })
   })
 })

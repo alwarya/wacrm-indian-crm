@@ -68,6 +68,7 @@ import {
 import { deleteAccountMedia } from "@/lib/storage/upload-media";
 import { TemplatePicker } from "./template-picker";
 import { AiThreadBanner } from "./ai-thread-banner";
+import { AiLastOutcome } from "./ai-last-outcome";
 import { buildReplyPreview } from "./reply-quote";
 import {
   CatalogueDialog,
@@ -1641,6 +1642,11 @@ export function MessageThread({
             onAssignChange(conversation.id, patch.assigned_agent_id ?? null);
           }
         }}
+      />
+      <AiLastOutcome
+        status={conversation.last_autoreply_status}
+        error={conversation.last_autoreply_error}
+        at={conversation.last_autoreply_at}
       />
 
       {/* Composer */}

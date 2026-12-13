@@ -93,6 +93,19 @@ export async function dispatchInboundToAiReply(
         })
         .eq('account_id', accountId)
       if (writeErr) console.warn('[ai auto-reply] status write failed:', writeErr.message)
+      // Same outcome on the chat itself (migration 070), so the inbox can
+      // show it per conversation.
+      const { error: convWriteErr } = await supabaseAdmin()
+        .from('conversations')
+        .update({
+          last_autoreply_status: status,
+          last_autoreply_error: error ? error.slice(0, 300) : null,
+          last_autoreply_at: new Date().toISOString(),
+        })
+        .eq('id', conversationId)
+      if (convWriteErr) {
+        console.warn('[ai auto-reply] chat status write failed (migration 070 applied?):', convWriteErr.message)
+      }
     } catch (err) {
       console.warn('[ai auto-reply] status write threw:', err)
     }

@@ -223,6 +223,10 @@ export interface Conversation {
   ai_autoreply_disabled?: boolean;
   ai_reply_count?: number;
   ai_handoff_summary?: string | null;
+  /** Last AI auto-reply outcome for this chat (migration 070). */
+  last_autoreply_status?: string | null;
+  last_autoreply_error?: string | null;
+  last_autoreply_at?: string | null;
 }
 
 // ============================================================
