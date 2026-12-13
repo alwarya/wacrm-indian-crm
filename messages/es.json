@@ -3357,6 +3357,13 @@
       "submitFailed": "Error al enviar la plantilla.",
       "metaApiStatus": "Error de la API de Meta: {status}",
       "syncFailed": "Error al sincronizar las plantillas"
+    },
+    "billing": {
+      "notConfigured": "El pago en línea aún no está configurado.",
+      "invalidItem": "Ese plan o paquete no está disponible.",
+      "orderFailed": "No se pudo iniciar el pago con Razorpay. Inténtalo de nuevo.",
+      "invalidSignature": "No pudimos verificar este pago.",
+      "fulfilFailed": "Pago recibido, pero aún no pudimos aplicarlo. Se aplicará automáticamente en breve."
     }
   },
   "Home": {
@@ -3477,7 +3484,7 @@
     "checkMeta": "Revisa tu factura de Meta",
     "recharge": "Recargar créditos",
     "soon": "Próximamente",
-    "previewNote": "Vista previa: los planes y el pago en línea aún no están activos. Meta factura directamente los cargos de conversaciones de WhatsApp.",
+    "previewNote": "El pago en línea aún no está activado. Meta te cobra directamente los cargos de conversaciones de WhatsApp.",
     "currentPlan": "Plan actual",
     "active": "Activo",
     "pricing": "Precios",
@@ -3521,8 +3528,6 @@
     "feat3": "Difusiones con plantillas aprobadas",
     "feat4": "Automatizaciones y WhatsApp Flows",
     "feat5": "Interfaz en hindi, maratí e inglés",
-    "usageTitle": "Mensajes enviados este mes",
-    "usageNote": "Por tu equipo y la IA. El saldo de créditos aparecerá cuando estén activos.",
     "per": {
       "monthly": "/mes",
       "quarterly": "/trimestre",
@@ -3533,7 +3538,27 @@
       "monthly": "{count} créditos de mensajería gratis / mes",
       "quarterly": "{count} créditos de mensajería gratis / trimestre",
       "yearly": "{count} créditos de mensajería gratis / año"
-    }
+    },
+    "creditBalance": "Saldo de créditos",
+    "creditsAvailable": "Créditos disponibles",
+    "sentThisMonth": "{count} mensajes enviados este mes",
+    "activeUntil": "Activo hasta el {date}",
+    "includedInPlan": "Incluido en tu plan",
+    "extend": "Extender · {price}",
+    "buyPlan": "Obtener {plan} · {price}",
+    "paid": "Pago recibido. ¡Gracias!",
+    "confirming": "Pago recibido. Lo estamos confirmando; actualiza en un minuto.",
+    "payFailed": "No se pudo iniciar el pago. Inténtalo de nuevo.",
+    "rechargeTitle": "Recargar créditos",
+    "rechargeDesc": "Los créditos se suman en cuanto el pago se completa. 1 crédito = {price}.",
+    "itemPlan": "Plan {plan} · {months, plural, one {# mes} other {# meses}}",
+    "itemCredits": "{credits} créditos",
+    "payAmount": "Pagar {amount}",
+    "colDate": "Fecha",
+    "colItem": "Concepto",
+    "colAmount": "Importe",
+    "colReference": "ID de pago",
+    "receiptNote": "Razorpay envía un recibo por correo de cada pago. Las facturas con GST llegarán pronto."
   },
   "Role": {
     "title": "Rol",
@@ -3755,6 +3780,27 @@
       "restaurant": "Restaurante y catering",
       "mobile_shop": "Tienda de móviles y electrónica",
       "real_estate": "Inmobiliaria"
+    }
+  },
+  "Legal": {
+    "nav": {
+      "label": "Políticas",
+      "login": "Iniciar sesión",
+      "pricing": "Precios",
+      "terms": "Términos",
+      "privacy": "Privacidad",
+      "refund-policy": "Reembolsos y cancelación",
+      "contact": "Contacto"
+    },
+    "pricing": {
+      "title": "Precios simples para vender por WhatsApp",
+      "subtitle": "Empieza gratis. Mejora cuando tu equipo lo necesite. Precios en INR, con impuestos incluidos.",
+      "creditsTitle": "Créditos de conversación",
+      "creditsDesc": "Recarga cuando quieras. 1 crédito = {price}. Los créditos se suman en cuanto el pago se completa.",
+      "note1": "Los planes se pagan por adelantado por 1, 3 o 12 meses y nunca se renuevan automáticamente.",
+      "note2": "Meta cobra directamente los cargos de conversaciones de WhatsApp.",
+      "note3": "Paga de forma segura con UPI, tarjeta, banca en línea o billetera a través de Razorpay.",
+      "refundLink": "Lee nuestra política de reembolsos y cancelación"
     }
   }
 }
