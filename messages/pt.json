@@ -2500,7 +2500,8 @@
           "claim_failed": "Ignorado: não foi possível reservar um espaço de resposta.",
           "sent": "Resposta enviada.",
           "holding_sent": "Passado à sua equipe; o cliente recebeu uma resposta de espera.",
-          "proforma_sent": "PDF proforma (orçamento) enviado a partir da sua lista de produtos."
+          "proforma_sent": "PDF proforma (orçamento) enviado a partir da sua lista de produtos.",
+          "out_of_credits": "Pausado: sem créditos de conversa. Recarregue na página de Cobrança."
         }
       },
       "contextEmptyHint": "Adicione seus horários, produtos e preços para a IA poder responder perguntas.",
@@ -3195,7 +3196,8 @@
         "loadFailed": "Falha ao carregar os convites",
         "roleInvalid": "A função deve ser admin, agent ou viewer",
         "labelTooLong": "O rótulo deve ter no máximo {max} caracteres",
-        "createFailed": "Falha ao criar o convite"
+        "createFailed": "Falha ao criar o convite",
+        "planLimit": "Seu plano permite {max} membros, incluindo convites pendentes. Faça upgrade na página de Cobrança para adicionar mais."
       },
       "members": {
         "loadFailed": "Falha ao carregar os membros",
@@ -3290,7 +3292,8 @@
       "recipientsRequired": "Informe `recipients` (preferencial) ou `phone_numbers` — deve ser uma lista não vazia",
       "templateNameRequired": "O nome do modelo é obrigatório",
       "templateMalformed": "O registro local do modelo está corrompido — use \"Sincronizar da Meta\" em Configurações para corrigi-lo antes de disparar.",
-      "invalidPhoneFormat": "Formato de número de telefone inválido"
+      "invalidPhoneFormat": "Formato de número de telefone inválido",
+      "outOfCredits": "Seus créditos de conversa acabaram. Recarregue na página de Cobrança para enviar transmissões."
     },
     "whatsappConfig": {
       "fetchFailed": "Falha ao buscar a configuração",
@@ -3558,7 +3561,9 @@
     "colItem": "Item",
     "colAmount": "Valor",
     "colReference": "ID do pagamento",
-    "receiptNote": "A Razorpay envia um recibo por e-mail para cada pagamento. Faturas com GST em breve."
+    "receiptNote": "A Razorpay envia um recibo por e-mail para cada pagamento. Faturas com GST em breve.",
+    "trialUntil": "Teste Pro · termina em {date}",
+    "trial": "Teste"
   },
   "Role": {
     "title": "Função",
@@ -3802,5 +3807,10 @@
       "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira pela Razorpay.",
       "refundLink": "Leia nossa política de reembolso e cancelamento"
     }
+  },
+  "LowCredits": {
+    "low": "Saldo baixo: restam {count} créditos. Transmissões e respostas de IA pausam em 0.",
+    "empty": "Seus créditos acabaram. Transmissões e respostas automáticas de IA estão pausadas; você ainda pode responder manualmente.",
+    "cta": "Recarregar"
   }
 }

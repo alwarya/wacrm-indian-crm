@@ -20,8 +20,10 @@ export interface PaymentRow {
 
 export interface BillingSummary {
   plan: PlanId
-  /** When the paid plan ends; null on Starter. */
+  /** When the paid plan ends; null on Starter and during the trial. */
   planExpiresAt: string | null
+  /** End of the Pro trial while it's running (and no paid plan); else null. */
+  trialEndsAt: string | null
   creditBalance: number
   /** Whether Razorpay keys are configured, i.e. buttons can take payment. */
   paymentsEnabled: boolean
@@ -31,6 +33,7 @@ export interface BillingSummary {
 const EMPTY: BillingSummary = {
   plan: 'starter',
   planExpiresAt: null,
+  trialEndsAt: null,
   creditBalance: 0,
   paymentsEnabled: false,
   payments: [],
@@ -43,7 +46,7 @@ export async function GET() {
     if (!isSupabaseConfigured()) return NextResponse.json(EMPTY)
 
     const [acct, balance, payments] = await Promise.all([
-      supabase.from('accounts').select('plan_id, plan_expires_at').eq('id', accountId).maybeSingle(),
+      supabase.from('accounts').select('plan_id, plan_expires_at, trial_ends_at').eq('id', accountId).maybeSingle(),
       supabase.rpc('account_credit_balance', { p_account_id: accountId }),
       supabase
         .from('payments')
@@ -54,10 +57,14 @@ export async function GET() {
         .limit(50),
     ])
 
-    const plan = acct.error ? 'starter' : effectivePlan(acct.data?.plan_id, acct.data?.plan_expires_at)
+    const now = Date.now()
+    const paid = acct.error ? 'starter' : effectivePlan(acct.data?.plan_id, acct.data?.plan_expires_at, now)
+    const plan = acct.error ? 'starter' : effectivePlan(acct.data?.plan_id, acct.data?.plan_expires_at, now, acct.data?.trial_ends_at)
+    const onTrial = paid === 'starter' && plan === 'pro'
     return NextResponse.json({
       plan,
-      planExpiresAt: plan === 'starter' ? null : ((acct.data?.plan_expires_at as string | null) ?? null),
+      planExpiresAt: paid === 'starter' ? null : ((acct.data?.plan_expires_at as string | null) ?? null),
+      trialEndsAt: onTrial ? ((acct.data?.trial_ends_at as string | null) ?? null) : null,
       creditBalance: balance.error ? 0 : Number(balance.data ?? 0),
       paymentsEnabled: razorpayKeys() !== null,
       payments: (payments.error ? [] : (payments.data ?? [])).map((p) => ({

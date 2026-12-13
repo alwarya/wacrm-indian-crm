@@ -2500,7 +2500,8 @@
           "claim_failed": "Omitido: no se pudo reservar un espacio de respuesta.",
           "sent": "Respuesta enviada.",
           "holding_sent": "Pasado a tu equipo; el cliente recibió una respuesta de espera.",
-          "proforma_sent": "Se envió un PDF proforma (presupuesto) con tu lista de productos."
+          "proforma_sent": "Se envió un PDF proforma (presupuesto) con tu lista de productos.",
+          "out_of_credits": "En pausa: sin créditos de conversación. Recarga en Facturación."
         }
       },
       "contextEmptyHint": "Añade tu horario, productos y precios para que la IA pueda responder preguntas.",
@@ -3195,7 +3196,8 @@
         "loadFailed": "Error al cargar las invitaciones",
         "roleInvalid": "El rol debe ser admin, agent o viewer",
         "labelTooLong": "La etiqueta debe tener {max} caracteres o menos",
-        "createFailed": "Error al crear la invitación"
+        "createFailed": "Error al crear la invitación",
+        "planLimit": "Tu plan permite {max} miembros, incluidas las invitaciones pendientes. Mejora tu plan en Facturación para añadir más."
       },
       "members": {
         "loadFailed": "Error al cargar los miembros",
@@ -3290,7 +3292,8 @@
       "recipientsRequired": "Proporciona `recipients` (preferido) o `phone_numbers`; debe ser una lista no vacía",
       "templateNameRequired": "El nombre de la plantilla es obligatorio",
       "templateMalformed": "El registro local de la plantilla está dañado: usa \"Sincronizar desde Meta\" en Configuración para repararlo antes de enviar la difusión.",
-      "invalidPhoneFormat": "Formato de número de teléfono no válido"
+      "invalidPhoneFormat": "Formato de número de teléfono no válido",
+      "outOfCredits": "Te quedaste sin créditos de conversación. Recarga en Facturación para enviar difusiones."
     },
     "whatsappConfig": {
       "fetchFailed": "Error al obtener la configuración",
@@ -3558,7 +3561,9 @@
     "colItem": "Concepto",
     "colAmount": "Importe",
     "colReference": "ID de pago",
-    "receiptNote": "Razorpay envía un recibo por correo de cada pago. Las facturas con GST llegarán pronto."
+    "receiptNote": "Razorpay envía un recibo por correo de cada pago. Las facturas con GST llegarán pronto.",
+    "trialUntil": "Prueba Pro · termina el {date}",
+    "trial": "Prueba"
   },
   "Role": {
     "title": "Rol",
@@ -3802,5 +3807,10 @@
       "note3": "Paga de forma segura con UPI, tarjeta, banca en línea o billetera a través de Razorpay.",
       "refundLink": "Lee nuestra política de reembolsos y cancelación"
     }
+  },
+  "LowCredits": {
+    "low": "Saldo bajo: quedan {count} créditos. Las difusiones y respuestas de IA se pausan en 0.",
+    "empty": "Te quedaste sin créditos. Las difusiones y respuestas automáticas de IA están en pausa; aún puedes responder a mano.",
+    "cta": "Recargar"
   }
 }

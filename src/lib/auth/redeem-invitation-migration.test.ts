@@ -14,6 +14,8 @@ const tablesWithoutDomainData = new Set([
   "account_invitations",
   "member_presence",
   "pending_message_statuses",
+  // Credit-metering usage records (076); cascade with the account.
+  "billed_conversations",
 ]);
 
 function accountScopedTables(): Set<string> {

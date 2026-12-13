@@ -2500,7 +2500,8 @@
           "claim_failed": "Skipped: could not reserve a reply slot.",
           "sent": "Reply sent.",
           "holding_sent": "Handed to your team; the customer got a holding reply.",
-          "proforma_sent": "Proforma (quotation) PDF sent from your product list."
+          "proforma_sent": "Proforma (quotation) PDF sent from your product list.",
+          "out_of_credits": "Paused: out of conversation credits. Recharge on the Billing page."
         }
       },
       "contextEmptyHint": "Add your hours, products and prices so the AI can answer questions.",
@@ -3195,7 +3196,8 @@
         "loadFailed": "Failed to load invitations",
         "roleInvalid": "'role' must be one of admin, agent, viewer",
         "labelTooLong": "Label must be {max} characters or fewer",
-        "createFailed": "Failed to create invitation"
+        "createFailed": "Failed to create invitation",
+        "planLimit": "Your plan allows {max} team members, including pending invites. Upgrade on the Billing page to add more."
       },
       "members": {
         "loadFailed": "Failed to load members",
@@ -3290,7 +3292,8 @@
       "recipientsRequired": "Provide either `recipients` (preferred) or `phone_numbers` — must be a non-empty array",
       "templateNameRequired": "template_name is required",
       "templateMalformed": "Template row is malformed locally — run \"Sync from Meta\" in Settings to repair it before broadcasting.",
-      "invalidPhoneFormat": "Invalid phone number format"
+      "invalidPhoneFormat": "Invalid phone number format",
+      "outOfCredits": "You're out of conversation credits. Recharge on the Billing page to send broadcasts."
     },
     "whatsappConfig": {
       "fetchFailed": "Failed to fetch configuration",
@@ -3558,7 +3561,9 @@
     "colItem": "Item",
     "colAmount": "Amount",
     "colReference": "Payment ID",
-    "receiptNote": "Razorpay emails a receipt for every payment. GST invoices are coming soon."
+    "receiptNote": "Razorpay emails a receipt for every payment. GST invoices are coming soon.",
+    "trialUntil": "Pro trial · ends {date}",
+    "trial": "Trial"
   },
   "Role": {
     "title": "Role",
@@ -3802,5 +3807,10 @@
       "note3": "Pay securely by UPI, card, net banking or wallet through Razorpay.",
       "refundLink": "Read our refund and cancellation policy"
     }
+  },
+  "LowCredits": {
+    "low": "Low credit balance: {count} credits left. Broadcasts and AI replies pause at 0.",
+    "empty": "You're out of credits. Broadcasts and AI auto-replies are paused; you can still reply by hand.",
+    "cta": "Recharge"
   }
 }
