@@ -23,6 +23,7 @@ import { readCappedBody } from '@/lib/whatsapp/webhook-body'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
+import { transcribeInboundVoiceNote } from '@/lib/ai/voice-note'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
 import {
   applyBroadcastRecipientStatus,
@@ -942,7 +943,23 @@ async function processMessage(
   // the account has enabled it. Awaited inside `after()` (same reason as
   // the webhook dispatch below); `dispatchInboundToAiReply` owns its
   // eligibility gates + try/catch and never throws.
-  if (!contentConsumed && !interactiveReplyId && inboundText.trim()) {
+  //
+  // A voice note carries no text, so when the account's AI can do
+  // speech-to-text (Groq / OpenAI Whisper) it's transcribed first and the
+  // transcript stored on the message, which puts it in the AI's context.
+  // The transcript only feeds the AI: flows and automations above still
+  // see the voice note as before.
+  let aiInboundText = inboundText
+  if (!contentConsumed && message.type === 'audio' && message.audio?.id) {
+    aiInboundText =
+      (await transcribeInboundVoiceNote({
+        accountId,
+        messageRowId: insertedRows[0].id,
+        mediaId: message.audio.id,
+        accessToken,
+      })) ?? ''
+  }
+  if (!contentConsumed && !interactiveReplyId && aiInboundText.trim()) {
     await dispatchInboundToAiReply({
       accountId,
       conversationId: conversation.id,
