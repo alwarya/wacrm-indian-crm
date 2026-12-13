@@ -3429,7 +3429,7 @@
   "Invite": {
     "title": "친구 초대하고 보상받기",
     "codeTitle": "내 추천 코드",
-    "codeDesc": "내 코드로 가입한 사업자마다 {credits} 크레딧({amount} 상당)을 받으세요",
+    "codeDesc": "내 코드로 가입하고 WhatsApp을 연결한 사업자마다 {credits} 크레딧({amount} 상당)을 받으세요",
     "copyCode": "코드 복사",
     "copyLink": "링크 복사",
     "shareWhatsApp": "WhatsApp으로 공유",
@@ -3455,9 +3455,8 @@
     "empty": "아직 추천이 없습니다. 코드를 공유해 시작하세요!",
     "howTitle": "이용 방법",
     "how1": "다른 사업체에 추천 코드나 링크를 공유하세요",
-    "how2": "사업자가 내 링크로 가입하면 {credits} 크레딧({amount} 상당)을 받습니다",
-    "how3": "비즈니스가 가입하는 즉시 크레딧이 지갑 잔액에 추가됩니다. 1 크레딧 = {price}.",
-    "signedUp": "가입함",
+    "how2": "사업자가 내 링크로 가입하고 WhatsApp 번호를 연결하면 {credits} 크레딧({amount} 상당)을 받습니다",
+    "how3": "해당 비즈니스가 WhatsApp을 연결하는 즉시 크레딧이 지갑 잔액에 추가됩니다. 1 크레딧 = {price}.",
     "walletProgress": "결제한 추천 비율",
     "credits": "{credits} 크레딧",
     "worth": "{amount} 상당",
@@ -3469,8 +3468,9 @@
     "rewardFrom": "추천: {name}",
     "rewardGeneric": "추천 보상",
     "adjustment": "조정",
-    "emptyRewards": "아직 보상이 없습니다. 내 코드로 가입한 비즈니스마다 {credits} 크레딧을 받습니다.",
-    "emptyActivity": "아직 지갑 내역이 없습니다."
+    "emptyRewards": "아직 보상이 없습니다. 내 코드로 가입하고 WhatsApp을 연결한 비즈니스마다 {credits} 크레딧을 받습니다.",
+    "emptyActivity": "아직 지갑 내역이 없습니다.",
+    "awaitingWhatsApp": "WhatsApp 연결 대기"
   },
   "Billing": {
     "title": "결제 및 요금",

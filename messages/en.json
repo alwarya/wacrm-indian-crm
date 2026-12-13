@@ -3429,7 +3429,7 @@
   "Invite": {
     "title": "Invite & Earn",
     "codeTitle": "Your Referral Code",
-    "codeDesc": "Earn {credits} credits (worth {amount}) for every business that joins with your code",
+    "codeDesc": "Earn {credits} credits (worth {amount}) for every business that joins with your code and connects WhatsApp",
     "copyCode": "Copy code",
     "copyLink": "Copy Link",
     "shareWhatsApp": "Share on WhatsApp",
@@ -3455,9 +3455,8 @@
     "empty": "No referrals yet. Share your code to get started!",
     "howTitle": "How it works",
     "how1": "Share your referral code or link with other businesses",
-    "how2": "When a business signs up through your link, you earn {credits} credits (worth {amount})",
-    "how3": "Credits are added to your wallet balance as soon as the business signs up. 1 credit = {price}.",
-    "signedUp": "Signed up",
+    "how2": "When a business signs up through your link and connects its WhatsApp number, you earn {credits} credits (worth {amount})",
+    "how3": "Credits are added to your wallet balance as soon as that business connects WhatsApp. 1 credit = {price}.",
     "walletProgress": "Share of referrals that paid",
     "credits": "{credits} credits",
     "worth": "worth {amount}",
@@ -3469,8 +3468,9 @@
     "rewardFrom": "Referral: {name}",
     "rewardGeneric": "Referral reward",
     "adjustment": "Adjustment",
-    "emptyRewards": "No rewards yet. You earn {credits} credits for every business that signs up with your code.",
-    "emptyActivity": "No wallet activity yet."
+    "emptyRewards": "No rewards yet. You earn {credits} credits for every business that signs up with your code and connects WhatsApp.",
+    "emptyActivity": "No wallet activity yet.",
+    "awaitingWhatsApp": "Waiting for WhatsApp"
   },
   "Billing": {
     "title": "Billing & Payments",
