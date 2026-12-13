@@ -712,7 +712,10 @@
       "importCardTitle": "Importar de Excel / CSV",
       "importCardDesc": "Vários clientes de uma vez, da sua planilha.",
       "addOneTitle": "Adicionar um cliente",
-      "addOneDesc": "Digite um nome e número."
+      "addOneDesc": "Digite um nome e número.",
+      "colEmail": "E-mail",
+      "rowsPerPage": "Linhas por página",
+      "broadcast": "Disparo"
     },
     "form": {
       "addTitle": "Adicionar contato",
@@ -1023,7 +1026,8 @@
         "delivery": "Entrega",
         "read": "Lidas",
         "status": "Status",
-        "date": "Data"
+        "date": "Data",
+        "action": "Ação"
       },
       "errorLoad": "Falha ao carregar os disparos",
       "broadcastInProgress": "Disparo em andamento",
@@ -1041,7 +1045,14 @@
       "colReplied": "Respondidos",
       "festiveSummary": "Ofertas festivas: modelos prontos para enviar",
       "show": "Mostrar",
-      "subtitleNote": "Modelos oficiais da Cloud API e conformidade automática de cancelamento"
+      "subtitleNote": "Modelos oficiais da Cloud API e conformidade automática de cancelamento",
+      "shopifyTitle": "Ainda não há campanhas do Shopify",
+      "shopifyDesc": "Conecte o Shopify para enviar avisos de pedidos e lembretes de carrinho daqui. A conexão com o Shopify chega em breve.",
+      "shopifyCta": "Ver integrações",
+      "view": "Ver",
+      "tabAll": "Todas",
+      "tabShopify": "Shopify",
+      "tabsLabel": "Origem da campanha"
     },
     "status": {
       "draft": "Rascunho",
@@ -1566,7 +1577,25 @@
       "triggerKeyword": "Acionado por: {keywords}",
       "triggerFirstInbound": "Acionado pela primeira mensagem recebida de um contato",
       "triggerManual": "Acionamento manual",
-      "cloneFailedStatus": "Falha ao clonar: {status}"
+      "cloneFailedStatus": "Falha ao clonar: {status}",
+      "how": {
+        "heading": "Como funcionam os formulários do WhatsApp",
+        "step1": {
+          "title": "Escolha um formulário",
+          "desc": "Comece com um pronto ou crie o seu."
+        },
+        "step2": {
+          "title": "Personalize",
+          "desc": "Edite as perguntas para o seu negócio."
+        },
+        "step3": {
+          "title": "Clientes preenchem no WhatsApp",
+          "desc": "Você recebe cada resposta na caixa de entrada."
+        },
+        "mock1": "Qual é o seu nome?",
+        "mock2": "Aarav Sharma",
+        "mock3": "Qual turma você quer?"
+      }
     },
     "edit": {
       "notFound": "Fluxo não encontrado.",
@@ -2039,7 +2068,10 @@
         "Authentication": "Autenticação"
       },
       "filterLabel": "Filtrar modelos por status",
-      "filterAll": "Todos"
+      "filterAll": "Todos",
+      "filtersTitle": "Filtros",
+      "filterStatus": "Status",
+      "filterCategory": "Setor / categoria"
     },
     "roles": {
       "admin": "Administrador",
@@ -2171,7 +2203,8 @@
       "inbox": "Caixa de entrada",
       "members": "Membros da equipe",
       "api": "Chaves de API",
-      "welcome": "Mensagem de boas-vindas"
+      "welcome": "Mensagem de boas-vindas",
+      "webhooks": "Webhooks"
     },
     "groups": {
       "account": "Conta",
@@ -2179,7 +2212,8 @@
       "shop": "Seu negócio",
       "messages": "Mensagens",
       "team": "Equipe",
-      "advanced": "Avançado"
+      "advanced": "Avançado",
+      "developer": "Configuração de desenvolvedor"
     },
     "profile": {
       "title": "Seu perfil",
@@ -2519,6 +2553,20 @@
       "savedOff": "Mensagem de boas-vindas salva (DESLIGADA)",
       "customerSees": "O que seu cliente vê",
       "previewEmpty": "Sua mensagem aparecerá aqui enquanto você digita."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "O endereço que a Meta chama quando clientes enviam mensagens. Cole no seu app da Meta.",
+      "urlLabel": "URL de callback",
+      "copy": "Copiar URL",
+      "copied": "URL copiada",
+      "copyFailed": "Não foi possível copiar. Selecione a URL e copie.",
+      "stepsTitle": "Configure em três passos",
+      "step1": "No Meta for Developers, abra seu app e vá em WhatsApp, depois Configuração.",
+      "step2": "Cole a URL de callback acima e seu token de verificação (salvo na tela do número de WhatsApp).",
+      "step3": "Assine o campo messages para que novas conversas e status cheguem à sua caixa de entrada.",
+      "openWhatsApp": "Abrir configurações do número de WhatsApp",
+      "docs": "Guia de webhooks da Meta"
     }
   },
   "SignupPage": {

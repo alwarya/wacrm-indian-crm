@@ -389,7 +389,7 @@ export function StartMyDayModal({
                 Follow-up {index + 1} of {items.length}
               </span>
               {current.isGoingCold && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-red-600 dark:text-red-400">
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-600 dark:text-red-400">
                   <Snowflake className="h-3 w-3" />
                   Going Cold ❄️ - Message now or lose them
                 </span>
@@ -423,7 +423,7 @@ export function StartMyDayModal({
 
             {/* Last Customer Message */}
             <div className="space-y-1">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+              <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Last Customer Message
               </p>
               <div className="rounded-lg border border-border bg-card p-3 text-sm text-foreground">

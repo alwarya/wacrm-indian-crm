@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from 'sonner';
@@ -54,6 +55,7 @@ import {
   Download,
   Tag as TagIcon,
   UserPlus,
+  Radio,
 } from 'lucide-react';
 import { ContactForm } from '@/components/contacts/contact-form';
 import { ContactDetailView } from '@/components/contacts/contact-detail-view';
@@ -68,7 +70,7 @@ import {
 } from '@/lib/contacts/search-filter';
 import { pageAfterRangeError, pageAfterShrink } from '@/lib/contacts/page-bounds';
 
-const PAGE_SIZE = 25;
+const PAGE_SIZE_OPTIONS = [10, 25, 50, 100] as const;
 
 interface ContactWithTags extends Contact {
   tags?: Tag[];
@@ -86,6 +88,7 @@ export default function ContactsPage() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState<number>(25);
   const [totalCount, setTotalCount] = useState(0);
   // Tag filter — contacts shown must have ANY of these tags (OR).
   const [selectedTagIds, setSelectedTagIds] = useState<string[]>([]);
@@ -144,8 +147,8 @@ export default function ContactsPage() {
     // act on rows the user can no longer see.
     setSelected(new Set());
 
-    const from = page * PAGE_SIZE;
-    const to = from + PAGE_SIZE - 1;
+    const from = page * pageSize;
+    const to = from + pageSize - 1;
     const term = search.trim();
 
     let contactRows: Contact[];
@@ -160,7 +163,7 @@ export default function ContactsPage() {
       const { data, error } = await supabase.rpc('filter_contacts_by_tags', {
         p_tag_ids: selectedTagIds,
         p_search: contactSearchPattern(term),
-        p_limit: PAGE_SIZE,
+        p_limit: pageSize,
         p_offset: from,
       });
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
@@ -190,7 +193,7 @@ export default function ContactsPage() {
       const { data, count: exactCount, error } = await query;
       if (seq !== fetchSeq.current) return; // superseded by a newer fetch
       const pageInRange = error
-        ? pageAfterRangeError(page, PAGE_SIZE, error)
+        ? pageAfterRangeError(page, pageSize, error)
         : null;
       if (pageInRange !== null && pageInRange !== page) {
         setPage(pageInRange);
@@ -207,7 +210,7 @@ export default function ContactsPage() {
 
     setTotalCount(count);
 
-    const boundedPage = pageAfterShrink(page, count, PAGE_SIZE, countIsExact);
+    const boundedPage = pageAfterShrink(page, count, pageSize, countIsExact);
     if (contactRows.length === 0 && boundedPage !== page) {
       setPage(boundedPage);
       return;
@@ -265,7 +268,7 @@ export default function ContactsPage() {
 
     setContacts(enriched);
     setLoading(false);
-  }, [supabase, page, search, selectedTagIds, stageFilter, languageFilter, optInFilter, tagsMap, t]);
+  }, [supabase, page, pageSize, search, selectedTagIds, stageFilter, languageFilter, optInFilter, tagsMap, t]);
 
   useEffect(() => {
     let cancelled = false;
@@ -473,7 +476,7 @@ export default function ContactsPage() {
     toast.success(`Exported ${contacts.length} contacts`);
   }
 
-  const totalPages = Math.ceil(totalCount / PAGE_SIZE);
+  const totalPages = Math.ceil(totalCount / pageSize);
   const hasNext = page < totalPages - 1;
   const hasPrev = page > 0;
 
@@ -585,7 +588,7 @@ export default function ContactsPage() {
               <Filter className="size-4" />
               {t('filterByTags')}
               {selectedTagIds.length > 0 && (
-                <span className="ml-1 inline-flex items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-primary-foreground">
+                <span className="ml-1 inline-flex items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold text-primary-foreground">
                   {selectedTagIds.length}
                 </span>
               )}
@@ -690,7 +693,7 @@ export default function ContactsPage() {
               return (
                 <span
                   key={id}
-                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium"
+                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
                   style={{
                     backgroundColor: tag.color + '20',
                     color: tag.color,
@@ -784,6 +787,13 @@ export default function ContactsPage() {
             >
               {t('clearSelection')}
             </Button>
+            <Link
+              href="/broadcasts/new"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-primary/60 bg-card px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Radio className="size-4" aria-hidden />
+              {t('broadcast')}
+            </Link>
             <GatedButton
               variant="destructive"
               size="sm"
@@ -816,6 +826,7 @@ export default function ContactsPage() {
               </TableHead>
               <TableHead className="">{t('tableColumns.name')}</TableHead>
               <TableHead className="">{t('tableColumns.phone')}</TableHead>
+              <TableHead className="hidden xl:table-cell">{t('colEmail')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('colCitySource')}</TableHead>
               <TableHead className="hidden lg:table-cell">{t('colStageLang')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('tableColumns.tags')}</TableHead>
@@ -828,7 +839,7 @@ export default function ContactsPage() {
           <TableBody>
             {loading ? (
               <TableRow className="border-border">
-                <TableCell colSpan={8} className="text-center py-12">
+                <TableCell colSpan={9} className="text-center py-12">
                   <div className="flex flex-col items-center gap-2">
                     <Loader2 className="size-6 animate-spin text-primary" />
                     <p className="text-sm text-muted-foreground">{t('loading')}</p>
@@ -837,7 +848,7 @@ export default function ContactsPage() {
               </TableRow>
             ) : contacts.length === 0 ? (
               <TableRow className="border-border hover:bg-transparent">
-                <TableCell colSpan={8} className="py-12 text-center">
+                <TableCell colSpan={9} className="py-12 text-center">
                   <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-4">
                     <span className="flex size-14 items-center justify-center rounded-full bg-[#eaf4f1] text-[#0b5d4f]">
                       <Users className="size-7" aria-hidden />
@@ -905,19 +916,22 @@ export default function ContactsPage() {
                       <span
                         className={
                           contact.opted_in === false
-                            ? 'inline-block w-fit rounded bg-red-500/15 px-1.5 py-px font-sans text-[10px] font-medium text-red-600 dark:text-red-300'
-                            : 'inline-block w-fit rounded bg-emerald-500/15 px-1.5 py-px font-sans text-[10px] font-medium text-emerald-700 dark:text-emerald-300'
+                            ? 'inline-block w-fit rounded bg-red-500/15 px-1.5 py-px font-sans text-xs font-medium text-red-600 dark:text-red-300'
+                            : 'inline-block w-fit rounded bg-emerald-500/15 px-1.5 py-px font-sans text-xs font-medium text-emerald-700 dark:text-emerald-300'
                         }
                       >
                         {contact.opted_in === false ? t('consentOut') : t('consentIn')}
                       </span>
                     </div>
                   </TableCell>
+                  <TableCell className="hidden max-w-48 truncate text-xs text-muted-foreground xl:table-cell">
+                    {contact.email || '—'}
+                  </TableCell>
                   <TableCell className="text-muted-foreground hidden md:table-cell text-xs">
                     <div>
                       <span className="text-foreground">{contact.city || '—'}</span>
                       <p
-                        className="text-[11px] capitalize text-muted-foreground"
+                        className="text-xs capitalize text-muted-foreground"
                         title={contact.lead_source ? `Lead source: ${contact.lead_source}` : undefined}
                       >
                         {contact.lead_source || contact.source || 'manual'}
@@ -926,10 +940,10 @@ export default function ContactsPage() {
                   </TableCell>
                   <TableCell className="hidden lg:table-cell text-xs">
                     <div className="flex flex-col gap-0.5">
-                      <span className="w-fit rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium capitalize text-primary">
+                      <span className="w-fit rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium capitalize text-primary">
                         {contact.lifecycle_stage || 'lead'}
                       </span>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {contact.language || 'English'}
                       </span>
                     </div>
@@ -940,7 +954,7 @@ export default function ContactsPage() {
                         contact.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag.id}
-                            className="inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium"
+                            className="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
                             style={{
                               backgroundColor: tag.color + '20',
                               color: tag.color,
@@ -953,7 +967,7 @@ export default function ContactsPage() {
                         <span className="text-muted-foreground text-xs">-</span>
                       )}
                       {contact.tags && contact.tags.length > 3 && (
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           +{contact.tags.length - 3}
                         </span>
                       )}
@@ -967,7 +981,7 @@ export default function ContactsPage() {
                           <p className="font-semibold text-foreground">
                             ₹{(m?.totalSpent ?? 0).toLocaleString('en-IN')}
                           </p>
-                          <p className="max-w-[140px] truncate text-[11px] text-muted-foreground">
+                          <p className="max-w-[140px] truncate text-xs text-muted-foreground">
                             {m?.lastOrder || '—'}
                           </p>
                         </div>
@@ -979,7 +993,7 @@ export default function ContactsPage() {
                       const score = crmMetricsMap[contact.id]?.leadScore ?? 'Cold';
                       return (
                         <span
-                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${
                             score === 'Hot'
                               ? 'bg-red-500/15 text-red-600 dark:text-red-300'
                               : score === 'Warm'
@@ -1049,16 +1063,34 @@ export default function ContactsPage() {
       </div>
 
       {/* Pagination */}
-      {totalPages > 1 && (
+      {totalCount > 0 && (
         <div className="flex items-center justify-between">
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {t('showingPagination', {
-              start: page * PAGE_SIZE + 1,
-              end: Math.min((page + 1) * PAGE_SIZE, totalCount),
+              start: page * pageSize + 1,
+              end: Math.min((page + 1) * pageSize, totalCount),
               total: totalCount
             })}
           </p>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-3">
+            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              {t('rowsPerPage')}
+              <select
+                value={pageSize}
+                onChange={(e) => {
+                  setPageSize(Number(e.target.value));
+                  setPage(0);
+                }}
+                className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-2 text-sm text-foreground outline-none focus:border-primary"
+              >
+                {PAGE_SIZE_OPTIONS.map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="flex items-center gap-1">
             <Button
               variant="outline"
               size="icon-sm"
@@ -1080,6 +1112,7 @@ export default function ContactsPage() {
             >
               <ChevronRight className="size-4" />
             </Button>
+            </div>
           </div>
         </div>
       )}

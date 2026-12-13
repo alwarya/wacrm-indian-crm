@@ -147,6 +147,7 @@ export function TemplateManager() {
   const tg = useTranslations('Settings');
   const tStatus = useTranslations('TemplateStatus');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
+  const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
   // Meta's category ids (stored as-is) → display label in the UI language.
   const categoryLabel = (category: string) =>
     t.has(`categoryLabels.${category}`) ? t(`categoryLabels.${category}`) : category;
@@ -614,44 +615,6 @@ export function TemplateManager() {
         </details>
       )}
 
-      {templates.length > 0 ? (
-        <div
-          role="tablist"
-          aria-label={t('filterLabel')}
-          className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card p-2 shadow-[0_1px_3px_rgba(3,62,46,0.06)]"
-        >
-          {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((key) => {
-            const count =
-              key === 'ALL'
-                ? templates.length
-                : templates.filter((x) => STATUS_GROUPS[key].includes(x.status || 'DRAFT')).length;
-            const active = statusFilter === key;
-            return (
-              <button
-                key={key}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setStatusFilter(key)}
-                className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                  active
-                    ? 'bg-primary text-primary-foreground'
-                    : 'text-muted-foreground hover:bg-primary-soft hover:text-foreground'
-                }`}
-              >
-                {key === 'ALL' ? t('filterAll') : tStatus(key)}
-                <span
-                  className={`rounded-full px-2 text-xs tabular-nums ${
-                    active ? 'bg-white/20' : 'bg-muted'
-                  }`}
-                >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      ) : null}
 
       {templates.length === 0 ? (
         <Card>
@@ -663,18 +626,68 @@ export function TemplateManager() {
           </CardContent>
         </Card>
       ) : (
+        <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start">
+        <aside className="space-y-5 rounded-2xl bg-card p-5 shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]" aria-label={t('filterLabel')}>
+          <h3 className="text-lg font-bold text-foreground">{t('filtersTitle')}</h3>
+          <div role="radiogroup" aria-label={t('filterStatus')} className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('filterStatus')}</p>
+            {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((key) => {
+              const count =
+                key === 'ALL'
+                  ? templates.length
+                  : templates.filter((x) => STATUS_GROUPS[key].includes(x.status || 'DRAFT')).length;
+              const active = statusFilter === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setStatusFilter(key)}
+                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-lg px-3 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-primary-soft'
+                  }`}
+                >
+                  {key === 'ALL' ? t('filterAll') : tStatus(key)}
+                  <span className={`rounded-full px-2 text-xs tabular-nums ${active ? 'bg-white/20' : 'bg-muted'}`}>{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div role="radiogroup" aria-label={t('filterCategory')} className="space-y-1">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('filterCategory')}</p>
+            {['ALL', ...Array.from(new Set(templates.map((x) => x.category)))].map((key) => {
+              const active = categoryFilter === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setCategoryFilter(key)}
+                  className={`flex h-10 w-full cursor-pointer items-center rounded-lg px-3 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-primary-soft'
+                  }`}
+                >
+                  {key === 'ALL' ? t('filterAll') : categoryLabel(key)}
+                </button>
+              );
+            })}
+          </div>
+        </aside>
         <div className="grid gap-3 xl:grid-cols-2">
           {templates
             .filter(
               (x) =>
-                statusFilter === 'ALL' ||
-                STATUS_GROUPS[statusFilter].includes(x.status || 'DRAFT'),
+                (statusFilter === 'ALL' ||
+                  STATUS_GROUPS[statusFilter].includes(x.status || 'DRAFT')) &&
+                (categoryFilter === 'ALL' || x.category === categoryFilter),
             )
             .map((template) => {
             const statusKey = template.status || 'DRAFT';
             const status = templateStatusConfig[statusKey];
             return (
-              <Card key={template.id}>
+              <Card key={template.id} className="bg-[#fbf7ef]">
                 <CardContent className="flex items-start justify-between pt-4">
                   <div className="space-y-2 min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -694,7 +707,7 @@ export function TemplateManager() {
                       )}
                       {template.quality_score && (
                         <span
-                          className={`text-[10px] uppercase font-medium ${
+                          className={`text-xs uppercase font-medium ${
                             template.quality_score === 'GREEN'
                               ? 'text-emerald-400'
                               : template.quality_score === 'YELLOW'
@@ -732,7 +745,7 @@ export function TemplateManager() {
                           size="sm"
                           disabled={simulatingId === template.id}
                           onClick={() => handleDemoStatusChange(template, 'APPROVED')}
-                          className="h-7 px-2 text-[11px] text-emerald-700 border-emerald-500/30 hover:bg-emerald-500/10"
+                          className="h-7 px-2 text-xs text-emerald-700 border-emerald-500/30 hover:bg-emerald-500/10"
                         >
                           Approve (Demo)
                         </Button>
@@ -741,7 +754,7 @@ export function TemplateManager() {
                           size="sm"
                           disabled={simulatingId === template.id}
                           onClick={() => handleDemoStatusChange(template, 'REJECTED')}
-                          className="h-7 px-2 text-[11px] text-red-600 border-red-500/30 hover:bg-red-500/10"
+                          className="h-7 px-2 text-xs text-red-600 border-red-500/30 hover:bg-red-500/10"
                         >
                           Reject (Demo)
                         </Button>
@@ -753,7 +766,7 @@ export function TemplateManager() {
                         size="sm"
                         disabled={simulatingId === template.id}
                         onClick={() => handleDemoStatusChange(template, 'PENDING')}
-                        className="h-7 px-2 text-[11px] text-muted-foreground"
+                        className="h-7 px-2 text-xs text-muted-foreground"
                       >
                         Re-review (Demo)
                       </Button>
@@ -813,6 +826,7 @@ export function TemplateManager() {
             );
           })}
         </div>
+        </div>
       )}
 
       <Dialog
@@ -854,7 +868,7 @@ export function TemplateManager() {
                 disabled={editingId !== null}
                 className="bg-muted border-border text-foreground placeholder:text-muted-foreground disabled:opacity-60 disabled:cursor-not-allowed"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {editingId
                   ? t('nameFixed')
                   : t('nameHint')}
@@ -890,7 +904,7 @@ export function TemplateManager() {
                   </SelectContent>
                 </Select>
                 {categoryLocked && (
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {t('categoryFixed')}
                   </p>
                 )}
@@ -913,7 +927,7 @@ export function TemplateManager() {
                     <option key={code} value={code} />
                   ))}
                 </datalist>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {editingId ? (
                     t('langFixed')
                   ) : (
@@ -1021,7 +1035,7 @@ export function TemplateManager() {
                         )}
                         {t(uploadLabelKey[headerMediaKind])}
                       </Button>
-                      <span className="text-[11px] text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {t(uploadHintKey[headerMediaKind])}
                       </span>
                     </div>
@@ -1042,7 +1056,7 @@ export function TemplateManager() {
                       className="max-h-28 rounded-md border border-border object-contain"
                     />
                   )}
-                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  <p className="text-xs text-muted-foreground leading-relaxed">
                     {form.header_format === 'image'
                       ? t('imageHint')
                       : t('mediaHint')}
@@ -1067,12 +1081,12 @@ export function TemplateManager() {
                 maxLength={TEMPLATE_LIMITS.bodyMaxLength}
                 className="bg-muted border-border text-foreground placeholder:text-muted-foreground resize-none"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 {t.raw('bodyHint')} · Supports positional (<code>{'{{1}}'}</code>) or named variables (<code>{'{{name}}'}</code>, <code>{'{{course}}'}</code>).
               </p>
 
               {detectedAllVariables.length > 0 && bodyVarCount === 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-muted/60 px-2.5 py-1.5 text-[11px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-muted/60 px-2.5 py-1.5 text-xs text-muted-foreground">
                   <span>Detected named variables:</span>
                   {detectedAllVariables.map((v) => (
                     <span
@@ -1087,7 +1101,7 @@ export function TemplateManager() {
 
               {bodyVarCount > 0 && (
                 <div className="space-y-1.5 pt-1">
-                  <Label className="text-[11px] text-muted-foreground">
+                  <Label className="text-xs text-muted-foreground">
                     {t('sampleValues')}
                   </Label>
                   {form.body_samples.map((val, i) => {
@@ -1141,7 +1155,7 @@ export function TemplateManager() {
                 </Button>
               </div>
               {form.buttons.length === 0 ? (
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   {t('buttonsLimit', { max: TEMPLATE_LIMITS.maxButtonsTotal })}
                 </p>
               ) : (

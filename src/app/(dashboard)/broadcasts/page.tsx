@@ -14,7 +14,7 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Radio, Plus, Loader2, FileText, Sparkles, Image as ImageIcon, Send, CheckCheck, Eye, MessageCircle, Mail } from 'lucide-react';
+import { Radio, Plus, Loader2, FileText, Sparkles, Image as ImageIcon, Send, CheckCheck, Eye, MessageCircle, Mail, ShoppingBag } from 'lucide-react';
 import { FESTIVE_TEMPLATES } from '@/lib/festive-templates';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
@@ -61,6 +61,7 @@ function RateCell({
 
 export default function BroadcastsPage() {
   const router = useRouter();
+  const [tab, setTab] = useState<'all' | 'shopify'>('all');
   const t = useTranslations('Broadcasts.page');
   const tStatus = useTranslations('Broadcasts.status');
   const tGate = useTranslations('GatedButton');
@@ -268,7 +269,36 @@ export default function BroadcastsPage() {
         </section>
       )}
 
-      {broadcasts.length === 0 ? (
+      <div role="tablist" aria-label={t('tabsLabel')} className="inline-flex rounded-full bg-[#e4ecec] p-1">
+        {(['all', 'shopify'] as const).map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={tab === k}
+            onClick={() => setTab(k)}
+            className={`h-10 cursor-pointer rounded-full px-5 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              tab === k ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            {k === 'all' ? t('tabAll') : t('tabShopify')}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'shopify' ? (
+        <div className="flex flex-col items-center rounded-2xl bg-card px-6 py-14 text-center shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
+          <ShoppingBag className="size-14 text-muted-foreground" strokeWidth={1} aria-hidden />
+          <h3 className="mt-4 text-2xl font-bold text-foreground">{t('shopifyTitle')}</h3>
+          <p className="mt-1 max-w-md text-base text-muted-foreground">{t('shopifyDesc')}</p>
+          <Link
+            href="/integrations"
+            className="mt-6 inline-flex h-12 items-center rounded-lg bg-primary px-6 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            {t('shopifyCta')}
+          </Link>
+        </div>
+      ) : broadcasts.length === 0 ? (
         <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">
           <Mail className="mb-3 h-12 w-12 text-muted-foreground/60" strokeWidth={1.5} />
           <p className="text-sm font-medium text-foreground">{t('noBroadcastsYet')}</p>
@@ -300,6 +330,7 @@ export default function BroadcastsPage() {
                 <TableHead className="hidden 2xl:table-cell">{t('colReplied')}</TableHead>
                 <TableHead className="text-muted-foreground">{t('table.status')}</TableHead>
                 <TableHead className="hidden sm:table-cell">{t('table.date')}</TableHead>
+                <TableHead className="text-right">{t('table.action')}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -357,6 +388,15 @@ export default function BroadcastsPage() {
                     <TableCell className="hidden text-muted-foreground sm:table-cell">
                       {new Date(broadcast.created_at).toLocaleDateString()}
                     </TableCell>
+                    <TableCell className="text-right" onClick={(e) => e.stopPropagation()}>
+                      <Link
+                        href={`/broadcasts/${broadcast.id}`}
+                        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-primary/60 bg-card px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <Eye className="size-4" aria-hidden />
+                        {t('view')}
+                      </Link>
+                    </TableCell>
                   </TableRow>
                 );
               })}
@@ -390,7 +430,7 @@ export default function BroadcastsPage() {
                   className={`mb-2.5 flex h-16 items-center justify-between rounded-lg border bg-gradient-to-r px-3 ${ft.badgeColor}`}
                 >
                   <span className="text-2xl">{ft.emoji}</span>
-                  <span className="inline-flex items-center gap-1 rounded bg-background/70 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                  <span className="inline-flex items-center gap-1 rounded bg-background/70 px-2 py-0.5 text-xs font-medium text-muted-foreground">
                     <ImageIcon className="h-3 w-3" />
                     {ft.imageLabel}
                   </span>

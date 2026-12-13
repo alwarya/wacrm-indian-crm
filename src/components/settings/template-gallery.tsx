@@ -54,7 +54,7 @@ function PhoneCard({
         <h3 className="min-w-0 truncate text-sm font-semibold text-foreground">{tpl.title}</h3>
         <span
           className={cn(
-            'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium',
+            'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium',
             tpl.category === 'Marketing'
               ? 'bg-purple-500/10 text-purple-700 dark:text-purple-300'
               : 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
@@ -68,9 +68,9 @@ function PhoneCard({
         <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
           <p className="whitespace-pre-wrap">{renderBody(tpl.body, tpl.samples)}</p>
           {tpl.footer ? (
-            <p className="mt-1.5 text-[11px] text-[#667781]">{tpl.footer}</p>
+            <p className="mt-1.5 text-xs text-[#667781]">{tpl.footer}</p>
           ) : null}
-          <p className="mt-0.5 text-right text-[10px] text-[#667781]">10:30</p>
+          <p className="mt-0.5 text-right text-xs text-[#667781]">10:30</p>
         </div>
         {tpl.buttons?.map((b, i) => (
           <div
@@ -109,7 +109,7 @@ export function TemplateGallery({
   return (
     <section aria-label={t('gallery.sectionLabel')} className="space-y-3">
       <div className={cn('flex items-center gap-2', hideHeading && 'hidden')}>
-        <span className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-[#f5c451] to-[#e0a21c] text-white">
+        <span className="flex size-8 items-center justify-center rounded-full bg-[#f5a623] text-white">
           <Sparkles className="size-4" aria-hidden />
         </span>
         <div>

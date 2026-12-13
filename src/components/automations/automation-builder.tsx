@@ -947,7 +947,7 @@ export function AutomationBuilder({ initial }: { initial: BuilderInitial }) {
                 {testOutput.log?.steps_executed && (
                   <ul className="space-y-1">
                     {testOutput.log.steps_executed.map((st, idx) => (
-                      <li key={idx} className="flex items-center justify-between gap-2 text-[11px]">
+                      <li key={idx} className="flex items-center justify-between gap-2 text-xs">
                         <span className="font-mono text-foreground">{st.step_type}</span>
                         <span className="truncate text-muted-foreground">
                           {st.status} {st.detail ? `· ${st.detail}` : ""}
@@ -1006,7 +1006,7 @@ function TriggerCard({
             <Zap className="h-4 w-4" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] uppercase tracking-wide text-blue-300">WHEN • {t("trigger")}</div>
+            <div className="text-xs uppercase tracking-wide text-blue-300">WHEN • {t("trigger")}</div>
             <div className="truncate text-sm font-medium text-foreground">
               {safeTriggerLabel(type, Object.assign((k: string) => t(`triggers.${k}`), { has: (k: string) => t.has(`triggers.${k}`) }))}
             </div>
@@ -1032,7 +1032,7 @@ function TriggerCard({
                   </option>
                 ))}
               </select>
-              <p className="mt-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {safeTriggerHint(type, Object.assign((k: string) => t(`triggers.${k}`), { has: (k: string) => t.has(`triggers.${k}`) }))}
               </p>
             </div>
@@ -1059,7 +1059,7 @@ function TriggerCard({
               </div>
             )}
             {type === "after_hours" && (
-              <p className="rounded-md bg-muted/70 px-2.5 py-2 text-[11px] text-muted-foreground">
+              <p className="rounded-md bg-muted/70 px-2.5 py-2 text-xs text-muted-foreground">
                 Fires automatically when an inbound WhatsApp message arrives outside your configured IST business hours (9:00 AM – 8:00 PM).
               </p>
             )}
@@ -1076,7 +1076,7 @@ function TriggerCard({
                   }
                   className="bg-muted text-foreground"
                 />
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   {t("scheduleHint")}
                 </p>
               </div>
@@ -1219,7 +1219,7 @@ function InteractiveReplyConfig({
         placeholder={t("replyIdsHint")}
         className="bg-muted font-mono text-foreground"
       />
-      <p className="mt-1 text-[11px] text-muted-foreground">{t("replyIdsHelp")}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{t("replyIdsHelp")}</p>
     </div>
   )
 }
@@ -1325,13 +1325,13 @@ function StepRenderer({
               <Icon className="h-4 w-4" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] uppercase tracking-wide text-muted-foreground">
+              <div className="text-xs uppercase tracking-wide text-muted-foreground">
                 {isCondition ? `IF • ${t("kindCondition")}` : step.step_type === "wait" ? t("kindWait") : `THEN • ${t("kindAction")}`}
               </div>
               <div className="truncate text-sm font-medium text-foreground">
                 {safeStepLabel(meta.label, Object.assign((k: string) => t(`steps.${k}`), { has: (k: string) => t.has(`steps.${k}`) }))}
               </div>
-              <div className="truncate text-[11px] text-muted-foreground">{previewFor(step, t)}</div>
+              <div className="truncate text-xs text-muted-foreground">{previewFor(step, t)}</div>
             </div>
             <ChevronDown
               className={cn("h-4 w-4 text-muted-foreground transition-transform", expanded && "rotate-180")}
@@ -1443,7 +1443,7 @@ function BranchColumn({
 }) {
   return (
     <div className="flex min-w-0 flex-col items-center">
-      <div className={cn("mb-2 text-[11px] font-semibold uppercase", color)}>{label}</div>
+      <div className={cn("mb-2 text-xs font-semibold uppercase", color)}>{label}</div>
       {children}
     </div>
   )

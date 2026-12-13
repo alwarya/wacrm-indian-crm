@@ -404,7 +404,8 @@
       "team": "टीम",
       "advanced": "एडवांस्ड",
       "account": "अकाउंट",
-      "workspace": "वर्कस्पेस"
+      "workspace": "वर्कस्पेस",
+      "developer": "डेवलपर कॉन्फ़िगरेशन"
     },
     "sections": {
       "business": "आपकी दुकान",
@@ -421,7 +422,8 @@
       "lead-sources": "लीड के स्रोत",
       "quick-replies": "क्विक रिप्लाई",
       "fields": "फ़ील्ड और टैग",
-      "members": "टीम सदस्य"
+      "members": "टीम सदस्य",
+      "webhooks": "वेबहुक"
     },
     "pageTitle": "सेटिंग्स",
     "pageDesc": "सब कुछ एक जगह — आपका अकाउंट और वर्कस्पेस। मैनेज करने के लिए कोई सेक्शन चुनें।",
@@ -663,7 +665,10 @@
         "Authentication": "ऑथेंटिकेशन"
       },
       "filterLabel": "स्टेटस के हिसाब से टेम्पलेट छाँटें",
-      "filterAll": "सभी"
+      "filterAll": "सभी",
+      "filtersTitle": "फ़िल्टर",
+      "filterStatus": "स्थिति",
+      "filterCategory": "इंडस्ट्री / कैटेगरी"
     },
     "roles": {
       "admin": "एडमिन",
@@ -1118,6 +1123,20 @@
       "savedOff": "स्वागत संदेश सेव हुआ (बंद)",
       "customerSees": "आपका ग्राहक क्या देखता है",
       "previewEmpty": "आप जैसे-जैसे लिखेंगे, आपका मैसेज यहाँ दिखेगा।"
+    },
+    "webhooks": {
+      "title": "वेबहुक",
+      "description": "ग्राहक के मैसेज करने पर Meta इस पते को कॉल करता है। इसे अपने Meta ऐप में पेस्ट करें।",
+      "urlLabel": "कॉलबैक URL",
+      "copy": "URL कॉपी करें",
+      "copied": "URL कॉपी हो गया",
+      "copyFailed": "कॉपी नहीं हुआ। URL चुनकर खुद कॉपी करें।",
+      "stepsTitle": "तीन चरणों में सेट करें",
+      "step1": "Meta for Developers में अपना ऐप खोलें और WhatsApp, फिर Configuration पर जाएँ।",
+      "step2": "ऊपर का कॉलबैक URL और अपना वेरिफ़ाई टोकन (WhatsApp नंबर स्क्रीन पर सेव) पेस्ट करें।",
+      "step3": "messages फ़ील्ड को सब्सक्राइब करें ताकि नई चैट और डिलीवरी अपडेट इनबॉक्स में आएँ।",
+      "openWhatsApp": "WhatsApp नंबर सेटिंग्स खोलें",
+      "docs": "Meta वेबहुक गाइड"
     }
   },
   "Contacts": {
@@ -1191,7 +1210,10 @@
       "importCardTitle": "Excel / CSV से इम्पोर्ट करें",
       "importCardDesc": "अपनी शीट से कई ग्राहक एक साथ।",
       "addOneTitle": "एक ग्राहक जोड़ें",
-      "addOneDesc": "नाम और नंबर लिखें।"
+      "addOneDesc": "नाम और नंबर लिखें।",
+      "colEmail": "ईमेल",
+      "rowsPerPage": "प्रति पेज पंक्तियाँ",
+      "broadcast": "ब्रॉडकास्ट"
     },
     "form": {
       "addTitle": "संपर्क जोड़ें",
@@ -1502,7 +1524,8 @@
         "delivery": "डिलीवरी",
         "read": "पढ़ा गया",
         "status": "स्थिति",
-        "date": "तारीख़"
+        "date": "तारीख़",
+        "action": "एक्शन"
       },
       "errorLoad": "ब्रॉडकास्ट लोड नहीं हो सके",
       "broadcastInProgress": "ब्रॉडकास्ट जारी है",
@@ -1520,7 +1543,14 @@
       "colReplied": "जवाब",
       "festiveSummary": "त्योहार ऑफ़र: भेजने के लिए तैयार हिंग्लिश टेम्पलेट",
       "show": "दिखाएँ",
-      "subtitleNote": "आधिकारिक Cloud API टेम्पलेट और अपने-आप ऑप्ट-आउट नियमों का पालन"
+      "subtitleNote": "आधिकारिक Cloud API टेम्पलेट और अपने-आप ऑप्ट-आउट नियमों का पालन",
+      "shopifyTitle": "अभी कोई Shopify कैंपेन नहीं",
+      "shopifyDesc": "Shopify कनेक्ट करके यहाँ से ऑर्डर अपडेट और कार्ट रिमाइंडर भेजें। Shopify कनेक्शन जल्द आ रहा है।",
+      "shopifyCta": "इंटीग्रेशन देखें",
+      "view": "देखें",
+      "tabAll": "सभी",
+      "tabShopify": "Shopify",
+      "tabsLabel": "कैंपेन स्रोत"
     },
     "status": {
       "draft": "ड्राफ़्ट",
@@ -2114,7 +2144,25 @@
       "triggerKeyword": "इन पर चलता है: {keywords}",
       "triggerFirstInbound": "किसी संपर्क के पहले-ही आने वाले मैसेज पर चलता है",
       "triggerManual": "हाथ से चलाना",
-      "cloneFailedStatus": "क्लोन विफल: {status}"
+      "cloneFailedStatus": "क्लोन विफल: {status}",
+      "how": {
+        "heading": "WhatsApp फ़ॉर्म कैसे काम करते हैं",
+        "step1": {
+          "title": "फ़ॉर्म चुनें",
+          "desc": "तैयार फ़ॉर्म से शुरू करें या अपना बनाएँ।"
+        },
+        "step2": {
+          "title": "अपने हिसाब से बदलें",
+          "desc": "सवालों को अपने बिज़नेस के अनुसार बदलें।"
+        },
+        "step3": {
+          "title": "ग्राहक WhatsApp में भरते हैं",
+          "desc": "हर जवाब आपके इनबॉक्स में आता है।"
+        },
+        "mock1": "आपका नाम क्या है?",
+        "mock2": "आरव शर्मा",
+        "mock3": "आप कौन सा बैच चाहते हैं?"
+      }
     },
     "edit": {
       "notFound": "फ़्लो नहीं मिला।",

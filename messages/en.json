@@ -712,7 +712,10 @@
       "importCardTitle": "Import from Excel / CSV",
       "importCardDesc": "Many customers at once, from your sheet.",
       "addOneTitle": "Add one customer",
-      "addOneDesc": "Type a name and number."
+      "addOneDesc": "Type a name and number.",
+      "colEmail": "Email",
+      "rowsPerPage": "Rows per page",
+      "broadcast": "Broadcast"
     },
     "form": {
       "addTitle": "Add Contact",
@@ -1023,7 +1026,8 @@
         "delivery": "Delivery",
         "read": "Read",
         "status": "Status",
-        "date": "Date"
+        "date": "Date",
+        "action": "Action"
       },
       "errorLoad": "Failed to load broadcasts",
       "broadcastInProgress": "Broadcast in progress",
@@ -1041,7 +1045,14 @@
       "colReplied": "Replied",
       "festiveSummary": "Festive offers: ready-to-send Hinglish templates",
       "show": "Show",
-      "subtitleNote": "Official Cloud API templates & automatic opt-out compliance"
+      "subtitleNote": "Official Cloud API templates & automatic opt-out compliance",
+      "shopifyTitle": "No Shopify campaigns yet",
+      "shopifyDesc": "Connect Shopify to send order updates and cart reminders from here. The Shopify connection is coming soon.",
+      "shopifyCta": "See integrations",
+      "view": "View",
+      "tabAll": "All",
+      "tabShopify": "Shopify",
+      "tabsLabel": "Campaign source"
     },
     "status": {
       "draft": "Draft",
@@ -1566,7 +1577,25 @@
       "triggerKeyword": "Triggers on: {keywords}",
       "triggerFirstInbound": "Triggers on a contact's first-ever inbound message",
       "triggerManual": "Manual trigger",
-      "cloneFailedStatus": "Clone failed: {status}"
+      "cloneFailedStatus": "Clone failed: {status}",
+      "how": {
+        "heading": "How WhatsApp Forms work",
+        "step1": {
+          "title": "Pick a form",
+          "desc": "Start from a ready-made form or build your own."
+        },
+        "step2": {
+          "title": "Make it yours",
+          "desc": "Edit the questions to fit your business."
+        },
+        "step3": {
+          "title": "Customers fill it in WhatsApp",
+          "desc": "You get every answer in your inbox."
+        },
+        "mock1": "What is your name?",
+        "mock2": "Aarav Sharma",
+        "mock3": "Which batch do you want?"
+      }
     },
     "edit": {
       "notFound": "Flow not found.",
@@ -2039,7 +2068,10 @@
         "Authentication": "Authentication"
       },
       "filterLabel": "Filter templates by status",
-      "filterAll": "All"
+      "filterAll": "All",
+      "filtersTitle": "Filters",
+      "filterStatus": "Status",
+      "filterCategory": "Industry / category"
     },
     "roles": {
       "admin": "Admin",
@@ -2171,7 +2203,8 @@
       "inbox": "Inbox & auto-reply",
       "members": "Team members",
       "api": "API keys (developers)",
-      "welcome": "Welcome message"
+      "welcome": "Welcome message",
+      "webhooks": "Webhooks"
     },
     "groups": {
       "account": "Account",
@@ -2179,7 +2212,8 @@
       "shop": "Your shop",
       "messages": "Messages",
       "team": "Team",
-      "advanced": "Advanced"
+      "advanced": "Advanced",
+      "developer": "Developer configuration"
     },
     "profile": {
       "title": "Your profile",
@@ -2519,6 +2553,20 @@
       "savedOff": "Welcome message saved (OFF)",
       "customerSees": "What your customer sees",
       "previewEmpty": "Your message will appear here as you type."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "description": "The address Meta calls when customers message you. Paste it into your Meta app.",
+      "urlLabel": "Callback URL",
+      "copy": "Copy URL",
+      "copied": "URL copied",
+      "copyFailed": "Could not copy. Select the URL and copy it manually.",
+      "stepsTitle": "Set it up in three steps",
+      "step1": "In Meta for Developers, open your app and go to WhatsApp, then Configuration.",
+      "step2": "Paste the callback URL above and your verify token (saved on the WhatsApp number screen).",
+      "step3": "Subscribe to the messages field so new chats and delivery updates reach your inbox.",
+      "openWhatsApp": "Open WhatsApp number settings",
+      "docs": "Meta webhook guide"
     }
   },
   "SignupPage": {

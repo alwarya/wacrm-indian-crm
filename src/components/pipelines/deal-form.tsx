@@ -517,19 +517,19 @@ export function DealForm({
                         </span>
                       )}
                       {activeContact.language && (
-                        <span className="rounded bg-card px-1.5 py-0.5 text-[10px] font-medium">
+                        <span className="rounded bg-card px-1.5 py-0.5 text-xs font-medium">
                           {activeContact.language}
                         </span>
                       )}
                       {activeContact.lifecycle_stage && (
-                        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium capitalize text-primary">
+                        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-xs font-medium capitalize text-primary">
                           {activeContact.lifecycle_stage}
                         </span>
                       )}
                     </div>
                   </div>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${
+                    className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                       activeContact.opted_in === false
                         ? "bg-red-500/10 text-red-600"
                         : "bg-emerald-500/15 text-emerald-700"
@@ -543,7 +543,7 @@ export function DealForm({
                     {contactTags.map((tag) => (
                       <span
                         key={tag.id}
-                        className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-[10px] text-foreground"
+                        className="inline-flex items-center gap-1 rounded-full border border-border bg-card px-2 py-0.5 text-xs text-foreground"
                       >
                         <span
                           className="h-1.5 w-1.5 rounded-full"
@@ -723,7 +723,7 @@ export function DealForm({
                     key={preset.label}
                     type="button"
                     onClick={() => applyQuickFollowup(preset.hours)}
-                    className="rounded-md border border-border bg-muted px-2 py-0.5 text-[11px] text-muted-foreground hover:text-foreground"
+                    className="rounded-md border border-border bg-muted px-2 py-0.5 text-xs text-muted-foreground hover:text-foreground"
                   >
                     <Clock className="mr-1 inline h-3 w-3" />
                     {preset.label}
@@ -733,7 +733,7 @@ export function DealForm({
                   <button
                     type="button"
                     onClick={() => setNextFollowupAt("")}
-                    className="rounded-md px-2 py-0.5 text-[11px] text-red-500 hover:bg-red-500/10"
+                    className="rounded-md px-2 py-0.5 text-xs text-red-500 hover:bg-red-500/10"
                   >
                     Clear
                   </button>
@@ -837,14 +837,14 @@ export function DealForm({
                             }`}
                           >
                             {msg.is_internal && (
-                              <p className="mb-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700">
+                              <p className="mb-0.5 text-xs font-semibold uppercase tracking-wide text-amber-700">
                                 Internal Note
                               </p>
                             )}
                             <p className="whitespace-pre-wrap">
                               {msg.content_text ?? `[${msg.content_type}]`}
                             </p>
-                            <p className="mt-1 text-[10px] opacity-70">
+                            <p className="mt-1 text-xs opacity-70">
                               {new Date(msg.created_at).toLocaleString("en-IN", {
                                 month: "short",
                                 day: "numeric",
@@ -924,7 +924,7 @@ export function DealForm({
                             >
                               {task.title}
                             </p>
-                            <p className="text-[10px] text-muted-foreground">
+                            <p className="text-xs text-muted-foreground">
                               Due{" "}
                               {new Date(task.due_at).toLocaleString("en-IN", {
                                 month: "short",
@@ -935,7 +935,7 @@ export function DealForm({
                             </p>
                           </div>
                         </div>
-                        <span className="shrink-0 rounded bg-card px-1.5 py-0.5 text-[10px] capitalize text-muted-foreground">
+                        <span className="shrink-0 rounded bg-card px-1.5 py-0.5 text-xs capitalize text-muted-foreground">
                           {task.status}
                         </span>
                       </button>
@@ -976,7 +976,7 @@ export function DealForm({
                             <Bell className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                             <div className="min-w-0 flex-1">
                               <p className="text-foreground">{entry.text}</p>
-                              <p className="mt-0.5 text-[10px] text-muted-foreground">
+                              <p className="mt-0.5 text-xs text-muted-foreground">
                                 {entry.kind.replace(/_/g, " ")} •{" "}
                                 {new Date(entry.at).toLocaleString("en-IN", {
                                   month: "short",

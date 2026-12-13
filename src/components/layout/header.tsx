@@ -77,7 +77,7 @@ export function Header({ onOpenSidebar }: HeaderProps) {
         >
           <Bell className="size-5" strokeWidth={1.5} />
           {unreadNotifications > 0 ? (
-            <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-[#f5a623] text-[10px] font-bold text-white">
+            <span className="absolute right-1 top-1 flex size-4 items-center justify-center rounded-full bg-[#f5a623] text-xs font-bold text-white">
               {unreadNotifications > 9 ? "9+" : unreadNotifications}
             </span>
           ) : null}

@@ -266,25 +266,25 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
             {(contact.city || contact.language || contact.source) && (
               <div className="flex flex-wrap items-center gap-1.5 px-2 pt-1">
                 {contact.city && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] text-foreground">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs text-foreground">
                     <MapPin className="h-3 w-3 text-muted-foreground" />
                     {contact.city}
                   </span>
                 )}
                 {contact.language && (
-                  <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-[11px] text-foreground">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 text-xs text-foreground">
                     <Globe className="h-3 w-3 text-muted-foreground" />
                     {contact.language}
                   </span>
                 )}
                 {contact.lifecycle_stage && (
-                  <span className="rounded-md bg-primary/10 px-2 py-0.5 text-[11px] font-medium capitalize text-primary">
+                  <span className="rounded-md bg-primary/10 px-2 py-0.5 text-xs font-medium capitalize text-primary">
                     {contact.lifecycle_stage}
                   </span>
                 )}
                 {contact.lead_source && (
                   <span
-                    className="inline-flex max-w-full items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300"
+                    className="inline-flex max-w-full items-center gap-1 rounded-md bg-amber-500/15 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-300"
                     title="Lead source"
                   >
                     <span aria-hidden>📍</span>
@@ -293,7 +293,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 )}
                 <span
                   className={cn(
-                    "rounded-md px-2 py-0.5 text-[11px] font-medium",
+                    "rounded-md px-2 py-0.5 text-xs font-medium",
                     contact.opted_in === false
                       ? "bg-red-500/15 text-red-600 dark:text-red-300"
                       : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
@@ -307,16 +307,16 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
             {/* Total Spent (₹), Last Order, Lead Score */}
             <div className="mt-2 grid grid-cols-2 gap-1.5 rounded-lg border border-border bg-muted/30 p-2.5 text-xs">
               <div>
-                <p className="text-[10px] text-muted-foreground">Total Spent</p>
+                <p className="text-xs text-muted-foreground">Total Spent</p>
                 <p className="font-bold text-foreground">
                   ₹{crmMetrics.totalSpent.toLocaleString("en-IN")}
                 </p>
               </div>
               <div>
-                <p className="text-[10px] text-muted-foreground">Lead Score</p>
+                <p className="text-xs text-muted-foreground">Lead Score</p>
                 <span
                   className={cn(
-                    "inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold",
+                    "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold",
                     crmMetrics.leadScore === "Hot"
                       ? "bg-red-500/15 text-red-600 dark:text-red-300"
                       : crmMetrics.leadScore === "Warm"
@@ -332,7 +332,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 </span>
               </div>
               <div className="col-span-2">
-                <p className="text-[10px] text-muted-foreground">Last Order</p>
+                <p className="text-xs text-muted-foreground">Last Order</p>
                 <p className="truncate font-medium text-foreground">
                   {crmMetrics.lastOrder || "—"}
                 </p>
@@ -419,7 +419,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                 tags.map((tag) => (
                   <span
                     key={tag.contact_tag_id}
-                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
+                    className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium"
                     style={{
                       backgroundColor: `${tag.color}20`,
                       color: tag.color,
@@ -473,7 +473,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                       </span>
                       {deal.stage && (
                         <span
-                          className="rounded-full px-1.5 py-0.5 text-[10px]"
+                          className="rounded-full px-1.5 py-0.5 text-xs"
                           style={{
                             backgroundColor: `${deal.stage.color}20`,
                             color: deal.stage.color,
@@ -526,7 +526,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                     <p className="whitespace-pre-wrap text-xs text-muted-foreground">
                       {note.note_text}
                     </p>
-                    <p className="mt-1 text-[10px] text-muted-foreground">
+                    <p className="mt-1 text-xs text-muted-foreground">
                       {format(new Date(note.created_at), "PP HH:mm", { locale: dateLocale })}
                     </p>
                   </div>
@@ -554,14 +554,14 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
                         <span className="font-medium capitalize text-foreground">
                           {ch.status}
                         </span>
-                        <span className="text-[10px] text-muted-foreground">
+                        <span className="text-xs text-muted-foreground">
                           {format(new Date(ch.last_message_at || ch.created_at), "PP", {
                             locale: dateLocale,
                           })}
                         </span>
                       </div>
                       {ch.last_message_text && (
-                        <p className="mt-1 truncate text-[11px] text-muted-foreground">
+                        <p className="mt-1 truncate text-xs text-muted-foreground">
                           {ch.last_message_text}
                         </p>
                       )}

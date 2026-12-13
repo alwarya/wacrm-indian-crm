@@ -13,6 +13,7 @@ import {
   Tags,
   User,
   UsersRound,
+  Webhook,
   Zap,
   type LucideIcon,
 } from 'lucide-react';
@@ -41,6 +42,7 @@ export const SETTINGS_SECTIONS = [
   'deals',
   'members',
   'api',
+  'webhooks',
 ] as const;
 
 export type SettingsSection = (typeof SETTINGS_SECTIONS)[number];
@@ -52,7 +54,7 @@ export interface SectionMeta {
   id: SettingsSection;
   label: string;
   icon: LucideIcon;
-  group: 'top' | 'shop' | 'messages' | 'team' | 'account' | 'advanced';
+  group: 'top' | 'shop' | 'messages' | 'team' | 'account' | 'advanced' | 'developer';
 }
 
 export const SECTION_META: Record<SettingsSection, SectionMeta> = {
@@ -70,7 +72,8 @@ export const SECTION_META: Record<SettingsSection, SectionMeta> = {
   fields: { id: 'fields', label: 'Fields & tags', icon: Tags, group: 'advanced' },
   deals: { id: 'deals', label: 'Payments & currency', icon: Coins, group: 'shop' },
   members: { id: 'members', label: 'Team members', icon: UsersRound, group: 'team' },
-  api: { id: 'api', label: 'API keys (developers)', icon: KeyRound, group: 'advanced' },
+  api: { id: 'api', label: 'API keys (developers)', icon: KeyRound, group: 'developer' },
+  webhooks: { id: 'webhooks', label: 'Webhooks', icon: Webhook, group: 'developer' },
 };
 
 export const RAIL_GROUPS: { label: string | null; group: SectionMeta['group'] }[] = [
@@ -80,6 +83,7 @@ export const RAIL_GROUPS: { label: string | null; group: SectionMeta['group'] }[
   { label: 'Team', group: 'team' },
   { label: 'Account', group: 'account' },
   { label: 'Advanced', group: 'advanced' },
+  { label: 'Developer configuration', group: 'developer' },
 ];
 
 function isSection(value: string | null): value is SettingsSection {

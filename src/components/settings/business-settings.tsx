@@ -469,7 +469,7 @@ export function BusinessSettings() {
                 autoCapitalize="none"
                 autoCorrect="off"
               />
-              <p className="text-[11px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Customer ka payment seedha isi UPI ID par jayega. Double-check kar lo.
               </p>
             </div>

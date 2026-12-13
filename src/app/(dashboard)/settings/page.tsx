@@ -14,6 +14,7 @@ import { AppearancePanel } from '@/components/settings/appearance-panel';
 import { BusinessSettings } from '@/components/settings/business-settings';
 import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
 import { TemplateManager } from '@/components/settings/template-manager';
+import { WebhooksSettings } from '@/components/settings/webhooks-settings';
 import { LeadSourcesSettings } from '@/components/settings/lead-sources-settings';
 import { WelcomeMessageSettings } from '@/components/settings/welcome-message-settings';
 import { QuickRepliesManager } from '@/components/settings/quick-replies-manager';
@@ -89,6 +90,7 @@ function SettingsPageInner() {
     deals: <DealsSettings />,
     members: <MembersTab />,
     api: <ApiKeysSettings />,
+    webhooks: <WebhooksSettings />,
   };
 
   return (

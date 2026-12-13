@@ -245,19 +245,19 @@ export function LeadSourcesSettings() {
 
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="rounded-xl border border-border bg-card px-4 py-3">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Tagged leads
           </p>
           <p className="mt-1 text-2xl font-bold tabular-nums">{taggedTotal}</p>
         </div>
         <div className="rounded-xl border border-border bg-card px-4 py-3">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Sources
           </p>
           <p className="mt-1 text-2xl font-bold tabular-nums">{sources.length}</p>
         </div>
         <div className="rounded-xl border border-border bg-card px-4 py-3">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             From Meta ads
           </p>
           <p className="mt-1 text-2xl font-bold tabular-nums">{adLeads}</p>

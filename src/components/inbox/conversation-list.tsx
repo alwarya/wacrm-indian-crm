@@ -274,7 +274,7 @@ export function ConversationList({
               type="button"
               onClick={() => setFilter(tab.value)}
               className={cn(
-                "rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors",
+                "rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
                 filter === tab.value
                   ? "bg-primary text-primary-foreground"
                   : "bg-muted text-muted-foreground hover:text-foreground",
@@ -324,7 +324,7 @@ export function ConversationList({
               >
                 {t("tags")}
                 {selectedTagIds.length > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
                     {selectedTagIds.length}
                   </span>
                 )}
@@ -409,7 +409,7 @@ export function ConversationList({
                 <button
                   key={id}
                   onClick={() => toggleTag(id)}
-                  className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] text-foreground hover:bg-muted/70"
+                  className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-foreground hover:bg-muted/70"
                 >
                   <span
                     className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -423,7 +423,7 @@ export function ConversationList({
             {selectedCompany && (
               <button
                 onClick={() => setSelectedCompany(null)}
-                className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] text-foreground hover:bg-muted/70"
+                className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-xs text-foreground hover:bg-muted/70"
               >
                 <span className="max-w-24 truncate">{selectedCompany}</span>
                 <X className="h-3 w-3" />
@@ -431,7 +431,7 @@ export function ConversationList({
             )}
             <button
               onClick={clearContactFilters}
-              className="px-1 text-[11px] text-muted-foreground hover:text-foreground"
+              className="px-1 text-xs text-muted-foreground hover:text-foreground"
             >
               {t("clearAll")}
             </button>
@@ -626,7 +626,7 @@ function ConversationItem({
           <span className="truncate text-sm font-semibold text-foreground">
             {displayName}
           </span>
-          <span className="shrink-0 text-[10px] text-muted-foreground">{timeAgo}</span>
+          <span className="shrink-0 text-xs text-muted-foreground">{timeAgo}</span>
         </div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
           <p className="truncate text-xs text-muted-foreground">
@@ -634,7 +634,7 @@ function ConversationItem({
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
             {conversation.unread_count > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
                 {conversation.unread_count}
               </span>
             )}
@@ -652,7 +652,7 @@ function ConversationItem({
             {contact.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag.id}
-                className="rounded px-1.5 py-px text-[9px] font-medium"
+                className="rounded px-1.5 py-px text-xs font-medium"
                 style={{
                   backgroundColor: `${tag.color}20`,
                   color: tag.color,
@@ -669,7 +669,7 @@ function ConversationItem({
               type="button"
               disabled={sendingOffer}
               onClick={(e) => void handleSendSorryOffer(e)}
-              className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/25 disabled:opacity-50 dark:text-amber-300"
+              className="inline-flex items-center gap-1 rounded-md bg-amber-500/15 px-2.5 py-1 text-xs font-semibold text-amber-700 hover:bg-amber-500/25 disabled:opacity-50 dark:text-amber-300"
             >
               {sendingOffer ? "Sending..." : "Send Sorry + Offer"}
             </button>

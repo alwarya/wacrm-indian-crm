@@ -387,7 +387,7 @@ export default function AutomationsPage() {
                 {testResult.log?.steps_executed && (
                   <ul className="space-y-1">
                     {testResult.log.steps_executed.map((st, idx) => (
-                      <li key={idx} className="flex items-center justify-between gap-2 text-[11px]">
+                      <li key={idx} className="flex items-center justify-between gap-2 text-xs">
                         <span className="font-mono text-foreground">{st.step_type}</span>
                         <span className="truncate text-muted-foreground">
                           {st.status} {st.detail ? `· ${st.detail}` : ""}
@@ -475,7 +475,7 @@ function AutomationCard({
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <span
               className={cn(
-                "inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
                 meta.pillClass,
               )}
             >

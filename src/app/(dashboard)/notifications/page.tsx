@@ -286,7 +286,7 @@ export default function NotificationsPage() {
                         {copy.body}
                       </p>
                     )}
-                    <p className="mt-1 text-[11px] text-muted-foreground/70">
+                    <p className="mt-1 text-xs text-muted-foreground/70">
                       {formatDistanceToNow(new Date(n.created_at), {
                         locale: dateLocale,
                         addSuffix: true,

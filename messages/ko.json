@@ -712,7 +712,10 @@
       "importCardTitle": "Excel / CSV에서 가져오기",
       "importCardDesc": "시트에서 여러 고객을 한 번에.",
       "addOneTitle": "고객 한 명 추가",
-      "addOneDesc": "이름과 번호를 입력하세요."
+      "addOneDesc": "이름과 번호를 입력하세요.",
+      "colEmail": "이메일",
+      "rowsPerPage": "페이지당 행",
+      "broadcast": "브로드캐스트"
     },
     "form": {
       "addTitle": "연락처 추가",
@@ -1023,7 +1026,8 @@
         "delivery": "전달",
         "read": "읽음",
         "status": "상태",
-        "date": "날짜"
+        "date": "날짜",
+        "action": "작업"
       },
       "errorLoad": "브로드캐스트를 불러오지 못했습니다",
       "broadcastInProgress": "브로드캐스트 진행 중",
@@ -1041,7 +1045,14 @@
       "colReplied": "답장",
       "festiveSummary": "축제 오퍼: 바로 보낼 수 있는 템플릿",
       "show": "보기",
-      "subtitleNote": "공식 Cloud API 템플릿 및 자동 수신 거부 준수"
+      "subtitleNote": "공식 Cloud API 템플릿 및 자동 수신 거부 준수",
+      "shopifyTitle": "아직 Shopify 캠페인이 없습니다",
+      "shopifyDesc": "Shopify를 연결하면 주문 알림과 장바구니 알림을 여기서 보낼 수 있습니다. Shopify 연동은 곧 제공됩니다.",
+      "shopifyCta": "연동 보기",
+      "view": "보기",
+      "tabAll": "전체",
+      "tabShopify": "Shopify",
+      "tabsLabel": "캠페인 출처"
     },
     "status": {
       "draft": "초안",
@@ -1566,7 +1577,25 @@
       "triggerKeyword": "트리거 조건: {keywords}",
       "triggerFirstInbound": "연락처의 첫 수신 메시지에서 트리거됨",
       "triggerManual": "수동 트리거",
-      "cloneFailedStatus": "복제 실패: {status}"
+      "cloneFailedStatus": "복제 실패: {status}",
+      "how": {
+        "heading": "WhatsApp 양식 작동 방식",
+        "step1": {
+          "title": "양식 선택",
+          "desc": "기본 양식으로 시작하거나 직접 만드세요."
+        },
+        "step2": {
+          "title": "내 것으로 만들기",
+          "desc": "질문을 내 비즈니스에 맞게 수정하세요."
+        },
+        "step3": {
+          "title": "고객이 WhatsApp에서 작성",
+          "desc": "모든 답변이 받은편지함에 들어옵니다."
+        },
+        "mock1": "이름이 무엇인가요?",
+        "mock2": "Aarav Sharma",
+        "mock3": "어느 반을 원하시나요?"
+      }
     },
     "edit": {
       "notFound": "플로우를 찾을 수 없습니다.",
@@ -2039,7 +2068,10 @@
         "Authentication": "인증"
       },
       "filterLabel": "상태별 템플릿 필터",
-      "filterAll": "전체"
+      "filterAll": "전체",
+      "filtersTitle": "필터",
+      "filterStatus": "상태",
+      "filterCategory": "업종 / 카테고리"
     },
     "roles": {
       "admin": "관리자",
@@ -2171,7 +2203,8 @@
       "inbox": "인박스",
       "members": "팀원",
       "api": "API 키",
-      "welcome": "환영 메시지"
+      "welcome": "환영 메시지",
+      "webhooks": "웹훅"
     },
     "groups": {
       "account": "계정",
@@ -2179,7 +2212,8 @@
       "shop": "내 매장",
       "messages": "메시지",
       "team": "팀",
-      "advanced": "고급"
+      "advanced": "고급",
+      "developer": "개발자 설정"
     },
     "profile": {
       "title": "내 프로필",
@@ -2519,6 +2553,20 @@
       "savedOff": "환영 메시지가 저장되었습니다(꺼짐)",
       "customerSees": "고객에게 보이는 화면",
       "previewEmpty": "입력하는 대로 여기에 메시지가 표시됩니다."
+    },
+    "webhooks": {
+      "title": "웹훅",
+      "description": "고객이 메시지를 보내면 Meta가 호출하는 주소입니다. Meta 앱에 붙여넣으세요.",
+      "urlLabel": "콜백 URL",
+      "copy": "URL 복사",
+      "copied": "URL 복사됨",
+      "copyFailed": "복사할 수 없습니다. URL을 선택해 복사하세요.",
+      "stepsTitle": "세 단계로 설정",
+      "step1": "Meta for Developers에서 앱을 열고 WhatsApp, 구성으로 이동하세요.",
+      "step2": "위 콜백 URL과 인증 토큰(WhatsApp 번호 화면에 저장됨)을 붙여넣으세요.",
+      "step3": "messages 필드를 구독하면 새 채팅과 전송 상태가 받은편지함에 들어옵니다.",
+      "openWhatsApp": "WhatsApp 번호 설정 열기",
+      "docs": "Meta 웹훅 가이드"
     }
   },
   "SignupPage": {

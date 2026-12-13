@@ -1313,7 +1313,7 @@ export function MessageThread({
           <Badge
             variant="outline"
             className={cn(
-              "ml-1 hidden shrink-0 whitespace-nowrap gap-1 border-border text-[10px] xl:inline-flex",
+              "ml-1 hidden shrink-0 whitespace-nowrap gap-1 border-border text-xs xl:inline-flex",
               sessionInfo.expired ? "text-red-400" : "text-primary"
             )}
           >
@@ -1375,14 +1375,14 @@ export function MessageThread({
           {needsHuman && (
             <span
               data-testid="needs-human-badge"
-              className="inline-flex h-7 items-center gap-1 rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 text-[11px] font-semibold text-orange-700 dark:text-orange-300"
+              className="inline-flex h-7 items-center gap-1 rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 text-xs font-semibold text-orange-700 dark:text-orange-300"
             >
               ⚠️ {t("needsHuman")}
             </span>
           )}
 
           {/* Module 4: Visible AI Takeover pill + Pause/Resume toggle */}
-          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 px-2 py-0.5 text-[11px]">
+          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 px-2 py-0.5 text-xs">
             <span className="font-semibold text-foreground" data-testid="ai-status-pill">
               {!aiPaused
                 ? `🤖 ${t("aiReplying")}`
@@ -1394,7 +1394,7 @@ export function MessageThread({
               type="button"
               disabled={aiToggleBusy}
               onClick={() => void handleToggleAi(!aiPaused, !aiPaused)}
-              className="ml-1 rounded-full bg-background px-2 py-0.5 text-[10px] font-semibold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
+              className="ml-1 rounded-full bg-background px-2 py-0.5 text-xs font-semibold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
             >
               {aiPaused ? t("resumeAi") : t("pauseAi")}
             </button>
@@ -1408,7 +1408,7 @@ export function MessageThread({
                 setSimModalOpen(true);
               }}
               title={t("testAiTitle")}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 text-[11px] font-semibold text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 text-xs font-semibold text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
             >
               <span>{t("testAi")} 🧪</span>
             </button>
@@ -1570,7 +1570,7 @@ export function MessageThread({
               <div key={group.date}>
                 {/* Date separator */}
                 <div className="mb-4 flex items-center justify-center">
-                  <span className="rounded-full bg-muted px-3 py-1 text-[10px] font-medium text-muted-foreground">
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                     {formatDateSeparator(group.date, t, locale)}
                   </span>
                 </div>
@@ -1809,7 +1809,7 @@ export function MessageThread({
                   key={preset}
                   type="button"
                   onClick={() => setSimText(preset)}
-                  className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11px] text-foreground hover:bg-muted/70"
+                  className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-xs text-foreground hover:bg-muted/70"
                 >
                   {preset}
                 </button>

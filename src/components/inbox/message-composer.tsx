@@ -604,7 +604,7 @@ export function MessageComposer({
             type="button"
             onClick={() => setInternalMode(false)}
             className={cn(
-              "rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors",
+              "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
               !internalMode
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -616,7 +616,7 @@ export function MessageComposer({
             type="button"
             onClick={() => setInternalMode(true)}
             className={cn(
-              "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium transition-colors",
+              "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
               internalMode
                 ? "bg-amber-500 text-white"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground",
@@ -633,7 +633,7 @@ export function MessageComposer({
                   type="button"
                   disabled={inputsDisabled}
                   onClick={onOpenCatalogue}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
                 >
                   <ShoppingBag className="h-3 w-3 text-primary" />
                   {t("catalogue")}
@@ -644,7 +644,7 @@ export function MessageComposer({
                   type="button"
                   disabled={inputsDisabled}
                   onClick={onOpenPaymentLink}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
                 >
                   <IndianRupee className="h-3 w-3 text-emerald-600" />
                   {t("paymentLink")}
@@ -655,7 +655,7 @@ export function MessageComposer({
                   type="button"
                   disabled={inputsDisabled}
                   onClick={onOpenAppointment}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
                 >
                   <CalendarClock className="h-3 w-3 text-primary" />
                   {t("appointment")}
@@ -963,7 +963,7 @@ export function MessageComposer({
           `items-end` buttons below the textarea. Indented to line up
           under the textarea left edge. */}
       {!draft && !recording && (
-        <p className="mt-1 pl-1 text-[10px] text-muted-foreground sm:pl-[5.5rem]">
+        <p className="mt-1 pl-1 text-xs text-muted-foreground sm:pl-[5.5rem]">
           {t("draftHint")}
         </p>
       )}

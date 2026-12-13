@@ -244,12 +244,12 @@ export function WelcomeMessageSettings() {
               <div className="mt-1.5 min-h-56 rounded-2xl bg-[#efeae2] bg-[url('/inbox-doodle.svg')] bg-repeat p-3 dark:bg-[#0b141a]">
                 <div className="ml-auto mb-2 max-w-[75%] rounded-xl rounded-tr-sm bg-[#d9fdd3] px-3 py-2 text-[13px] text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
                   Hi
-                  <p className="text-right text-[10px] text-[#667781]">10:30</p>
+                  <p className="text-right text-xs text-[#667781]">10:30</p>
                 </div>
                 {text.trim() ? (
                   <div className="max-w-[88%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
                     <p className="whitespace-pre-wrap">{previewWelcome(text)}</p>
-                    <p className="mt-0.5 text-right text-[10px] text-[#667781]">10:30</p>
+                    <p className="mt-0.5 text-right text-xs text-[#667781]">10:30</p>
                   </div>
                 ) : (
                   <p className="mt-6 text-center text-xs text-[#667781]">

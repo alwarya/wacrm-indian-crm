@@ -404,7 +404,8 @@
       "team": "टीम",
       "advanced": "प्रगत",
       "account": "खाते",
-      "workspace": "वर्कस्पेस"
+      "workspace": "वर्कस्पेस",
+      "developer": "डेव्हलपर कॉन्फिगरेशन"
     },
     "sections": {
       "business": "तुमचे दुकान",
@@ -421,7 +422,8 @@
       "lead-sources": "लीडचे स्रोत",
       "quick-replies": "क्विक रिप्लाय",
       "fields": "फील्ड आणि टॅग",
-      "members": "टीम सदस्य"
+      "members": "टीम सदस्य",
+      "webhooks": "वेबहुक"
     },
     "pageTitle": "सेटिंग्ज",
     "pageDesc": "सर्व काही एकाच ठिकाणी — तुमचे खाते आणि वर्कस्पेस. व्यवस्थापित करण्यासाठी एक विभाग निवडा.",
@@ -663,7 +665,10 @@
         "Authentication": "ऑथेंटिकेशन"
       },
       "filterLabel": "स्टेटसनुसार टेम्पलेट निवडा",
-      "filterAll": "सर्व"
+      "filterAll": "सर्व",
+      "filtersTitle": "फिल्टर",
+      "filterStatus": "स्थिती",
+      "filterCategory": "इंडस्ट्री / श्रेणी"
     },
     "roles": {
       "admin": "अॅडमिन",
@@ -1118,6 +1123,20 @@
       "savedOff": "स्वागत संदेश सेव्ह झाला (बंद)",
       "customerSees": "तुमचा ग्राहक काय पाहतो",
       "previewEmpty": "तुम्ही लिहिताना तुमचा मेसेज इथे दिसेल."
+    },
+    "webhooks": {
+      "title": "वेबहुक",
+      "description": "ग्राहकाने मेसेज केल्यावर Meta हा पत्ता कॉल करतो. तो तुमच्या Meta ॲपमध्ये पेस्ट करा.",
+      "urlLabel": "कॉलबॅक URL",
+      "copy": "URL कॉपी करा",
+      "copied": "URL कॉपी झाला",
+      "copyFailed": "कॉपी झाले नाही. URL निवडून स्वतः कॉपी करा.",
+      "stepsTitle": "तीन टप्प्यांत सेट करा",
+      "step1": "Meta for Developers मध्ये तुमचा ॲप उघडा आणि WhatsApp, मग Configuration वर जा.",
+      "step2": "वरील कॉलबॅक URL आणि तुमचा व्हेरिफाय टोकन (WhatsApp नंबर स्क्रीनवर सेव्ह) पेस्ट करा.",
+      "step3": "messages फील्ड सबस्क्राइब करा म्हणजे नवीन चॅट आणि डिलिव्हरी अपडेट इनबॉक्समध्ये येतील.",
+      "openWhatsApp": "WhatsApp नंबर सेटिंग्ज उघडा",
+      "docs": "Meta वेबहुक मार्गदर्शक"
     }
   },
   "Contacts": {
@@ -1191,7 +1210,10 @@
       "importCardTitle": "Excel / CSV मधून इम्पोर्ट करा",
       "importCardDesc": "तुमच्या शीटमधून अनेक ग्राहक एकाच वेळी.",
       "addOneTitle": "एक ग्राहक जोडा",
-      "addOneDesc": "नाव आणि नंबर टाका."
+      "addOneDesc": "नाव आणि नंबर टाका.",
+      "colEmail": "ईमेल",
+      "rowsPerPage": "प्रति पान ओळी",
+      "broadcast": "ब्रॉडकास्ट"
     },
     "form": {
       "addTitle": "संपर्क जोडा",
@@ -1502,7 +1524,8 @@
         "delivery": "डिलिव्हरी",
         "read": "वाचले",
         "status": "स्थिती",
-        "date": "तारीख"
+        "date": "तारीख",
+        "action": "क्रिया"
       },
       "errorLoad": "ब्रॉडकास्ट लोड करता आले नाहीत",
       "broadcastInProgress": "ब्रॉडकास्ट सुरू आहे",
@@ -1520,7 +1543,14 @@
       "colReplied": "उत्तर",
       "festiveSummary": "सण ऑफर: पाठवायला तयार हिंग्लिश टेम्पलेट",
       "show": "दाखवा",
-      "subtitleNote": "अधिकृत Cloud API टेम्पलेट आणि आपोआप ऑप्ट-आउट नियमांचे पालन"
+      "subtitleNote": "अधिकृत Cloud API टेम्पलेट आणि आपोआप ऑप्ट-आउट नियमांचे पालन",
+      "shopifyTitle": "अजून Shopify कॅम्पेन नाहीत",
+      "shopifyDesc": "Shopify कनेक्ट करून येथून ऑर्डर अपडेट आणि कार्ट रिमाइंडर पाठवा. Shopify कनेक्शन लवकरच येत आहे.",
+      "shopifyCta": "इंटीग्रेशन पहा",
+      "view": "पहा",
+      "tabAll": "सर्व",
+      "tabShopify": "Shopify",
+      "tabsLabel": "कॅम्पेन स्रोत"
     },
     "status": {
       "draft": "ड्राफ्ट",
@@ -2114,7 +2144,25 @@
       "triggerKeyword": "यावर चालतो: {keywords}",
       "triggerFirstInbound": "संपर्काच्या पहिल्याच येणाऱ्या मेसेजवर चालतो",
       "triggerManual": "हाताने चालवणे",
-      "cloneFailedStatus": "क्लोन अयशस्वी: {status}"
+      "cloneFailedStatus": "क्लोन अयशस्वी: {status}",
+      "how": {
+        "heading": "WhatsApp फॉर्म कसे काम करतात",
+        "step1": {
+          "title": "फॉर्म निवडा",
+          "desc": "तयार फॉर्मपासून सुरू करा किंवा स्वतःचा बनवा."
+        },
+        "step2": {
+          "title": "स्वतःचा बनवा",
+          "desc": "प्रश्न तुमच्या व्यवसायानुसार बदला."
+        },
+        "step3": {
+          "title": "ग्राहक WhatsApp मध्ये भरतात",
+          "desc": "प्रत्येक उत्तर तुमच्या इनबॉक्समध्ये येतो."
+        },
+        "mock1": "तुमचे नाव काय आहे?",
+        "mock2": "आरव शर्मा",
+        "mock3": "तुम्हाला कोणता बॅच हवा आहे?"
+      }
     },
     "edit": {
       "notFound": "फ्लो सापडला नाही.",

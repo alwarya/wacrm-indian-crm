@@ -251,9 +251,9 @@ function MessageContent({
         <div>
           <span
             className={cn(
-              "mb-1 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium",
+              "mb-1 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium",
               isAgent
-                ? "bg-primary-foreground/20 text-primary-foreground"
+                ? "bg-black/10 text-[#111b21]"
                 : "bg-primary/20 text-primary",
             )}
           >
@@ -277,8 +277,8 @@ function MessageContent({
           {view.footer && (
             <p
               className={cn(
-                "mt-1 break-words text-[11px]",
-                isAgent ? "text-primary-foreground/70" : "text-muted-foreground",
+                "mt-1 break-words text-xs",
+                isAgent ? "text-[#111b21]/60" : "text-muted-foreground",
               )}
             >
               {view.footer}
@@ -288,7 +288,7 @@ function MessageContent({
             <div
               className={cn(
                 "mt-2 flex flex-col border-t",
-                isAgent ? "border-primary-foreground/20" : "border-border",
+                isAgent ? "border-black/15" : "border-border",
               )}
             >
               {view.buttons.map((button, i) => {
@@ -299,7 +299,7 @@ function MessageContent({
                     className={cn(
                       "flex items-center justify-center gap-1.5 border-t py-1.5 text-sm font-medium first:border-t-0",
                       isAgent
-                        ? "border-primary-foreground/20 text-primary-foreground"
+                        ? "border-black/15 text-[#111b21]"
                         : "border-border text-primary",
                     )}
                   >
@@ -338,7 +338,7 @@ function MessageContent({
       if (message.sender_type === "customer") {
         return (
           <div className="flex flex-col gap-0.5">
-            <span className="inline-flex items-center gap-1 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+            <span className="inline-flex items-center gap-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
               <CornerDownLeft className="h-3 w-3" />
               {t("buttonReply")}
             </span>
@@ -392,7 +392,7 @@ export function MessageBubble({
     return (
       <div className="flex flex-col items-end">
         <div className="max-w-md rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-foreground">
-          <div className="mb-1 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
+          <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
             <Lock className="h-3 w-3" />
             Internal Note · Not visible to customer
           </div>
@@ -400,7 +400,7 @@ export function MessageBubble({
             {message.content_text ?? ""}
           </p>
           <div className="mt-1 flex justify-end">
-            <span className="text-[10px] text-amber-800/70 dark:text-amber-200/70">
+            <span className="text-xs text-amber-800/70 dark:text-amber-200/70">
               {time}
             </span>
           </div>
@@ -422,7 +422,7 @@ export function MessageBubble({
         className={cn(
           "relative rounded-2xl px-3 py-2",
           isAgent
-            ? "rounded-br-md bg-primary text-primary-foreground"
+            ? "rounded-br-md bg-[#d9fdd3] text-[#111b21]"
             : "rounded-bl-md bg-muted text-foreground",
         )}
       >
@@ -452,7 +452,7 @@ export function MessageBubble({
               glance. */}
           {message.ai_generated && (
             <span
-              className="inline-flex items-center gap-0.5 rounded-full bg-primary-foreground/20 px-1.5 py-px text-[9px] font-semibold uppercase leading-none tracking-wide text-primary-foreground"
+              className="inline-flex items-center gap-0.5 rounded-full bg-black/10 px-1.5 py-px text-xs font-semibold uppercase leading-none tracking-wide text-[#111b21]"
               title={t("aiBadgeTitle")}
             >
               <Sparkles className="h-2.5 w-2.5" />
@@ -461,12 +461,12 @@ export function MessageBubble({
           )}
           <span
             className={cn(
-              "text-[10px]",
+              "text-xs",
               // Outbound bubbles sit on the primary fill, so the
               // timestamp must read against that (not the neutral
               // foreground) — otherwise it goes low-contrast in light
               // mode. Inbound bubbles use the muted surface.
-              isAgent ? "text-primary-foreground/70" : "text-muted-foreground",
+              isAgent ? "text-[#111b21]/60" : "text-muted-foreground",
             )}
           >
             {time}
@@ -476,7 +476,7 @@ export function MessageBubble({
       </div>
       {failure && (
         <p
-          className="mt-0.5 px-1 text-[10px] leading-tight text-muted-foreground"
+          className="mt-0.5 px-1 text-xs leading-tight text-muted-foreground"
           title={failure}
         >
           {t("notDelivered")}: {failure}

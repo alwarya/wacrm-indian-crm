@@ -38,8 +38,9 @@ export function ThemedToaster() {
   return (
     <Toaster
       theme={isClient ? mode : DEFAULT_MODE}
-      position="top-right"
+      position="bottom-right"
       toastOptions={{
+        classNames: { error: "!border-l-4 !border-l-[#dc2626]" },
         style: {
           background: "var(--popover)",
           border: "1px solid var(--border)",

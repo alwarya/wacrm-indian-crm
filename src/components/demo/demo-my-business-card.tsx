@@ -86,7 +86,7 @@ export function DemoMyBusinessCard({
   }
 
   return (
-    <Card className={`border-primary/30 bg-gradient-to-br from-primary/5 via-card to-amber-500/5 ${className}`}>
+    <Card className={`border-primary/30 bg-card ${className}`}>
       <CardHeader className={compact ? 'pb-3' : 'pb-4'}>
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
@@ -95,7 +95,7 @@ export function DemoMyBusinessCard({
             </div>
             <span>Demo My Business — See YOUR Shop in 5 Seconds</span>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
             <Sparkles className="h-3 w-3" />
             Instant
           </span>
