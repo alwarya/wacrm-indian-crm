@@ -7,9 +7,13 @@ import { toast } from "sonner";
 import { useFormatter } from "next-intl";
 
 import { useAuth } from "@/hooks/use-auth";
-import { REFERRAL_REWARD_CREDITS, creditsToInr, referralCredits } from "@/lib/referrals/reward";
+import type { ReferralSummary } from "@/app/api/referrals/route";
+import { REFERRAL_REWARD_CREDITS, creditsToInr, withRunningBalance } from "@/lib/referrals/reward";
 import { cn } from "@/lib/utils";
 
+const HEAD = "grid grid-cols-4 gap-3 bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-5 py-3 text-[13px] font-semibold text-white";
+const ROW = "grid grid-cols-4 items-center gap-3 border-b border-border px-5 py-3.5 text-sm last:border-0";
+const EMPTY = "px-5 py-8 text-center text-[15px] text-muted-foreground";
 const CARD = "rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";
 
 /** Stable, human-friendly code derived from the account: WA-ABC-1A2B3C. */
@@ -26,7 +30,7 @@ export default function InvitePage() {
   const [tab, setTab] = useState<"referrals" | "rewards" | "activity">("referrals");
 
   const format = useFormatter();
-  const [server, setServer] = useState<{ code: string | null; referrals: Array<{ id: string; name: string; joinedAt: string }> } | null>(null);
+  const [server, setServer] = useState<ReferralSummary | null>(null);
   useEffect(() => {
     let cancelled = false;
     fetch("/api/referrals")
@@ -46,8 +50,19 @@ export default function InvitePage() {
   const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const rewardCredits = format.number(REFERRAL_REWARD_CREDITS);
   const rewardInr = inr(creditsToInr(REFERRAL_REWARD_CREDITS));
-  const earnedCredits = referralCredits(referrals.length);
-  const earnedInr = inr(creditsToInr(earnedCredits));
+  const balance = server?.balance ?? 0;
+  const transactions = server?.transactions ?? [];
+  const rewards = transactions.filter((tx) => tx.kind === "referral_reward");
+  const activity = withRunningBalance(transactions, balance);
+  const earnedInr = inr(creditsToInr(server?.earned ?? 0));
+  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
+  const signed = (n: number) => `${n > 0 ? "+" : "−"}${format.number(Math.abs(n))}`;
+  const describe = (tx: (typeof transactions)[number]) =>
+    tx.kind === "adjustment"
+      ? tx.note || t("adjustment")
+      : tx.referredName
+        ? t("rewardFrom", { name: tx.referredName })
+        : t("rewardGeneric");
 
   async function copy(kind: "code" | "link") {
     try {
@@ -125,9 +140,9 @@ export default function InvitePage() {
           <div className="space-y-3 p-5">
             <p className="text-[13px] text-muted-foreground">{t("walletLabel")}</p>
             <p className="text-[32px] font-bold leading-10 text-primary tabular-nums">
-              {t("credits", { credits: format.number(earnedCredits) })}
+              {t("credits", { credits: format.number(balance) })}
             </p>
-            <p className="text-[15px] font-semibold text-muted-foreground tabular-nums">{t("worth", { amount: earnedInr })}</p>
+            <p className="text-[15px] font-semibold text-muted-foreground tabular-nums">{t("worth", { amount: inr(creditsToInr(balance)) })}</p>
             <div>
               <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec]" role="progressbar" aria-valuenow={0} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
                 <div className="h-full w-0 rounded-full bg-primary" />
@@ -135,13 +150,6 @@ export default function InvitePage() {
               <p className="mt-1.5 text-[13px] text-muted-foreground">{t("walletProgress")}</p>
             </div>
             <p className="rounded-lg bg-muted px-3 py-2 text-[13px] text-muted-foreground">{t("walletNote")}</p>
-            <button
-              type="button"
-              disabled
-              className="h-12 w-full cursor-not-allowed rounded-lg bg-primary/45 text-[15px] font-semibold text-white"
-            >
-              {t("claim")}
-            </button>
           </div>
         </section>
       </div>
@@ -178,31 +186,92 @@ export default function InvitePage() {
         ))}
       </div>
 
-      <div className={cn(CARD, "overflow-hidden")}>
-        <div className="grid grid-cols-4 bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-5 py-3 text-[13px] font-semibold text-white">
-          <span>{t("colName")}</span>
-          <span>{t("colJoined")}</span>
-          <span>{t("colStatus")}</span>
-          <span className="text-right">{t("colEarned")}</span>
-        </div>
-        {referrals.length === 0 ? (
-          <p className="px-5 py-8 text-center text-[15px] text-muted-foreground">{t("empty")}</p>
+      <div className={cn(CARD, "overflow-hidden")} role="tabpanel">
+        {tab === "referrals" ? (
+          <>
+            <div className={HEAD}>
+              <span>{t("colName")}</span>
+              <span>{t("colJoined")}</span>
+              <span>{t("colStatus")}</span>
+              <span className="text-right">{t("colEarned")}</span>
+            </div>
+            {referrals.length === 0 ? (
+              <p className={EMPTY}>{t("empty")}</p>
+            ) : (
+              <ul>
+                {referrals.map((r) => (
+                  <li key={r.id} className={ROW}>
+                    <span className="truncate font-medium text-foreground">{r.name}</span>
+                    <span className="text-muted-foreground">{date(r.joinedAt)}</span>
+                    <span>
+                      <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
+                        {r.credits > 0 ? t("credited") : t("signedUp")}
+                      </span>
+                    </span>
+                    <span className="text-right tabular-nums text-foreground">
+                      {r.credits > 0 ? (
+                        <>
+                          {t("credits", { credits: format.number(r.credits) })}
+                          <span className="block text-xs text-muted-foreground">{t("worth", { amount: inr(creditsToInr(r.credits)) })}</span>
+                        </>
+                      ) : (
+                        "—"
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        ) : tab === "rewards" ? (
+          <>
+            <div className={HEAD}>
+              <span className="col-span-2">{t("colDetails")}</span>
+              <span>{t("colDate")}</span>
+              <span className="text-right">{t("colCredits")}</span>
+            </div>
+            {rewards.length === 0 ? (
+              <p className={EMPTY}>{t("emptyRewards", { credits: rewardCredits })}</p>
+            ) : (
+              <ul>
+                {rewards.map((tx) => (
+                  <li key={tx.id} className={ROW}>
+                    <span className="col-span-2 truncate font-medium text-foreground">{describe(tx)}</span>
+                    <span className="text-muted-foreground">{date(tx.createdAt)}</span>
+                    <span className="text-right tabular-nums text-foreground">
+                      {t("credits", { credits: format.number(tx.amount) })}
+                      <span className="block text-xs text-muted-foreground">{t("worth", { amount: inr(creditsToInr(tx.amount)) })}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         ) : (
-          <ul>
-            {referrals.map((r) => (
-              <li key={r.id} className="grid grid-cols-4 items-center border-b border-border px-5 py-3.5 text-sm last:border-0">
-                <span className="truncate font-medium text-foreground">{r.name}</span>
-                <span className="text-muted-foreground">{format.dateTime(new Date(r.joinedAt), { dateStyle: "medium" })}</span>
-                <span>
-                  <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{t("signedUp")}</span>
-                </span>
-                <span className="text-right tabular-nums text-foreground">
-                  {t("credits", { credits: rewardCredits })}
-                  <span className="block text-xs text-muted-foreground">{t("worth", { amount: rewardInr })}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <>
+            <div className={HEAD}>
+              <span>{t("colDate")}</span>
+              <span>{t("colDetails")}</span>
+              <span className="text-right">{t("colCredits")}</span>
+              <span className="text-right">{t("colBalance")}</span>
+            </div>
+            {activity.length === 0 ? (
+              <p className={EMPTY}>{t("emptyActivity")}</p>
+            ) : (
+              <ul>
+                {activity.map((tx) => (
+                  <li key={tx.id} className={ROW}>
+                    <span className="text-muted-foreground">{date(tx.createdAt)}</span>
+                    <span className="truncate font-medium text-foreground">{describe(tx)}</span>
+                    <span className={cn("text-right font-semibold tabular-nums", tx.amount > 0 ? "text-[#00994f]" : "text-destructive")}>
+                      {signed(tx.amount)}
+                    </span>
+                    <span className="text-right tabular-nums text-foreground">{format.number(tx.balanceAfter)}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </div>
 

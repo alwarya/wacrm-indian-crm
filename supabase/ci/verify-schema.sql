@@ -176,6 +176,23 @@ BEGIN
     RAISE EXCEPTION 'anon can execute next_invoice_number — migration 072 grants are wrong';
   END IF;
 
+  -- Credits ledger (073): table, functions, and that only the service
+  -- role can credit an account.
+  IF to_regclass('public.credit_transactions') IS NULL THEN
+    RAISE EXCEPTION 'credit_transactions is missing — migration 073 did not apply';
+  END IF;
+  IF to_regprocedure('public.claim_referral(uuid,text,integer)') IS NULL
+     OR to_regprocedure('public.account_credit_balance(uuid)') IS NULL THEN
+    RAISE EXCEPTION 'credit ledger functions are missing — migration 073 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.claim_referral(uuid,text,integer)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.claim_referral(uuid,text,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'clients can execute claim_referral — migration 073 grants are wrong';
+  END IF;
+  IF has_table_privilege('authenticated', 'public.credit_transactions', 'INSERT') THEN
+    RAISE EXCEPTION 'authenticated can insert credit_transactions — migration 073 grants are wrong';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
