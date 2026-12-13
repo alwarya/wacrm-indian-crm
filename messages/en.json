@@ -3650,7 +3650,12 @@
       "savedProduct": "Product saved",
       "nameRequired": "Add a product name.",
       "priceInvalid": "Enter a valid price.",
-      "skuTaken": "Another product already uses this SKU."
+      "skuTaken": "Another product already uses this SKU.",
+      "duplicate": "Duplicate",
+      "copyFrom": "Copy details from",
+      "copyFromNone": "Start blank",
+      "copyFromHint": "Pick a similar product to fill in everything, then change what is different.",
+      "copiedHint": "Copied from {name}. Change the name, SKU and price where they differ."
     },
     "dialog": {
       "menuItem": "Invoice",

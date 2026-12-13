@@ -3650,7 +3650,12 @@
       "savedProduct": "상품이 저장되었습니다",
       "nameRequired": "상품명을 입력하세요.",
       "priceInvalid": "올바른 가격을 입력하세요.",
-      "skuTaken": "다른 상품이 이미 이 SKU를 사용 중입니다."
+      "skuTaken": "다른 상품이 이미 이 SKU를 사용 중입니다.",
+      "duplicate": "복제",
+      "copyFrom": "다음 상품에서 정보 복사",
+      "copyFromNone": "빈 양식으로 시작",
+      "copyFromHint": "비슷한 상품을 고르면 모두 채워집니다. 다른 부분만 바꾸세요.",
+      "copiedHint": "{name}에서 복사했습니다. 다른 부분의 이름, SKU, 가격을 바꾸세요."
     },
     "dialog": {
       "menuItem": "인보이스",

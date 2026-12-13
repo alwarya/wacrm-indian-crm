@@ -3650,7 +3650,12 @@
       "savedProduct": "Producto guardado",
       "nameRequired": "Añade un nombre de producto.",
       "priceInvalid": "Introduce un precio válido.",
-      "skuTaken": "Otro producto ya usa este SKU."
+      "skuTaken": "Otro producto ya usa este SKU.",
+      "duplicate": "Duplicar",
+      "copyFrom": "Copiar datos de",
+      "copyFromNone": "Empezar en blanco",
+      "copyFromHint": "Elige un producto parecido para rellenarlo todo y cambia lo que sea distinto.",
+      "copiedHint": "Copiado de {name}. Cambia el nombre, el SKU y el precio donde sean distintos."
     },
     "dialog": {
       "menuItem": "Factura",
