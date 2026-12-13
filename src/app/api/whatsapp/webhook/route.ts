@@ -24,6 +24,7 @@ import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
 import { transcribeInboundVoiceNote } from '@/lib/ai/voice-note'
+import { describeInboundImage } from '@/lib/ai/inbound-image'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
 import {
   applyBroadcastRecipientStatus,
@@ -938,7 +939,7 @@ async function processMessage(
     }).catch((err) => console.error('[automations] dispatch failed:', err))
   }
 
-  // AI auto-reply. Runs only for plain-text inbound the deterministic
+  // AI auto-reply. Runs only for inbound the deterministic
   // flow runner did NOT consume (flows win over the LLM), and only when
   // the account has enabled it. Awaited inside `after()` (same reason as
   // the webhook dispatch below); `dispatchInboundToAiReply` owns its
@@ -949,6 +950,11 @@ async function processMessage(
   // transcript stored on the message, which puts it in the AI's context.
   // The transcript only feeds the AI: flows and automations above still
   // see the voice note as before.
+  //
+  // An image is likewise described by a vision model and the description
+  // stored on the message. Described or not, the AI then gets a turn: an
+  // image it can't see reaches it marked as such, so it asks the
+  // customer to describe it instead of leaving them waiting.
   let aiInboundText = inboundText
   if (!contentConsumed && message.type === 'audio' && message.audio?.id) {
     aiInboundText =
@@ -958,6 +964,16 @@ async function processMessage(
         mediaId: message.audio.id,
         accessToken,
       })) ?? ''
+  } else if (!contentConsumed && message.type === 'image' && message.image?.id) {
+    await describeInboundImage({
+      accountId,
+      messageRowId: insertedRows[0].id,
+      mediaId: message.image.id,
+      accessToken,
+    })
+    // The AI reads the image from its stored row (see
+    // buildConversationContext); this only needs to be non-empty.
+    aiInboundText = inboundText || '[image]'
   }
   if (!contentConsumed && !interactiveReplyId && aiInboundText.trim()) {
     await dispatchInboundToAiReply({

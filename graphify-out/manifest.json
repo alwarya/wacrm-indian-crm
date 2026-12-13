@@ -918,9 +918,9 @@
     "semantic_hash": ""
   },
   "src/app/api/whatsapp/webhook/route.ts": {
-    "mtime": 1797151209.7782753,
-    "seen": 1797151325.7198699,
-    "ast_hash": "4bff8d0d1a342890e613f0e75fdf0f79",
+    "mtime": 1797152146.5090842,
+    "seen": 1797152228.3003564,
+    "ast_hash": "ee325f40ccbfee673cccf0917634cfa0",
     "semantic_hash": ""
   },
   "src/app/auth/callback/route.test.ts": {
@@ -2034,21 +2034,21 @@
     "semantic_hash": ""
   },
   "src/lib/ai/context.test.ts": {
-    "mtime": 1797151209.777913,
-    "seen": 1797151325.720099,
-    "ast_hash": "d4689d76b398a9db210d3ef5e2836164",
+    "mtime": 1797152170.8283646,
+    "seen": 1797152228.300541,
+    "ast_hash": "e0def40d07063b615103161ed808489a",
     "semantic_hash": ""
   },
   "src/lib/ai/context.ts": {
-    "mtime": 1797151209.7777636,
-    "seen": 1797151325.7201006,
-    "ast_hash": "4f333cdd72fd8f9dccdda39b37424a9c",
+    "mtime": 1797152170.8281038,
+    "seen": 1797152228.300542,
+    "ast_hash": "b1ede0e1077725ef383818e0bf1665b3",
     "semantic_hash": ""
   },
   "src/lib/ai/defaults.ts": {
-    "mtime": 1797149731.035905,
-    "seen": 1797149737.3903277,
-    "ast_hash": "71f61b96f51891e3f71eb9e0b8f2dfe7",
+    "mtime": 1797152146.5086396,
+    "seen": 1797152228.300543,
+    "ast_hash": "32c8655b0aafdf13ea2552abd69865b1",
     "semantic_hash": ""
   },
   "src/lib/ai/demo-config-cookie.ts": {
@@ -4224,8 +4224,8 @@
     "semantic_hash": ""
   },
   "vercel.json": {
-    "mtime": 1797151225.2521324,
-    "seen": 1797151325.7204607,
+    "mtime": 1797151748.9974282,
+    "seen": 1797152228.3008978,
     "ast_hash": "ec40d2668c73e443f0277ec60f96a4b4",
     "semantic_hash": ""
   },
@@ -4470,21 +4470,45 @@
     "semantic_hash": ""
   },
   "src/lib/ai/transcribe.test.ts": {
-    "mtime": 1797151225.2534215,
-    "seen": 1797151325.7201283,
+    "mtime": 1797151748.9974282,
+    "seen": 1797152228.3005679,
     "ast_hash": "b9ae310311b7a767cd510d98d91adb69",
     "semantic_hash": ""
   },
   "src/lib/ai/transcribe.ts": {
-    "mtime": 1797151191.0894082,
-    "seen": 1797151325.72013,
+    "mtime": 1797151748.9974282,
+    "seen": 1797152228.3005686,
     "ast_hash": "0b6e2030c3cbdf1ca57a1c13ec197ab0",
     "semantic_hash": ""
   },
   "src/lib/ai/voice-note.ts": {
-    "mtime": 1797151197.6174083,
-    "seen": 1797151325.7201383,
+    "mtime": 1797151748.9974282,
+    "seen": 1797152228.3005772,
     "ast_hash": "7d7e5fd65409adb2efcc24ea127f7190",
+    "semantic_hash": ""
+  },
+  "src/lib/ai/inbound-image.ts": {
+    "mtime": 1797152118.6254413,
+    "seen": 1797152228.3005533,
+    "ast_hash": "599fcbc50dce870a947c36021213db05",
+    "semantic_hash": ""
+  },
+  "src/lib/ai/vision.test.ts": {
+    "mtime": 1797152170.8294432,
+    "seen": 1797152228.3005753,
+    "ast_hash": "8682bef023d4696a70af04df6ec7e5ed",
+    "semantic_hash": ""
+  },
+  "src/lib/ai/vision.ts": {
+    "mtime": 1797152112.2294412,
+    "seen": 1797152228.3005762,
+    "ast_hash": "f41a57a01a90a5f979a4c575ebb0624e",
+    "semantic_hash": ""
+  },
+  "supabase/migrations/071_message_ai_media_description.sql": {
+    "mtime": 1797152120.3174415,
+    "seen": 1797152228.3008957,
+    "ast_hash": "e970b67ce7f479867e5108c335673a46",
     "semantic_hash": ""
   },
   "mcp-server/package-lock.json": {
