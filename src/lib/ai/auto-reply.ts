@@ -14,6 +14,20 @@ import {
 import { sendTypingIndicator } from '@/lib/whatsapp/meta-api'
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
+export type AutoReplyStatus =
+  | 'disabled'
+  | 'automation_active'
+  | 'agent_assigned'
+  | 'handed_off'
+  | 'cap_reached'
+  | 'no_context'
+  | 'rate_limited'
+  | 'provider_error'
+  | 'empty_response'
+  | 'newer_inbound'
+  | 'claim_failed'
+  | 'sent'
+
 interface DispatchArgs {
   /** Tenancy key — drives config, contact, and whatsapp_config lookups. */
   accountId: string
@@ -58,11 +72,35 @@ export async function dispatchInboundToAiReply(
     inboundMessageId,
   } = args
 
+  // Records why this inbound did or did not get a reply, for Settings > AI.
+  // Strictly best-effort: it must never throw or change the outcome.
+  const record = async (
+    status: AutoReplyStatus,
+    error?: string,
+  ): Promise<void> => {
+    try {
+      const { error: writeErr } = await supabaseAdmin()
+        .from('ai_configs')
+        .update({
+          last_autoreply_status: status,
+          last_autoreply_error: error ? error.slice(0, 300) : null,
+          last_autoreply_at: new Date().toISOString(),
+        })
+        .eq('account_id', accountId)
+      if (writeErr) console.warn('[ai auto-reply] status write failed:', writeErr.message)
+    } catch (err) {
+      console.warn('[ai auto-reply] status write threw:', err)
+    }
+  }
+
   try {
     const db = supabaseAdmin()
 
     const config = await loadAiConfig(db, accountId)
-    if (!config || !config.autoReplyEnabled) return
+    if (!config || !config.autoReplyEnabled) {
+      await record('disabled')
+      return
+    }
 
     // Deterministic, user-configured responders win over the LLM — the
     // caller already excludes messages a Flow consumed. Message-level
@@ -79,22 +117,40 @@ export async function dispatchInboundToAiReply(
       .eq('is_active', true)
       .in('trigger_type', ['new_message_received', 'keyword_match'])
       .limit(1)
-    if (autoResponders && autoResponders.length > 0) return
+    if (autoResponders && autoResponders.length > 0) {
+      await record('automation_active')
+      return
+    }
 
     const { data: conv, error: convErr } = await db
       .from('conversations')
       .select('assigned_agent_id, ai_autoreply_disabled, ai_reply_count')
       .eq('id', conversationId)
       .maybeSingle()
-    if (convErr || !conv) return
-    if (conv.assigned_agent_id) return // a human owns this thread
-    if (conv.ai_autoreply_disabled) return // handed off / turned off here
+    if (convErr || !conv) {
+      await record('no_context', convErr?.message)
+      return
+    }
+    if (conv.assigned_agent_id) {
+      await record('agent_assigned') // a human owns this thread
+      return
+    }
+    if (conv.ai_autoreply_disabled) {
+      await record('handed_off') // handed off / turned off here
+      return
+    }
     // Cheap early-out; the authoritative cap check is the atomic claim
     // below (this read can race a concurrent inbound).
-    if (conv.ai_reply_count >= config.autoReplyMaxPerConversation) return
+    if (conv.ai_reply_count >= config.autoReplyMaxPerConversation) {
+      await record('cap_reached')
+      return
+    }
 
     const messages = await buildConversationContext(db, conversationId)
-    if (messages.length === 0) return
+    if (messages.length === 0) {
+      await record('no_context')
+      return
+    }
 
     // Account-wide throttle on the shared BYO key. The per-conversation
     // cap bounds one thread; this bounds a burst across many threads (a
@@ -109,6 +165,7 @@ export async function dispatchInboundToAiReply(
       console.warn(
         `[ai auto-reply] account ${accountId} hit the per-account rate limit — skipping this inbound.`,
       )
+      await record('rate_limited')
       return
     }
 
@@ -136,18 +193,23 @@ export async function dispatchInboundToAiReply(
       knowledge,
     })
 
-    const { text, handoff, usage } = await generateReply({
-      config,
-      systemPrompt,
-      messages,
-    })
+    let generated: Awaited<ReturnType<typeof generateReply>>
+    try {
+      generated = await generateReply({ config, systemPrompt, messages })
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err)
+      const code = (err as { code?: string } | null)?.code
+      console.error('[ai auto-reply] provider call failed:', message)
+      await record(code === 'empty_response' ? 'empty_response' : 'provider_error', message)
+      return
+    }
+    const { text, handoff, usage } = generated
 
-    // Record token spend on the account's BYO key. Fire-and-forget so it
-    // never adds latency to the customer-facing send: `logAiUsage`
-    // swallows its own errors, so the floating promise can't reject.
-    // Logged regardless of handoff — the provider call happened either
-    // way.
-    void logAiUsage(db, {
+    // Record token spend on the account's BYO key. Awaited: this runs inside
+    // after(), where a floating promise can be cut off when the function
+    // freezes. `logAiUsage` swallows its own errors. Logged regardless of
+    // handoff — the provider call happened either way.
+    await logAiUsage(db, {
       accountId,
       conversationId,
       mode: 'auto_reply',
@@ -181,6 +243,7 @@ export async function dispatchInboundToAiReply(
           .eq('id', conversationId)
           .is('assigned_agent_id', null)
       }
+      await record(text ? 'handed_off' : 'empty_response')
       return
     }
 
@@ -188,6 +251,7 @@ export async function dispatchInboundToAiReply(
       inboundMessageId &&
       (await hasNewerInbound(db, conversationId, inboundMessageId))
     ) {
+      await record('newer_inbound')
       return
     }
 
@@ -209,9 +273,13 @@ export async function dispatchInboundToAiReply(
       // service role, or the migration not applied. Log it loudly: a
       // silent return makes "auto-reply never fires" undiagnosable.
       console.error('[ai auto-reply] claim_ai_reply_slot failed:', claimErr)
+      await record('claim_failed', claimErr.message)
       return
     }
-    if (claimed !== true) return
+    if (claimed !== true) {
+      await record('claim_failed')
+      return
+    }
 
     await engineSendText({
       accountId,
@@ -221,8 +289,10 @@ export async function dispatchInboundToAiReply(
       text,
       aiGenerated: true,
     })
+    await record('sent')
   } catch (err) {
     console.error('[ai auto-reply] dispatch failed:', err)
+    await record('provider_error', err instanceof Error ? err.message : String(err))
   }
 }
 

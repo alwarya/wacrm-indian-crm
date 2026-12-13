@@ -548,7 +548,11 @@
       "internalNote": "Nota interna (só equipe)",
       "catalogue": "Catálogo",
       "paymentLink": "Link de pagamento",
-      "appointment": "Agendamento"
+      "appointment": "Agendamento",
+      "modeLabel": "Tipo de mensagem",
+      "replyShort": "Responder",
+      "noteShort": "Nota",
+      "typeMessageShort": "Digite uma mensagem"
     },
     "bubble": {
       "photo": "Foto",
@@ -2468,7 +2472,25 @@
       "providerOpenAiCompatible": "API compatível com OpenAI",
       "baseUrl": "URL base",
       "baseUrlHint": "URL base da API compatível com OpenAI, por exemplo https://api.groq.com/openai/v1. O caminho /chat/completions é adicionado automaticamente, a menos que você informe esse caminho.",
-      "missingBaseUrl": "Informe a URL base da API compatível com OpenAI."
+      "missingBaseUrl": "Informe a URL base da API compatível com OpenAI.",
+      "lastReply": {
+        "title": "Última resposta automática",
+        "never": "Nenhuma mensagem recebida foi processada ainda.",
+        "status": {
+          "disabled": "A IA ou a resposta automática está desligada.",
+          "automation_active": "Ignorado: uma automação ativa responde às mensagens novas.",
+          "agent_assigned": "Ignorado: há um membro da equipe atribuído a este chat.",
+          "handed_off": "Ignorado: este chat foi passado a uma pessoa.",
+          "cap_reached": "Ignorado: o limite de respostas por chat foi atingido.",
+          "no_context": "Ignorado: nada para responder.",
+          "rate_limited": "Ignorado: muitas respostas automáticas em pouco tempo.",
+          "provider_error": "Falhou: o provedor de IA retornou um erro.",
+          "empty_response": "Falhou: a IA retornou uma resposta vazia.",
+          "newer_inbound": "Ignorado: chegou uma mensagem mais nova; uma resposta posterior a cobre.",
+          "claim_failed": "Ignorado: não foi possível reservar um espaço de resposta.",
+          "sent": "Resposta enviada."
+        }
+      }
     },
     "aiKnowledge": {
       "loadFailed": "Falha ao carregar a base de conhecimento",

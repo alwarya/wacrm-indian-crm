@@ -548,7 +548,11 @@
       "internalNote": "Internal Note (Team only)",
       "catalogue": "Catalogue",
       "paymentLink": "Payment Link",
-      "appointment": "Appointment"
+      "appointment": "Appointment",
+      "modeLabel": "Message type",
+      "replyShort": "Reply",
+      "noteShort": "Note",
+      "typeMessageShort": "Type a message"
     },
     "bubble": {
       "photo": "Photo",
@@ -2468,7 +2472,25 @@
       "providerOpenAiCompatible": "OpenAI-compatible API",
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL for the OpenAI-compatible API, for example https://api.groq.com/openai/v1. /chat/completions is added automatically unless you include that path yourself.",
-      "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API."
+      "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API.",
+      "lastReply": {
+        "title": "Last auto-reply",
+        "never": "No inbound message has been processed yet.",
+        "status": {
+          "disabled": "AI or auto-reply is switched off.",
+          "automation_active": "Skipped: an active automation answers new messages.",
+          "agent_assigned": "Skipped: a team member is assigned to this chat.",
+          "handed_off": "Skipped: this chat was handed to a person.",
+          "cap_reached": "Skipped: the replies-per-chat limit was reached.",
+          "no_context": "Skipped: nothing to reply to.",
+          "rate_limited": "Skipped: too many auto-replies in a short time.",
+          "provider_error": "Failed: the AI provider returned an error.",
+          "empty_response": "Failed: the AI returned an empty answer.",
+          "newer_inbound": "Skipped: a newer message arrived, so a later reply covers it.",
+          "claim_failed": "Skipped: could not reserve a reply slot.",
+          "sent": "Reply sent."
+        }
+      }
     },
     "aiKnowledge": {
       "loadFailed": "Failed to load knowledge base",

@@ -548,7 +548,11 @@
       "internalNote": "Nota interna (solo equipo)",
       "catalogue": "Catálogo",
       "paymentLink": "Enlace de pago",
-      "appointment": "Cita"
+      "appointment": "Cita",
+      "modeLabel": "Tipo de mensaje",
+      "replyShort": "Responder",
+      "noteShort": "Nota",
+      "typeMessageShort": "Escribe un mensaje"
     },
     "bubble": {
       "photo": "Foto",
@@ -2468,7 +2472,25 @@
       "providerOpenAiCompatible": "API compatible con OpenAI",
       "baseUrl": "URL base",
       "baseUrlHint": "URL base de la API compatible con OpenAI, por ejemplo https://api.groq.com/openai/v1. /chat/completions se añade automáticamente, salvo que incluyas esa ruta.",
-      "missingBaseUrl": "Introduce la URL base de la API compatible con OpenAI."
+      "missingBaseUrl": "Introduce la URL base de la API compatible con OpenAI.",
+      "lastReply": {
+        "title": "Última respuesta automática",
+        "never": "Aún no se ha procesado ningún mensaje entrante.",
+        "status": {
+          "disabled": "La IA o la respuesta automática está desactivada.",
+          "automation_active": "Omitido: una automatización activa responde los mensajes nuevos.",
+          "agent_assigned": "Omitido: hay un miembro del equipo asignado a este chat.",
+          "handed_off": "Omitido: este chat se pasó a una persona.",
+          "cap_reached": "Omitido: se alcanzó el límite de respuestas por chat.",
+          "no_context": "Omitido: no hay nada que responder.",
+          "rate_limited": "Omitido: demasiadas respuestas automáticas en poco tiempo.",
+          "provider_error": "Falló: el proveedor de IA devolvió un error.",
+          "empty_response": "Falló: la IA devolvió una respuesta vacía.",
+          "newer_inbound": "Omitido: llegó un mensaje más nuevo; una respuesta posterior lo cubre.",
+          "claim_failed": "Omitido: no se pudo reservar un espacio de respuesta.",
+          "sent": "Respuesta enviada."
+        }
+      }
     },
     "aiKnowledge": {
       "loadFailed": "Error al cargar la base de conocimiento",

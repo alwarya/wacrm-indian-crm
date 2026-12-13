@@ -25,6 +25,10 @@ import {
 } from '@/lib/whatsapp/phone-utils'
 
 
+// after() work (flows, AI auto-reply) is bounded by this route's own limit; it
+// is not inherited from the handler it wraps.
+export const maxDuration = 60
+
 interface ExtractedInbound {
   from: string
   name?: string

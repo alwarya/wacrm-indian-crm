@@ -54,8 +54,26 @@ export async function GET() {
     // The keys are selected only to derive the has_* flags; neither is
     // returned to the client.
     const { api_key, embeddings_api_key, ...safe } = data
+    // Last auto-reply outcome (migration 068). Read separately and
+    // tolerantly so the settings page still loads before it is applied.
+    let lastAutoreply: {
+      last_autoreply_status: string | null
+      last_autoreply_error: string | null
+      last_autoreply_at: string | null
+    } | null = null
+    try {
+      const { data: last, error: lastErr } = await supabase
+        .from('ai_configs')
+        .select('last_autoreply_status, last_autoreply_error, last_autoreply_at')
+        .eq('account_id', accountId)
+        .maybeSingle()
+      if (!lastErr && last) lastAutoreply = last
+    } catch {
+      lastAutoreply = null
+    }
     return NextResponse.json({
       configured: true,
+      ...(lastAutoreply ?? {}),
       has_key: !!api_key,
       has_embeddings_key: !!embeddings_api_key,
       ...safe,

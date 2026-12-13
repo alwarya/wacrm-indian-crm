@@ -482,7 +482,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
               onClick={toggleBlock}
               disabled={blockBusy}
               className={cn(
-                "mt-3 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+                "mb-4 mt-3 inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
                 optedIn
                   ? "border-red-300 text-red-600 hover:bg-red-50"
                   : "border-primary text-primary hover:bg-primary-soft",

@@ -298,7 +298,11 @@
       "internalNote": "आंतरिक नोट (सिर्फ़ टीम)",
       "catalogue": "कैटलॉग",
       "paymentLink": "पेमेंट लिंक",
-      "appointment": "अपॉइंटमेंट"
+      "appointment": "अपॉइंटमेंट",
+      "modeLabel": "मैसेज का प्रकार",
+      "replyShort": "जवाब",
+      "noteShort": "नोट",
+      "typeMessageShort": "मैसेज लिखें"
     },
     "bubble": {
       "photo": "फ़ोटो",
@@ -1022,7 +1026,25 @@
       "providerOpenAiCompatible": "OpenAI-संगत API",
       "baseUrl": "बेस URL",
       "baseUrlHint": "OpenAI-संगत API का बेस URL, जैसे https://api.groq.com/openai/v1। जब तक आप खुद वह पाथ न जोड़ें, /chat/completions अपने-आप जुड़ जाता है।",
-      "missingBaseUrl": "OpenAI-संगत API का बेस URL डालें।"
+      "missingBaseUrl": "OpenAI-संगत API का बेस URL डालें।",
+      "lastReply": {
+        "title": "पिछला ऑटो-रिप्लाई",
+        "never": "अभी तक कोई आने वाला मैसेज प्रोसेस नहीं हुआ।",
+        "status": {
+          "disabled": "AI या ऑटो-रिप्लाई बंद है।",
+          "automation_active": "छोड़ा गया: एक चालू ऑटोमेशन नए मैसेज का जवाब देता है।",
+          "agent_assigned": "छोड़ा गया: इस चैट पर टीम सदस्य असाइन है।",
+          "handed_off": "छोड़ा गया: यह चैट किसी व्यक्ति को सौंपी गई है।",
+          "cap_reached": "छोड़ा गया: प्रति चैट जवाब की सीमा पूरी हो गई।",
+          "no_context": "छोड़ा गया: जवाब देने के लिए कुछ नहीं।",
+          "rate_limited": "छोड़ा गया: कम समय में बहुत ज़्यादा ऑटो-रिप्लाई।",
+          "provider_error": "विफल: AI प्रोवाइडर ने त्रुटि दी।",
+          "empty_response": "विफल: AI ने खाली जवाब दिया।",
+          "newer_inbound": "छोड़ा गया: नया मैसेज आया, बाद का जवाब उसे कवर करेगा।",
+          "claim_failed": "छोड़ा गया: जवाब का स्लॉट रिज़र्व नहीं हो सका।",
+          "sent": "जवाब भेज दिया गया।"
+        }
+      }
     },
     "aiKnowledge": {
       "loadFailed": "नॉलेज बेस लोड नहीं हो सका",

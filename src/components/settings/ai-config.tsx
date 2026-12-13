@@ -74,6 +74,7 @@ export function AiConfig() {
   const [systemPrompt, setSystemPrompt] = useState('');
   const [isActive, setIsActive] = useState(false);
   const [autoReplyEnabled, setAutoReplyEnabled] = useState(false);
+  const [lastReply, setLastReply] = useState<{ status: string | null; error: string | null; at: string | null }>({ status: null, error: null, at: null });
   const [maxPerConversation, setMaxPerConversation] = useState(3);
   // Empty string = leave unassigned (shared queue).
   const [handoffAgentId, setHandoffAgentId] = useState('');
@@ -102,6 +103,11 @@ export function AiConfig() {
         setSystemPrompt(data.system_prompt ?? '');
         setIsActive(data.is_active);
         setAutoReplyEnabled(data.auto_reply_enabled);
+        setLastReply({
+          status: data.last_autoreply_status ?? null,
+          error: data.last_autoreply_error ?? null,
+          at: data.last_autoreply_at ?? null,
+        });
         setMaxPerConversation(data.auto_reply_max_per_conversation ?? 3);
         setHandoffAgentId(data.handoff_agent_id ?? '');
         setHasStoredKey(Boolean(data.has_key));
@@ -540,6 +546,35 @@ export function AiConfig() {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+
+            <div className="rounded-lg border border-border bg-muted/30 p-3" aria-live="polite">
+              <p className="text-sm font-medium text-foreground">{t('lastReply.title')}</p>
+              {lastReply.status ? (
+                <>
+                  <p
+                    className={
+                      lastReply.status === 'sent'
+                        ? 'mt-1 text-sm font-semibold text-emerald-700'
+                        : 'mt-1 text-sm font-semibold text-amber-700'
+                    }
+                  >
+                    {t.has(`lastReply.status.${lastReply.status}`)
+                      ? t(`lastReply.status.${lastReply.status}`)
+                      : lastReply.status}
+                  </p>
+                  {lastReply.error ? (
+                    <p className="mt-1 break-words text-xs text-muted-foreground">{lastReply.error}</p>
+                  ) : null}
+                  {lastReply.at ? (
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {new Date(lastReply.at).toLocaleString()}
+                    </p>
+                  ) : null}
+                </>
+              ) : (
+                <p className="mt-1 text-sm text-muted-foreground">{t('lastReply.never')}</p>
+              )}
             </div>
           </CardContent>
         </Card>

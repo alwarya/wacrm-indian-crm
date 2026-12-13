@@ -298,7 +298,11 @@
       "internalNote": "अंतर्गत नोट (फक्त टीम)",
       "catalogue": "कॅटलॉग",
       "paymentLink": "पेमेंट लिंक",
-      "appointment": "अपॉइंटमेंट"
+      "appointment": "अपॉइंटमेंट",
+      "modeLabel": "मेसेजचा प्रकार",
+      "replyShort": "उत्तर",
+      "noteShort": "नोट",
+      "typeMessageShort": "मेसेज लिहा"
     },
     "bubble": {
       "photo": "फोटो",
@@ -1022,7 +1026,25 @@
       "providerOpenAiCompatible": "OpenAI-संगत API",
       "baseUrl": "बेस URL",
       "baseUrlHint": "OpenAI-संगत API चा बेस URL, उदा. https://api.groq.com/openai/v1. तुम्ही स्वतः तो पाथ जोडत नाही तोपर्यंत /chat/completions आपोआप जोडला जातो.",
-      "missingBaseUrl": "OpenAI-संगत API चा बेस URL टाका."
+      "missingBaseUrl": "OpenAI-संगत API चा बेस URL टाका.",
+      "lastReply": {
+        "title": "शेवटचा ऑटो-रिप्लाय",
+        "never": "अजून कोणताही येणारा मेसेज प्रोसेस झालेला नाही.",
+        "status": {
+          "disabled": "AI किंवा ऑटो-रिप्लाय बंद आहे.",
+          "automation_active": "वगळले: चालू ऑटोमेशन नवीन मेसेजना उत्तर देते.",
+          "agent_assigned": "वगळले: या चॅटवर टीम सदस्य नेमलेला आहे.",
+          "handed_off": "वगळले: ही चॅट व्यक्तीकडे सोपवली आहे.",
+          "cap_reached": "वगळले: प्रति चॅट उत्तरांची मर्यादा पूर्ण झाली.",
+          "no_context": "वगळले: उत्तर देण्यासारखे काही नाही.",
+          "rate_limited": "वगळले: कमी वेळात खूप ऑटो-रिप्लाय.",
+          "provider_error": "अयशस्वी: AI प्रोव्हायडरने त्रुटी दिली.",
+          "empty_response": "अयशस्वी: AI ने रिकामे उत्तर दिले.",
+          "newer_inbound": "वगळले: नवीन मेसेज आला, नंतरचे उत्तर त्यास कव्हर करेल.",
+          "claim_failed": "वगळले: उत्तराचा स्लॉट राखून ठेवता आला नाही.",
+          "sent": "उत्तर पाठवले."
+        }
+      }
     },
     "aiKnowledge": {
       "loadFailed": "नॉलेज बेस लोड होऊ शकला नाही",

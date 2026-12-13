@@ -5,6 +5,7 @@ import {
   useRef,
   useCallback,
   useEffect,
+  useSyncExternalStore,
   KeyboardEvent,
 } from "react";
 import {
@@ -168,6 +169,15 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const t = useTranslations("Inbox.composer");
   const tGate = useTranslations("GatedButton");
+  const isNarrow = useSyncExternalStore(
+    (cb) => {
+      const mq = window.matchMedia("(max-width: 639px)");
+      mq.addEventListener("change", cb);
+      return () => mq.removeEventListener("change", cb);
+    },
+    () => window.matchMedia("(max-width: 639px)").matches,
+    () => false,
+  );
 
   const [text, setText] = useState("");
   const [internalMode, setInternalMode] = useState(false);
@@ -597,46 +607,54 @@ export function MessageComposer({
   // ---- Render --------------------------------------------------------
 
   return (
-    <div className={cn("border-t border-border p-3", internalMode ? "bg-amber-500/5" : "bg-card")}>
+    <div className={cn("border-t border-border p-2 sm:p-3", internalMode ? "bg-amber-500/5" : "bg-card")}>
       {onSendNote && (
-        <div className="mb-2 flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setInternalMode(false)}
-            className={cn(
-              "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-              !internalMode
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            {t("whatsappReply")}
-          </button>
-          <button
-            type="button"
-            onClick={() => setInternalMode(true)}
-            className={cn(
-              "inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
-              internalMode
-                ? "bg-amber-500 text-white"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-            )}
-          >
-            <Lock className="h-3 w-3" />
-            {t("internalNote")}
-          </button>
+        <div className="mb-1.5 flex flex-nowrap items-center gap-2 sm:mb-2">
+          <div role="group" aria-label={t("modeLabel")} className="inline-flex shrink-0 whitespace-nowrap rounded-lg bg-muted p-0.5">
+            <button
+              type="button"
+              aria-pressed={!internalMode}
+              onClick={() => setInternalMode(false)}
+              className={cn(
+                "rounded-md px-3 py-1 text-xs font-semibold transition-colors",
+                !internalMode
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <span className="sm:hidden">{t("replyShort")}</span>
+              <span className="hidden sm:inline">{t("whatsappReply")}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={internalMode}
+              onClick={() => setInternalMode(true)}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold transition-colors",
+                internalMode
+                  ? "bg-amber-500 text-white"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Lock className="h-3 w-3" aria-hidden />
+              <span className="sm:hidden">{t("noteShort")}</span>
+              <span className="hidden sm:inline">{t("internalNote")}</span>
+            </button>
+          </div>
 
           {!internalMode && (
-            <div className="ml-auto flex flex-wrap items-center gap-1.5">
+            <div className="ml-auto flex flex-nowrap items-center gap-1.5">
               {onOpenCatalogue && (
                 <button
                   type="button"
                   disabled={inputsDisabled}
                   onClick={onOpenCatalogue}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
+                  title={t("catalogue")}
+                  aria-label={t("catalogue")}
+                  className="inline-flex size-8 items-center justify-center gap-1 rounded-full border border-border bg-background text-xs font-medium text-foreground sm:size-auto sm:px-2.5 sm:py-0.5 transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
                 >
                   <ShoppingBag className="h-3 w-3 text-primary" />
-                  {t("catalogue")}
+                  <span className="hidden sm:inline">{t("catalogue")}</span>
                 </button>
               )}
               {onOpenPaymentLink && (
@@ -644,10 +662,12 @@ export function MessageComposer({
                   type="button"
                   disabled={inputsDisabled}
                   onClick={onOpenPaymentLink}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
+                  title={t("paymentLink")}
+                  aria-label={t("paymentLink")}
+                  className="inline-flex size-8 items-center justify-center gap-1 rounded-full border border-border bg-background text-xs font-medium text-foreground sm:size-auto sm:px-2.5 sm:py-0.5 transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
                 >
                   <IndianRupee className="h-3 w-3 text-emerald-600" />
-                  {t("paymentLink")}
+                  <span className="hidden sm:inline">{t("paymentLink")}</span>
                 </button>
               )}
               {onOpenAppointment && (
@@ -655,10 +675,12 @@ export function MessageComposer({
                   type="button"
                   disabled={inputsDisabled}
                   onClick={onOpenAppointment}
-                  className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-0.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
+                  title={t("appointment")}
+                  aria-label={t("appointment")}
+                  className="inline-flex size-8 items-center justify-center gap-1 rounded-full border border-border bg-background text-xs font-medium text-foreground sm:size-auto sm:px-2.5 sm:py-0.5 transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
                 >
                   <CalendarClock className="h-3 w-3 text-primary" />
-                  {t("appointment")}
+                  <span className="hidden sm:inline">{t("appointment")}</span>
                 </button>
               )}
             </div>
@@ -924,7 +946,9 @@ export function MessageComposer({
                   ? "Write an internal note (team-only, never sent to customer)..."
                   : sessionExpired
                     ? t("sessionExpiredPlaceholder")
-                    : t("typeMessagePlaceholder")
+                    : isNarrow
+                      ? t("typeMessageShort")
+                      : t("typeMessagePlaceholder")
             }
             disabled={readOnly || (!internalMode && sessionExpired)}
             rows={1}
@@ -963,7 +987,7 @@ export function MessageComposer({
           `items-end` buttons below the textarea. Indented to line up
           under the textarea left edge. */}
       {!draft && !recording && (
-        <p className="mt-1 pl-1 text-xs text-muted-foreground sm:pl-[5.5rem]">
+        <p className="mt-1 hidden pl-1 text-xs text-muted-foreground sm:block sm:pl-[5.5rem]">
           {t("draftHint")}
         </p>
       )}

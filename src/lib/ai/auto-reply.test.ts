@@ -56,6 +56,9 @@ vi.mock('./admin-client', () => ({
         }
         return chain
       }
+      if (table === 'ai_configs') {
+        return { update: () => ({ eq: () => Promise.resolve({ error: null }) }) }
+      }
       // conversations
       return {
         select: () => ({

@@ -81,7 +81,7 @@ export function normalizeOpenAiCompatibleBaseUrl(baseUrl: string): string {
 }
 
 interface OpenAiCompatibleResponse {
-  choices?: { message?: { content?: string } }[]
+  choices?: { message?: { content?: string }; finish_reason?: string | null }[]
   usage?: {
     prompt_tokens?: number
     completion_tokens?: number
@@ -111,31 +111,47 @@ export async function generateOpenAiCompatible(
     })
   }
 
-  let res: Response
-  try {
-    res = await fetch(endpoint, {
-      method: 'POST',
-      redirect: 'manual',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model,
-        messages: [{ role: 'system', content: systemPrompt }, ...mergeConsecutive(messages)],
-        max_tokens: MAX_OUTPUT_TOKENS,
-      }),
-      signal: AbortSignal.timeout(timeoutMs),
-    })
-  } catch (err) {
-    throw toNetworkError(err)
+  // gpt-oss (Groq and others) is a reasoning model: hidden reasoning tokens
+  // count against max_tokens, so a small budget can leave `content` empty.
+  const reasoning = isReasoningModel(model)
+
+  async function request(maxTokens: number) {
+    let res: Response
+    try {
+      res = await fetch(endpoint, {
+        method: 'POST',
+        redirect: 'manual',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'system', content: systemPrompt }, ...mergeConsecutive(messages)],
+          max_tokens: maxTokens,
+          ...(reasoning ? { reasoning_effort: 'low' } : {}),
+        }),
+        signal: AbortSignal.timeout(timeoutMs),
+      })
+    } catch (err) {
+      throw toNetworkError(err)
+    }
+    if (!res.ok) throw await providerHttpError('OpenAI-compatible provider', res)
+    const data = (await res.json().catch(() => null)) as OpenAiCompatibleResponse | null
+    const content = data?.choices?.[0]?.message?.content
+    return {
+      text: typeof content === 'string' ? content : '',
+      finishReason: data?.choices?.[0]?.finish_reason ?? null,
+      data,
+    }
   }
 
-  if (!res.ok) throw await providerHttpError('OpenAI-compatible provider', res)
-
-  const data = (await res.json().catch(() => null)) as OpenAiCompatibleResponse | null
-  const text = data?.choices?.[0]?.message?.content
-  if (!text || typeof text !== 'string' || !text.trim()) {
+  let attempt = await request(MAX_OUTPUT_TOKENS)
+  if (!attempt.text.trim() && attempt.finishReason === 'length') {
+    attempt = await request(MAX_OUTPUT_TOKENS * 4)
+  }
+  const { text, data } = attempt
+  if (!text.trim()) {
     throw new AiError(t('ai.emptyResponse', { provider: 'OpenAI-compatible provider' }), {
       code: 'empty_response',
     })
@@ -149,4 +165,9 @@ export async function generateOpenAiCompatible(
       total: data?.usage?.total_tokens,
     }),
   }
+}
+
+/** True for models that spend hidden reasoning tokens (gpt-oss family). */
+export function isReasoningModel(model: string): boolean {
+  return /gpt-oss/i.test(model)
 }

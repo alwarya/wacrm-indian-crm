@@ -155,3 +155,48 @@ describe('generateOpenAiCompatible', () => {
     expect(fetchMock.mock.calls[0][1].redirect).toBe('manual')
   })
 })
+
+describe('generateOpenAiCompatible with a reasoning model', () => {
+  const args = {
+    apiKey: 'k',
+    model: 'openai/gpt-oss-120b',
+    systemPrompt: 'sys',
+    messages: [{ role: 'user' as const, content: 'Hi' }],
+    timeoutMs: 1000,
+    baseUrl: 'http://127.0.0.1:11434/v1',
+  }
+  const json = (body: unknown) =>
+    new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } })
+
+  it('sends reasoning_effort low and retries with more tokens when content is empty', async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(json({ choices: [{ message: { content: '' }, finish_reason: 'length' }] }))
+      .mockResolvedValueOnce(json({ choices: [{ message: { content: 'Namaste!' }, finish_reason: 'stop' }] }))
+    vi.stubGlobal('fetch', fetchMock)
+    process.env.AI_PROVIDER_ALLOWED_PRIVATE_HOSTS = '127.0.0.1'
+    try {
+      const result = await generateOpenAiCompatible(args)
+      expect(result.text).toBe('Namaste!')
+      expect(fetchMock).toHaveBeenCalledTimes(2)
+      const first = JSON.parse(fetchMock.mock.calls[0][1].body)
+      const second = JSON.parse(fetchMock.mock.calls[1][1].body)
+      expect(first.reasoning_effort).toBe('low')
+      expect(second.max_tokens).toBeGreaterThan(first.max_tokens)
+    } finally {
+      delete process.env.AI_PROVIDER_ALLOWED_PRIVATE_HOSTS
+    }
+  })
+
+  it('does not send reasoning_effort for other models', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(json({ choices: [{ message: { content: 'ok' } }] }))
+    vi.stubGlobal('fetch', fetchMock)
+    process.env.AI_PROVIDER_ALLOWED_PRIVATE_HOSTS = '127.0.0.1'
+    try {
+      await generateOpenAiCompatible({ ...args, model: 'llama3.2' })
+      expect(JSON.parse(fetchMock.mock.calls[0][1].body).reasoning_effort).toBeUndefined()
+    } finally {
+      delete process.env.AI_PROVIDER_ALLOWED_PRIVATE_HOSTS
+    }
+  })
+})
