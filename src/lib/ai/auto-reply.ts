@@ -2,9 +2,9 @@ import { supabaseAdmin } from './admin-client'
 import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
-import { formatCatalogue, loadCatalogue } from './catalogue'
+import { loadBusinessGrounding } from './catalogue'
 import { generateReply } from './generate'
-import { buildSystemPrompt } from './defaults'
+import { buildSystemPrompt, buildTurnReminder } from './defaults'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
 import { latestUserMessage } from './query'
@@ -200,21 +200,26 @@ export async function dispatchInboundToAiReply(
 
     // Ground the reply in the account's knowledge base and product list
     // (both best-effort; fetched in parallel).
-    const [knowledge, catalogue] = await Promise.all([
+    const [knowledge, grounding] = await Promise.all([
       retrieveKnowledge(db, accountId, config, latestUserMessage(messages)),
-      loadCatalogue(db, accountId),
+      loadBusinessGrounding(db, accountId),
     ])
 
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
-      catalogue: formatCatalogue(catalogue),
+      catalogue: grounding.catalogueText,
+      businessName: grounding.businessName,
+    })
+    const reminder = buildTurnReminder({
+      businessName: grounding.businessName,
+      hasCatalogue: grounding.catalogueText.length > 0,
     })
 
     let generated: Awaited<ReturnType<typeof generateReply>>
     try {
-      generated = await generateReply({ config, systemPrompt, messages })
+      generated = await generateReply({ config, systemPrompt, messages, reminder })
     } catch (err) {
       const message = err instanceof Error ? err.message : String(err)
       const code = (err as { code?: string } | null)?.code

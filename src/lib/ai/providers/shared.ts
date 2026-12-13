@@ -15,6 +15,11 @@ export interface ProviderArgs {
   timeoutMs: number
   /** Custom OpenAI-compatible base URL; omitted for native providers. */
   baseUrl?: string | null
+  /** Short instruction repeated after the conversation, where models
+   *  weigh it most (see `buildTurnReminder`). Sent as a trailing system
+   *  message on OpenAI-style APIs; appended to the system prompt on
+   *  Anthropic, which allows only one. */
+  reminder?: string | null
 }
 
 /**

@@ -66,3 +66,34 @@ export function formatCatalogue(catalogue: Catalogue): string {
   }
   return lines.join('\n')
 }
+
+/**
+ * The business's name for the AI: its invoice legal name when set, else
+ * the account name. Best-effort; null on any failure.
+ */
+export async function loadBusinessName(db: SupabaseClient, accountId: string): Promise<string | null> {
+  try {
+    const { data, error } = await db
+      .from('accounts')
+      .select('name, invoice_legal_name')
+      .eq('id', accountId)
+      .maybeSingle()
+    if (error || !data) return null
+    const row = data as { name?: string | null; invoice_legal_name?: string | null }
+    return row.invoice_legal_name?.trim() || row.name?.trim() || null
+  } catch {
+    return null
+  }
+}
+
+/** Everything about the business the AI should know, loaded together. */
+export async function loadBusinessGrounding(
+  db: SupabaseClient,
+  accountId: string,
+): Promise<{ businessName: string | null; catalogueText: string }> {
+  const [businessName, catalogue] = await Promise.all([
+    loadBusinessName(db, accountId),
+    loadCatalogue(db, accountId),
+  ])
+  return { businessName, catalogueText: formatCatalogue(catalogue) }
+}

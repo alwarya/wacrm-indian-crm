@@ -3,9 +3,9 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { loadAiConfig } from '@/lib/ai/config'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
-import { formatCatalogue, loadCatalogue } from '@/lib/ai/catalogue'
+import { loadBusinessGrounding } from '@/lib/ai/catalogue'
 import { generateReply } from '@/lib/ai/generate'
-import { buildSystemPrompt } from '@/lib/ai/defaults'
+import { buildSystemPrompt, buildTurnReminder } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
 import { AiError, type ChatMessage } from '@/lib/ai/types'
 import { getRequestT } from '@/lib/i18n/translate-request'
@@ -76,18 +76,23 @@ export async function POST(request: Request) {
       )
     }
 
-    const [knowledge, catalogue] = await Promise.all([
+    const [knowledge, grounding] = await Promise.all([
       retrieveKnowledge(supabase, accountId, config, latestUserMessage(messages)),
-      loadCatalogue(supabase, accountId),
+      loadBusinessGrounding(supabase, accountId),
     ])
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
-      catalogue: formatCatalogue(catalogue),
+      catalogue: grounding.catalogueText,
+      businessName: grounding.businessName,
+    })
+    const reminder = buildTurnReminder({
+      businessName: grounding.businessName,
+      hasCatalogue: grounding.catalogueText.length > 0,
     })
 
-    const { text, handoff } = await generateReply({ config, systemPrompt, messages })
+    const { text, handoff } = await generateReply({ config, systemPrompt, messages, reminder })
     return NextResponse.json({ reply: text, handoff })
   } catch (err) {
     if (err instanceof AiError) {

@@ -79,3 +79,28 @@ describe('buildSystemPrompt with a catalogue', () => {
     expect(prompt).not.toContain('Product catalogue')
   })
 })
+
+describe('business grounding', () => {
+  it('names the business and warns that earlier replies can be wrong', async () => {
+    const { buildSystemPrompt: build } = await import('./defaults')
+    const prompt = build({ userPrompt: null, mode: 'auto_reply', businessName: 'Alwarya Watches' })
+    expect(prompt).toContain('a customer-messaging assistant for "Alwarya Watches"')
+    expect(prompt).toContain('never make up another name or business type')
+    expect(prompt).toContain('Earlier assistant replies in this conversation may contain mistakes')
+  })
+
+  it('still warns about earlier replies when the name is unknown', async () => {
+    const { buildSystemPrompt: build } = await import('./defaults')
+    const prompt = build({ userPrompt: null, mode: 'draft' })
+    expect(prompt).toContain('for a business that uses a WhatsApp CRM')
+    expect(prompt).toContain('Earlier assistant replies in this conversation may contain mistakes')
+  })
+
+  it('builds a reminder from the name and catalogue, or nothing', async () => {
+    const { buildTurnReminder } = await import('./defaults')
+    expect(buildTurnReminder({ businessName: 'Alwarya Watches', hasCatalogue: true })).toBe(
+      'Reminder: You are replying for "Alwarya Watches"; use that name only. For anything about products or prices, use only the Product catalogue in the first system message; ignore other products or prices mentioned earlier in this chat. If an earlier reply in this chat contradicts this, do not repeat it.',
+    )
+    expect(buildTurnReminder({ businessName: '  ', hasCatalogue: false })).toBeNull()
+  })
+})

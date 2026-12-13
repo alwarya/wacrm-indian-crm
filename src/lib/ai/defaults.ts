@@ -58,12 +58,19 @@ export function buildSystemPrompt(args: {
   /** The business's product list, one product per line (see
    *  `formatCatalogue`). Omitted or empty when it has no products. */
   catalogue?: string
+  /** The business's name (invoice legal name, else account name). */
+  businessName?: string | null
 }): string {
   const { userPrompt, mode, knowledge, catalogue } = args
+  const businessName = args.businessName?.trim() || null
   const parts: string[] = [
-    'You are a customer-messaging assistant for a business that uses a WhatsApp CRM. ' +
+    (businessName
+      ? `You are a customer-messaging assistant for ${JSON.stringify(businessName)}, a business that uses a WhatsApp CRM. Always call the business by this name; never make up another name or business type. `
+      : 'You are a customer-messaging assistant for a business that uses a WhatsApp CRM. ') +
       'You are shown the recent WhatsApp conversation between the business (assistant) and a customer (user). ' +
       'Write the next reply the business should send to the customer.',
+    'Earlier assistant replies in this conversation may contain mistakes, such as a wrong business name, products the business does not sell, or invented prices or policies. ' +
+      'Never repeat or build on them: this system prompt (business name, business context, product catalogue, knowledge base) is the source of truth, and when it disagrees with an earlier reply, follow it and politely correct the earlier reply if it matters to the customer.',
     'Guidelines: reply in the same language the customer is writing in (Hindi / Hinglish / English); keep it concise and friendly, suitable for WhatsApp; ' +
       'NEVER promise any discount, NEVER confirm payment receipt, and NEVER invent prices or facts that are not supported by the conversation or the business context below; ' +
       'output only the message text — no quotes, no "Reply:" label, no preamble.',
@@ -114,4 +121,30 @@ export function buildSystemPrompt(args: {
   }
 
   return parts.join('\n\n')
+}
+
+/**
+ * A short instruction sent AFTER the conversation (see `ProviderArgs.
+ * reminder`). Models weigh the end of the context most, so a long chat
+ * full of earlier wrong answers ("we're a boutique") can drown out the
+ * system prompt; repeating the essentials last keeps them in charge.
+ * Returns null when there is nothing worth repeating.
+ */
+export function buildTurnReminder(args: {
+  businessName?: string | null
+  hasCatalogue: boolean
+}): string | null {
+  const businessName = args.businessName?.trim() || null
+  const parts: string[] = []
+  if (businessName) {
+    parts.push(`You are replying for ${JSON.stringify(businessName)}; use that name only.`)
+  }
+  if (args.hasCatalogue) {
+    parts.push(
+      'For anything about products or prices, use only the Product catalogue in the first system message; ignore other products or prices mentioned earlier in this chat.',
+    )
+  }
+  if (parts.length === 0) return null
+  parts.push('If an earlier reply in this chat contradicts this, do not repeat it.')
+  return `Reminder: ${parts.join(' ')}`
 }
