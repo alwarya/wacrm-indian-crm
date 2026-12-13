@@ -2106,7 +2106,8 @@
       "filterAll": "All",
       "filtersTitle": "Filters",
       "filterStatus": "Status",
-      "filterCategory": "Industry / category"
+      "filterCategory": "Industry / category",
+      "yourTemplates": "Your templates"
     },
     "roles": {
       "admin": "Admin",
@@ -2574,7 +2575,9 @@
         "salon": "Salon"
       },
       "browse": "Browse",
-      "hide": "Hide"
+      "hide": "Hide",
+      "language": "Template language",
+      "showFor": "Show templates for"
     },
     "teamStepper": {
       "title": "Set up your team in 3 steps",
@@ -3426,7 +3429,7 @@
   "Invite": {
     "title": "Invite & Earn",
     "codeTitle": "Your Referral Code",
-    "codeDesc": "Share it with other business owners",
+    "codeDesc": "Earn {credits} credits (worth {amount}) for every business that joins with your code",
     "copyCode": "Copy code",
     "copyLink": "Copy Link",
     "shareWhatsApp": "Share on WhatsApp",
@@ -3434,8 +3437,8 @@
     "copied": "Copied",
     "copyFailed": "Couldn't copy. Select the text and copy it manually.",
     "walletTitle": "Wallet",
-    "walletLabel": "Available to claim",
-    "walletNote": "Referral rewards are not live yet. Your earnings will show here once they are.",
+    "walletLabel": "Earned from referrals",
+    "walletNote": "Credits are tracked here for every sign-up. Adding them to your balance is coming soon.",
     "claim": "Claim Now",
     "statReferred": "Referred",
     "statPaid": "Paid",
@@ -3449,14 +3452,16 @@
     "colName": "Name",
     "colJoined": "Joined",
     "colStatus": "Status",
-    "colEarned": "Earned (Rs.)",
+    "colEarned": "Earned",
     "empty": "No referrals yet. Share your code to get started!",
     "howTitle": "How it works",
     "how1": "Share your referral code or link with other businesses",
-    "how2": "They sign up through your link and start using WACRM",
-    "how3": "Referral sign-ups appear in the table above. Rewards are coming soon and will show in your wallet",
+    "how2": "When a business signs up through your link, you earn {credits} credits (worth {amount})",
+    "how3": "Your earned credits show in the wallet above. 1 credit = {price}.",
     "signedUp": "Signed up",
-    "walletProgress": "Share of referrals that paid"
+    "walletProgress": "Share of referrals that paid",
+    "credits": "{credits} credits",
+    "worth": "worth {amount}"
   },
   "Billing": {
     "title": "Billing & Payments",
@@ -3482,7 +3487,7 @@
       "quarterly": "Quarterly",
       "yearly": "Yearly"
     },
-    "cycleNote": "Quarterly and yearly are billed upfront for the full term. Savings are shown on each plan.",
+    "cycleNote": "Quarterly and yearly plans are billed upfront for the full term.",
     "current": "Current",
     "plan": {
       "starter": {
@@ -3499,10 +3504,7 @@
       }
     },
     "free": "Free",
-    "perMonth": "/month",
-    "billedUpfront": "{amount} billed upfront for {months} months",
     "perConversation": "{price} per conversation + Meta API charges",
-    "freeCredits": "{count} free messaging credits / year",
     "unlimited": "Unlimited messaging",
     "included": "What's included",
     "feat1": "Shared inbox for your whole team",
@@ -3511,7 +3513,18 @@
     "feat4": "Automations and WhatsApp Flows",
     "feat5": "Hindi, Marathi and English interface",
     "usageTitle": "Messages sent this month",
-    "usageNote": "By your team and AI. Credit balance shows once credits go live."
+    "usageNote": "By your team and AI. Credit balance shows once credits go live.",
+    "per": {
+      "monthly": "/month",
+      "quarterly": "/quarter",
+      "yearly": "/year"
+    },
+    "equivalent": "That’s {amount}/month, billed upfront",
+    "freeCreditsPer": {
+      "monthly": "{count} free messaging credits / month",
+      "quarterly": "{count} free messaging credits / quarter",
+      "yearly": "{count} free messaging credits / year"
+    }
   },
   "Role": {
     "title": "Role",
@@ -3709,6 +3722,30 @@
       "emptyTitle": "No products yet",
       "emptyDesc": "Add your products with prices, then send them as cards from here.",
       "addProducts": "Add products"
+    }
+  },
+  "DemoMyBusiness": {
+    "title": "Demo My Business",
+    "desc": "See WACRM set up for your kind of business, with sample customers and chats.",
+    "name": "Business name",
+    "namePlaceholder": "e.g. Sharma Boutique",
+    "type": "Business type",
+    "create": "Create my demo",
+    "creating": "Creating your demo…",
+    "ready": "{name} demo is ready",
+    "failed": "Could not create the demo. Please try again.",
+    "nameRequired": "Please enter your business name",
+    "types": {
+      "boutique": "Boutique & ethnic wear",
+      "coaching": "Coaching centre",
+      "bakery": "Home bakery & cakes",
+      "salon": "Salon & beauty parlour",
+      "clinic": "Clinic & diagnostics",
+      "jewellery": "Jewellery showroom",
+      "gym": "Fitness & gym",
+      "restaurant": "Restaurant & catering",
+      "mobile_shop": "Mobile & electronics shop",
+      "real_estate": "Real estate & property"
     }
   }
 }

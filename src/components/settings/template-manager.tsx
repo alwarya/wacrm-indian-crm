@@ -35,7 +35,7 @@ import { useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
 import { TemplateGallery } from './template-gallery';
-import type { LibraryTemplate } from '@/lib/templates/library';
+import { templateIn, type LibraryLanguage, type LibraryTemplate } from '@/lib/templates/library';
 import {
   Dialog,
   DialogContent,
@@ -144,7 +144,6 @@ const STATUS_GROUPS: Record<Exclude<StatusFilter, 'ALL'>, ReadonlyArray<string>>
 
 export function TemplateManager() {
   const t = useTranslations('Settings.templates');
-  const tg = useTranslations('Settings');
   const tStatus = useTranslations('TemplateStatus');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
@@ -307,17 +306,19 @@ export function TemplateManager() {
     setDialogOpen(true);
   }
 
-  function useLibraryTemplate(tpl: LibraryTemplate) {
+  function useLibraryTemplate(tpl: LibraryTemplate, language: LibraryLanguage) {
+    const content = templateIn(tpl, language);
     setEditingId(null);
     setForm({
       ...emptyForm,
       name: tpl.name,
       category: tpl.category,
-      language: 'en',
-      body_text: tpl.body,
-      body_samples: tpl.samples,
-      footer_text: tpl.footer ?? '',
-      buttons: tpl.buttons ?? [],
+      // Submitted to Meta under the template's own language (hi, mr, en).
+      language: content.metaLanguage,
+      body_text: content.body,
+      body_samples: content.samples,
+      footer_text: content.footer ?? '',
+      buttons: content.buttons ?? [],
     });
     setDialogOpen(true);
   }
@@ -600,21 +601,11 @@ export function TemplateManager() {
         }
       />
 
-      {templates.length === 0 ? (
-        <TemplateGallery onUse={useLibraryTemplate} />
-      ) : (
-        <details className="group rounded-2xl border border-border/60 bg-card p-4 shadow-[0_1px_2px_rgba(11,20,26,0.06)]">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground">
-            <span>{tg('gallery.heading')}</span>
-            <span className="text-xs font-normal text-primary group-open:hidden">{tg('gallery.browse')}</span>
-            <span className="hidden text-xs font-normal text-muted-foreground group-open:inline">{tg('gallery.hide')}</span>
-          </summary>
-          <div className="mt-4">
-            <TemplateGallery onUse={useLibraryTemplate} hideHeading />
-          </div>
-        </details>
-      )}
+      {/* Ready-made templates first, always open; the owner's own
+          templates and their filters come after. */}
+      <TemplateGallery onUse={useLibraryTemplate} />
 
+      <h2 className="pt-2 text-base font-bold text-foreground">{t('yourTemplates')}</h2>
 
       {templates.length === 0 ? (
         <Card>

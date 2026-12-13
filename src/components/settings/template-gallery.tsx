@@ -1,8 +1,32 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Sparkles } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import {
+  Award,
+  BookOpen,
+  Building2,
+  Cake,
+  CakeSlice,
+  CalendarCheck,
+  CalendarClock,
+  Gift,
+  GraduationCap,
+  HandHeart,
+  Heart,
+  House,
+  IndianRupee,
+  PackageCheck,
+  Plus,
+  Scissors,
+  Shirt,
+  ShoppingBag,
+  Sparkles,
+  Stethoscope,
+  Store,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -11,9 +35,13 @@ import {
 } from '@/lib/demo/mode';
 import {
   LIBRARY_INDUSTRIES,
+  LIBRARY_LANGUAGES,
   industryForBusinessType,
   libraryFor,
+  libraryLanguageForLocale,
+  templateIn,
   type LibraryIndustry,
+  type LibraryLanguage,
   type LibraryTemplate,
 } from '@/lib/templates/library';
 import { cn } from '@/lib/utils';
@@ -40,18 +68,84 @@ function renderBody(body: string, samples: string[]) {
   });
 }
 
-function PhoneCard({
+/** Cover art per business type: a tinted panel with the trade's icon. */
+const COVERS: Record<LibraryIndustry, { icon: LucideIcon; bg: string; fg: string }> = {
+  general: { icon: Store, bg: '#E6F2ED', fg: '#0A5C42' },
+  coaching: { icon: GraduationCap, bg: '#E8EEF9', fg: '#1D6FB8' },
+  food: { icon: CakeSlice, bg: '#F9F1E8', fg: '#B7791F' },
+  fashion: { icon: Shirt, bg: '#F7ECF2', fg: '#9D2F6B' },
+  clinic: { icon: Stethoscope, bg: '#E7F5F6', fg: '#0E7C86' },
+  realestate: { icon: Building2, bg: '#EEF0F3', fg: '#3F4B5B' },
+  salon: { icon: Scissors, bg: '#F4EEFA', fg: '#6D4BA6' },
+};
+
+/** A picture per template, so cards in one business type differ. */
+const TEMPLATE_ICONS: Record<string, LucideIcon> = {
+  'g-welcome': HandHeart,
+  'g-payment': IndianRupee,
+  'g-festival': Gift,
+  'g-thanks': Heart,
+  'c-demo': BookOpen,
+  'c-fee': Wallet,
+  'c-result': Award,
+  'f-order': ShoppingBag,
+  'f-menu': CakeSlice,
+  'f-birthday': Cake,
+  'b-new': Shirt,
+  'b-ready': PackageCheck,
+  'cl-appt': CalendarClock,
+  'cl-followup': Stethoscope,
+  'r-visit': House,
+  'r-price': Building2,
+  's-appt': CalendarCheck,
+  's-offer': Sparkles,
+};
+
+function TemplateCover({ tpl, title }: { tpl: LibraryTemplate; title: string }) {
+  const { icon: industryIcon, bg, fg } = COVERS[tpl.industry];
+  const Icon = TEMPLATE_ICONS[tpl.id] ?? industryIcon;
+  return (
+    <div
+      className="relative flex aspect-[2/1] items-center justify-center overflow-hidden"
+      style={{ backgroundColor: bg }}
+      role="img"
+      aria-label={title}
+    >
+      {/* Soft decorative rings, then the trade icon in a white badge. */}
+      <span
+        className="absolute -left-8 -top-10 size-32 rounded-full border-[14px] opacity-15"
+        style={{ borderColor: fg }}
+        aria-hidden
+      />
+      <span
+        className="absolute -bottom-12 -right-6 size-36 rounded-full opacity-10"
+        style={{ backgroundColor: fg }}
+        aria-hidden
+      />
+      <span className="relative flex size-16 items-center justify-center rounded-2xl bg-white shadow-[0_4px_16px_rgba(3,62,46,0.10)]">
+        <Icon className="size-8" style={{ color: fg }} strokeWidth={1.5} aria-hidden />
+      </span>
+    </div>
+  );
+}
+
+function TemplateCard({
   tpl,
+  language,
   onUse,
 }: {
   tpl: LibraryTemplate;
-  onUse: (tpl: LibraryTemplate) => void;
+  language: LibraryLanguage;
+  onUse: (tpl: LibraryTemplate, language: LibraryLanguage) => void;
 }) {
   const t = useTranslations('Settings');
+  const content = templateIn(tpl, language);
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
+      <TemplateCover tpl={tpl} title={content.title} />
+
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
-        <h3 className="min-w-0 truncate text-sm font-semibold text-foreground">{tpl.title}</h3>
+        <h3 className="min-w-0 truncate text-sm font-semibold text-foreground">{content.title}</h3>
         <span
           className={cn(
             'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium',
@@ -65,14 +159,14 @@ function PhoneCard({
       </div>
 
       <div className="mx-3 mt-3 rounded-2xl bg-[#efeae2] p-3 dark:bg-[#0b141a]">
-        <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
-          <p className="whitespace-pre-wrap">{renderBody(tpl.body, tpl.samples)}</p>
-          {tpl.footer ? (
-            <p className="mt-1.5 text-xs text-[#667781]">{tpl.footer}</p>
+        <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-normal text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
+          <p className="whitespace-pre-wrap">{renderBody(content.body, content.samples)}</p>
+          {content.footer ? (
+            <p className="mt-1.5 text-xs text-[#667781]">{content.footer}</p>
           ) : null}
           <p className="mt-0.5 text-right text-xs text-[#667781]">10:30</p>
         </div>
-        {tpl.buttons?.map((b, i) => (
+        {content.buttons?.map((b, i) => (
           <div
             key={i}
             className="mt-1 max-w-[92%] rounded-xl bg-white py-1.5 text-center text-[13px] font-medium text-[#027eb5] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]"
@@ -84,7 +178,7 @@ function PhoneCard({
 
       <div className="mt-auto p-3">
         <Button
-          onClick={() => onUse(tpl)}
+          onClick={() => onUse(tpl, language)}
           className="w-full cursor-pointer bg-primary hover:bg-primary-hover text-white hover:opacity-95"
         >
           <Plus className="size-4" aria-hidden />
@@ -95,55 +189,86 @@ function PhoneCard({
   );
 }
 
+/**
+ * Ready-made templates, shown first on the Templates page: cards with a
+ * cover picture and a WhatsApp preview in the chosen language, then the
+ * business-type filter below them.
+ */
 export function TemplateGallery({
   onUse,
-  hideHeading = false,
 }: {
-  onUse: (tpl: LibraryTemplate) => void;
-  hideHeading?: boolean;
+  onUse: (tpl: LibraryTemplate, language: LibraryLanguage) => void;
 }) {
   const t = useTranslations('Settings');
+  const locale = useLocale();
   const [industry, setIndustry] = useState<LibraryIndustry>(initialIndustry);
+  const [language, setLanguage] = useState<LibraryLanguage>(() => libraryLanguageForLocale(locale));
   const list = libraryFor(industry);
 
   return (
-    <section aria-label={t('gallery.sectionLabel')} className="space-y-3">
-      <div className={cn('flex items-center gap-2', hideHeading && 'hidden')}>
-        <span className="flex size-8 items-center justify-center rounded-full bg-[#f5a623] text-white">
-          <Sparkles className="size-4" aria-hidden />
-        </span>
-        <div>
-          <h2 className="text-sm font-semibold text-foreground">{t('gallery.heading')}</h2>
-          <p className="text-xs text-muted-foreground">
-            {t('gallery.subheading')}
-          </p>
+    <section aria-label={t('gallery.sectionLabel')} className="space-y-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <span className="flex size-8 items-center justify-center rounded-full bg-[#f5a623] text-white">
+            <Sparkles className="size-4" aria-hidden />
+          </span>
+          <div>
+            <h2 className="text-base font-bold text-foreground">{t('gallery.heading')}</h2>
+            <p className="text-xs text-muted-foreground">{t('gallery.subheading')}</p>
+          </div>
+        </div>
+        <div
+          role="radiogroup"
+          aria-label={t('gallery.language')}
+          className="inline-flex flex-wrap rounded-full bg-[#e6f2ed] p-1 dark:bg-muted"
+        >
+          {LIBRARY_LANGUAGES.map((l) => (
+            <button
+              key={l.id}
+              type="button"
+              role="radio"
+              aria-checked={language === l.id}
+              onClick={() => setLanguage(l.id)}
+              className={cn(
+                'h-8 cursor-pointer rounded-full px-3.5 text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                language === l.id ? 'bg-[#023d39] text-white' : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {l.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('gallery.businessType')}>
-        {LIBRARY_INDUSTRIES.map((i) => (
-          <button
-            key={i.id}
-            type="button"
-            role="tab"
-            aria-selected={industry === i.id}
-            onClick={() => setIndustry(i.id)}
-            className={cn(
-              'cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50',
-              industry === i.id
-                ? 'border-[#0b5d4f] bg-[#0b5d4f] text-white'
-                : 'border-border bg-card text-muted-foreground hover:text-foreground',
-            )}
-          >
-            {t(`gallery.industries.${i.id}`)}
-          </button>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+        {list.map((tpl) => (
+          <TemplateCard key={tpl.id} tpl={tpl} language={language} onUse={onUse} />
         ))}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-3">
-        {list.map((tpl) => (
-          <PhoneCard key={tpl.id} tpl={tpl} onUse={onUse} />
-        ))}
+      <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-border bg-card px-4 py-3">
+        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          {t('gallery.showFor')}
+        </span>
+        <div className="flex flex-wrap gap-1.5" role="tablist" aria-label={t('gallery.businessType')}>
+          {LIBRARY_INDUSTRIES.map((i) => (
+            <button
+              key={i.id}
+              type="button"
+              role="tab"
+              aria-selected={industry === i.id}
+              onClick={() => setIndustry(i.id)}
+              className={cn(
+                'cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50',
+                industry === i.id
+                  ? 'border-[#0b5d4f] bg-[#0b5d4f] text-white'
+                  : 'border-border bg-card text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {t(`gallery.industries.${i.id}`)}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

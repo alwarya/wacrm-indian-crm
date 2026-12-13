@@ -30,7 +30,6 @@ import { ConnectWhatsAppModal } from '@/components/dashboard/connect-whatsapp-mo
 import { ConnectWhatsAppCard } from '@/components/dashboard/connect-whatsapp-card'
 import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
-import { DemoMyBusinessCard } from '@/components/demo/demo-my-business-card'
 import { ResourceCards } from '@/components/dashboard/resource-cards'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
@@ -198,16 +197,6 @@ function DashboardPageInner() {
         </>
       )}
 
-      <details className="group rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-2.5 text-xs font-semibold text-primary">
-          <span>{tHome('demoMyBusiness')}</span>
-          <span className="text-muted-foreground group-open:hidden">{tHome('details')}</span>
-          <span className="hidden text-muted-foreground group-open:inline">{tHome('detailsHide')}</span>
-        </summary>
-        <div className="px-4 pb-4">
-          <DemoMyBusinessCard compact onSuccess={() => window.location.reload()} />
-        </div>
-      </details>
     </div>
   )
 }

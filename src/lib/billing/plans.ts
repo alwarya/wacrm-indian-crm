@@ -10,6 +10,7 @@ export interface Plan {
   id: PlanId;
   /** Monthly price in rupees; 0 = free. */
   monthlyInr: number;
+  /** Free messaging credits per YEAR (shown pro rata for each cycle). */
   freeCredits?: number;
   unlimited?: boolean;
 }
