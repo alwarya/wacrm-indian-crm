@@ -28,7 +28,7 @@ export function FreePlanBanner() {
   return (
     <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#f5d9a0] bg-[#fff7e6] px-4 py-3 text-sm text-[#7a4b00]">
       <Sparkles className="size-4 shrink-0" aria-hidden />
-      <p className="min-w-0 flex-1 font-medium">{t("text")}</p>
+      <p className="min-w-[12rem] flex-1 font-medium">{t("text")}</p>
       <Link
         href="/billing"
         className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -1,23 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
-import {
-  ArrowRight,
-  BadgeCheck,
-  ChevronRight,
-  Clock,
-  Flame,
-  IndianRupee,
-  MessageCircle,
-  Sparkles,
-} from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
-import { getDaysUntilNextDiwali } from '@/lib/festive-templates';
 import { Button } from '@/components/ui/button';
 import {
   StartMyDayModal,
@@ -71,20 +59,19 @@ interface MorningCockpitProps {
 
 export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   const t = useTranslations('Home');
-  const locale = useLocale();
   const { accountId, account, profile } = useAuth();
   const businessName = account?.name || 'Your Business';
 
-  const [pipelineTotal, setPipelineTotal] = useState(0);
-  const [hotLeadsCount, setHotLeadsCount] = useState(0);
-  const [overdueCount, setOverdueCount] = useState(0);
-  const [todayEarned, setTodayEarned] = useState(0);
+  const [, setPipelineTotal] = useState(0);
+  const [, setHotLeadsCount] = useState(0);
+  const [, setOverdueCount] = useState(0);
+  const [, setTodayEarned] = useState(0);
   const [, setReplyStreak] = useState(0);
-  const [optedInCount, setOptedInCount] = useState(0);
+  const [, setOptedInCount] = useState(0);
   const [, setLeaderboard] = useState<StaffRankEntry[]>([]);
   const [stories, setStories] = useState<FollowUpStoryItem[]>([]);
   const [modalOpen, setModalOpen] = useState(false);
-  const [reminderBanner, setReminderBanner] = useState<number | null>(null);
+  const [, setReminderBanner] = useState<number | null>(null);
 
   const loadMorningData = useCallback(async () => {
     if (!accountId) return;
@@ -387,98 +374,16 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     void loadMorningData();
   }, [loadMorningData]);
 
-  const inr = (n: number) => `₹${n.toLocaleString(locale === 'en' ? 'en-IN' : `${locale}-IN`)}`;
-  const waiting = reminderBanner ?? 0;
-  const rows: Array<{
-    key: string;
-    icon: LucideIcon;
-    tint: string;
-    title: string;
-    sub: string;
-    badge?: number;
-    href?: string;
-    onClick?: () => void;
-  }> = [
-    {
-      key: 'waiting',
-      icon: MessageCircle,
-      tint: 'bg-primary',
-      title: t('waitingTitle'),
-      sub: waiting > 0 ? t('waitingSub') : t('waitingSubDone'),
-      badge: waiting,
-      href: '/inbox',
-    },
-    {
-      key: 'overdue',
-      icon: Clock,
-      tint: 'bg-[#ef4444]',
-      title: t('overdueTitle'),
-      sub: t('overdueSub'),
-      badge: overdueCount,
-      onClick: () => setModalOpen(true),
-    },
-    {
-      key: 'hot',
-      icon: Flame,
-      tint: 'bg-[#f97316]',
-      title: t('hotTitle'),
-      sub: t('hotSub'),
-      badge: hotLeadsCount,
-      href: '/inbox',
-    },
-    {
-      key: 'pipeline',
-      icon: IndianRupee,
-      tint: 'bg-[#f5a623]',
-      title: t('pipelineTitle', { amount: inr(pipelineTotal) }),
-      sub: t('pipelineSub'),
-      href: '/pipelines',
-    },
-    {
-      key: 'earned',
-      icon: BadgeCheck,
-      tint: 'bg-[#0b5d4f]',
-      title: t('earnedTitle', { amount: inr(todayEarned) }),
-      sub: t('earnedSub'),
-      href: '/pipelines',
-    },
-  ];
-
-  const CARD_SHADOW =
-    'shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]';
-  const rowClass =
-    'group flex w-full cursor-pointer items-center gap-3.5 border-b border-border px-5 py-4 text-left transition-colors last:border-0 hover:bg-primary/[0.04] active:bg-primary/[0.08] focus-visible:bg-primary/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/50';
-  const rowBody = (r: (typeof rows)[number]) => (
-    <>
-      <span
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_3px_8px_-2px_rgba(0,0,0,0.25)] sm:h-12 sm:w-12 ${r.tint}`}
-      >
-        <r.icon className="h-5 w-5" strokeWidth={2.25} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold tracking-tight text-foreground">
-          {r.title}
-        </span>
-        <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">{r.sub}</span>
-      </span>
-      {r.badge !== undefined && r.badge > 0 && (
-        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-primary-soft px-1.5 text-xs font-bold tabular-nums text-primary">
-          {r.badge}
-        </span>
-      )}
-      <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/50 transition-transform group-hover:translate-x-0.5" />
-    </>
-  );
-
   const ownerFirst = (profile?.full_name ?? '').trim().split(' ')[0];
+  const waiting = stories.length;
 
   return (
     <section
-      aria-label="Morning Cockpit"
-      className="grid w-full gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start"
+      aria-label={t('startMyDay')}
+      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] sm:flex-row sm:items-center sm:gap-5 sm:pr-5"
     >
-      <div className={`flex items-center gap-4 rounded-2xl border border-border bg-card p-4 pr-6 lg:col-span-2 ${CARD_SHADOW}`}>
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground">
+      <div className="flex min-w-0 flex-1 items-center gap-4">
+        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground">
           {businessName.trim().charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
@@ -489,56 +394,20 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         </div>
       </div>
 
-      <div className={`overflow-hidden rounded-2xl border border-border bg-card lg:col-start-1 lg:row-span-3 lg:row-start-2 ${CARD_SHADOW}`}>
-        {rows.map((r) =>
-          r.href ? (
-            <Link key={r.key} href={r.href} className={rowClass}>
-              {rowBody(r)}
-            </Link>
-          ) : (
-            <button key={r.key} type="button" onClick={r.onClick} className={rowClass}>
-              {rowBody(r)}
-            </button>
-          ),
-        )}
-      </div>
-
-      <div className="lg:col-start-2 lg:row-start-2">
-      <p className="mb-2 inline-block rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-        {t('offers')}
-      </p>
-      <Link
-        href="/broadcasts/new?festive=diwali"
-        className={`group flex cursor-pointer items-center gap-3.5 rounded-2xl border border-border bg-card px-5 py-4 transition-colors hover:bg-primary/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${CARD_SHADOW}`}
+      <Button
+        type="button"
+        size="lg"
+        onClick={() => setModalOpen(true)}
+        className="h-12 w-full shrink-0 cursor-pointer gap-2 rounded-lg px-6 text-[15px] font-semibold sm:w-auto"
       >
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8a020] text-white sm:h-12 sm:w-12">
-          <Sparkles className="h-5 w-5" strokeWidth={2.25} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold tracking-tight text-foreground">
-            {t('diwaliTitle')}
+        {t('startMyDay')}
+        {waiting > 0 ? (
+          <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white/20 px-1.5 text-xs font-bold tabular-nums">
+            {waiting}
           </span>
-          <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
-            {t('diwaliSub', { days: getDaysUntilNextDiwali(), count: optedInCount })}
-          </span>
-        </span>
-        <span className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors group-hover:bg-primary-hover">
-          {t('send')}
-        </span>
-      </Link>
-      </div>
-
-      <div className="sticky bottom-3 z-10 sm:static lg:col-start-2 lg:row-start-3">
-        <Button
-          type="button"
-          size="lg"
-          onClick={() => setModalOpen(true)}
-          className="h-12 w-full cursor-pointer gap-2 rounded-lg bg-primary text-[15px] font-semibold text-primary-foreground shadow-[0_1px_3px_rgba(3,62,46,0.12)] transition-colors hover:bg-primary-hover active:scale-[0.99] motion-reduce:transition-none"
-        >
-          {t('startMyDay')}
-          <ArrowRight className="h-4 w-4" />
-        </Button>
-      </div>
+        ) : null}
+        <ArrowRight className="size-4" aria-hidden />
+      </Button>
 
       <StartMyDayModal
         open={modalOpen}
