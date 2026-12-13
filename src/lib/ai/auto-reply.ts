@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './admin-client'
+import { creditStatus } from '@/lib/billing/credits'
 import { loadAiConfig } from './config'
 import { buildConversationContext } from './context'
 import { retrieveKnowledge } from './knowledge'
@@ -35,6 +36,7 @@ export type AutoReplyStatus =
   | 'sent'
   | 'holding_sent'
   | 'proforma_sent'
+  | 'out_of_credits'
 
 interface DispatchArgs {
   /** Tenancy key — drives config, contact, and whatsapp_config lookups. */
@@ -120,6 +122,13 @@ export async function dispatchInboundToAiReply(
     const config = await loadAiConfig(db, accountId)
     if (!config || !config.autoReplyEnabled) {
       await record('disabled')
+      return
+    }
+
+    // AI auto-replies pause at a zero credit balance (staff can still
+    // reply by hand). Fails open on a lookup error.
+    if ((await creditStatus(db, accountId)).outOfCredits) {
+      await record('out_of_credits')
       return
     }
 

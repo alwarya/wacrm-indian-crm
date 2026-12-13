@@ -17,6 +17,8 @@ import {
   RATE_LIMITS,
 } from '@/lib/rate-limit'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { chargeConversations, creditStatus } from '@/lib/billing/credits'
 
 const t = getRequestT('Api')
 
@@ -141,6 +143,14 @@ export async function POST(request: Request) {
       )
     }
 
+    // Broadcasts stop at a zero credit balance (staff replies don't).
+    if (!simulateInDemo) {
+      const credits = await creditStatus(supabase, accountId)
+      if (credits.outOfCredits) {
+        return NextResponse.json({ error: t('broadcast.outOfCredits'), code: 'out_of_credits' }, { status: 402 })
+      }
+    }
+
     const accessToken = simulateInDemo ? 'demo-token' : decrypt(config.access_token)
 
     // Load the template row once so sendTemplateMessage can build
@@ -239,6 +249,12 @@ export async function POST(request: Request) {
         })
         failedCount++
       }
+    }
+
+    // 1 credit per recipient with no conversation open in the last 24h.
+    if (!simulateInDemo) {
+      const delivered = results.filter((r) => r.status === 'sent').map((r) => r.phone)
+      await chargeConversations(supabaseAdmin(), accountId, delivered)
     }
 
     return NextResponse.json({

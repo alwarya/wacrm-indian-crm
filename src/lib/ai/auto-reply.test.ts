@@ -12,6 +12,7 @@ const h = vi.hoisted(() => ({
   sendTypingIndicator: vi.fn(),
   loadBusinessGrounding: vi.fn(),
   sendAutoProforma: vi.fn(),
+  creditStatus: vi.fn(),
   state: {
     conv: null as Record<string, unknown> | null,
     autoResponders: [] as { id: string }[],
@@ -28,6 +29,7 @@ const h = vi.hoisted(() => ({
 }))
 
 vi.mock('./config', () => ({ loadAiConfig: h.loadAiConfig }))
+vi.mock('@/lib/billing/credits', () => ({ creditStatus: h.creditStatus }))
 vi.mock('./context', () => ({ buildConversationContext: h.buildConversationContext }))
 vi.mock('./knowledge', () => ({ retrieveKnowledge: h.retrieveKnowledge }))
 vi.mock('./generate', () => ({ generateReply: h.generateReply }))
@@ -179,6 +181,7 @@ beforeEach(() => {
   h.state.handoffMessage = null
   h.state.contactLanguage = null
   h.loadAiConfig.mockResolvedValue(aiConfig())
+  h.creditStatus.mockResolvedValue({ plan: 'pro', balance: 100, outOfCredits: false })
   h.buildConversationContext.mockResolvedValue([{ role: 'user', content: 'hi' }])
   h.retrieveKnowledge.mockResolvedValue([])
   h.generateReply.mockResolvedValue({ text: 'Hello!', handoff: false })
@@ -222,6 +225,14 @@ describe('dispatchInboundToAiReply — eligibility gates', () => {
     expect(h.retrieveKnowledge).toHaveBeenCalled()
     const systemPrompt = h.generateReply.mock.calls[0][0].systemPrompt as string
     expect(systemPrompt).toContain('Returns accepted within 30 days.')
+  })
+
+  it('pauses at a zero credit balance', async () => {
+    h.creditStatus.mockResolvedValue({ plan: 'starter', balance: 0, outOfCredits: true })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.generateReply).not.toHaveBeenCalled()
+    expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(h.state.chatStatuses.at(-1)).toMatchObject({ last_autoreply_status: 'out_of_credits' })
   })
 
   it('stands down when an active message-level automation exists', async () => {

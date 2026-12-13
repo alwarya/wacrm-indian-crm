@@ -62,10 +62,19 @@ export function parseItem(body: unknown): PurchasableItem | null {
   return null
 }
 
-/** The plan an account is on right now: a paid plan until it expires, else Starter. */
-export function effectivePlan(planId: string | null | undefined, expiresAt: string | null | undefined, now = Date.now()): PlanId {
+/**
+ * The plan an account is on right now: a paid plan until it expires,
+ * else Pro during the trial, else Starter. Mirrors account_plan() (076).
+ */
+export function effectivePlan(
+  planId: string | null | undefined,
+  expiresAt: string | null | undefined,
+  now = Date.now(),
+  trialEndsAt?: string | null,
+): PlanId {
   if ((planId === 'pro' || planId === 'enterprise') && expiresAt && new Date(expiresAt).getTime() > now) {
     return planId
   }
+  if (trialEndsAt && new Date(trialEndsAt).getTime() > now) return 'pro'
   return 'starter'
 }

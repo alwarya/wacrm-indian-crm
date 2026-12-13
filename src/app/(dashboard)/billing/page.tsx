@@ -144,11 +144,13 @@ export default function BillingPage() {
             {t(`plan.${currentPlan}.name`)}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
               <span className="size-1.5 rounded-full bg-status-good" aria-hidden />
-              {t("active")}
+              {summary?.trialEndsAt ? t("trial") : t("active")}
             </span>
           </p>
           {summary?.planExpiresAt ? (
             <p className="mt-1 text-[13px] text-muted-foreground">{t("activeUntil", { date: date(summary.planExpiresAt) })}</p>
+          ) : summary?.trialEndsAt ? (
+            <p className="mt-1 text-[13px] text-muted-foreground">{t("trialUntil", { date: date(summary.trialEndsAt) })}</p>
           ) : null}
         </div>
         <div className="p-6">
@@ -227,7 +229,9 @@ export default function BillingPage() {
 
           <div className="grid gap-5 lg:grid-cols-3">
             {PLANS.map((plan: Plan) => {
+              // During the trial Pro shows as current, but buying it starts the paid plan.
               const current = plan.id === currentPlan;
+              const onTrial = Boolean(summary?.trialEndsAt);
               const free = plan.monthlyInr === 0;
               const lower = PLAN_RANK[plan.id] < PLAN_RANK[currentPlan];
               const key = `${plan.id}:${cycle}`;
@@ -295,7 +299,7 @@ export default function BillingPage() {
                         className={OUTLINE_CTA}
                       >
                         {busy === key ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-                        {current ? t("extend", { price }) : t("buyPlan", { plan: name, price })}
+                        {current && !onTrial ? t("extend", { price }) : t("buyPlan", { plan: name, price })}
                       </button>
                     )}
                   </div>

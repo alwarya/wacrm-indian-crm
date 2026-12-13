@@ -18,6 +18,8 @@
 // ============================================================
 
 import { NextResponse } from "next/server";
+import { creditStatus } from "@/lib/billing/credits";
+import { PLANS } from "@/lib/billing/plans";
 
 import { requireRole, toErrorResponse } from "@/lib/auth/account";
 import {
@@ -194,6 +196,29 @@ export async function POST(request: Request) {
         { error: t('account.invitations.roleInvalid') },
         { status: 400 },
       );
+    }
+
+    // Team size is capped per plan (Starter 2, Pro 5). Pending,
+    // unexpired invitations count too, so a burst of links can't
+    // overshoot the cap.
+    const credits = await creditStatus(ctx.supabase, ctx.accountId);
+    const maxMembers = PLANS.find((p) => p.id === credits.plan)?.maxMembers;
+    if (maxMembers !== undefined) {
+      const [members, pending] = await Promise.all([
+        ctx.supabase.from("profiles").select("user_id", { count: "exact", head: true }).eq("account_id", ctx.accountId),
+        ctx.supabase
+          .from("account_invitations")
+          .select("id", { count: "exact", head: true })
+          .eq("account_id", ctx.accountId)
+          .is("accepted_at", null)
+          .gt("expires_at", new Date().toISOString()),
+      ]);
+      if ((members.count ?? 0) + (pending.count ?? 0) >= maxMembers) {
+        return NextResponse.json(
+          { error: t("account.invitations.planLimit", { max: maxMembers }), code: "plan_limit" },
+          { status: 402 },
+        );
+      }
     }
 
     const expiresInDaysRaw = body?.expiresInDays;

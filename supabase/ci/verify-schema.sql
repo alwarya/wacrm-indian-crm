@@ -219,6 +219,20 @@ BEGIN
     RAISE EXCEPTION 'authenticated can write payments — migration 075 grants are wrong';
   END IF;
 
+  -- Credit metering and trial (076).
+  IF to_regclass('public.billed_conversations') IS NULL
+     OR to_regprocedure('public.charge_conversations(uuid,text[])') IS NULL
+     OR to_regprocedure('public.account_plan(uuid)') IS NULL THEN
+    RAISE EXCEPTION 'credit metering is missing — migration 076 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'messages_charge_conversation')
+     OR NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'accounts_welcome_credits') THEN
+    RAISE EXCEPTION 'credit metering triggers are missing — migration 076 did not apply';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.charge_conversations(uuid,text[])', 'EXECUTE') THEN
+    RAISE EXCEPTION 'clients can execute charge_conversations — migration 076 grants are wrong';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;
