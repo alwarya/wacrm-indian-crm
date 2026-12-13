@@ -3702,6 +3702,12 @@
       "noTaxWithoutGstin": "Nenhum GST é cobrado porque seu negócio não tem GSTIN.",
       "loading": "Carregando…",
       "failed": "Não foi possível criar a fatura"
+    },
+    "catalogue": {
+      "loading": "Carregando produtos…",
+      "emptyTitle": "Nenhum produto ainda",
+      "emptyDesc": "Adicione seus produtos com preço e envie-os daqui como cartões.",
+      "addProducts": "Adicionar produtos"
     }
   }
 }
