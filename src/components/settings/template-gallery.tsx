@@ -41,6 +41,7 @@ import {
   libraryLanguageForLocale,
   templateIn,
   type LibraryIndustry,
+  type LibraryContent,
   type LibraryLanguage,
   type LibraryTemplate,
 } from '@/lib/templates/library';
@@ -101,30 +102,44 @@ const TEMPLATE_ICONS: Record<string, LucideIcon> = {
   's-offer': Sparkles,
 };
 
-function TemplateCover({ tpl, title }: { tpl: LibraryTemplate; title: string }) {
+/**
+ * The card picture: a phone, styled like the one on the WhatsApp Forms
+ * page, showing this template exactly as the customer receives it.
+ */
+function TemplatePhone({ tpl, content, businessLabel }: { tpl: LibraryTemplate; content: LibraryContent; businessLabel: string }) {
   const { icon: industryIcon, bg, fg } = COVERS[tpl.industry];
   const Icon = TEMPLATE_ICONS[tpl.id] ?? industryIcon;
   return (
-    <div
-      className="relative flex aspect-[2/1] items-center justify-center overflow-hidden"
-      style={{ backgroundColor: bg }}
-      role="img"
-      aria-label={title}
-    >
-      {/* Soft decorative rings, then the trade icon in a white badge. */}
-      <span
-        className="absolute -left-8 -top-10 size-32 rounded-full border-[14px] opacity-15"
-        style={{ borderColor: fg }}
-        aria-hidden
-      />
-      <span
-        className="absolute -bottom-12 -right-6 size-36 rounded-full opacity-10"
-        style={{ backgroundColor: fg }}
-        aria-hidden
-      />
-      <span className="relative flex size-16 items-center justify-center rounded-2xl bg-white shadow-[0_4px_16px_rgba(3,62,46,0.10)]">
-        <Icon className="size-8" style={{ color: fg }} strokeWidth={1.5} aria-hidden />
-      </span>
+    <div className="flex flex-1 items-end justify-center px-4 pt-5" style={{ backgroundColor: bg }}>
+      <div
+        role="img"
+        aria-label={content.title}
+        className="w-[230px] rounded-t-[28px] border-[6px] border-b-0 border-[#023d39] bg-[#efeae2] shadow-[0_8px_24px_rgba(2,61,57,0.2)]"
+      >
+        <div className="mx-auto mt-2 h-1.5 w-12 rounded-full bg-[#023d39]/30" aria-hidden />
+        {/* Chat header: the business, as WhatsApp shows it. */}
+        <div className="mt-2 flex items-center gap-2 bg-[#023d39] px-3 py-2 text-white" aria-hidden>
+          <span className="flex size-6 items-center justify-center rounded-full bg-white">
+            <Icon className="size-3.5" style={{ color: fg }} strokeWidth={2} />
+          </span>
+          <span className="truncate text-xs font-semibold">{businessLabel}</span>
+        </div>
+        <div className="space-y-1 p-2.5 pb-4">
+          <div className="max-w-[94%] rounded-xl rounded-tl-sm bg-white px-2.5 py-2 text-xs leading-normal text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
+            <p className="whitespace-pre-wrap">{renderBody(content.body, content.samples)}</p>
+            {content.footer ? <p className="mt-1 text-[11px] text-[#667781]">{content.footer}</p> : null}
+            <p className="mt-0.5 text-right text-[11px] text-[#667781]">10:30</p>
+          </div>
+          {content.buttons?.map((b, i) => (
+            <div
+              key={i}
+              className="max-w-[94%] rounded-xl bg-white py-1.5 text-center text-xs font-medium text-[#027eb5] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]"
+            >
+              {b.text}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -142,7 +157,7 @@ function TemplateCard({
   const content = templateIn(tpl, language);
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
-      <TemplateCover tpl={tpl} title={content.title} />
+      <TemplatePhone tpl={tpl} content={content} businessLabel={t('gallery.yourBusiness')} />
 
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
         <h3 className="min-w-0 truncate text-sm font-semibold text-foreground">{content.title}</h3>
@@ -156,24 +171,6 @@ function TemplateCard({
         >
           {t(`templates.categoryLabels.${tpl.category}`)}
         </span>
-      </div>
-
-      <div className="mx-3 mt-3 rounded-2xl bg-[#efeae2] p-3 dark:bg-[#0b141a]">
-        <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-normal text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
-          <p className="whitespace-pre-wrap">{renderBody(content.body, content.samples)}</p>
-          {content.footer ? (
-            <p className="mt-1.5 text-xs text-[#667781]">{content.footer}</p>
-          ) : null}
-          <p className="mt-0.5 text-right text-xs text-[#667781]">10:30</p>
-        </div>
-        {content.buttons?.map((b, i) => (
-          <div
-            key={i}
-            className="mt-1 max-w-[92%] rounded-xl bg-white py-1.5 text-center text-[13px] font-medium text-[#027eb5] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]"
-          >
-            {b.text}
-          </div>
-        ))}
       </div>
 
       <div className="mt-auto p-3">

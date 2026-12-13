@@ -2578,7 +2578,8 @@
       "browse": "Ver",
       "hide": "Ocultar",
       "language": "Idioma do modelo",
-      "showFor": "Mostrar modelos para"
+      "showFor": "Mostrar modelos para",
+      "yourBusiness": "Seu negócio"
     },
     "teamStepper": {
       "title": "Configure sua equipe em 3 passos",
@@ -3561,9 +3562,10 @@
     "colItem": "Item",
     "colAmount": "Valor",
     "colReference": "ID do pagamento",
-    "receiptNote": "A Razorpay envia um recibo por e-mail para cada pagamento. Faturas com GST em breve.",
+    "receiptNote": "Baixe a fatura de qualquer pagamento. A Razorpay também envia um recibo por e-mail.",
     "trialUntil": "Teste Pro · termina em {date}",
-    "trial": "Teste"
+    "trial": "Teste",
+    "invoicePdf": "Fatura PDF"
   },
   "Role": {
     "title": "Função",

@@ -1132,7 +1132,8 @@
       "browse": "देखें",
       "hide": "छिपाएँ",
       "language": "टेम्पलेट की भाषा",
-      "showFor": "इनके लिए टेम्पलेट दिखाएँ"
+      "showFor": "इनके लिए टेम्पलेट दिखाएँ",
+      "yourBusiness": "आपका बिज़नेस"
     },
     "teamStepper": {
       "title": "3 कदम में अपनी टीम सेट करें",
@@ -3561,9 +3562,10 @@
     "colItem": "विवरण",
     "colAmount": "रकम",
     "colReference": "पेमेंट ID",
-    "receiptNote": "Razorpay हर पेमेंट की रसीद ईमेल करता है। GST इनवॉइस जल्द आ रहे हैं।",
+    "receiptNote": "किसी भी पेमेंट का इनवॉइस डाउनलोड करें। Razorpay रसीद भी ईमेल करता है।",
     "trialUntil": "Pro ट्रायल · {date} को खत्म",
-    "trial": "ट्रायल"
+    "trial": "ट्रायल",
+    "invoicePdf": "इनवॉइस PDF"
   },
   "Role": {
     "title": "रोल",

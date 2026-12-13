@@ -2578,7 +2578,8 @@
       "browse": "Browse",
       "hide": "Hide",
       "language": "Template language",
-      "showFor": "Show templates for"
+      "showFor": "Show templates for",
+      "yourBusiness": "Your business"
     },
     "teamStepper": {
       "title": "Set up your team in 3 steps",
@@ -3561,9 +3562,10 @@
     "colItem": "Item",
     "colAmount": "Amount",
     "colReference": "Payment ID",
-    "receiptNote": "Razorpay emails a receipt for every payment. GST invoices are coming soon.",
+    "receiptNote": "Download an invoice for any payment. Razorpay also emails a receipt.",
     "trialUntil": "Pro trial · ends {date}",
-    "trial": "Trial"
+    "trial": "Trial",
+    "invoicePdf": "Invoice PDF"
   },
   "Role": {
     "title": "Role",
