@@ -1,17 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { Check, CreditCard, ExternalLink, Plus } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { Check, CreditCard, ExternalLink, Loader2, Plus } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
+import { toast } from "sonner";
 
-import { CREDIT_PRICE_INR, CYCLES, PLANS, type BillingCycle, type Plan } from "@/lib/billing/plans";
+import type { BillingSummary, PaymentRow } from "@/app/api/billing/route";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { CREDIT_PACKS, TERM_MONTHS, priceItem, type PurchasableItem } from "@/lib/billing/catalogue";
+import { CheckoutError, payWithRazorpay } from "@/lib/billing/checkout-client";
+import { CREDIT_PRICE_INR, CYCLES, PLANS, type BillingCycle, type Plan, type PlanId } from "@/lib/billing/plans";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const CARD = "rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";
-const TERM_MONTHS: Record<BillingCycle, number> = { monthly: 1, quarterly: 3, yearly: 12 };
 const TABS = ["choose", "recharge", "invoices", "history"] as const;
+const PLAN_RANK: Record<PlanId, number> = { starter: 0, pro: 1, enterprise: 2 };
+const OUTLINE_CTA =
+  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary bg-card text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
+const DISABLED_CTA = "h-12 w-full cursor-not-allowed rounded-lg border border-border bg-[#e9ecec] text-[15px] font-semibold text-[#9aa5a0]";
 
 export default function BillingPage() {
   const t = useTranslations("Billing");
@@ -19,6 +27,16 @@ export default function BillingPage() {
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const [tab, setTab] = useState<(typeof TABS)[number]>("choose");
   const [sent, setSent] = useState<number | null>(null);
+  const [summary, setSummary] = useState<BillingSummary | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [rechargeOpen, setRechargeOpen] = useState(false);
+
+  const loadSummary = useCallback(async () => {
+    const res = await fetch("/api/billing").catch(() => null);
+    const body = res?.ok ? ((await res.json().catch(() => null)) as BillingSummary | null) : null;
+    if (body) setSummary(body);
+  }, []);
+
   useEffect(() => {
     const start = new Date();
     start.setDate(1);
@@ -32,13 +50,49 @@ export default function BillingPage() {
       .then(({ count, error }) => {
         if (!cancelled) setSent(error ? null : (count ?? 0));
       });
+    fetch("/api/billing")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((body) => {
+        if (!cancelled && body) setSummary(body);
+      })
+      .catch(() => {});
     return () => {
       cancelled = true;
     };
   }, []);
-  const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
 
+  const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
+  const enabled = summary?.paymentsEnabled ?? false;
+  const currentPlan: PlanId = summary?.plan ?? "starter";
   const features = ["feat1", "feat2", "feat3", "feat4", "feat5"] as const;
+
+  async function buy(item: PurchasableItem, key: string, description: string) {
+    setBusy(key);
+    try {
+      const outcome = await payWithRazorpay(item, { description });
+      if (outcome === "paid") {
+        toast.success(t("paid"));
+        setRechargeOpen(false);
+      } else if (outcome === "confirming") {
+        toast.message(t("confirming"));
+        setRechargeOpen(false);
+      }
+      await loadSummary();
+    } catch (err) {
+      toast.error(err instanceof CheckoutError && err.message ? err.message : t("payFailed"));
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  const describe = (p: PaymentRow) =>
+    p.kind === "plan"
+      ? t("itemPlan", { plan: t(`plan.${(p.planId ?? "pro") as PlanId}.name`), months: p.termMonths ?? 1 })
+      : t("itemCredits", { credits: format.number(p.credits) });
+
+  const paymentsFor = (k: (typeof TABS)[number]) =>
+    (summary?.payments ?? []).filter((p) => (k === "recharge" ? p.kind === "credits" : k === "history" ? p.kind === "plan" : true));
 
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-5">
@@ -58,34 +112,53 @@ export default function BillingPage() {
           >
             {t("checkMeta")} <ExternalLink className="size-4" aria-hidden />
           </Link>
-          <button
-            type="button"
-            disabled
-            title={t("soon")}
-            className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-lg bg-[#e9ecec] px-4 text-[15px] font-semibold text-[#9aa5a0]"
-          >
-            <Plus className="size-4" aria-hidden /> {t("recharge")}
-          </button>
+          {enabled ? (
+            <button
+              type="button"
+              onClick={() => setRechargeOpen(true)}
+              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Plus className="size-4" aria-hidden /> {t("recharge")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled
+              title={t("soon")}
+              className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-lg bg-[#e9ecec] px-4 text-[15px] font-semibold text-[#9aa5a0]"
+            >
+              <Plus className="size-4" aria-hidden /> {t("recharge")}
+            </button>
+          )}
         </div>
       </div>
 
-      <p className="rounded-lg border border-border bg-[#fef3c7] px-4 py-2.5 text-sm text-[#7a4a00]">{t("previewNote")}</p>
+      {summary && !enabled ? (
+        <p className="rounded-lg border border-border bg-[#fef3c7] px-4 py-2.5 text-sm text-[#7a4a00]">{t("previewNote")}</p>
+      ) : null}
 
       <section className={cn(CARD, "grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0")}>
         <div className="p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("currentPlan")}</p>
           <p className="mt-2 flex items-center gap-3 text-xl font-bold text-foreground">
-            {t("plan.starter.name")}
+            {t(`plan.${currentPlan}.name`)}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
               <span className="size-1.5 rounded-full bg-status-good" aria-hidden />
               {t("active")}
             </span>
           </p>
+          {summary?.planExpiresAt ? (
+            <p className="mt-1 text-[13px] text-muted-foreground">{t("activeUntil", { date: date(summary.planExpiresAt) })}</p>
+          ) : null}
         </div>
         <div className="p-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("usageTitle")}</p>
-          <p className="mt-1 text-[32px] font-bold leading-10 text-primary tabular-nums">{sent === null ? "—" : format.number(sent)}</p>
-          <p className="text-[13px] text-muted-foreground">{t("usageNote")}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("creditBalance")}</p>
+          <p className="mt-1 text-[32px] font-bold leading-10 text-primary tabular-nums">
+            {summary ? format.number(summary.creditBalance) : "—"}
+          </p>
+          <p className="text-[13px] text-muted-foreground">
+            {sent === null ? t("creditsAvailable") : t("sentThisMonth", { count: format.number(sent) })}
+          </p>
         </div>
         <div className="p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("pricing")}</p>
@@ -121,7 +194,14 @@ export default function BillingPage() {
       </div>
 
       {tab !== "choose" ? (
-        <div className={cn(CARD, "px-6 py-14 text-center text-[15px] text-muted-foreground")}>{t("nothingYet")}</div>
+        <PaymentsTable
+          rows={paymentsFor(tab)}
+          note={tab === "invoices" ? t("receiptNote") : null}
+          labels={{ date: t("colDate"), item: t("colItem"), amount: t("colAmount"), reference: t("colReference"), empty: t("nothingYet") }}
+          describe={describe}
+          date={date}
+          amount={(paise) => format.number(paise / 100, { style: "currency", currency: "INR", maximumFractionDigits: 2 })}
+        />
       ) : (
         <>
           <div className="flex flex-col items-center gap-3">
@@ -147,22 +227,26 @@ export default function BillingPage() {
 
           <div className="grid gap-5 lg:grid-cols-3">
             {PLANS.map((plan: Plan) => {
-              const current = plan.id === "starter";
+              const current = plan.id === currentPlan;
               const free = plan.monthlyInr === 0;
+              const lower = PLAN_RANK[plan.id] < PLAN_RANK[currentPlan];
+              const key = `${plan.id}:${cycle}`;
+              const name = t(`plan.${plan.id}.name`);
+              const price = inr(plan.monthlyInr * TERM_MONTHS[cycle]);
               return (
                 <article
                   key={plan.id}
                   className={cn(CARD, "flex flex-col p-7", current && "border-2 border-primary")}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <h2 className="text-[22px] font-bold text-foreground">{t(`plan.${plan.id}.name`)}</h2>
+                    <h2 className="text-[22px] font-bold text-foreground">{name}</h2>
                     {current ? (
                       <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{t("current")}</span>
                     ) : null}
                   </div>
                   <p className="mt-1 text-[15px] font-semibold text-primary">{t(`plan.${plan.id}.tagline`)}</p>
                   <p className="mt-4 text-5xl font-bold leading-[3.25rem] tracking-tight text-primary tabular-nums">
-                    {free ? t("free") : inr(plan.monthlyInr * TERM_MONTHS[cycle])}
+                    {free ? t("free") : price}
                     {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t(`per.${cycle}`)}</span>}
                   </p>
                   {!free && cycle !== "monthly" ? (
@@ -185,14 +269,35 @@ export default function BillingPage() {
                     ) : null}
                   </div>
                   <div className="mt-auto pt-6">
-                    <button
-                      type="button"
-                      disabled
-                      title={current ? undefined : t("soon")}
-                      className="h-12 w-full cursor-not-allowed rounded-lg border border-border bg-[#e9ecec] text-[15px] font-semibold text-[#9aa5a0]"
-                    >
-                      {current ? t("currentPlan") : t("soon")}
-                    </button>
+                    {free ? (
+                      <button type="button" disabled className={DISABLED_CTA}>
+                        {current ? t("currentPlan") : t("includedInPlan")}
+                      </button>
+                    ) : !enabled ? (
+                      <button type="button" disabled title={t("soon")} className={DISABLED_CTA}>
+                        {t("soon")}
+                      </button>
+                    ) : lower ? (
+                      <button type="button" disabled className={DISABLED_CTA}>
+                        {t("includedInPlan")}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={busy !== null}
+                        onClick={() =>
+                          buy(
+                            { kind: "plan", planId: plan.id as "pro" | "enterprise", cycle },
+                            key,
+                            t("itemPlan", { plan: name, months: TERM_MONTHS[cycle] }),
+                          )
+                        }
+                        className={OUTLINE_CTA}
+                      >
+                        {busy === key ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+                        {current ? t("extend", { price }) : t("buyPlan", { plan: name, price })}
+                      </button>
+                    )}
                   </div>
                 </article>
               );
@@ -211,6 +316,83 @@ export default function BillingPage() {
             </ul>
           </section>
         </>
+      )}
+
+      <Dialog open={rechargeOpen} onOpenChange={(open) => busy === null && setRechargeOpen(open)}>
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{t("rechargeTitle")}</DialogTitle>
+            <DialogDescription>
+              {t("rechargeDesc", { price: format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}
+            </DialogDescription>
+          </DialogHeader>
+          <ul className="space-y-3">
+            {CREDIT_PACKS.map((credits) => {
+              const amount = (priceItem({ kind: "credits", credits })?.amountPaise ?? 0) / 100;
+              const key = `credits:${credits}`;
+              const label = t("itemCredits", { credits: format.number(credits) });
+              return (
+                <li key={credits} className="flex items-center justify-between gap-3 rounded-xl border border-border p-4">
+                  <div>
+                    <p className="text-base font-bold text-foreground tabular-nums">{label}</p>
+                    <p className="text-sm text-muted-foreground tabular-nums">{inr(amount)}</p>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={busy !== null}
+                    onClick={() => buy({ kind: "credits", credits }, key, label)}
+                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    {busy === key ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+                    {t("payAmount", { amount: inr(amount) })}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}
+
+function PaymentsTable({
+  rows,
+  note,
+  labels,
+  describe,
+  date,
+  amount,
+}: {
+  rows: PaymentRow[];
+  note: string | null;
+  labels: { date: string; item: string; amount: string; reference: string; empty: string };
+  describe: (p: PaymentRow) => string;
+  date: (iso: string) => string;
+  amount: (paise: number) => string;
+}) {
+  return (
+    <div className={cn(CARD, "overflow-hidden")}>
+      {note ? <p className="border-b border-border bg-muted px-5 py-3 text-[13px] text-muted-foreground">{note}</p> : null}
+      <div className="grid grid-cols-4 gap-3 bg-[#023d39] px-5 py-3 text-[13px] font-semibold uppercase tracking-wide text-white">
+        <span>{labels.date}</span>
+        <span>{labels.item}</span>
+        <span className="text-right">{labels.amount}</span>
+        <span className="text-right">{labels.reference}</span>
+      </div>
+      {rows.length === 0 ? (
+        <p className="px-6 py-14 text-center text-[15px] text-muted-foreground">{labels.empty}</p>
+      ) : (
+        <ul>
+          {rows.map((p) => (
+            <li key={p.id} className="grid grid-cols-4 items-center gap-3 border-b border-border px-5 py-3.5 text-sm last:border-0">
+              <span className="text-muted-foreground">{date(p.paidAt ?? p.createdAt)}</span>
+              <span className="truncate font-medium text-foreground">{describe(p)}</span>
+              <span className="text-right tabular-nums text-foreground">{amount(p.amountPaise)}</span>
+              <span className="truncate text-right font-mono text-xs text-muted-foreground">{p.razorpayPaymentId ?? "—"}</span>
+            </li>
+          ))}
+        </ul>
       )}
     </div>
   );

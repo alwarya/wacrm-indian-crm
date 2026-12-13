@@ -199,6 +199,26 @@ BEGIN
     RAISE EXCEPTION 'authenticated can insert credit_transactions — migration 073 grants are wrong';
   END IF;
 
+  -- Billing (075): payments, plan columns, and service-role-only fulfilment.
+  IF to_regclass('public.payments') IS NULL THEN
+    RAISE EXCEPTION 'payments is missing — migration 075 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                  WHERE table_schema = 'public' AND table_name = 'accounts' AND column_name = 'plan_expires_at') THEN
+    RAISE EXCEPTION 'accounts.plan_expires_at is missing — migration 075 did not apply';
+  END IF;
+  IF to_regprocedure('public.fulfil_payment(text,text,integer)') IS NULL THEN
+    RAISE EXCEPTION 'fulfil_payment is missing — migration 075 did not apply';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.fulfil_payment(text,text,integer)', 'EXECUTE')
+     OR has_function_privilege('anon', 'public.fulfil_payment(text,text,integer)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'clients can execute fulfil_payment — migration 075 grants are wrong';
+  END IF;
+  IF has_table_privilege('authenticated', 'public.payments', 'INSERT')
+     OR has_table_privilege('authenticated', 'public.payments', 'UPDATE') THEN
+    RAISE EXCEPTION 'authenticated can write payments — migration 075 grants are wrong';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;

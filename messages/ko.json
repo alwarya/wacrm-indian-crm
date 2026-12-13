@@ -3357,6 +3357,13 @@
       "submitFailed": "템플릿을 제출하지 못했습니다.",
       "metaApiStatus": "Meta API 오류: {status}",
       "syncFailed": "템플릿을 동기화하지 못했습니다"
+    },
+    "billing": {
+      "notConfigured": "온라인 결제가 아직 설정되지 않았습니다.",
+      "invalidItem": "해당 요금제나 패키지는 구매할 수 없습니다.",
+      "orderFailed": "Razorpay 결제를 시작할 수 없습니다. 다시 시도해 주세요.",
+      "invalidSignature": "이 결제를 확인할 수 없습니다.",
+      "fulfilFailed": "결제는 접수되었지만 아직 반영하지 못했습니다. 곧 자동으로 반영됩니다."
     }
   },
   "Home": {
@@ -3477,7 +3484,7 @@
     "checkMeta": "Meta 청구서 확인",
     "recharge": "크레딧 충전",
     "soon": "곧 제공",
-    "previewNote": "미리보기: 요금제와 온라인 결제는 아직 제공되지 않습니다. WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
+    "previewNote": "온라인 결제가 아직 켜져 있지 않습니다. WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
     "currentPlan": "현재 요금제",
     "active": "사용 중",
     "pricing": "요금",
@@ -3521,8 +3528,6 @@
     "feat3": "승인된 템플릿으로 일괄 발송",
     "feat4": "자동화 및 WhatsApp Flows",
     "feat5": "힌디어, 마라티어, 영어 인터페이스",
-    "usageTitle": "이번 달 발송 메시지",
-    "usageNote": "팀과 AI가 보낸 수입니다. 크레딧 잔액은 크레딧 출시 후 표시됩니다.",
     "per": {
       "monthly": "/월",
       "quarterly": "/분기",
@@ -3533,7 +3538,27 @@
       "monthly": "매월 무료 메시지 크레딧 {count}개",
       "quarterly": "분기마다 무료 메시지 크레딧 {count}개",
       "yearly": "매년 무료 메시지 크레딧 {count}개"
-    }
+    },
+    "creditBalance": "크레딧 잔액",
+    "creditsAvailable": "사용 가능한 크레딧",
+    "sentThisMonth": "이번 달 보낸 메시지 {count}개",
+    "activeUntil": "{date}까지 이용 가능",
+    "includedInPlan": "현재 요금제에 포함",
+    "extend": "연장 · {price}",
+    "buyPlan": "{plan} 시작 · {price}",
+    "paid": "결제가 완료되었습니다. 감사합니다!",
+    "confirming": "결제가 접수되었습니다. 확인 중이니 잠시 후 새로고침하세요.",
+    "payFailed": "결제를 시작할 수 없습니다. 다시 시도해 주세요.",
+    "rechargeTitle": "크레딧 충전",
+    "rechargeDesc": "결제가 완료되면 바로 크레딧이 추가됩니다. 1 크레딧 = {price}.",
+    "itemPlan": "{plan} 요금제 · {months}개월",
+    "itemCredits": "{credits} 크레딧",
+    "payAmount": "{amount} 결제",
+    "colDate": "날짜",
+    "colItem": "항목",
+    "colAmount": "금액",
+    "colReference": "결제 ID",
+    "receiptNote": "Razorpay가 결제마다 영수증을 이메일로 보냅니다. GST 인보이스는 곧 제공됩니다."
   },
   "Role": {
     "title": "역할",
@@ -3755,6 +3780,27 @@
       "restaurant": "식당·케이터링",
       "mobile_shop": "휴대폰·전자제품 매장",
       "real_estate": "부동산"
+    }
+  },
+  "Legal": {
+    "nav": {
+      "label": "정책",
+      "login": "로그인",
+      "pricing": "요금",
+      "terms": "이용약관",
+      "privacy": "개인정보처리방침",
+      "refund-policy": "환불 및 취소",
+      "contact": "문의하기"
+    },
+    "pricing": {
+      "title": "WhatsApp 판매를 위한 간단한 요금",
+      "subtitle": "무료로 시작하고 팀에 필요할 때 업그레이드하세요. 가격은 INR이며 세금이 포함되어 있습니다.",
+      "creditsTitle": "대화 크레딧",
+      "creditsDesc": "언제든 충전하세요. 1 크레딧 = {price}. 결제가 완료되면 바로 크레딧이 추가됩니다.",
+      "note1": "요금제는 1, 3, 12개월 단위 선불이며 자동으로 갱신되지 않습니다.",
+      "note2": "WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
+      "note3": "Razorpay를 통해 UPI, 카드, 인터넷 뱅킹, 지갑으로 안전하게 결제하세요.",
+      "refundLink": "환불 및 취소 정책 보기"
     }
   }
 }

@@ -3357,6 +3357,13 @@
       "submitFailed": "Failed to submit template.",
       "metaApiStatus": "Meta API error: {status}",
       "syncFailed": "Failed to sync templates"
+    },
+    "billing": {
+      "notConfigured": "Online payment isn't set up yet.",
+      "invalidItem": "That plan or pack isn't available.",
+      "orderFailed": "Couldn't start the payment with Razorpay. Please try again.",
+      "invalidSignature": "We couldn't verify this payment.",
+      "fulfilFailed": "Payment received, but we couldn't apply it yet. It will be applied automatically shortly."
     }
   },
   "Home": {
@@ -3477,7 +3484,7 @@
     "checkMeta": "Check Your Meta Bill",
     "recharge": "Recharge Credits",
     "soon": "Coming soon",
-    "previewNote": "Preview: plans and online payment are not live yet. Meta bills WhatsApp conversation charges to you directly.",
+    "previewNote": "Online payment is not switched on yet. Meta bills WhatsApp conversation charges to you directly.",
     "currentPlan": "Current plan",
     "active": "Active",
     "pricing": "Pricing",
@@ -3521,8 +3528,6 @@
     "feat3": "Broadcasts with approved templates",
     "feat4": "Automations and WhatsApp Flows",
     "feat5": "Hindi, Marathi and English interface",
-    "usageTitle": "Messages sent this month",
-    "usageNote": "By your team and AI. Credit balance shows once credits go live.",
     "per": {
       "monthly": "/month",
       "quarterly": "/quarter",
@@ -3533,7 +3538,27 @@
       "monthly": "{count} free messaging credits / month",
       "quarterly": "{count} free messaging credits / quarter",
       "yearly": "{count} free messaging credits / year"
-    }
+    },
+    "creditBalance": "Credit balance",
+    "creditsAvailable": "Credits available",
+    "sentThisMonth": "{count} messages sent this month",
+    "activeUntil": "Active until {date}",
+    "includedInPlan": "Included in your plan",
+    "extend": "Extend · {price}",
+    "buyPlan": "Get {plan} · {price}",
+    "paid": "Payment received. Thank you!",
+    "confirming": "Payment received. We're confirming it; refresh in a minute.",
+    "payFailed": "Couldn't start the payment. Please try again.",
+    "rechargeTitle": "Recharge credits",
+    "rechargeDesc": "Credits are added as soon as the payment succeeds. 1 credit = {price}.",
+    "itemPlan": "{plan} plan · {months, plural, one {# month} other {# months}}",
+    "itemCredits": "{credits} credits",
+    "payAmount": "Pay {amount}",
+    "colDate": "Date",
+    "colItem": "Item",
+    "colAmount": "Amount",
+    "colReference": "Payment ID",
+    "receiptNote": "Razorpay emails a receipt for every payment. GST invoices are coming soon."
   },
   "Role": {
     "title": "Role",
@@ -3755,6 +3780,27 @@
       "restaurant": "Restaurant & catering",
       "mobile_shop": "Mobile & electronics shop",
       "real_estate": "Real estate & property"
+    }
+  },
+  "Legal": {
+    "nav": {
+      "label": "Policies",
+      "login": "Log in",
+      "pricing": "Pricing",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "refund-policy": "Refunds & cancellation",
+      "contact": "Contact us"
+    },
+    "pricing": {
+      "title": "Simple pricing for WhatsApp selling",
+      "subtitle": "Start free. Upgrade when your team needs more. Prices in INR, inclusive of applicable taxes.",
+      "creditsTitle": "Conversation credits",
+      "creditsDesc": "Top up any time. 1 credit = {price}. Credits are added as soon as the payment succeeds.",
+      "note1": "Plans are prepaid for 1, 3 or 12 months and never renew automatically.",
+      "note2": "WhatsApp conversation charges are billed by Meta directly.",
+      "note3": "Pay securely by UPI, card, net banking or wallet through Razorpay.",
+      "refundLink": "Read our refund and cancellation policy"
     }
   }
 }

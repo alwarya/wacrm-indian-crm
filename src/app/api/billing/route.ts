@@ -1,0 +1,79 @@
+import { NextResponse } from 'next/server'
+import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
+import { effectivePlan } from '@/lib/billing/catalogue'
+import type { PlanId } from '@/lib/billing/plans'
+import { razorpayKeys } from '@/lib/billing/razorpay'
+import { isSupabaseConfigured } from '@/lib/demo/mode'
+
+export interface PaymentRow {
+  id: string
+  kind: 'plan' | 'credits'
+  planId: string | null
+  termMonths: number | null
+  credits: number
+  amountPaise: number
+  status: 'created' | 'paid'
+  createdAt: string
+  paidAt: string | null
+  razorpayPaymentId: string | null
+}
+
+export interface BillingSummary {
+  plan: PlanId
+  /** When the paid plan ends; null on Starter. */
+  planExpiresAt: string | null
+  creditBalance: number
+  /** Whether Razorpay keys are configured, i.e. buttons can take payment. */
+  paymentsEnabled: boolean
+  payments: PaymentRow[]
+}
+
+const EMPTY: BillingSummary = {
+  plan: 'starter',
+  planExpiresAt: null,
+  creditBalance: 0,
+  paymentsEnabled: false,
+  payments: [],
+}
+
+/** The caller's plan, credit balance and paid orders. */
+export async function GET() {
+  try {
+    const { supabase, accountId } = await getCurrentAccount()
+    if (!isSupabaseConfigured()) return NextResponse.json(EMPTY)
+
+    const [acct, balance, payments] = await Promise.all([
+      supabase.from('accounts').select('plan_id, plan_expires_at').eq('id', accountId).maybeSingle(),
+      supabase.rpc('account_credit_balance', { p_account_id: accountId }),
+      supabase
+        .from('payments')
+        .select('id, kind, plan_id, term_months, credits, amount_paise, status, created_at, paid_at, razorpay_payment_id')
+        .eq('account_id', accountId)
+        .eq('status', 'paid')
+        .order('created_at', { ascending: false })
+        .limit(50),
+    ])
+
+    const plan = acct.error ? 'starter' : effectivePlan(acct.data?.plan_id, acct.data?.plan_expires_at)
+    return NextResponse.json({
+      plan,
+      planExpiresAt: plan === 'starter' ? null : ((acct.data?.plan_expires_at as string | null) ?? null),
+      creditBalance: balance.error ? 0 : Number(balance.data ?? 0),
+      paymentsEnabled: razorpayKeys() !== null,
+      payments: (payments.error ? [] : (payments.data ?? [])).map((p) => ({
+        id: p.id as string,
+        kind: p.kind as PaymentRow['kind'],
+        planId: (p.plan_id as string | null) ?? null,
+        termMonths: (p.term_months as number | null) ?? null,
+        credits: p.credits as number,
+        amountPaise: p.amount_paise as number,
+        status: p.status as PaymentRow['status'],
+        createdAt: p.created_at as string,
+        paidAt: (p.paid_at as string | null) ?? null,
+        razorpayPaymentId: (p.razorpay_payment_id as string | null) ?? null,
+      })),
+    } satisfies BillingSummary)
+  } catch (err) {
+    return toErrorResponse(err)
+  }
+}
