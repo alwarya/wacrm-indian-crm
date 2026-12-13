@@ -92,7 +92,7 @@ interface OpenAiCompatibleResponse {
 export async function generateOpenAiCompatible(
   args: ProviderArgs,
 ): Promise<ProviderResult> {
-  const { apiKey, model, systemPrompt, messages, timeoutMs, baseUrl } = args
+  const { apiKey, model, systemPrompt, messages, timeoutMs, baseUrl, reminder } = args
   const endpoint = normalizeOpenAiCompatibleBaseUrl(baseUrl ?? '')
 
   let deliverable = false
@@ -115,6 +115,11 @@ export async function generateOpenAiCompatible(
   // count against max_tokens, so a small budget can leave `content` empty.
   const reasoning = isReasoningModel(model)
 
+  // Some OpenAI-compatible servers accept a system message only as the
+  // first message. If one rejects the trailing reminder (HTTP 400), we
+  // drop it for the rest of this call rather than lose the reply.
+  let withReminder = !!reminder
+
   async function request(maxTokens: number) {
     let res: Response
     try {
@@ -127,7 +132,11 @@ export async function generateOpenAiCompatible(
         },
         body: JSON.stringify({
           model,
-          messages: [{ role: 'system', content: systemPrompt }, ...mergeConsecutive(messages)],
+          messages: [
+            { role: 'system', content: systemPrompt },
+            ...mergeConsecutive(messages),
+            ...(withReminder ? [{ role: 'system', content: reminder }] : []),
+          ],
           max_tokens: maxTokens,
           ...(reasoning ? { reasoning_effort: 'low' } : {}),
         }),
@@ -135,6 +144,11 @@ export async function generateOpenAiCompatible(
       })
     } catch (err) {
       throw toNetworkError(err)
+    }
+    if (res.status === 400 && withReminder) {
+      console.warn('[ai] provider rejected the trailing reminder (HTTP 400); retrying without it')
+      withReminder = false
+      return request(maxTokens)
     }
     if (!res.ok) throw await providerHttpError('OpenAI-compatible provider', res)
     const data = (await res.json().catch(() => null)) as OpenAiCompatibleResponse | null

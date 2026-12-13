@@ -28,7 +28,7 @@ interface OpenAiResponse {
  * in `generateReply`).
  */
 export async function generateOpenAi(args: ProviderArgs): Promise<ProviderResult> {
-  const { apiKey, model, systemPrompt, messages, timeoutMs } = args
+  const { apiKey, model, systemPrompt, messages, timeoutMs, reminder } = args
 
   let res: Response
   try {
@@ -43,6 +43,7 @@ export async function generateOpenAi(args: ProviderArgs): Promise<ProviderResult
         messages: [
           { role: 'system', content: systemPrompt },
           ...mergeConsecutive(messages),
+          ...(reminder ? [{ role: 'system', content: reminder }] : []),
         ],
         max_completion_tokens: MAX_OUTPUT_TOKENS,
       }),

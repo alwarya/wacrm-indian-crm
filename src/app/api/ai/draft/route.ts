@@ -4,9 +4,9 @@ import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit
 import { loadAiConfig } from '@/lib/ai/config'
 import { buildConversationContext } from '@/lib/ai/context'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
-import { formatCatalogue, loadCatalogue } from '@/lib/ai/catalogue'
+import { loadBusinessGrounding } from '@/lib/ai/catalogue'
 import { generateReply } from '@/lib/ai/generate'
-import { buildSystemPrompt } from '@/lib/ai/defaults'
+import { buildSystemPrompt, buildTurnReminder } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
 import { logAiUsage } from '@/lib/ai/usage'
 import { supabaseAdmin } from '@/lib/ai/admin-client'
@@ -95,19 +95,24 @@ export async function POST(request: Request) {
 
     // Ground the draft in the account's knowledge base (best-effort —
     // returns [] when there's no KB or retrieval fails).
-    const [knowledge, catalogue] = await Promise.all([
+    const [knowledge, grounding] = await Promise.all([
       retrieveKnowledge(supabase, accountId, config, latestUserMessage(messages)),
-      loadCatalogue(supabase, accountId),
+      loadBusinessGrounding(supabase, accountId),
     ])
 
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'draft',
       knowledge,
-      catalogue: formatCatalogue(catalogue),
+      catalogue: grounding.catalogueText,
+      businessName: grounding.businessName,
+    })
+    const reminder = buildTurnReminder({
+      businessName: grounding.businessName,
+      hasCatalogue: grounding.catalogueText.length > 0,
     })
 
-    const { text, usage } = await generateReply({ config, systemPrompt, messages })
+    const { text, usage } = await generateReply({ config, systemPrompt, messages, reminder })
 
     // Record spend on the account's BYO key. Best-effort + via the
     // service role (the log has no `authenticated` INSERT policy). This
