@@ -3650,7 +3650,12 @@
       "savedProduct": "Produto salvo",
       "nameRequired": "Adicione um nome de produto.",
       "priceInvalid": "Informe um preço válido.",
-      "skuTaken": "Outro produto já usa este SKU."
+      "skuTaken": "Outro produto já usa este SKU.",
+      "duplicate": "Duplicar",
+      "copyFrom": "Copiar dados de",
+      "copyFromNone": "Começar em branco",
+      "copyFromHint": "Escolha um produto parecido para preencher tudo e mude o que for diferente.",
+      "copiedHint": "Copiado de {name}. Mude o nome, o SKU e o preço onde forem diferentes."
     },
     "dialog": {
       "menuItem": "Fatura",

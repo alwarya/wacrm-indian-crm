@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
-import { Loader2, Package, Pencil, Plus, Receipt, Trash2 } from 'lucide-react';
+import { Copy, Loader2, Package, Pencil, Plus, Receipt, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { useAuth } from '@/hooks/use-auth';
@@ -365,6 +365,12 @@ function ProductsCard({ canEdit, accountId }: { canEdit: boolean; accountId: str
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState<ProductRow | 'new' | null>(null);
+  // Product whose details pre-fill a new one (the row's Duplicate button).
+  const [copySource, setCopySource] = useState<ProductRow | null>(null);
+  const openNew = (source: ProductRow | null = null) => {
+    setCopySource(source);
+    setEditing('new');
+  };
 
   const load = useCallback(() => fetchProducts().then((rows) => {
     setProducts(rows);
@@ -409,7 +415,7 @@ function ProductsCard({ canEdit, accountId }: { canEdit: boolean; accountId: str
           </div>
         </div>
         {canEdit ? (
-          <Button className="h-10 shrink-0" onClick={() => setEditing('new')}>
+          <Button className="h-10 shrink-0" onClick={() => openNew()}>
             <Plus className="mr-2 h-4 w-4" />
             {t('add')}
           </Button>
@@ -426,7 +432,7 @@ function ProductsCard({ canEdit, accountId }: { canEdit: boolean; accountId: str
           <p className="mt-3 text-base font-semibold">{t('emptyTitle')}</p>
           <p className="mt-1 max-w-sm text-sm text-muted-foreground">{t('emptyDesc')}</p>
           {canEdit ? (
-            <Button className="mt-4 h-10" onClick={() => setEditing('new')}>
+            <Button className="mt-4 h-10" onClick={() => openNew()}>
               <Plus className="mr-2 h-4 w-4" />
               {t('add')}
             </Button>
@@ -473,6 +479,15 @@ function ProductsCard({ canEdit, accountId }: { canEdit: boolean; accountId: str
                         <Button
                           variant="ghost"
                           size="icon"
+                          aria-label={t('duplicate')}
+                          title={t('duplicate')}
+                          onClick={() => openNew(p)}
+                        >
+                          <Copy className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
                           aria-label={t('delete')}
                           className="text-destructive hover:text-destructive"
                           onClick={() => void remove(p)}
@@ -491,8 +506,16 @@ function ProductsCard({ canEdit, accountId }: { canEdit: boolean; accountId: str
 
       <ProductDialog
         // Remount per product so the form starts from that product's values.
-        key={editing === null ? 'closed' : editing === 'new' ? 'new' : editing.id}
+        key={
+          editing === null
+            ? 'closed'
+            : editing === 'new'
+              ? `new-${copySource?.id ?? ''}`
+              : editing.id
+        }
         product={editing}
+        products={products}
+        copySource={copySource}
         accountId={accountId}
         onClose={() => setEditing(null)}
         onSaved={() => {
@@ -504,31 +527,79 @@ function ProductsCard({ canEdit, accountId }: { canEdit: boolean; accountId: str
   );
 }
 
+type ProductForm = {
+  name: string;
+  sku: string;
+  hsn_sac: string;
+  unit: string;
+  unit_price: string;
+  gst_rate: string;
+  price_includes_gst: boolean;
+};
+
+const BLANK_FORM: ProductForm = {
+  name: '',
+  sku: '',
+  hsn_sac: '',
+  unit: 'pcs',
+  unit_price: '',
+  gst_rate: '18',
+  price_includes_gst: false,
+};
+
+function formFromProduct(p: ProductRow): ProductForm {
+  return {
+    name: p.name,
+    sku: p.sku ?? '',
+    hsn_sac: p.hsn_sac ?? '',
+    unit: p.unit,
+    unit_price: String(p.unit_price),
+    gst_rate: String(Number(p.gst_rate)),
+    price_includes_gst: p.price_includes_gst,
+  };
+}
+
 function ProductDialog({
   product,
+  products,
+  copySource,
   accountId,
   onClose,
   onSaved,
 }: {
   product: ProductRow | 'new' | null;
+  /** Existing products, offered as a starting point for a new one. */
+  products: ProductRow[];
+  /** Pre-fill a new product from this one (Duplicate). */
+  copySource: ProductRow | null;
   accountId: string | null;
   onClose: () => void;
   onSaved: () => void;
 }) {
   const t = useTranslations('Invoices.products');
-  const [form, setForm] = useState(() =>
+  const isNew = product === 'new';
+  const [form, setForm] = useState<ProductForm>(() =>
     product && product !== 'new'
-      ? {
-          name: product.name,
-          sku: product.sku ?? '',
-          hsn_sac: product.hsn_sac ?? '',
-          unit: product.unit,
-          unit_price: String(product.unit_price),
-          gst_rate: String(Number(product.gst_rate)),
-          price_includes_gst: product.price_includes_gst,
-        }
-      : { name: '', sku: '', hsn_sac: '', unit: 'pcs', unit_price: '', gst_rate: '18', price_includes_gst: false },
+      ? formFromProduct(product)
+      : copySource
+        ? formFromProduct(copySource)
+        : BLANK_FORM,
   );
+  // Which product the new one's details were copied from ('' = blank).
+  const [copiedFromId, setCopiedFromId] = useState(isNew && copySource ? copySource.id : '');
+  const copiedFrom = products.find((p) => p.id === copiedFromId) ?? null;
+
+  function copyFrom(id: string) {
+    setCopiedFromId(id);
+    const source = products.find((p) => p.id === id);
+    setForm(source ? formFromProduct(source) : BLANK_FORM);
+    // Straight to the name: it is the field that always changes.
+    requestAnimationFrame(() => {
+      const el = document.getElementById('prod-name') as HTMLInputElement | null;
+      el?.focus();
+      el?.select();
+    });
+  }
   const [saving, setSaving] = useState(false);
 
   const price = Number(form.unit_price);
@@ -547,6 +618,14 @@ function ProductDialog({
       return;
     }
     if (hsnError) return;
+    // SKUs are unique per account; catch a copied SKU before the round trip.
+    const sku = form.sku.trim();
+    const editingId = product && product !== 'new' ? product.id : null;
+    if (sku && products.some((p) => p.sku === sku && p.id !== editingId)) {
+      toast.error(t('skuTaken'));
+      document.getElementById('prod-sku')?.focus();
+      return;
+    }
     setSaving(true);
     const row = {
       name: form.name.trim(),
@@ -562,7 +641,7 @@ function ProductDialog({
     const { error } =
       product && product !== 'new'
         ? await supabase.from('products').update(row).eq('id', product.id)
-        : await supabase.from('products').insert({ ...row, account_id: accountId });
+        : await supabase.from('products').insert({ ...row, account_id: accountId, is_active: true });
     setSaving(false);
     if (error) {
       toast.error(error.code === '23505' ? t('skuTaken') : error.message);
@@ -574,11 +653,33 @@ function ProductDialog({
 
   return (
     <Dialog open={product !== null} onOpenChange={(open) => (!open ? onClose() : undefined)}>
-      <DialogContent className="max-w-lg">
+      <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{product === 'new' ? t('dialogAdd') : t('dialogEdit')}</DialogTitle>
         </DialogHeader>
         <form onSubmit={save} className="space-y-4">
+          {isNew && products.length > 0 ? (
+            <Field
+              label={t('copyFrom')}
+              htmlFor="prod-copy-from"
+              hint={copiedFrom ? t('copiedHint', { name: copiedFrom.name }) : t('copyFromHint')}
+            >
+              <select
+                id="prod-copy-from"
+                className={selectClass}
+                value={copiedFromId}
+                onChange={(e) => copyFrom(e.target.value)}
+              >
+                <option value="">{t('copyFromNone')}</option>
+                {products.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                    {p.sku ? ` (${p.sku})` : ''}
+                  </option>
+                ))}
+              </select>
+            </Field>
+          ) : null}
           <Field label={t('name')} htmlFor="prod-name">
             <Input
               id="prod-name"
