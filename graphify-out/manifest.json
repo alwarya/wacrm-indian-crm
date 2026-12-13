@@ -918,9 +918,9 @@
     "semantic_hash": ""
   },
   "src/app/api/whatsapp/webhook/route.ts": {
-    "mtime": 1797149731.0272377,
-    "seen": 1797149737.389885,
-    "ast_hash": "c66dc67b12a54bf593624f4f0d58a9a8",
+    "mtime": 1797151209.7782753,
+    "seen": 1797151325.7198699,
+    "ast_hash": "4bff8d0d1a342890e613f0e75fdf0f79",
     "semantic_hash": ""
   },
   "src/app/auth/callback/route.test.ts": {
@@ -2034,15 +2034,15 @@
     "semantic_hash": ""
   },
   "src/lib/ai/context.test.ts": {
-    "mtime": 1797149731.035905,
-    "seen": 1797149737.3903234,
-    "ast_hash": "93e2862d113a11ca059171525e6dd620",
+    "mtime": 1797151209.777913,
+    "seen": 1797151325.720099,
+    "ast_hash": "d4689d76b398a9db210d3ef5e2836164",
     "semantic_hash": ""
   },
   "src/lib/ai/context.ts": {
-    "mtime": 1797149731.035905,
-    "seen": 1797149737.3903255,
-    "ast_hash": "948b66c121c51f13ae3e46d9c8441b24",
+    "mtime": 1797151209.7777636,
+    "seen": 1797151325.7201006,
+    "ast_hash": "4f333cdd72fd8f9dccdda39b37424a9c",
     "semantic_hash": ""
   },
   "src/lib/ai/defaults.ts": {
@@ -4224,9 +4224,9 @@
     "semantic_hash": ""
   },
   "vercel.json": {
-    "mtime": 1797149731.0471754,
-    "seen": 1797149737.3910837,
-    "ast_hash": "b6671c2257ea56894adc1db9e8451fd5",
+    "mtime": 1797151225.2521324,
+    "seen": 1797151325.7204607,
+    "ast_hash": "ec40d2668c73e443f0277ec60f96a4b4",
     "semantic_hash": ""
   },
   "vitest.config.ts": {
@@ -4467,6 +4467,24 @@
     "mtime": 1797149731.0471754,
     "seen": 1797149737.3910794,
     "ast_hash": "e489c85eade85a1438d4f558f954642e",
+    "semantic_hash": ""
+  },
+  "src/lib/ai/transcribe.test.ts": {
+    "mtime": 1797151225.2534215,
+    "seen": 1797151325.7201283,
+    "ast_hash": "b9ae310311b7a767cd510d98d91adb69",
+    "semantic_hash": ""
+  },
+  "src/lib/ai/transcribe.ts": {
+    "mtime": 1797151191.0894082,
+    "seen": 1797151325.72013,
+    "ast_hash": "0b6e2030c3cbdf1ca57a1c13ec197ab0",
+    "semantic_hash": ""
+  },
+  "src/lib/ai/voice-note.ts": {
+    "mtime": 1797151197.6174083,
+    "seen": 1797151325.7201383,
+    "ast_hash": "7d7e5fd65409adb2efcc24ea127f7190",
     "semantic_hash": ""
   },
   "mcp-server/package-lock.json": {
