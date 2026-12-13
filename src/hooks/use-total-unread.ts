@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { fetchAllPages } from "@/lib/supabase/paged-query";
 import { applyUnreadChange, type UnreadChange } from "@/lib/inbox/unread-set";
@@ -15,6 +15,10 @@ import { applyUnreadChange, type UnreadChange } from "@/lib/inbox/unread-set";
  */
 export function useTotalUnread(): number {
   const [total, setTotal] = useState(0);
+  // Sidebar and the header pills both call this hook. The browser client is a
+  // singleton and realtime returns the existing channel for a repeated topic,
+  // where a second .on() throws after subscribe(). So the topic is per instance.
+  const instanceId = useId();
 
   const unreadIdsRef = useRef<Set<string>>(new Set());
 
@@ -45,7 +49,7 @@ export function useTotalUnread(): number {
     })();
 
     const channel = supabase
-      .channel("total-unread-realtime")
+      .channel(`total-unread-realtime:${instanceId}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "conversations" },
@@ -61,7 +65,7 @@ export function useTotalUnread(): number {
       cancelled = true;
       supabase.removeChannel(channel);
     };
-  }, []);
+  }, [instanceId]);
 
   return total;
 }
