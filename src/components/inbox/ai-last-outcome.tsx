@@ -17,7 +17,7 @@ export function AiLastOutcome({
   const locale = useLocale();
   if (!status) return null;
   const label = t.has(`status.${status}`) ? t(`status.${status}`) : status;
-  const ok = status === "sent" || status === "holding_sent";
+  const ok = status === "sent" || status === "holding_sent" || status === "proforma_sent";
   const time = at
     ? new Date(at).toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" })
     : null;

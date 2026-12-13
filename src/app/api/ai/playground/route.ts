@@ -5,6 +5,8 @@ import { loadAiConfig } from '@/lib/ai/config'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
 import { loadBusinessGrounding } from '@/lib/ai/catalogue'
 import { generateReply } from '@/lib/ai/generate'
+import { resolveProformaItems } from '@/lib/ai/proforma'
+import { computeInvoice, formatRupees } from '@/lib/invoices/gst'
 import { buildSystemPrompt, buildTurnReminder } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
 import { AiError, type ChatMessage } from '@/lib/ai/types'
@@ -86,14 +88,32 @@ export async function POST(request: Request) {
       knowledge,
       catalogue: grounding.catalogueText,
       businessName: grounding.businessName,
+      proforma: grounding.catalogue.products.length > 0,
     })
     const reminder = buildTurnReminder({
       businessName: grounding.businessName,
       hasCatalogue: grounding.catalogueText.length > 0,
+      proforma: grounding.catalogue.products.length > 0,
     })
 
-    const { text, handoff } = await generateReply({ config, systemPrompt, messages, reminder })
-    return NextResponse.json({ reply: text, handoff })
+    const generated = await generateReply({ config, systemPrompt, messages, reminder })
+    // The playground never sends anything: show what the live bot would
+    // send for a proforma request instead of the raw sentinel.
+    if (generated.proforma) {
+      const items = resolveProformaItems(grounding.catalogue, generated.proforma)
+      if (items) {
+        const totals = computeInvoice(items, { chargesGst: false, intraState: true })
+        const lines = items.map((i) => `• ${i.quantity} × ${i.description}`).join('\n')
+        return NextResponse.json({
+          reply: `📄 Would send a proforma (quotation) PDF:\n${lines}\nBefore GST: ${formatRupees(totals.taxablePaise)}`,
+          handoff: false,
+          proforma: items.map((i) => ({ description: i.description, quantity: i.quantity })),
+        })
+      }
+    }
+    // A proforma that names an unknown product goes to a human, as in the live bot.
+    const handoff = generated.handoff || !!generated.proforma
+    return NextResponse.json({ reply: generated.text, handoff })
   } catch (err) {
     if (err instanceof AiError) {
       return NextResponse.json(

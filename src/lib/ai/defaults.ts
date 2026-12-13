@@ -23,6 +23,15 @@ export const AI_PROVIDER_DEFAULT_MODEL: Record<AiProvider, string> = {
  */
 export const HANDOFF_SENTINEL = '[[HANDOFF]]'
 
+/**
+ * Sentinel (auto-reply only) for "send this customer a proforma": the
+ * model emits it followed by JSON naming catalogue codes and quantities,
+ * e.g. `[[PROFORMA]] {"items":[{"product":"P1","quantity":50}]}`. The
+ * server prices it from the catalogue (never from the model) and sends
+ * the PDF; see `dispatchInboundToAiReply`.
+ */
+export const PROFORMA_SENTINEL = '[[PROFORMA]]'
+
 /** Cap on generated reply length — keeps WhatsApp replies short and
  *  bounds token spend on the caller's own key. */
 export const MAX_OUTPUT_TOKENS = 1024
@@ -60,6 +69,8 @@ export function buildSystemPrompt(args: {
   catalogue?: string
   /** The business's name (invoice legal name, else account name). */
   businessName?: string | null
+  /** Auto-reply may send proformas (needs a non-empty catalogue). */
+  proforma?: boolean
 }): string {
   const { userPrompt, mode, knowledge, catalogue } = args
   const businessName = args.businessName?.trim() || null
@@ -88,7 +99,11 @@ export function buildSystemPrompt(args: {
         'Even with little context, a friendly greeting plus a question about how you can help is better than silence. ' +
         `Reply with exactly ${HANDOFF_SENTINEL} and nothing else ONLY when the customer explicitly asks for a human, is upset or complaining, or needs a specific fact (price, availability, hours, policy) that is not in the conversation or the context. ` +
         'Do not hand off just because the conversation is short or the context is empty. ' +
-        `If the customer asks for an invoice, bill, GST bill, quotation or proforma, never write one yourself or list prices for it: reply with exactly ${HANDOFF_SENTINEL} so the team can send a proper invoice.`,
+        (args.proforma
+          ? `If the customer asks for an invoice, bill, GST bill, quotation, proforma or estimate: when it is clear which catalogue products and how many, reply with exactly ${PROFORMA_SENTINEL} followed by JSON such as {"items":[{"product":"P1","quantity":50}]} — "product" is the [P…] code from the Product catalogue, "quantity" a whole number — and nothing else; a proforma invoice (quotation) PDF priced from the catalogue is then sent to the customer automatically. ` +
+            'If the product or the quantity is unclear, ask one short question instead. ' +
+            `If they want something that is not in the catalogue, reply with exactly ${HANDOFF_SENTINEL}. Never write an invoice or a price breakdown yourself.`
+          : `If the customer asks for an invoice, bill, GST bill, quotation or proforma, never write one yourself or list prices for it: reply with exactly ${HANDOFF_SENTINEL} so the team can send a proper invoice.`),
     )
   }
 
@@ -133,6 +148,8 @@ export function buildSystemPrompt(args: {
 export function buildTurnReminder(args: {
   businessName?: string | null
   hasCatalogue: boolean
+  /** Auto-reply may send proformas (repeat that rule too). */
+  proforma?: boolean
 }): string | null {
   const businessName = args.businessName?.trim() || null
   const parts: string[] = []
@@ -142,6 +159,11 @@ export function buildTurnReminder(args: {
   if (args.hasCatalogue) {
     parts.push(
       'For anything about products or prices, use only the Product catalogue in the first system message; ignore other products or prices mentioned earlier in this chat.',
+    )
+  }
+  if (args.proforma) {
+    parts.push(
+      `For an invoice or quotation request with clear products and quantities, answer only with ${PROFORMA_SENTINEL} and the JSON.`,
     )
   }
   if (parts.length === 0) return null

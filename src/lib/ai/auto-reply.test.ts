@@ -10,6 +10,8 @@ const h = vi.hoisted(() => ({
   engineSendText: vi.fn(),
   loadAccountMetaCredentials: vi.fn(),
   sendTypingIndicator: vi.fn(),
+  loadBusinessGrounding: vi.fn(),
+  sendAutoProforma: vi.fn(),
   state: {
     conv: null as Record<string, unknown> | null,
     autoResponders: [] as { id: string }[],
@@ -29,6 +31,14 @@ vi.mock('./config', () => ({ loadAiConfig: h.loadAiConfig }))
 vi.mock('./context', () => ({ buildConversationContext: h.buildConversationContext }))
 vi.mock('./knowledge', () => ({ retrieveKnowledge: h.retrieveKnowledge }))
 vi.mock('./generate', () => ({ generateReply: h.generateReply }))
+vi.mock('./catalogue', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./catalogue')>()),
+  loadBusinessGrounding: h.loadBusinessGrounding,
+}))
+vi.mock('./proforma', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./proforma')>()),
+  sendAutoProforma: h.sendAutoProforma,
+}))
 vi.mock('@/lib/flows/meta-send', () => ({
   engineSendText: h.engineSendText,
   loadAccountMetaCredentials: h.loadAccountMetaCredentials,
@@ -178,6 +188,18 @@ beforeEach(() => {
     accessToken: 'tok',
   })
   h.sendTypingIndicator.mockResolvedValue(undefined)
+  h.loadBusinessGrounding.mockResolvedValue({
+    businessName: null,
+    catalogue: { products: [], truncated: false },
+    catalogueText: '',
+  })
+  h.sendAutoProforma.mockResolvedValue({
+    invoiceId: 'inv-1',
+    invoiceNumber: 'PI/26-27/0001',
+    pdfUrl: 'https://x/p.pdf',
+    grandTotalPaise: 29500000,
+    sent: true,
+  })
 })
 
 describe('dispatchInboundToAiReply — eligibility gates', () => {
@@ -451,5 +473,126 @@ describe('dispatchInboundToAiReply — per-chat outcome', () => {
     h.generateReply.mockResolvedValue({ text: '', handoff: true })
     await dispatchInboundToAiReply(ARGS)
     expect(h.state.chatStatuses.at(-1)).toMatchObject({ last_autoreply_status: 'holding_sent' })
+  })
+})
+
+describe('dispatchInboundToAiReply — automatic proforma', () => {
+  const WATCH = {
+    id: 'prod-1',
+    name: 'Titan analog watch (Black Strip)',
+    sku: 'TTN-500',
+    hsn_sac: '9102',
+    unit: 'pcs',
+    unit_price: '5000.00',
+    gst_rate: '18.00',
+    price_includes_gst: false,
+  }
+  const withCatalogue = () =>
+    h.loadBusinessGrounding.mockResolvedValue({
+      businessName: 'Nagpur Watches',
+      catalogue: { products: [WATCH], truncated: false },
+      catalogueText: '- [P1] Titan analog watch (Black Strip) (SKU TTN-500): ₹5,000.00 per pcs + 18% GST',
+    })
+  const lastStatus = () => h.state.chatStatuses.at(-1)?.last_autoreply_status
+
+  it('offers proformas in the prompt only when there is a catalogue', async () => {
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.generateReply.mock.calls[0][0].systemPrompt).not.toContain('[[PROFORMA]]')
+    h.generateReply.mockClear()
+    withCatalogue()
+    await dispatchInboundToAiReply(ARGS)
+    const call = h.generateReply.mock.calls[0][0]
+    expect(call.systemPrompt).toContain('[[PROFORMA]]')
+    expect(call.systemPrompt).toContain('[P1] Titan analog watch (Black Strip)')
+    expect(call.reminder).toContain('[[PROFORMA]]')
+  })
+
+  it('prices the request from the catalogue and sends the proforma', async () => {
+    withCatalogue()
+    h.generateReply.mockResolvedValue({
+      text: '',
+      handoff: false,
+      usage: null,
+      proforma: { items: [{ ref: 'P1', quantity: 50 }] },
+    })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.state.rpcCalls.map((c) => c.name)).toEqual(['claim_ai_reply_slot'])
+    expect(h.sendAutoProforma).toHaveBeenCalledWith(
+      expect.objectContaining({
+        accountId: 'acct-1',
+        conversationId: 'conv-1',
+        contactId: 'contact-1',
+        configOwnerUserId: 'user-1',
+        items: [
+          expect.objectContaining({
+            description: 'Titan analog watch (Black Strip)',
+            sku: 'TTN-500',
+            hsnSac: '9102',
+            quantity: 50,
+            unitPrice: 5000,
+            gstRate: 18,
+            priceIncludesGst: false,
+          }),
+        ],
+      }),
+    )
+    expect(h.engineSendText).not.toHaveBeenCalled()
+    expect(lastStatus()).toBe('proforma_sent')
+  })
+
+  it('hands off when the request names a product not in the catalogue', async () => {
+    withCatalogue()
+    h.generateReply.mockResolvedValue({
+      text: '',
+      handoff: false,
+      usage: null,
+      proforma: { items: [{ ref: 'P7', quantity: 1 }] },
+    })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.sendAutoProforma).not.toHaveBeenCalled()
+    expect(lastStatus()).toBe('holding_sent')
+    expect(h.state.chatStatuses.at(-1)?.last_autoreply_error).toMatch(/not in the catalogue/)
+  })
+
+  it('hands off when the request could not be read', async () => {
+    withCatalogue()
+    h.generateReply.mockResolvedValue({
+      text: '',
+      handoff: true,
+      usage: null,
+      proforma: null,
+      proformaInvalid: true,
+    })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.sendAutoProforma).not.toHaveBeenCalled()
+    expect(h.state.chatStatuses.at(-1)?.last_autoreply_error).toMatch(/unreadable/)
+  })
+
+  it('hands off with the reason when the proforma cannot be issued', async () => {
+    withCatalogue()
+    h.generateReply.mockResolvedValue({
+      text: '',
+      handoff: false,
+      usage: null,
+      proforma: { items: [{ ref: 'P1', quantity: 2 }] },
+    })
+    h.sendAutoProforma.mockRejectedValue(new Error('storage down'))
+    await dispatchInboundToAiReply(ARGS)
+    expect(lastStatus()).toBe('holding_sent')
+    expect(h.state.chatStatuses.at(-1)?.last_autoreply_error).toMatch(/Automatic proforma failed: storage down/)
+  })
+
+  it('does not issue a proforma when a newer message arrived', async () => {
+    withCatalogue()
+    h.state.latestInbound = [{ message_id: 'wamid.newer' }]
+    h.generateReply.mockResolvedValue({
+      text: '',
+      handoff: false,
+      usage: null,
+      proforma: { items: [{ ref: 'P1', quantity: 2 }] },
+    })
+    await dispatchInboundToAiReply(ARGS)
+    expect(h.sendAutoProforma).not.toHaveBeenCalled()
+    expect(lastStatus()).toBe('newer_inbound')
   })
 })

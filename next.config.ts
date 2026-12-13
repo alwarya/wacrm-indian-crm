@@ -83,9 +83,11 @@ const nextConfig: NextConfig = {
   },
   // The invoice PDF renderer reads its font files from disk at runtime
   // (src/lib/invoices/pdf.ts), which file tracing can't see on its own.
+  // The WhatsApp webhook renders too: the AI auto-reply sends proformas.
   outputFileTracingIncludes: {
     "/api/invoices": ["./src/lib/invoices/fonts/*.ttf"],
     "/api/invoices/**": ["./src/lib/invoices/fonts/*.ttf"],
+    "/api/whatsapp/webhook": ["./src/lib/invoices/fonts/*.ttf"],
   },
   // Stop `next dev` from overwriting the repo's hand-written AGENTS.md.
   agentRules: false,
