@@ -199,7 +199,8 @@ export default function BillingPage() {
         <PaymentsTable
           rows={paymentsFor(tab)}
           note={tab === "invoices" ? t("receiptNote") : null}
-          labels={{ date: t("colDate"), item: t("colItem"), amount: t("colAmount"), reference: t("colReference"), empty: t("nothingYet") }}
+          invoiceLabel={tab === "invoices" ? t("invoicePdf") : null}
+          labels={{ date: t("colDate"), item: t("colItem"), amount: t("colAmount"), reference: tab === "invoices" ? t("invoicePdf") : t("colReference"), empty: t("nothingYet") }}
           describe={describe}
           date={date}
           amount={(paise) => format.number(paise / 100, { style: "currency", currency: "INR", maximumFractionDigits: 2 })}
@@ -363,6 +364,7 @@ export default function BillingPage() {
 function PaymentsTable({
   rows,
   note,
+  invoiceLabel,
   labels,
   describe,
   date,
@@ -370,6 +372,8 @@ function PaymentsTable({
 }: {
   rows: PaymentRow[];
   note: string | null;
+  /** When set, the last column links to each payment's invoice PDF. */
+  invoiceLabel: string | null;
   labels: { date: string; item: string; amount: string; reference: string; empty: string };
   describe: (p: PaymentRow) => string;
   date: (iso: string) => string;
@@ -393,7 +397,18 @@ function PaymentsTable({
               <span className="text-muted-foreground">{date(p.paidAt ?? p.createdAt)}</span>
               <span className="truncate font-medium text-foreground">{describe(p)}</span>
               <span className="text-right tabular-nums text-foreground">{amount(p.amountPaise)}</span>
-              <span className="truncate text-right font-mono text-xs text-muted-foreground">{p.razorpayPaymentId ?? "—"}</span>
+              {invoiceLabel ? (
+                <a
+                  href={`/api/billing/payments/${p.id}/invoice`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-right text-sm font-semibold text-primary hover:underline"
+                >
+                  {invoiceLabel}
+                </a>
+              ) : (
+                <span className="truncate text-right font-mono text-xs text-muted-foreground">{p.razorpayPaymentId ?? "—"}</span>
+              )}
             </li>
           ))}
         </ul>

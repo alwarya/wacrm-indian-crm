@@ -3562,9 +3562,10 @@
     "colItem": "Concepto",
     "colAmount": "Importe",
     "colReference": "ID de pago",
-    "receiptNote": "Razorpay envía un recibo por correo de cada pago. Las facturas con GST llegarán pronto.",
+    "receiptNote": "Descarga la factura de cualquier pago. Razorpay también envía un recibo por correo.",
     "trialUntil": "Prueba Pro · termina el {date}",
-    "trial": "Prueba"
+    "trial": "Prueba",
+    "invoicePdf": "Factura PDF"
   },
   "Role": {
     "title": "Rol",

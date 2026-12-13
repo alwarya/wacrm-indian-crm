@@ -3562,9 +3562,10 @@
     "colItem": "तपशील",
     "colAmount": "रक्कम",
     "colReference": "पेमेंट ID",
-    "receiptNote": "Razorpay प्रत्येक पेमेंटची पावती ईमेल करते. GST इनव्हॉइस लवकरच येत आहेत.",
+    "receiptNote": "कोणत्याही पेमेंटचे इनव्हॉइस डाउनलोड करा. Razorpay पावतीही ईमेल करते.",
     "trialUntil": "Pro ट्रायल · {date} रोजी संपेल",
-    "trial": "ट्रायल"
+    "trial": "ट्रायल",
+    "invoicePdf": "इनव्हॉइस PDF"
   },
   "Role": {
     "title": "भूमिका",

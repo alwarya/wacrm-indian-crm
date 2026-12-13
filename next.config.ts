@@ -92,6 +92,7 @@ const nextConfig: NextConfig = {
     "/api/invoices": ["./src/lib/invoices/fonts/*.ttf"],
     "/api/invoices/**": ["./src/lib/invoices/fonts/*.ttf"],
     "/api/whatsapp/webhook": ["./src/lib/invoices/fonts/*.ttf"],
+    "/api/billing/payments/**": ["./src/lib/invoices/fonts/*.ttf"],
   },
   // Stop `next dev` from overwriting the repo's hand-written AGENTS.md.
   agentRules: false,

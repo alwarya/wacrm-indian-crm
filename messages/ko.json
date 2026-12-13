@@ -3562,9 +3562,10 @@
     "colItem": "항목",
     "colAmount": "금액",
     "colReference": "결제 ID",
-    "receiptNote": "Razorpay가 결제마다 영수증을 이메일로 보냅니다. GST 인보이스는 곧 제공됩니다.",
+    "receiptNote": "모든 결제의 인보이스를 내려받을 수 있습니다. Razorpay도 영수증을 이메일로 보냅니다.",
     "trialUntil": "Pro 체험 · {date} 종료",
-    "trial": "체험"
+    "trial": "체험",
+    "invoicePdf": "인보이스 PDF"
   },
   "Role": {
     "title": "역할",
