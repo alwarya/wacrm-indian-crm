@@ -10,3 +10,20 @@ export const creditsToInr = (credits: number): number =>
 
 /** Credits earned for `signups` referral sign-ups. */
 export const referralCredits = (signups: number): number => signups * REFERRAL_REWARD_CREDITS
+
+/**
+ * Adds the balance after each ledger entry. `rows` are newest first and
+ * `balance` is the current balance, so each row's balance is the current
+ * balance minus everything newer than it. Works on a truncated page.
+ */
+export function withRunningBalance<T extends { amount: number }>(
+  rows: ReadonlyArray<T>,
+  balance: number,
+): Array<T & { balanceAfter: number }> {
+  let after = balance
+  return rows.map((row) => {
+    const out = { ...row, balanceAfter: after }
+    after -= row.amount
+    return out
+  })
+}
