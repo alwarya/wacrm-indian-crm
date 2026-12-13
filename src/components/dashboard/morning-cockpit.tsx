@@ -515,7 +515,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
             {t('diwaliSub', { days: getDaysUntilNextDiwali(), count: optedInCount })}
           </span>
         </span>
-        <span className="rounded-[10px] bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors group-hover:bg-primary-hover">
+        <span className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors group-hover:bg-primary-hover">
           {t('send')}
         </span>
       </Link>
@@ -526,7 +526,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
           type="button"
           size="lg"
           onClick={() => setModalOpen(true)}
-          className="h-12 w-full cursor-pointer gap-2 rounded-[10px] bg-primary text-[15px] font-semibold text-primary-foreground shadow-[0_1px_3px_rgba(3,62,46,0.12)] transition-colors hover:bg-primary-hover active:scale-[0.99] motion-reduce:transition-none"
+          className="h-12 w-full cursor-pointer gap-2 rounded-lg bg-primary text-[15px] font-semibold text-primary-foreground shadow-[0_1px_3px_rgba(3,62,46,0.12)] transition-colors hover:bg-primary-hover active:scale-[0.99] motion-reduce:transition-none"
         >
           {t('startMyDay')}
           <ArrowRight className="h-4 w-4" />

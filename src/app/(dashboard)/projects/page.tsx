@@ -14,7 +14,7 @@ export default function ProjectsPage() {
   const { account, accountRole } = useAuth();
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6">
+    <div className="mx-auto w-full max-w-[1400px] space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="flex items-center gap-3 text-[28px] font-semibold tracking-tight text-primary">
           <FolderKanban className="size-7" strokeWidth={1.5} aria-hidden />

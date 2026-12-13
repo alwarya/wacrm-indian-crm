@@ -60,16 +60,16 @@ export default function InvitePage() {
   };
 
   const stats = [
-    { icon: UserPlus, label: t("statReferred"), tone: "text-primary", value: String(referrals.length) },
-    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", value: "0" },
-    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6d5ef0]", value: "0%" },
-    { icon: Wallet, label: t("statEarned"), tone: "text-[#e8a020]", value: "₹0" },
+    { icon: UserPlus, label: t("statReferred"), tone: "text-primary", chip: "bg-[#eaf4f1]", value: String(referrals.length) },
+    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", chip: "bg-[#e3f6ec]", value: "0" },
+    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6366f1]", chip: "bg-[#eceefe]", value: "0%" },
+    { icon: Wallet, label: t("statEarned"), tone: "text-[#f5a623]", chip: "bg-[#fef3dc]", value: "₹0" },
   ];
   const tabs = ["referrals", "rewards", "activity"] as const;
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-5">
-      <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-foreground">
+    <div className="mx-auto w-full max-w-[1400px] space-y-5">
+      <h1 className="flex items-center gap-3 text-[28px] font-semibold tracking-tight text-primary">
         <Gift className="size-7 text-primary" strokeWidth={1.5} aria-hidden />
         {t("title")}
       </h1>
@@ -81,13 +81,13 @@ export default function InvitePage() {
             <p className="text-[13px] text-white/80">{t("codeDesc")}</p>
           </header>
           <div className="space-y-4 p-5">
-            <div className="flex items-center justify-between gap-3 rounded-[10px] border-2 border-dashed border-[#c9dad3] bg-[#f9faf9] px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-[#eaf4f1] px-4 py-3">
               <span className="flex-1 text-center text-[22px] font-bold tracking-wide text-primary tabular-nums">{code}</span>
               <button
                 type="button"
                 onClick={() => copy("code")}
                 aria-label={t("copyCode")}
-                className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#8aa99d] text-white transition-colors hover:bg-[#7a9a8e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-primary text-white transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {copied === "code" ? <Check className="size-4" /> : <Copy className="size-4" />}
               </button>
@@ -96,14 +96,14 @@ export default function InvitePage() {
               <button
                 type="button"
                 onClick={() => copy("link")}
-                className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Copy className="size-4" /> {t("copyLink")}
               </button>
               <button
                 type="button"
                 onClick={share}
-                className="inline-flex h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[10px] bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Share2 className="size-4" /> {t("shareWhatsApp")}
               </button>
@@ -112,18 +112,24 @@ export default function InvitePage() {
         </section>
 
         <section className={cn(CARD, "overflow-hidden")}>
-          <header className="flex items-center gap-2 bg-[#e6f2ed] px-5 py-4 text-primary">
+          <header className="flex items-center gap-2 bg-[#eaf4f1] px-5 py-4 text-primary">
             <Wallet className="size-5" strokeWidth={1.5} aria-hidden />
             <h2 className="text-[17px] font-bold">{t("walletTitle")}</h2>
           </header>
           <div className="space-y-3 p-5">
             <p className="text-[13px] text-muted-foreground">{t("walletLabel")}</p>
             <p className="text-[32px] font-bold leading-10 text-primary tabular-nums">₹0</p>
-            <p className="rounded-[10px] bg-muted px-3 py-2 text-[13px] text-muted-foreground">{t("walletNote")}</p>
+            <div>
+              <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec]" role="progressbar" aria-valuenow={0} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
+                <div className="h-full w-0 rounded-full bg-primary" />
+              </div>
+              <p className="mt-1.5 text-[13px] text-muted-foreground">{t("walletProgress")}</p>
+            </div>
+            <p className="rounded-lg bg-muted px-3 py-2 text-[13px] text-muted-foreground">{t("walletNote")}</p>
             <button
               type="button"
               disabled
-              className="h-11 w-full cursor-not-allowed rounded-[10px] bg-[#e9ecec] text-[15px] font-semibold text-[#9aa5a0]"
+              className="h-12 w-full cursor-not-allowed rounded-lg bg-primary/45 text-[15px] font-semibold text-white"
             >
               {t("claim")}
             </button>
@@ -134,7 +140,9 @@ export default function InvitePage() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className={cn(CARD, "flex flex-col items-center p-5 text-center")}>
-            <s.icon className={cn("size-6", s.tone)} strokeWidth={1.5} aria-hidden />
+            <span className={cn("flex size-12 items-center justify-center rounded-full", s.chip)}>
+              <s.icon className={cn("size-6", s.tone)} strokeWidth={1.5} aria-hidden />
+            </span>
             <p className={cn("mt-2 text-[28px] font-bold leading-9 tabular-nums", s.tone)}>
               {s.value}
             </p>
@@ -143,7 +151,7 @@ export default function InvitePage() {
         ))}
       </div>
 
-      <div role="tablist" className="inline-flex rounded-full border border-border bg-card p-1">
+      <div role="tablist" className="inline-flex rounded-full bg-[#e4ecec] p-1">
         {tabs.map((k) => (
           <button
             key={k}
@@ -152,8 +160,8 @@ export default function InvitePage() {
             aria-selected={tab === k}
             onClick={() => setTab(k)}
             className={cn(
-              "h-9 cursor-pointer rounded-full px-5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              tab === k ? "bg-[#023d39] text-white" : "text-muted-foreground hover:text-foreground",
+              "h-10 cursor-pointer rounded-full px-5 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              tab === k ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t(`tab.${k}`)}
@@ -162,7 +170,7 @@ export default function InvitePage() {
       </div>
 
       <div className={cn(CARD, "overflow-hidden")}>
-        <div className="grid grid-cols-4 bg-[#0b6b5a] px-5 py-3 text-[13px] font-semibold text-white">
+        <div className="grid grid-cols-4 bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-5 py-3 text-[13px] font-semibold text-white">
           <span>{t("colName")}</span>
           <span>{t("colJoined")}</span>
           <span>{t("colStatus")}</span>

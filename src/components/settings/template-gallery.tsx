@@ -33,7 +33,7 @@ function renderBody(body: string, samples: string[]) {
     const m = /^\{\{(\d+)\}\}$/.exec(part);
     if (!m) return <span key={i}>{part}</span>;
     return (
-      <span key={i} className="rounded bg-[#d9fdd3] px-0.5 font-medium text-[#0b6b5a]">
+      <span key={i} className="rounded bg-[#eaf4f1] px-0.5 font-medium text-[#0b5d4f]">
         {samples[Number(m[1]) - 1] ?? part}
       </span>
     );
@@ -49,7 +49,7 @@ function PhoneCard({
 }) {
   const t = useTranslations('Settings');
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
+    <div className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
       <div className="flex items-center justify-between gap-2 px-4 pt-3.5">
         <h3 className="min-w-0 truncate text-sm font-semibold text-foreground">{tpl.title}</h3>
         <span
@@ -85,7 +85,7 @@ function PhoneCard({
       <div className="mt-auto p-3">
         <Button
           onClick={() => onUse(tpl)}
-          className="w-full cursor-pointer bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
+          className="w-full cursor-pointer bg-primary hover:bg-primary-hover text-white hover:opacity-95"
         >
           <Plus className="size-4" aria-hidden />
           {t('gallery.use')}
@@ -129,9 +129,9 @@ export function TemplateGallery({
             aria-selected={industry === i.id}
             onClick={() => setIndustry(i.id)}
             className={cn(
-              'cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50',
+              'cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50',
               industry === i.id
-                ? 'border-[#008069] bg-[#008069] text-white'
+                ? 'border-[#0b5d4f] bg-[#0b5d4f] text-white'
                 : 'border-border bg-card text-muted-foreground hover:text-foreground',
             )}
           >

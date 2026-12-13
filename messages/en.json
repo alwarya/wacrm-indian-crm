@@ -1007,7 +1007,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Broadcasts",
+      "title": "Campaigns",
       "subtitle": "Send bulk messages to your contacts using approved templates.",
       "newBroadcast": "New Broadcast",
       "noBroadcastsYet": "No broadcasts yet",
@@ -1531,7 +1531,7 @@
   },
   "Flows": {
     "list": {
-      "title": "Flows",
+      "title": "WhatsApp Forms",
       "beta": "Beta",
       "description": "Build branching, button-driven WhatsApp conversations. Useful for menus, FAQs, and triage before a human steps in.",
       "newFlow": "New flow",
@@ -3340,7 +3340,8 @@
     "how1": "Share your referral code or link with other businesses",
     "how2": "They sign up through your link and start using WACRM",
     "how3": "Referral sign-ups appear in the table above. Rewards are coming soon and will show in your wallet",
-    "signedUp": "Signed up"
+    "signedUp": "Signed up",
+    "walletProgress": "Share of referrals that paid"
   },
   "Billing": {
     "title": "Billing & Payments",
@@ -3442,7 +3443,11 @@
         "name": "Viewer",
         "desc": "Can look but not change anything."
       }
-    }
+    },
+    "password": "Password",
+    "passwordSelf": "Set by your teammate",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "Projects": {
     "title": "All Projects",

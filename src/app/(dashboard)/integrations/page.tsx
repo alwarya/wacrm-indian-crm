@@ -29,7 +29,7 @@ export default function IntegrationsPage() {
   const connected = health != null && health.state !== "disconnected";
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6">
+    <div className="mx-auto w-full max-w-[1400px] space-y-6">
       <div>
         <h1 className="text-[28px] font-bold leading-9 tracking-tight text-foreground">{t("title")}</h1>
         <p className="mt-1 text-[15px] text-muted-foreground">{t("subtitle")}</p>
@@ -57,7 +57,7 @@ export default function IntegrationsPage() {
             <p className="mt-2 max-w-sm text-[15px] leading-6 text-muted-foreground">{t(`${key}.desc`)}</p>
             <Link
               href={href}
-              className="mt-5 inline-flex h-10 items-center gap-2 rounded-[10px] border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {t("manage")}
               <ArrowRight className="size-4" aria-hidden />

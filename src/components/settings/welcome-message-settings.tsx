@@ -147,10 +147,10 @@ export function WelcomeMessageSettings() {
         description={t('description')}
       />
 
-      <div className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
-        <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#0b6b5a] to-[#008069] px-5 py-4 text-white">
+      <div className="overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
+        <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-6 py-5 text-white">
           <div>
-            <h2 className="text-base font-semibold">
+            <h2 className="text-lg font-semibold">
               {enabled ? t('statusOn') : t('statusOff')}
             </h2>
             <p className="mt-0.5 text-xs text-white/80">
@@ -182,9 +182,9 @@ export function WelcomeMessageSettings() {
                       disabled={disabled}
                       onClick={() => applyPreset(l.id)}
                       className={cn(
-                        'cursor-pointer rounded-full border px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-50',
+                        'cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50 disabled:cursor-not-allowed disabled:opacity-50',
                         lang === l.id && text === welcomeDefault(industry, l.id, shopName)
-                          ? 'border-[#008069] bg-[#008069] text-white'
+                          ? 'border-[#0b5d4f] bg-[#0b5d4f] text-white'
                           : 'border-border bg-card text-muted-foreground hover:text-foreground',
                       )}
                     >
@@ -226,7 +226,7 @@ export function WelcomeMessageSettings() {
                 <Button
                   onClick={handleSave}
                   disabled={!canSave}
-                  className="bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
+                  size="lg"
                 >
                   {saving ? (
                     <>

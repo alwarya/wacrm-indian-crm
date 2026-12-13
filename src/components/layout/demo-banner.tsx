@@ -104,10 +104,10 @@ export function DemoBanner() {
       <div
         role="status"
         data-testid="demo-mode-banner"
-        className="flex items-center justify-between gap-3 border-b border-[#d1d7db] bg-[#d9fdd3] px-3 py-1.5 text-xs text-[#111b21] dark:border-[#222d34] dark:bg-[#005c4b] dark:text-[#e9edef] sm:px-4"
+        className="flex items-center justify-between gap-3 border-b border-[#d1d7db] bg-[#eaf4f1] px-3 py-1.5 text-xs text-[#111b21] dark:border-[#222d34] dark:bg-[#005c4b] dark:text-[#e9edef] sm:px-4"
       >
         <div className="flex min-w-0 items-center gap-2 font-medium">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-[#008069] dark:text-[#25d366]" />
+          <AlertTriangle className="h-4 w-4 shrink-0 text-[#0b5d4f] dark:text-[#25d366]" />
           <span className="truncate"><span className="sm:hidden">{t('textShort')}</span><span className="hidden sm:inline">{t('text')}</span></span>
         </div>
 
@@ -117,14 +117,14 @@ export function DemoBanner() {
               <button
                 type="button"
                 onClick={() => setTryAnotherOpen(true)}
-                className="inline-flex items-center gap-1 rounded-md border border-[#008069]/40 bg-white/70 px-2.5 py-1 text-xs font-semibold text-[#008069] transition-colors hover:bg-white dark:bg-white/10 dark:text-[#25d366]"
+                className="inline-flex items-center gap-1 rounded-md border border-[#0b5d4f]/40 bg-white/70 px-2.5 py-1 text-xs font-semibold text-[#0b5d4f] transition-colors hover:bg-white dark:bg-white/10 dark:text-[#25d366]"
               >
                 <Store className="h-3.5 w-3.5" />
                 <span className="whitespace-nowrap"><span className="sm:hidden">{t('switchShop')}</span><span className="hidden sm:inline">{t('tryAnother')}</span></span>
               </button>
 
-              <div className="hidden items-center gap-1 rounded-md border border-[#008069]/25 sm:flex bg-white/70 dark:bg-white/10 px-2 py-0.5">
-                <UserCog className="h-3.5 w-3.5 text-[#008069] dark:text-[#25d366]" />
+              <div className="hidden items-center gap-1 rounded-md border border-[#0b5d4f]/25 sm:flex bg-white/70 dark:bg-white/10 px-2 py-0.5">
+                <UserCog className="h-3.5 w-3.5 text-[#0b5d4f] dark:text-[#25d366]" />
                 <label htmlFor="demo-role-switcher" className="sr-only">
                   Demo Role
                 </label>
@@ -146,7 +146,7 @@ export function DemoBanner() {
                 type="button"
                 onClick={() => void handleResetDemo()}
                 disabled={resetting}
-                className="hidden items-center gap-1 rounded-md border border-[#008069]/25 bg-white/70 dark:bg-white/10 px-2 py-1 sm:inline-flex text-xs font-medium text-foreground transition-colors hover:bg-background disabled:opacity-50"
+                className="hidden items-center gap-1 rounded-md border border-[#0b5d4f]/25 bg-white/70 dark:bg-white/10 px-2 py-1 sm:inline-flex text-xs font-medium text-foreground transition-colors hover:bg-background disabled:opacity-50"
               >
                 <RotateCcw className="h-3 w-3" />
                 {resetting ? t('resetting') : t('reset')}
@@ -158,7 +158,7 @@ export function DemoBanner() {
             type="button"
             onClick={() => void handleClearDemoAndConnect()}
             disabled={clearing}
-            className="inline-flex items-center gap-1 rounded-md bg-[#008069] px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#006b58] disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-md bg-[#0b5d4f] px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#006b58] disabled:opacity-50"
           >
             <PlugZap className="h-3.5 w-3.5" />
             {clearing ? t('switching') : (<><span className="sm:hidden">{t('connectShort')}</span><span className="hidden sm:inline">{t('connectFull')}</span></>)}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, UserPlus } from "lucide-react";
+import { Check, Copy, Eye, EyeOff, UserPlus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -23,6 +23,7 @@ export default function RolePage() {
   const [role, setRole] = useState<InviteRole>("agent");
   const [url, setUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [showPw, setShowPw] = useState(false);
   const [refresh, setRefresh] = useState(0);
 
   const canNext = name.trim().length > 0;
@@ -69,7 +70,7 @@ export default function RolePage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-8">
+    <div className="mx-auto w-full max-w-[1400px] space-y-8">
       <h1 className="flex items-center gap-3 text-[28px] font-semibold tracking-tight text-primary">
         <UserPlus className="size-7" strokeWidth={1.5} aria-hidden />
         {t("title")}
@@ -112,7 +113,28 @@ export default function RolePage() {
               <span>{t("email")}</span>
               <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} maxLength={80} placeholder="name@example.com" />
             </label>
-            <p className="rounded-lg border border-dashed border-primary/40 bg-[#eaf4f1] px-4 py-3 text-sm text-muted-foreground">
+            <label className="block space-y-2 text-sm font-medium text-foreground">
+              <span>{t("password")}</span>
+              <div className="relative">
+                <Input
+                  type={showPw ? "text" : "password"}
+                  value={showPw ? t("passwordSelf") : "••••••••"}
+                  readOnly
+                  disabled
+                  aria-describedby="role-pw-note"
+                  className="pr-12"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPw((v) => !v)}
+                  aria-label={showPw ? t("hidePassword") : t("showPassword")}
+                  className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {showPw ? <EyeOff className="size-5" aria-hidden /> : <Eye className="size-5" aria-hidden />}
+                </button>
+              </div>
+            </label>
+            <p id="role-pw-note" className="rounded-lg border border-dashed border-primary/40 bg-[#eaf4f1] px-4 py-3 text-sm text-muted-foreground">
               {t("passwordNote")}
             </p>
             <div className="flex justify-end">

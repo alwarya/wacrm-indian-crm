@@ -1007,7 +1007,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "브로드캐스트",
+      "title": "캠페인",
       "subtitle": "승인된 템플릿을 사용해 연락처에 대량 메시지를 보내세요.",
       "newBroadcast": "새 브로드캐스트",
       "noBroadcastsYet": "아직 브로드캐스트가 없습니다",
@@ -1531,7 +1531,7 @@
   },
   "Flows": {
     "list": {
-      "title": "플로우",
+      "title": "WhatsApp 양식",
       "beta": "베타",
       "description": "분기하는 버튼 기반 WhatsApp 대화를 만드세요. 메뉴, FAQ, 사람이 개입하기 전 1차 응대에 유용합니다.",
       "newFlow": "새 플로우",
@@ -3340,7 +3340,8 @@
     "how1": "다른 사업체에 추천 코드나 링크를 공유하세요",
     "how2": "상대방이 링크로 가입해 WACRM을 사용하기 시작합니다",
     "how3": "추천 가입은 위 표에 표시됩니다. 보상은 곧 제공되며 지갑에 표시됩니다",
-    "signedUp": "가입함"
+    "signedUp": "가입함",
+    "walletProgress": "결제한 추천 비율"
   },
   "Billing": {
     "title": "결제 및 요금",
@@ -3442,7 +3443,11 @@
         "name": "조회자",
         "desc": "볼 수만 있고 변경할 수 없습니다."
       }
-    }
+    },
+    "password": "비밀번호",
+    "passwordSelf": "팀원이 직접 설정",
+    "showPassword": "비밀번호 보기",
+    "hidePassword": "비밀번호 숨기기"
   },
   "Projects": {
     "title": "모든 프로젝트",

@@ -41,10 +41,10 @@ export default function BillingPage() {
   const features = ["feat1", "feat2", "feat3", "feat4", "feat5"] as const;
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-5">
+    <div className="mx-auto w-full max-w-[1400px] space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="flex items-center gap-3 text-2xl font-bold tracking-tight text-foreground">
-          <span className="flex size-10 items-center justify-center rounded-[10px] bg-[#023d39] text-white">
+          <span className="flex size-10 items-center justify-center rounded-lg bg-[#023d39] text-white">
             <CreditCard className="size-5" strokeWidth={1.5} aria-hidden />
           </span>
           {t("title")}
@@ -54,7 +54,7 @@ export default function BillingPage() {
             href="https://business.facebook.com/billing_hub/payment_activity"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-[10px] border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-11 items-center gap-2 rounded-lg border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {t("checkMeta")} <ExternalLink className="size-4" aria-hidden />
           </Link>
@@ -62,14 +62,14 @@ export default function BillingPage() {
             type="button"
             disabled
             title={t("soon")}
-            className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-[10px] bg-[#e9ecec] px-4 text-[15px] font-semibold text-[#9aa5a0]"
+            className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-lg bg-[#e9ecec] px-4 text-[15px] font-semibold text-[#9aa5a0]"
           >
             <Plus className="size-4" aria-hidden /> {t("recharge")}
           </button>
         </div>
       </div>
 
-      <p className="rounded-[10px] border border-border bg-[#fef3c7] px-4 py-2.5 text-sm text-[#7a4a00]">{t("previewNote")}</p>
+      <p className="rounded-lg border border-border bg-[#fef3c7] px-4 py-2.5 text-sm text-[#7a4a00]">{t("previewNote")}</p>
 
       <section className={cn(CARD, "grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0")}>
         <div className="p-6">
@@ -184,7 +184,7 @@ export default function BillingPage() {
                       type="button"
                       disabled
                       title={current ? undefined : t("soon")}
-                      className="h-12 w-full cursor-not-allowed rounded-[10px] border border-border bg-[#e9ecec] text-[15px] font-semibold text-[#9aa5a0]"
+                      className="h-12 w-full cursor-not-allowed rounded-lg border border-border bg-[#e9ecec] text-[15px] font-semibold text-[#9aa5a0]"
                     >
                       {current ? t("currentPlan") : t("soon")}
                     </button>

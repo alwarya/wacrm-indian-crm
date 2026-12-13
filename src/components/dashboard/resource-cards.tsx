@@ -9,9 +9,9 @@ import { CREDIT_PRICE_INR } from "@/lib/billing/plans";
 import { RESOURCE_LINKS } from "@/lib/dashboard/resources";
 
 const CTA =
-  "inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 const CTA_OFF =
-  "inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-[10px] bg-[#e9ecec] px-5 text-[15px] font-semibold text-[#9aa5a0]";
+  "inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-lg bg-[#e9ecec] px-5 text-[15px] font-semibold text-[#9aa5a0]";
 
 interface CardDef {
   key: "credits" | "tutorials" | "training" | "invite" | "feedback";

@@ -44,6 +44,10 @@ export function ThemedToaster() {
           background: "var(--popover)",
           border: "1px solid var(--border)",
           color: "var(--popover-foreground)",
+          borderRadius: "12px",
+          fontSize: "15px",
+          fontWeight: "500",
+          boxShadow: "0 8px 32px rgba(2,61,57,0.16)",
         },
       }}
     />

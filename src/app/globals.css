@@ -276,6 +276,10 @@ html[data-theme="rose"] {
   body {
     @apply bg-background text-foreground;
   }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--primary);
+  }
   .recharts-cartesian-axis-tick-value {
     fill: var(--muted-foreground);
   }

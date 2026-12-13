@@ -1007,7 +1007,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Disparos",
+      "title": "Campanhas",
       "subtitle": "Envie mensagens em massa para seus contatos usando modelos aprovados.",
       "newBroadcast": "Novo disparo",
       "noBroadcastsYet": "Nenhum disparo ainda",
@@ -1531,7 +1531,7 @@
   },
   "Flows": {
     "list": {
-      "title": "Fluxos",
+      "title": "Formulários do WhatsApp",
       "beta": "Beta",
       "description": "Crie conversas de WhatsApp com ramificações e botões. Útil para menus, perguntas frequentes e triagem antes de um atendente assumir.",
       "newFlow": "Novo fluxo",
@@ -3340,7 +3340,8 @@
     "how1": "Compartilhe seu código ou link de indicação com outros negócios",
     "how2": "Eles se cadastram pelo seu link e começam a usar o WACRM",
     "how3": "Os cadastros por indicação aparecem na tabela acima. As recompensas chegarão em breve e aparecerão na sua carteira",
-    "signedUp": "Cadastrado"
+    "signedUp": "Cadastrado",
+    "walletProgress": "Parcela de indicados que pagaram"
   },
   "Billing": {
     "title": "Cobrança e pagamentos",
@@ -3442,7 +3443,11 @@
         "name": "Leitor",
         "desc": "Pode ver, mas não alterar nada."
       }
-    }
+    },
+    "password": "Senha",
+    "passwordSelf": "Definida pelo colega",
+    "showPassword": "Mostrar senha",
+    "hidePassword": "Ocultar senha"
   },
   "Projects": {
     "title": "Todos os projetos",

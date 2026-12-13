@@ -156,13 +156,13 @@ export function ApiKeysSettings() {
 
       {keys.length === 0 ? (
         <Card>
-          <CardContent className="flex flex-col items-center justify-center py-10 text-center">
-            <KeyRound className="text-muted-foreground size-6" />
-            <p className="text-muted-foreground mt-2 text-sm">
+          <CardContent className="flex flex-col items-center justify-center py-14 text-center">
+            <KeyRound className="text-muted-foreground size-14" strokeWidth={1} />
+            <p className="text-foreground mt-4 text-2xl font-bold">
               {t('noApiKeys')}
             </p>
             {canEditSettings ? (
-              <p className="text-muted-foreground mt-1 text-xs">
+              <p className="text-muted-foreground mt-1 text-base">
                 {t.rich('createOneHint', {
                   bold: (chunks: React.ReactNode) => (
                     <span className="text-foreground">{chunks}</span>
@@ -170,7 +170,7 @@ export function ApiKeysSettings() {
                 })}
               </p>
             ) : (
-              <p className="text-muted-foreground mt-1 text-xs">
+              <p className="text-muted-foreground mt-1 text-base">
                 {t('askAdminHint')}
               </p>
             )}

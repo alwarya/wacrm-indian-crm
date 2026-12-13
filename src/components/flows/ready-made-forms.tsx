@@ -68,7 +68,7 @@ export function ReadyMadeForms({
         {FORMS.map((f) => (
           <div
             key={f.slug}
-            className="flex flex-col overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]"
+            className="flex flex-col overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]"
           >
             <div className="px-4 pt-3.5">
               <h3 className="text-sm font-semibold text-foreground">{t(f.titleKey)}</h3>
@@ -92,7 +92,7 @@ export function ReadyMadeForms({
               <Button
                 onClick={() => onUse(f.slug)}
                 disabled={disabled}
-                className="w-full cursor-pointer bg-gradient-to-b from-[#09a37f] to-[#008069] text-white hover:opacity-95"
+                className="w-full cursor-pointer bg-primary hover:bg-primary-hover text-white hover:opacity-95"
               >
                 {t('use')}
               </Button>

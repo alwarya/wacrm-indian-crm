@@ -641,7 +641,7 @@ export default function ContactsPage() {
               setStageFilter(e.target.value);
               setPage(0);
             }}
-            className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
+            className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllStages')}</option>
             <option value="lead">{t('stageLead')}</option>
@@ -658,7 +658,7 @@ export default function ContactsPage() {
               setLanguageFilter(e.target.value);
               setPage(0);
             }}
-            className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
+            className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllLanguages')}</option>
             <option value="English">English</option>
@@ -673,7 +673,7 @@ export default function ContactsPage() {
               setOptInFilter(e.target.value);
               setPage(0);
             }}
-            className="h-9 rounded-lg border border-border bg-card px-2.5 text-xs text-foreground outline-none focus:border-primary"
+            className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllConsent')}</option>
             <option value="opted_in">{t('consentIn')}</option>
@@ -802,7 +802,7 @@ export default function ContactsPage() {
       {/* Table */}
       <div className="overflow-hidden rounded-2xl border border-border/60 shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
         <Table>
-          <TableHeader className="bg-[#0b6b5a] [&_th]:text-white">
+          <TableHeader className="bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] [&_th]:text-white">
             <TableRow className="border-transparent hover:bg-transparent">
               <TableHead className="w-10">
                 <Checkbox
@@ -839,7 +839,7 @@ export default function ContactsPage() {
               <TableRow className="border-border hover:bg-transparent">
                 <TableCell colSpan={8} className="py-12 text-center">
                   <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-4">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-[#d9fdd3] text-[#0b6b5a]">
+                    <span className="flex size-14 items-center justify-center rounded-full bg-[#eaf4f1] text-[#0b5d4f]">
                       <Users className="size-7" aria-hidden />
                     </span>
                     <p className="text-base font-semibold text-foreground">
@@ -855,7 +855,7 @@ export default function ContactsPage() {
                             type="button"
                             disabled={!canEdit}
                             onClick={() => setImportOpen(true)}
-                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#008069]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#0b5d4f]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             <span className="block text-sm font-semibold text-foreground">{t('importCardTitle')}</span>
                             <span className="mt-1 block text-xs text-muted-foreground">{t('importCardDesc')}</span>
@@ -864,7 +864,7 @@ export default function ContactsPage() {
                             type="button"
                             disabled={!canEdit}
                             onClick={openAddForm}
-                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#008069]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#008069]/50 disabled:cursor-not-allowed disabled:opacity-60"
+                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#0b5d4f]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50 disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             <span className="block text-sm font-semibold text-foreground">{t('addOneTitle')}</span>
                             <span className="mt-1 block text-xs text-muted-foreground">{t('addOneDesc')}</span>
