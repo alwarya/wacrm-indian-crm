@@ -68,22 +68,29 @@ export function ConnectWhatsAppModal() {
 
   return (
     <Dialog open={open} onOpenChange={(next) => (!next ? close() : undefined)}>
-      <DialogContent showCloseButton={false} className="gap-0 overflow-hidden p-0 sm:max-w-xl">
-        <div className="relative bg-[#023d39] px-7 pb-12 pt-7 text-white">
+      {/* Header stays pinned (with its close button) and only the body
+          scrolls, so on a short phone screen the X is always reachable. */}
+      <DialogContent
+        showCloseButton={false}
+        className="flex max-h-[calc(100dvh-2rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl"
+      >
+        <div className="relative flex shrink-0 items-center gap-4 bg-[#023d39] px-5 py-5 pr-14 text-white sm:px-7 sm:py-7">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-primary sm:size-12">
+            <MessageCircle className="size-6" strokeWidth={1.5} aria-hidden />
+          </span>
+          <div className="min-w-0">
+            <DialogTitle className="text-xl sm:text-2xl">{t("title")}</DialogTitle>
+            <DialogDescription className="mt-1 text-sm text-white/80 sm:text-[15px]">{t("subtitle")}</DialogDescription>
+          </div>
           <DialogClose
             aria-label={t("close")}
-            className="absolute right-4 top-4 flex size-9 cursor-pointer items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="absolute right-3 top-3 flex size-10 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <X className="size-5" aria-hidden />
           </DialogClose>
-          <DialogTitle className="pr-10 text-2xl">{t("title")}</DialogTitle>
-          <DialogDescription className="mt-1 text-[15px] text-white/80">{t("subtitle")}</DialogDescription>
         </div>
-        <div className="relative px-7 pb-7">
-          <span className="absolute -top-8 left-7 flex size-16 items-center justify-center rounded-full bg-white text-primary shadow-[0_4px_16px_rgba(2,61,57,0.2)]">
-            <MessageCircle className="size-8" strokeWidth={1.5} aria-hidden />
-          </span>
-          <h3 className="pt-12 text-xl font-bold text-foreground">{t("setupHeading")}</h3>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-5 sm:px-7 sm:pb-7 sm:pt-6">
+          <h3 className="text-lg font-bold text-foreground sm:text-xl">{t("setupHeading")}</h3>
           <div className="mt-4 rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] px-5 py-4">
             <p className="mb-2 flex items-center gap-2 text-[15px] font-bold text-foreground">
               <Info className="size-4 text-primary" aria-hidden />
