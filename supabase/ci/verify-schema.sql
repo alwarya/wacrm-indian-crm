@@ -163,6 +163,19 @@ BEGIN
     RAISE EXCEPTION 'anon can execute dashboard_overview — migration 059 grants are wrong';
   END IF;
 
+  -- Invoices (072): tables, gap-free numbering, and its grants.
+  IF to_regclass('public.products') IS NULL
+     OR to_regclass('public.invoices') IS NULL
+     OR to_regclass('public.invoice_counters') IS NULL THEN
+    RAISE EXCEPTION 'invoice tables are missing — migration 072 did not apply';
+  END IF;
+  IF to_regprocedure('public.next_invoice_number(uuid,text,text)') IS NULL THEN
+    RAISE EXCEPTION 'next_invoice_number is missing — migration 072 did not apply';
+  END IF;
+  IF has_function_privilege('anon', 'public.next_invoice_number(uuid,text,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'anon can execute next_invoice_number — migration 072 grants are wrong';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;

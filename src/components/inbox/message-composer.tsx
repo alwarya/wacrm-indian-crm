@@ -24,6 +24,7 @@ import {
   Smile,
   Lock,
   ShoppingBag,
+  Receipt,
   IndianRupee,
   CalendarClock,
 } from "lucide-react";
@@ -140,6 +141,8 @@ interface MessageComposerProps {
   onOpenCatalogue?: () => void;
   onOpenPaymentLink?: () => void;
   onOpenAppointment?: () => void;
+  /** Opens the Create invoice dialog (Sell menu). */
+  onOpenInvoice?: () => void;
 }
 
 function formatDuration(seconds: number): string {
@@ -167,8 +170,10 @@ export function MessageComposer({
   onOpenCatalogue,
   onOpenPaymentLink,
   onOpenAppointment,
+  onOpenInvoice,
 }: MessageComposerProps) {
   const t = useTranslations("Inbox.composer");
+  const tInvoice = useTranslations("Invoices.dialog");
   const tGate = useTranslations("GatedButton");
 
   const [text, setText] = useState("");
@@ -744,7 +749,7 @@ export function MessageComposer({
                       {t("voiceNote")}
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
-                  {(onOpenCatalogue || onOpenPaymentLink || onOpenAppointment) && (
+                  {(onOpenCatalogue || onOpenPaymentLink || onOpenAppointment || onOpenInvoice) && (
                     <>
                       <DropdownMenuSeparator />
                       <DropdownMenuGroup>
@@ -759,6 +764,12 @@ export function MessageComposer({
                           <DropdownMenuItem disabled={inputsDisabled} onClick={onOpenPaymentLink}>
                             <IndianRupee className="mr-2 h-4 w-4" />
                             {t("paymentLink")}
+                          </DropdownMenuItem>
+                        )}
+                        {onOpenInvoice && (
+                          <DropdownMenuItem disabled={inputsDisabled} onClick={onOpenInvoice}>
+                            <Receipt className="mr-2 h-4 w-4" />
+                            {tInvoice("menuItem")}
                           </DropdownMenuItem>
                         )}
                         {onOpenAppointment && (

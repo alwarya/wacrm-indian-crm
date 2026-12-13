@@ -70,6 +70,7 @@ import { TemplatePicker } from "./template-picker";
 import { AiThreadBanner } from "./ai-thread-banner";
 import { AiLastOutcome } from "./ai-last-outcome";
 import { buildReplyPreview } from "./reply-quote";
+import { InvoiceDialog } from "@/components/inbox/invoice-dialog";
 import {
   CatalogueDialog,
   PaymentLinkDialog,
@@ -219,6 +220,7 @@ export function MessageThread({
   const [catalogueOpen, setCatalogueOpen] = useState(false);
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [appointmentOpen, setAppointmentOpen] = useState(false);
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
 
   // Module 4: AI Takeover UX state
   const [aiPaused, setAiPaused] = useState<boolean>(
@@ -1661,6 +1663,8 @@ export function MessageThread({
         onOpenCatalogue={() => setCatalogueOpen(true)}
         onOpenPaymentLink={() => setPaymentOpen(true)}
         onOpenAppointment={() => setAppointmentOpen(true)}
+        // Invoices are rendered and sent server-side, so not in Demo Mode.
+        onOpenInvoice={isDemoMode || isDemoModeBrowser() ? undefined : () => setInvoiceOpen(true)}
       />
 
       <CatalogueDialog
@@ -1741,6 +1745,18 @@ export function MessageThread({
           } else {
             void handleSend(text);
           }
+        }}
+      />
+
+      <InvoiceDialog
+        open={invoiceOpen}
+        onOpenChange={setInvoiceOpen}
+        conversationId={conversation.id}
+        contact={{
+          name: contact.name ?? null,
+          phone: contact.phone ?? null,
+          address: (contact as { address?: string | null }).address ?? null,
+          gstin: (contact as { gstin?: string | null }).gstin ?? null,
         }}
       />
 
