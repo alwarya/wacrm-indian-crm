@@ -3806,6 +3806,70 @@
       "note2": "A Meta cobra as conversas do WhatsApp diretamente.",
       "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira pela Razorpay.",
       "refundLink": "Leia nossa política de reembolso e cancelamento"
+    },
+    "footer": {
+      "phone": "Telefone",
+      "email": "E-mail",
+      "copyright": "© {year} {name}. Todos os direitos reservados."
+    }
+  },
+  "Landing": {
+    "nav": {
+      "pricing": "Preços",
+      "login": "Entrar"
+    },
+    "hero": {
+      "title": "Venda mais pelo WhatsApp sem perder nenhum cliente",
+      "subtitle": "Uma caixa de entrada do WhatsApp compartilhada para toda a equipe, com cadastro de clientes, transmissões, respostas com IA e faturas com GST. Feito para lojas, clínicas, cursos e serviços na Índia.",
+      "cta": "Comece grátis",
+      "pricing": "Ver preços",
+      "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business."
+    },
+    "features": {
+      "title": "Tudo o que você precisa para vender pelo WhatsApp",
+      "inbox": {
+        "title": "Caixa de entrada compartilhada",
+        "desc": "Todas as conversas em um só lugar. Atribua clientes à equipe e nunca perca uma resposta."
+      },
+      "contacts": {
+        "title": "Clientes e follow-ups",
+        "desc": "Tags, notas, etapas de venda e lembretes para que todo lead receba retorno."
+      },
+      "broadcasts": {
+        "title": "Transmissões",
+        "desc": "Envie ofertas e lembretes aos clientes certos com modelos aprovados pela Meta."
+      },
+      "ai": {
+        "title": "Respostas com IA",
+        "desc": "Responda na hora sobre produtos e preços em inglês, hindi ou marathi, até à noite."
+      },
+      "invoices": {
+        "title": "Faturas com GST no chat",
+        "desc": "Crie uma fatura ou orçamento com GST e envie o PDF na mesma conversa."
+      },
+      "automations": {
+        "title": "Automações",
+        "desc": "Mensagens de boas-vindas, respostas automáticas e formulários do WhatsApp que trabalham por você."
+      }
+    },
+    "steps": {
+      "title": "Comece em três passos",
+      "one": {
+        "title": "Crie sua conta",
+        "desc": "Cadastre-se grátis e adicione os dados da empresa e os produtos."
+      },
+      "two": {
+        "title": "Conecte o WhatsApp",
+        "desc": "Vincule seu número do WhatsApp Business pela Cloud API oficial da Meta."
+      },
+      "three": {
+        "title": "Comece a vender",
+        "desc": "Responda de uma só caixa de entrada, envie transmissões e transforme conversas em pedidos."
+      }
+    },
+    "cta": {
+      "title": "Pronto para crescer no WhatsApp?",
+      "subtitle": "Comece no plano gratuito e faça upgrade quando a equipe precisar."
     }
   },
   "LowCredits": {

@@ -3806,6 +3806,70 @@
       "note2": "Meta cobra directamente los cargos de conversaciones de WhatsApp.",
       "note3": "Paga de forma segura con UPI, tarjeta, banca en línea o billetera a través de Razorpay.",
       "refundLink": "Lee nuestra política de reembolsos y cancelación"
+    },
+    "footer": {
+      "phone": "Teléfono",
+      "email": "Correo",
+      "copyright": "© {year} {name}. Todos los derechos reservados."
+    }
+  },
+  "Landing": {
+    "nav": {
+      "pricing": "Precios",
+      "login": "Iniciar sesión"
+    },
+    "hero": {
+      "title": "Vende más por WhatsApp sin perder a ningún cliente",
+      "subtitle": "Una bandeja de WhatsApp compartida para todo tu equipo, con fichas de clientes, difusiones, respuestas con IA y facturas con GST. Hecho para tiendas, clínicas, academias y negocios de servicios en la India.",
+      "cta": "Empieza gratis",
+      "pricing": "Ver precios",
+      "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business."
+    },
+    "features": {
+      "title": "Todo lo que necesitas para vender por WhatsApp",
+      "inbox": {
+        "title": "Bandeja compartida",
+        "desc": "Todos los chats en un solo lugar. Asigna clientes a tu equipo y no pierdas ninguna respuesta."
+      },
+      "contacts": {
+        "title": "Clientes y seguimientos",
+        "desc": "Etiquetas, notas, etapas de venta y recordatorios para que cada contacto tenga seguimiento."
+      },
+      "broadcasts": {
+        "title": "Difusiones",
+        "desc": "Envía ofertas y recordatorios a los clientes correctos con plantillas aprobadas por Meta."
+      },
+      "ai": {
+        "title": "Respuestas con IA",
+        "desc": "Responde al instante sobre productos y precios en inglés, hindi o maratí, incluso de noche."
+      },
+      "invoices": {
+        "title": "Facturas con GST en el chat",
+        "desc": "Crea una factura o cotización con GST y envía el PDF en el mismo chat."
+      },
+      "automations": {
+        "title": "Automatizaciones",
+        "desc": "Mensajes de bienvenida, respuestas automáticas y formularios de WhatsApp que trabajan por ti."
+      }
+    },
+    "steps": {
+      "title": "Empieza en tres pasos",
+      "one": {
+        "title": "Crea tu cuenta",
+        "desc": "Regístrate gratis y añade los datos de tu negocio y tus productos."
+      },
+      "two": {
+        "title": "Conecta WhatsApp",
+        "desc": "Vincula tu número de WhatsApp Business mediante la Cloud API oficial de Meta."
+      },
+      "three": {
+        "title": "Empieza a vender",
+        "desc": "Responde desde una sola bandeja, envía difusiones y convierte chats en pedidos."
+      }
+    },
+    "cta": {
+      "title": "¿Listo para crecer en WhatsApp?",
+      "subtitle": "Empieza con el plan gratuito y mejora cuando tu equipo lo necesite."
     }
   },
   "LowCredits": {

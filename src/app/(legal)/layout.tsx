@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
-import { LegalLinks } from "@/components/legal/legal-links";
+import { BusinessFooter } from "@/components/legal/business-footer";
 import { BUSINESS } from "@/lib/legal/business";
 
 // Public pages: pricing and policies. No login needed; Razorpay and
@@ -25,9 +25,7 @@ export default async function LegalLayout({ children }: { children: ReactNode })
         </div>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">{children}</main>
-      <footer className="border-t border-border py-8">
-        <LegalLinks />
-      </footer>
+      <BusinessFooter />
     </div>
   );
 }
