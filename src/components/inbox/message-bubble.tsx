@@ -423,7 +423,7 @@ export function MessageBubble({
           "relative rounded-2xl px-3 py-2",
           isAgent
             ? "rounded-br-md bg-[#d9fdd3] text-[#111b21]"
-            : "rounded-bl-md bg-muted text-foreground",
+            : "rounded-bl-md bg-card text-foreground shadow-[0_1px_0.5px_rgb(0_0_0/0.1)]",
         )}
       >
         {reply && (

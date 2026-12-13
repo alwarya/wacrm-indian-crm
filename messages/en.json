@@ -552,7 +552,15 @@
       "modeLabel": "Message type",
       "replyShort": "Reply",
       "noteShort": "Note",
-      "typeMessageShort": "Type a message"
+      "typeMessageShort": "Type a message",
+      "menuAttach": "Attach",
+      "menuSell": "Sell",
+      "menuMessages": "Messages",
+      "insertEmoji": "Insert emoji",
+      "notePlaceholder": "Note for your team…",
+      "switchToNote": "Write an internal note",
+      "switchToReply": "Back to WhatsApp reply",
+      "saveNote": "Save note"
     },
     "bubble": {
       "photo": "Photo",

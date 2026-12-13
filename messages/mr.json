@@ -302,7 +302,15 @@
       "modeLabel": "मेसेजचा प्रकार",
       "replyShort": "उत्तर",
       "noteShort": "नोट",
-      "typeMessageShort": "मेसेज लिहा"
+      "typeMessageShort": "मेसेज लिहा",
+      "menuAttach": "जोडा",
+      "menuSell": "विक्री",
+      "menuMessages": "संदेश",
+      "insertEmoji": "इमोजी घाला",
+      "notePlaceholder": "टीमसाठी नोट…",
+      "switchToNote": "अंतर्गत नोट लिहा",
+      "switchToReply": "WhatsApp उत्तराकडे परत",
+      "saveNote": "नोट जतन करा"
     },
     "bubble": {
       "photo": "फोटो",

@@ -110,7 +110,7 @@ describe('Portuguese messages in their UI context', () => {
     }
   );
 
-  it('renders localized theme names, descriptions and accessible mode labels', () => {
+  it('renders accessible mode labels (palette is fixed, no theme picker)', () => {
     const html = renderToStaticMarkup(
       <NextIntlClientProvider locale="pt" messages={messages} timeZone="UTC">
         <AppearancePanel />
@@ -118,10 +118,7 @@ describe('Portuguese messages in their UI context', () => {
     );
     expect(html).toContain('aria-label="Usar o modo claro"');
     expect(html).toContain('aria-label="Usar o modo escuro"');
-    expect(html).toContain('Usar o tema Azul-cobalto');
-    expect(html).toContain(
-      'Transmite confiança com um toque descontraído.'
-    );
+    expect(html).not.toContain('Usar o tema');
     expect(html).not.toMatch(/Growth-coded|product-y|Use light|Use dark/);
   });
 

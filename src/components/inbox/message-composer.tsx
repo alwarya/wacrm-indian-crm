@@ -5,13 +5,11 @@ import {
   useRef,
   useCallback,
   useEffect,
-  useSyncExternalStore,
   KeyboardEvent,
 } from "react";
 import {
   Send,
   LayoutTemplate,
-  Paperclip,
   Image as ImageIcon,
   Video,
   FileText,
@@ -39,7 +37,10 @@ import { GatedButton } from "@/components/ui/gated-button";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -169,15 +170,6 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const t = useTranslations("Inbox.composer");
   const tGate = useTranslations("GatedButton");
-  const isNarrow = useSyncExternalStore(
-    (cb) => {
-      const mq = window.matchMedia("(max-width: 639px)");
-      mq.addEventListener("change", cb);
-      return () => mq.removeEventListener("change", cb);
-    },
-    () => window.matchMedia("(max-width: 639px)").matches,
-    () => false,
-  );
 
   const [text, setText] = useState("");
   const [internalMode, setInternalMode] = useState(false);
@@ -608,84 +600,11 @@ export function MessageComposer({
 
   return (
     <div className={cn("border-t border-border p-2 sm:p-3", internalMode ? "bg-amber-500/5" : "bg-card")}>
-      {onSendNote && (
-        <div className="mb-1.5 flex flex-nowrap items-center gap-2 sm:mb-2">
-          <div role="group" aria-label={t("modeLabel")} className="inline-flex shrink-0 whitespace-nowrap rounded-lg bg-muted p-0.5">
-            <button
-              type="button"
-              aria-pressed={!internalMode}
-              onClick={() => setInternalMode(false)}
-              className={cn(
-                "rounded-md px-3 py-1 text-xs font-semibold transition-colors",
-                !internalMode
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <span className="sm:hidden">{t("replyShort")}</span>
-              <span className="hidden sm:inline">{t("whatsappReply")}</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={internalMode}
-              onClick={() => setInternalMode(true)}
-              className={cn(
-                "inline-flex items-center gap-1 rounded-md px-3 py-1 text-xs font-semibold transition-colors",
-                internalMode
-                  ? "bg-amber-500 text-white"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <Lock className="h-3 w-3" aria-hidden />
-              <span className="sm:hidden">{t("noteShort")}</span>
-              <span className="hidden sm:inline">{t("internalNote")}</span>
-            </button>
-          </div>
-
-          {!internalMode && (
-            <div className="ml-auto flex flex-nowrap items-center gap-1.5">
-              {onOpenCatalogue && (
-                <button
-                  type="button"
-                  disabled={inputsDisabled}
-                  onClick={onOpenCatalogue}
-                  title={t("catalogue")}
-                  aria-label={t("catalogue")}
-                  className="inline-flex size-8 items-center justify-center gap-1 rounded-full border border-border bg-background text-xs font-medium text-foreground sm:size-auto sm:px-2.5 sm:py-0.5 transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
-                >
-                  <ShoppingBag className="h-3 w-3 text-primary" />
-                  <span className="hidden sm:inline">{t("catalogue")}</span>
-                </button>
-              )}
-              {onOpenPaymentLink && (
-                <button
-                  type="button"
-                  disabled={inputsDisabled}
-                  onClick={onOpenPaymentLink}
-                  title={t("paymentLink")}
-                  aria-label={t("paymentLink")}
-                  className="inline-flex size-8 items-center justify-center gap-1 rounded-full border border-border bg-background text-xs font-medium text-foreground sm:size-auto sm:px-2.5 sm:py-0.5 transition-colors hover:border-emerald-500/40 hover:bg-emerald-500/10 disabled:opacity-50"
-                >
-                  <IndianRupee className="h-3 w-3 text-emerald-600" />
-                  <span className="hidden sm:inline">{t("paymentLink")}</span>
-                </button>
-              )}
-              {onOpenAppointment && (
-                <button
-                  type="button"
-                  disabled={inputsDisabled}
-                  onClick={onOpenAppointment}
-                  title={t("appointment")}
-                  aria-label={t("appointment")}
-                  className="inline-flex size-8 items-center justify-center gap-1 rounded-full border border-border bg-background text-xs font-medium text-foreground sm:size-auto sm:px-2.5 sm:py-0.5 transition-colors hover:border-primary/40 hover:bg-primary/10 disabled:opacity-50"
-                >
-                  <CalendarClock className="h-3 w-3 text-primary" />
-                  <span className="hidden sm:inline">{t("appointment")}</span>
-                </button>
-              )}
-            </div>
-          )}
-        </div>
+      {internalMode && (
+        <p className="mb-1.5 flex items-center gap-1.5 px-1 text-xs font-medium text-amber-700 dark:text-amber-400">
+          <Lock className="h-3 w-3" aria-hidden />
+          {t("internalNote")}
+        </p>
       )}
       {replyTo && (
         <div className="mb-2">
@@ -779,191 +698,200 @@ export function MessageComposer({
           </Button>
         </div>
       ) : (
-        <div className="flex flex-wrap items-end gap-2">
-          {/* Action buttons. On mobile this group wraps to its own row
-              below the textarea (basis-full + order-2) so the input gets
-              the full width; on sm+ it sits inline before the textarea. */}
-          <div className="order-2 flex basis-full items-end gap-2 sm:order-1 sm:basis-auto">
-          {/* Attach menu — photo / video / document / voice. */}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              disabled={inputsDisabled || busy}
-              title={
-                readOnly
-                  ? t("readOnlyTitle")
-                  : inputsDisabled
-                    ? undefined
-                    : t("attachMedia")
-              }
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md p-0 text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              {busy ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Paperclip className="h-4 w-4" />
-              )}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="border-border bg-popover">
-              <DropdownMenuItem onClick={() => imageInputRef.current?.click()}>
-                <ImageIcon className="mr-2 h-4 w-4" />
-                {t("photo")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => videoInputRef.current?.click()}>
-                <Video className="mr-2 h-4 w-4" />
-                {t("video")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => documentInputRef.current?.click()}>
-                <FileText className="mr-2 h-4 w-4" />
-                {t("document")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => void startRecording()}>
-                <Mic className="mr-2 h-4 w-4" />
-                {t("voiceNote")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* + menu — interactive messages + quick replies. Gated on the
-              24h window like free-form text (interactive requires it). */}
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              disabled={inputsDisabled}
-              title={
-                readOnly
-                  ? t("readOnlyTitle")
-                  : inputsDisabled
-                    ? undefined
-                    : t("moreActions")
-              }
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md p-0 text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              <Plus className="h-4 w-4" />
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="border-border bg-popover">
-              <DropdownMenuItem onClick={() => openInteractiveBuilder()}>
-                <MessageSquareDashed className="mr-2 h-4 w-4" />
-                {t("interactiveMessage")}
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setQuickReplyOpen(true)}>
-                <Zap className="mr-2 h-4 w-4" />
-                {t("quickReplies")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <GatedButton
-            variant="ghost"
-            size="sm"
-            canAct={!readOnly}
-            gateReason={tGate("reasons.sendMessages")}
-            title={readOnly ? undefined : t("sendTemplate")}
-            className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
-            onClick={onOpenTemplates}
-          >
-            <LayoutTemplate className="h-4 w-4" />
-          </GatedButton>
-
-          <GatedButton
-            variant="ghost"
-            size="sm"
-            canAct={!readOnly}
-            gateReason={tGate("reasons.sendMessages")}
-            disabled={drafting}
-            title={readOnly ? undefined : t("draftWithAI")}
-            className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-primary"
-            onClick={handleDraft}
-          >
-            {drafting ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Sparkles className="h-4 w-4" />
-            )}
-          </GatedButton>
-
-          {/* Emoji Picker */}
-          <Popover open={emojiOpen} onOpenChange={setEmojiOpen}>
-            <PopoverTrigger
-              render={
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={readOnly}
-                  title="Insert emoji"
-                  className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
-                />
-              }
-            >
-              <Smile className="h-4 w-4" />
-            </PopoverTrigger>
-            <PopoverContent align="start" className="w-60 p-2">
-              <div className="grid grid-cols-8 gap-1">
-                {QUICK_EMOJIS.map((em) => (
-                  <button
-                    key={em}
-                    type="button"
-                    onClick={() => insertEmoji(em)}
-                    className="flex h-7 w-7 items-center justify-center rounded text-base hover:bg-muted"
-                  >
-                    {em}
-                  </button>
-                ))}
-              </div>
-            </PopoverContent>
-          </Popover>
-
-          {/* Canned / Quick Replies shortcut */}
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            disabled={inputsDisabled}
-            title={t("quickReplies")}
-            onClick={() => setQuickReplyOpen(true)}
-            className="h-9 w-9 shrink-0 p-0 text-muted-foreground hover:text-foreground"
-          >
-            <Zap className="h-4 w-4" />
-          </Button>
-          </div>
-
-          <textarea
-            ref={textareaRef}
-            value={text}
-            onChange={(e) => {
-              handleChange(e);
-              if (!internalMode && e.target.value.trim()) {
-                onHumanTyping?.();
-              }
-              if (e.target.value === "/") {
-                setQuickReplyOpen(true);
-              }
-            }}
-            onKeyDown={handleKeyDown}
-            placeholder={
-              readOnly
-                ? t("readOnlyPlaceholder")
-                : internalMode
-                  ? "Write an internal note (team-only, never sent to customer)..."
-                  : sessionExpired
-                    ? t("sessionExpiredPlaceholder")
-                    : isNarrow
-                      ? t("typeMessageShort")
-                      : t("typeMessagePlaceholder")
-            }
-            disabled={readOnly || (!internalMode && sessionExpired)}
-            rows={1}
-            // Textarea keeps its own inline title — the GatedButton
-            // wrapping pattern doesn't apply to non-button inputs.
-            // The placeholder text also surfaces the read-only state.
-            title={readOnly ? t("readOnlyTitle") : undefined}
+        <div className="flex items-end gap-2">
+          {/* One input pill, WhatsApp-style: + menu, emoji, text, AI draft,
+              note toggle. Everything else lives in the + menu so the line
+              stays quiet. In note mode the pill turns amber. */}
+          <div
             className={cn(
-              "order-1 min-w-0 flex-1 resize-none rounded-xl border px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground outline-none transition-colors sm:order-2",
+              "flex min-w-0 flex-1 items-end gap-0.5 rounded-3xl border px-1 py-1 transition-colors",
               internalMode
-                ? "border-amber-500/50 bg-amber-500/10 focus:border-amber-500"
-                : "border-border bg-muted focus:border-primary/50",
-              (readOnly || (!internalMode && sessionExpired)) && "cursor-not-allowed opacity-50"
+                ? "border-amber-500/50 bg-amber-500/10 focus-within:border-amber-500"
+                : "border-border bg-muted focus-within:border-primary/50",
             )}
-          />
+          >
+            {!internalMode && (
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  disabled={readOnly || busy}
+                  aria-label={t("moreActions")}
+                  title={readOnly ? t("readOnlyTitle") : t("moreActions")}
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {busy ? (
+                    <Loader2 className="h-5 w-5 animate-spin" />
+                  ) : (
+                    <Plus className="h-5 w-5" />
+                  )}
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" side="top" className="w-56 border-border bg-popover">
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>{t("menuAttach")}</DropdownMenuLabel>
+                    <DropdownMenuItem disabled={inputsDisabled} onClick={() => imageInputRef.current?.click()}>
+                      <ImageIcon className="mr-2 h-4 w-4" />
+                      {t("photo")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled={inputsDisabled} onClick={() => videoInputRef.current?.click()}>
+                      <Video className="mr-2 h-4 w-4" />
+                      {t("video")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled={inputsDisabled} onClick={() => documentInputRef.current?.click()}>
+                      <FileText className="mr-2 h-4 w-4" />
+                      {t("document")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled={inputsDisabled} onClick={() => void startRecording()}>
+                      <Mic className="mr-2 h-4 w-4" />
+                      {t("voiceNote")}
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                  {(onOpenCatalogue || onOpenPaymentLink || onOpenAppointment) && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuGroup>
+                        <DropdownMenuLabel>{t("menuSell")}</DropdownMenuLabel>
+                        {onOpenCatalogue && (
+                          <DropdownMenuItem disabled={inputsDisabled} onClick={onOpenCatalogue}>
+                            <ShoppingBag className="mr-2 h-4 w-4" />
+                            {t("catalogue")}
+                          </DropdownMenuItem>
+                        )}
+                        {onOpenPaymentLink && (
+                          <DropdownMenuItem disabled={inputsDisabled} onClick={onOpenPaymentLink}>
+                            <IndianRupee className="mr-2 h-4 w-4" />
+                            {t("paymentLink")}
+                          </DropdownMenuItem>
+                        )}
+                        {onOpenAppointment && (
+                          <DropdownMenuItem disabled={inputsDisabled} onClick={onOpenAppointment}>
+                            <CalendarClock className="mr-2 h-4 w-4" />
+                            {t("appointment")}
+                          </DropdownMenuItem>
+                        )}
+                      </DropdownMenuGroup>
+                    </>
+                  )}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel>{t("menuMessages")}</DropdownMenuLabel>
+                    <DropdownMenuItem onClick={onOpenTemplates}>
+                      <LayoutTemplate className="mr-2 h-4 w-4" />
+                      {t("sendTemplate")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled={inputsDisabled} onClick={() => setQuickReplyOpen(true)}>
+                      <Zap className="mr-2 h-4 w-4" />
+                      {t("quickReplies")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem disabled={inputsDisabled} onClick={() => openInteractiveBuilder()}>
+                      <MessageSquareDashed className="mr-2 h-4 w-4" />
+                      {t("interactiveMessage")}
+                    </DropdownMenuItem>
+                  </DropdownMenuGroup>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
+
+            {/* Emoji — desktop only; phone keyboards have their own. */}
+            <Popover open={emojiOpen} onOpenChange={setEmojiOpen}>
+              <PopoverTrigger
+                render={
+                  <button
+                    type="button"
+                    disabled={readOnly}
+                    aria-label={t("insertEmoji")}
+                    title={t("insertEmoji")}
+                    className="hidden size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:opacity-50 sm:inline-flex"
+                  />
+                }
+              >
+                <Smile className="h-5 w-5" />
+              </PopoverTrigger>
+              <PopoverContent align="start" className="w-60 p-2">
+                <div className="grid grid-cols-8 gap-1">
+                  {QUICK_EMOJIS.map((em) => (
+                    <button
+                      key={em}
+                      type="button"
+                      onClick={() => insertEmoji(em)}
+                      className="flex h-7 w-7 items-center justify-center rounded text-base hover:bg-muted"
+                    >
+                      {em}
+                    </button>
+                  ))}
+                </div>
+              </PopoverContent>
+            </Popover>
+
+            <textarea
+              ref={textareaRef}
+              value={text}
+              onChange={(e) => {
+                handleChange(e);
+                if (!internalMode && e.target.value.trim()) {
+                  onHumanTyping?.();
+                }
+                if (e.target.value === "/") {
+                  setQuickReplyOpen(true);
+                }
+              }}
+              onKeyDown={handleKeyDown}
+              placeholder={
+                readOnly
+                  ? t("readOnlyPlaceholder")
+                  : internalMode
+                    ? t("notePlaceholder")
+                    : sessionExpired
+                      ? t("sessionExpiredPlaceholder")
+                      : t("typeMessageShort")
+              }
+              disabled={readOnly || (!internalMode && sessionExpired)}
+              rows={1}
+              aria-label={internalMode ? t("internalNote") : t("typeMessageShort")}
+              title={readOnly ? t("readOnlyTitle") : undefined}
+              className={cn(
+                "min-w-0 flex-1 resize-none bg-transparent px-2 py-2 text-sm text-foreground placeholder:text-muted-foreground outline-none",
+                (readOnly || (!internalMode && sessionExpired)) && "cursor-not-allowed opacity-50",
+              )}
+            />
+
+            {!internalMode && (
+              <GatedButton
+                variant="ghost"
+                size="sm"
+                canAct={!readOnly}
+                gateReason={tGate("reasons.sendMessages")}
+                disabled={drafting || sessionExpired}
+                title={readOnly ? undefined : t("draftWithAI")}
+                aria-label={t("draftWithAI")}
+                className="size-9 shrink-0 rounded-full p-0 text-muted-foreground hover:bg-background hover:text-primary"
+                onClick={handleDraft}
+              >
+                {drafting ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Sparkles className="h-4 w-4" />
+                )}
+              </GatedButton>
+            )}
+
+            {onSendNote && (
+              <button
+                type="button"
+                disabled={readOnly}
+                aria-pressed={internalMode}
+                aria-label={internalMode ? t("switchToReply") : t("switchToNote")}
+                title={internalMode ? t("switchToReply") : t("switchToNote")}
+                onClick={() => setInternalMode((v) => !v)}
+                className={cn(
+                  "inline-flex size-9 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-50",
+                  internalMode
+                    ? "bg-amber-500 text-white hover:bg-amber-600"
+                    : "text-muted-foreground hover:bg-background hover:text-amber-600",
+                )}
+              >
+                <Lock className="h-4 w-4" />
+              </button>
+            )}
+          </div>
 
           <GatedButton
             size="sm"
@@ -971,25 +899,17 @@ export function MessageComposer({
             gateReason={tGate("reasons.sendMessages")}
             disabled={!text.trim() || (!internalMode && sessionExpired) || sending}
             onClick={handleSend}
+            aria-label={internalMode ? t("saveNote") : t("send")}
             className={cn(
-              "order-1 h-9 w-9 shrink-0 p-0 disabled:opacity-40 sm:order-3",
+              "mb-0.5 size-11 shrink-0 rounded-full p-0 disabled:opacity-40",
               internalMode
                 ? "bg-amber-500 text-white hover:bg-amber-600"
                 : "bg-primary hover:bg-primary/90",
             )}
           >
-            {internalMode ? <Lock className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+            <Send className="h-4 w-4" />
           </GatedButton>
         </div>
-      )}
-
-      {/* Hint sits outside the flex row so its height doesn't push
-          `items-end` buttons below the textarea. Indented to line up
-          under the textarea left edge. */}
-      {!draft && !recording && (
-        <p className="mt-1 hidden pl-1 text-xs text-muted-foreground sm:block sm:pl-[5.5rem]">
-          {t("draftHint")}
-        </p>
       )}
 
       {/* Interactive-message builder dialog. */}

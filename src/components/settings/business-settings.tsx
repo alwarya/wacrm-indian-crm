@@ -8,7 +8,6 @@ import {
   Download,
   IndianRupee,
   Loader2,
-  Palette,
   Phone,
   Trash2,
   Upload,
@@ -29,16 +28,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
-
-const COLOR_PRESETS = [
-  { name: 'Mint Green', hex: '#0b5d4f' },
-  { name: 'Royal Violet', hex: '#7c3aed' },
-  { name: 'WhatsApp Emerald', hex: '#059669' },
-  { name: 'Zoho Blue', hex: '#2563eb' },
-  { name: 'Saffron Gold', hex: '#d97706' },
-  { name: 'Festive Rose', hex: '#e11d48' },
-  { name: 'Slate Indigo', hex: '#4f46e5' },
-];
 
 const TIMEZONE_OPTIONS = [
   { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST +05:30)' },
@@ -311,8 +300,7 @@ export function BusinessSettings() {
                   />
                 ) : (
                   <span
-                    className="flex h-full w-full items-center justify-center text-lg font-bold text-white"
-                    style={{ backgroundColor: primaryColor }}
+                    className="flex h-full w-full items-center justify-center bg-primary text-lg font-bold text-primary-foreground"
                   >
                     {(name || 'W').charAt(0).toUpperCase()}
                   </span>
@@ -386,47 +374,6 @@ export function BusinessSettings() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label className="flex items-center gap-2">
-                <Palette className="size-4 text-primary" />
-                Primary Brand Colour
-              </Label>
-              <div className="flex flex-wrap items-center gap-3">
-                <input
-                  type="color"
-                  aria-label="Primary Brand Colour"
-                  value={/^#[0-9a-fA-F]{6}$/.test(primaryColor) ? primaryColor : '#0b5d4f'}
-                  onChange={(e) => setPrimaryColor(e.target.value)}
-                  disabled={!canEditSettings}
-                  className="h-9 w-12 cursor-pointer rounded border border-border bg-transparent p-0.5"
-                />
-                <Input
-                  value={primaryColor}
-                  onChange={(e) => setPrimaryColor(e.target.value)}
-                  disabled={!canEditSettings}
-                  className="w-28 font-mono text-xs"
-                  maxLength={7}
-                />
-                <div className="flex flex-wrap gap-1.5">
-                  {COLOR_PRESETS.map((preset) => (
-                    <button
-                      key={preset.hex}
-                      type="button"
-                      disabled={!canEditSettings}
-                      onClick={() => setPrimaryColor(preset.hex)}
-                      title={preset.name}
-                      className="flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs font-medium hover:bg-muted"
-                    >
-                      <span
-                        className="size-3 rounded-full"
-                        style={{ backgroundColor: preset.hex }}
-                      />
-                      {preset.name}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
           </CardContent>
         </Card>
 

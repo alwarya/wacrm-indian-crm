@@ -552,7 +552,15 @@
       "modeLabel": "메시지 유형",
       "replyShort": "답장",
       "noteShort": "메모",
-      "typeMessageShort": "메시지 입력"
+      "typeMessageShort": "메시지 입력",
+      "menuAttach": "첨부",
+      "menuSell": "판매",
+      "menuMessages": "메시지",
+      "insertEmoji": "이모지 넣기",
+      "notePlaceholder": "팀 메모…",
+      "switchToNote": "내부 메모 작성",
+      "switchToReply": "WhatsApp 답장으로 돌아가기",
+      "saveNote": "메모 저장"
     },
     "bubble": {
       "photo": "사진",

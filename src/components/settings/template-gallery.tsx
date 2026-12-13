@@ -64,7 +64,7 @@ function PhoneCard({
         </span>
       </div>
 
-      <div className="mx-3 mt-3 rounded-2xl bg-[#efeae2] bg-[url('/inbox-doodle.svg')] bg-repeat p-3 dark:bg-[#0b141a]">
+      <div className="mx-3 mt-3 rounded-2xl bg-[#efeae2] p-3 dark:bg-[#0b141a]">
         <div className="max-w-[92%] rounded-xl rounded-tl-sm bg-white px-3 py-2 text-[13px] leading-snug text-[#111b21] shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
           <p className="whitespace-pre-wrap">{renderBody(tpl.body, tpl.samples)}</p>
           {tpl.footer ? (

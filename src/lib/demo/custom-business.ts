@@ -97,7 +97,7 @@ export const BUSINESS_BLUEPRINTS: Record<DemoBusinessType, BusinessBlueprint> = 
     type: 'boutique',
     label: 'Boutique & Ethnic Wear',
     emoji: '👗',
-    primaryColor: '#db2777',
+    primaryColor: '#0b5d4f',
     products: [
       { name: 'Bridal Lehenga', price: 18500 },
       { name: 'Banarasi Silk Saree', price: 7999 },

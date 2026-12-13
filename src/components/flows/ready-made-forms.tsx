@@ -74,7 +74,7 @@ export function ReadyMadeForms({
               <h3 className="text-sm font-semibold text-foreground">{t(f.titleKey)}</h3>
               <p className="mt-0.5 text-xs text-muted-foreground">{t(f.blurbKey)}</p>
             </div>
-            <div className="mx-3 mt-3 space-y-1.5 rounded-2xl bg-[#efeae2] bg-[url('/inbox-doodle.svg')] bg-repeat p-3 dark:bg-[#0b141a]">
+            <div className="mx-3 mt-3 space-y-1.5 rounded-2xl bg-[#efeae2] p-3 dark:bg-[#0b141a]">
               {f.chat.map((m, i) => (
                 <div
                   key={i}
