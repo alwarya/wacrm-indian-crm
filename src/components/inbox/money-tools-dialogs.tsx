@@ -1,7 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { CalendarClock, IndianRupee, QrCode, ShoppingBag } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { CalendarClock, IndianRupee, Loader2, Package, QrCode, ShoppingBag } from 'lucide-react';
 import { toast } from 'sonner';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
@@ -57,26 +59,89 @@ interface CatalogueDialogProps {
   onSendCard: (text: string) => void;
 }
 
+interface CatalogueItem {
+  key: string;
+  name: string;
+  /** Rupees. */
+  price: number;
+  /** Shown after the price, e.g. "+ 18% GST"; empty for demo items. */
+  taxNote: string;
+  sku: string | null;
+}
+
+/** Text of the product card sent in the chat. */
+export function catalogueCardText(item: CatalogueItem, businessName: string): string {
+  const price = `₹${item.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+  return `🛍️ *${item.name}*\n💰 Price: ${price}${item.taxNote ? ` (${item.taxNote})` : ''}\n✨ Available at ${businessName}. Reply YES to book or ask for photos!`;
+}
+
 export function CatalogueDialog({
   open,
   onOpenChange,
   onSendCard,
 }: CatalogueDialogProps) {
-  const { account } = useAuth();
+  const t = useTranslations('Invoices.catalogue');
+  const { account, accountId, isDemoMode } = useAuth();
+  const demo = isDemoMode || isDemoModeBrowser();
   const [sendingIdx, setSendingIdx] = useState<number | null>(null);
+  // Real products (Settings → Invoices & products); null while loading.
+  const [products, setProducts] = useState<CatalogueItem[] | null>(null);
 
   const blueprint = useMemo(() => {
     const type = detectBusinessTypeFromBrowser(account?.name);
     return BUSINESS_BLUEPRINTS[type] ?? BUSINESS_BLUEPRINTS.boutique;
   }, [account?.name]);
 
+  // A real account sends its own products. The sample products below
+  // belong to Demo Mode only: sent from a real account they put made-up
+  // items and prices in front of customers (and into the AI's context).
+  useEffect(() => {
+    if (!open || demo || !accountId) return;
+    let cancelled = false;
+    createClient()
+      .from('products')
+      .select('id, name, sku, unit_price, gst_rate, price_includes_gst')
+      .eq('account_id', accountId)
+      .eq('is_active', true)
+      .order('name')
+      .then(({ data }) => {
+        if (cancelled) return;
+        const rows = (data ?? []) as {
+          id: string;
+          name: string;
+          sku: string | null;
+          unit_price: number | string;
+          gst_rate: number | string;
+          price_includes_gst: boolean;
+        }[];
+        setProducts(
+          rows.map((r) => {
+            const rate = Number(r.gst_rate);
+            return {
+              key: r.id,
+              name: r.name,
+              price: Number(r.unit_price),
+              sku: r.sku,
+              taxNote: rate === 0 ? '' : r.price_includes_gst ? `incl. ${rate}% GST` : `+ ${rate}% GST`,
+            };
+          }),
+        );
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, demo, accountId]);
+
+  const items: CatalogueItem[] | null = demo
+    ? blueprint.products.map((p) => ({ key: p.name, name: p.name, price: p.price, taxNote: '', sku: null }))
+    : products;
+
   const businessName = account?.name || 'Our Shop';
 
-  function handlePick(idx: number, product: { name: string; price: number }) {
+  function handlePick(idx: number, item: CatalogueItem) {
     if (sendingIdx !== null) return;
     setSendingIdx(idx);
-    const text = `🛍️ *${product.name}*\n💰 Price: ₹${product.price.toLocaleString('en-IN')}\n✨ Available at ${businessName}. Reply YES to book or ask for photos!`;
-    onSendCard(text);
+    onSendCard(catalogueCardText(item, businessName));
     onOpenChange(false);
     setSendingIdx(null);
   }
@@ -93,36 +158,59 @@ export function CatalogueDialog({
             Pick a product to send with price &amp; details in WhatsApp chat.
           </DialogDescription>
         </DialogHeader>
-        <div className="space-y-2.5">
-          {blueprint.products.map((product, idx) => (
-            <div
-              key={product.name}
-              className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-3"
+        {items === null ? (
+          <div className="flex items-center justify-center gap-2 py-8 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            {t('loading')}
+          </div>
+        ) : items.length === 0 ? (
+          <div className="flex flex-col items-center py-6 text-center">
+            <Package className="h-10 w-10 text-muted-foreground/50" />
+            <p className="mt-3 text-sm font-semibold">{t('emptyTitle')}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t('emptyDesc')}</p>
+            <Link
+              href="/settings?tab=invoices"
+              className="mt-3 text-sm font-semibold text-primary underline"
+              onClick={() => onOpenChange(false)}
             >
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xl">
-                  {blueprint.emoji}
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-foreground">
-                    {product.name}
-                  </p>
-                  <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                    ₹{product.price.toLocaleString('en-IN')}
-                  </p>
-                </div>
-              </div>
-              <Button
-                type="button"
-                size="sm"
-                disabled={sendingIdx !== null}
-                onClick={() => handlePick(idx, product)}
+              {t('addProducts')}
+            </Link>
+          </div>
+        ) : (
+          <div className="max-h-[60vh] space-y-2.5 overflow-y-auto">
+            {items.map((item, idx) => (
+              <div
+                key={item.key}
+                className="flex items-center justify-between gap-3 rounded-xl border border-border bg-muted/30 p-3"
               >
-                Send Card
-              </Button>
-            </div>
-          ))}
-        </div>
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xl">
+                    {demo ? blueprint.emoji : <Package className="h-5 w-5 text-primary" />}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {item.name}
+                    </p>
+                    <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                      ₹{item.price.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+                      {item.taxNote ? (
+                        <span className="ml-1 font-normal text-muted-foreground">{item.taxNote}</span>
+                      ) : null}
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  type="button"
+                  size="sm"
+                  disabled={sendingIdx !== null}
+                  onClick={() => handlePick(idx, item)}
+                >
+                  Send Card
+                </Button>
+              </div>
+            ))}
+          </div>
+        )}
       </DialogContent>
     </Dialog>
   );

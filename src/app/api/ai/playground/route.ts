@@ -3,6 +3,7 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { loadAiConfig } from '@/lib/ai/config'
 import { retrieveKnowledge } from '@/lib/ai/knowledge'
+import { formatCatalogue, loadCatalogue } from '@/lib/ai/catalogue'
 import { generateReply } from '@/lib/ai/generate'
 import { buildSystemPrompt } from '@/lib/ai/defaults'
 import { latestUserMessage } from '@/lib/ai/query'
@@ -75,16 +76,15 @@ export async function POST(request: Request) {
       )
     }
 
-    const knowledge = await retrieveKnowledge(
-      supabase,
-      accountId,
-      config,
-      latestUserMessage(messages),
-    )
+    const [knowledge, catalogue] = await Promise.all([
+      retrieveKnowledge(supabase, accountId, config, latestUserMessage(messages)),
+      loadCatalogue(supabase, accountId),
+    ])
     const systemPrompt = buildSystemPrompt({
       userPrompt: config.systemPrompt,
       mode: 'auto_reply',
       knowledge,
+      catalogue: formatCatalogue(catalogue),
     })
 
     const { text, handoff } = await generateReply({ config, systemPrompt, messages })

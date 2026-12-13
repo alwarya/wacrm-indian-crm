@@ -3702,6 +3702,12 @@
       "noTaxWithoutGstin": "No GST is charged because your business has no GSTIN.",
       "loading": "Loading…",
       "failed": "Could not create the invoice"
+    },
+    "catalogue": {
+      "loading": "Loading products…",
+      "emptyTitle": "No products yet",
+      "emptyDesc": "Add your products with prices, then send them as cards from here.",
+      "addProducts": "Add products"
     }
   }
 }

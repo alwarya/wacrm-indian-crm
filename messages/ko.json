@@ -3702,6 +3702,12 @@
       "noTaxWithoutGstin": "사업자에 GSTIN이 없어 GST가 부과되지 않습니다.",
       "loading": "불러오는 중…",
       "failed": "인보이스를 만들지 못했습니다"
+    },
+    "catalogue": {
+      "loading": "상품을 불러오는 중…",
+      "emptyTitle": "아직 상품이 없습니다",
+      "emptyDesc": "가격과 함께 상품을 추가한 뒤 여기에서 카드로 보내세요.",
+      "addProducts": "상품 추가"
     }
   }
 }
