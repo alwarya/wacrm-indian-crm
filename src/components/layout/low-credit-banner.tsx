@@ -33,7 +33,7 @@ export function LowCreditBanner() {
     };
   }, [pathname]);
 
-  if (!summary || summary.plan === "enterprise" || summary.creditBalance > LOW_CREDIT_THRESHOLD) return null;
+  if (!summary || !summary.metered || summary.plan === "enterprise" || summary.creditBalance > LOW_CREDIT_THRESHOLD) return null;
   const empty = summary.creditBalance <= 0;
   return (
     <div

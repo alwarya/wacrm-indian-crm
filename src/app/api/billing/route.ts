@@ -25,6 +25,8 @@ export interface BillingSummary {
   /** End of the Pro trial while it's running (and no paid plan); else null. */
   trialEndsAt: string | null
   creditBalance: number
+  /** False in Demo Mode (no billing data): hide balance warnings. */
+  metered: boolean
   /** Whether Razorpay keys are configured, i.e. buttons can take payment. */
   paymentsEnabled: boolean
   payments: PaymentRow[]
@@ -35,6 +37,7 @@ const EMPTY: BillingSummary = {
   planExpiresAt: null,
   trialEndsAt: null,
   creditBalance: 0,
+  metered: false,
   paymentsEnabled: false,
   payments: [],
 }
@@ -66,6 +69,7 @@ export async function GET() {
       planExpiresAt: paid === 'starter' ? null : ((acct.data?.plan_expires_at as string | null) ?? null),
       trialEndsAt: onTrial ? ((acct.data?.trial_ends_at as string | null) ?? null) : null,
       creditBalance: balance.error ? 0 : Number(balance.data ?? 0),
+      metered: !balance.error,
       paymentsEnabled: razorpayKeys() !== null,
       payments: (payments.error ? [] : (payments.data ?? [])).map((p) => ({
         id: p.id as string,

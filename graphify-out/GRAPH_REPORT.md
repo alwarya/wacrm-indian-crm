@@ -1,17 +1,17 @@
 # Graph Report - wacrm-indian-crm  (2026-12-13)
 
 ## Corpus Check
-- 795 files · ~618,480 words
+- 795 files · ~618,545 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 17 file(s) not represented in the graph (top: (none) 11, .example 3, .ttf 2)
 
 ## Summary
-- 5021 nodes · 15439 edges · 227 communities (179 shown, 48 thin omitted)
+- 5021 nodes · 15440 edges · 227 communities (179 shown, 48 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 74 edges (avg confidence: 0.86)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c764865f`
+- Built from commit: `a38185c6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -235,10 +235,10 @@
   .claude/skills/wacrm-design/SKILL.md → src/lib/i18n/translate.ts
 - `Changed` --references--> `phonesMatch()`  [INFERRED]
   CHANGELOG.md → src/lib/whatsapp/phone-utils.ts
-- `Flows — branching chatbot conversations` --references--> `dispatchInboundToFlows()`  [INFERRED]
-  CHANGELOG.md → src/lib/flows/engine.ts
 - `Fixed` --references--> `useAuth()`  [INFERRED]
   CHANGELOG.md → src/hooks/use-auth.tsx
+- `Flows — branching chatbot conversations` --references--> `dispatchInboundToFlows()`  [INFERRED]
+  CHANGELOG.md → src/lib/flows/engine.ts
 - `MessageActionsProps` --references--> `Message`  [EXTRACTED]
   src/components/inbox/message-actions.tsx → src/types/index.ts
 
@@ -473,7 +473,7 @@ Nodes (12): collectVariableSlots(), buildBodyComponent(), buildButtonComponent()
 
 ### Community 56 - "template-gallery.tsx"
 Cohesion: 0.16
-Nodes (21): COVERS, initialIndustry(), renderBody(), TEMPLATE_ICONS, TemplateCard(), TemplateCover(), TemplateGallery(), useLibraryTemplate() (+13 more)
+Nodes (21): COVERS, initialIndustry(), renderBody(), TEMPLATE_ICONS, TemplateCard(), TemplateGallery(), TemplatePhone(), useLibraryTemplate() (+13 more)
 
 ### Community 57 - "env"
 Cohesion: 0.08
@@ -972,16 +972,16 @@ Nodes (10): BillingPage(), buy(), PaymentsTable(), CheckoutError, CheckoutOutcom
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vitest` connect `meta-api.ts` to `Button`, `template-body.ts`, `getT`, `checkRateLimit`, `roles.ts`, `createClient`, `createInvoice`, `whatsapp/config/route.ts`, `queries.ts`, `builder-tree.test.ts`, `vision.ts`, `notifications/page.tsx`, `@supabase/supabase-js`, `webhook/route.ts`, `messages.test.ts`, `create.ts`, `messages.test.ts`, `broadcast-core.ts`, `flow-canvas.tsx`, `ssrf.ts`, `whatsapp/route.ts`, `tag-events.ts`, `api-context.ts`, `dashboard/page.tsx`, `business-reaction.ts`, `browser-notify.ts`, `message-status-sync.ts`, `pagination.ts`, `contact-detail-view.tsx`, `resolve-import-tags.ts`, `presence.ts`, `custom-business.ts`, `template-send-builder.ts`, `template-gallery.tsx`, `peek-result.ts`, `lead-sources-settings.tsx`, `automations/new/page.tsx`, `package.json`, `webhook/route.test.ts`, `use-broadcast-sending.ts`, `download.ts`, `automations/engine.test.ts`, `toErrorResponse`, `interactive-builder.tsx`, `wa-identity.ts`, `template-webhook.ts`, `broadcast-recipient-webhook.ts`, `template-components.ts`, `transcribe.ts`, `account-status-cache.test.ts`, `flows/validate.ts`, `devDependencies`, `welcome-message-settings.tsx`, `template-header-handle.test.ts`, `usage/route.ts`, `fallback.ts`, `toApiErrorResponse`, `callback.ts`, `message-thread.tsx`, `flows/cron/route.ts`, `conversation-list.tsx`, `invitations/route.ts`, `paged-query.ts`, `broadcast-audience.test.ts`, `filename.ts`, `flows/[id]/route.test.ts`, `broadcast-status.ts`, `sidebar.tsx`, `message-composer.tsx`, `translate-request.ts`, `run-integrity.test.ts`, `Step2SelectAudience`, `contacts.ts`, `ai/config/route.ts`, `template-validators.ts`, `inbox-filters.ts`, `phone-utils.ts`, `proxy-response-headers.ts`, `send-message.ts`, `dispatch.test.ts`, `broadcast-delivery-lease.ts`, `template-message-view.ts`, `use-unread-notifications.ts`, `flows/engine.test.ts`, `submit/route.ts`, `meta-send.test.ts`, `create.test.ts`, `error-screen.tsx`, `parseContactCsv`, `translate-request.ts`, `upload-media.ts`, `ref_node_crypto`, `icu-safety.test.ts`, `stage-sync.ts`, `webhooks/route.ts`, `flow-builder.tsx`, `scopes.ts`, `cn`, `invite/page.tsx`, `linkify-text.test.ts`, `contacts/route.test.ts`?**
-  _High betweenness centrality (0.170) - this node is a cross-community bridge._
+  _High betweenness centrality (0.106) - this node is a cross-community bridge._
 - **What connects `PATH`, `RFC-4180`, `RFC-6052` to the rest of the system?**
   _7 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Button` be split into smaller, more focused modules?**
   _Cohesion score 0.04708227896633694 - nodes in this community are weakly interconnected._
 - **Why does `next` connect `toErrorResponse` to `Button`, `checkRateLimit`, `roles.ts`, `createClient`, `next-intl`, `whatsapp/config/route.ts`, `send-message.ts`, `invoice-dialog.tsx`, `meta-api.ts`, `contact/page.tsx`, `notifications/page.tsx`, `@supabase/supabase-js`, `webhook/route.ts`, `submit/route.ts`, `messages.test.ts`, `broadcasts/[id]/page.tsx`, `trigger-meta.ts`, `db.ts`, `broadcast-core.ts`, `whatsapp/route.ts`, `tag-events.ts`, `api-context.ts`, `translate-request.ts`, `dashboard/page.tsx`, `use-theme.tsx`, `browser-notify.ts`, `contact-detail-view.tsx`, `dependencies`, `automations/new/page.tsx`, `package.json`, `automation-builder.tsx`, `billing/page.tsx`, `automations/engine.test.ts`, `flow-builder.tsx`, `react`, `cn`, `usage/route.ts`, `icon.tsx`, `toApiErrorResponse`, `message-thread.tsx`, `flows/cron/route.ts`, `invitations/route.ts`, `integrations/page.tsx`, `sidebar.tsx`, `mode.ts`, `message-composer.tsx`, `dashboard-shell.tsx`, `ai/config/route.ts`?**
-  _High betweenness centrality (0.082) - this node is a cross-community bridge._
+  _High betweenness centrality (0.092) - this node is a cross-community bridge._
 - **Should `getT` be split into smaller, more focused modules?**
   _Cohesion score 0.1191919191919192 - nodes in this community are weakly interconnected._
 - **Why does `@supabase/supabase-js` connect `@supabase/supabase-js` to `Button`, `template-body.ts`, `phone-utils.ts`, `checkRateLimit`, `createInvoice`, `next-intl`, `whatsapp/config/route.ts`, `send-message.ts`, `queries.ts`, `broadcast-delivery-lease.ts`, `webhook/route.ts`, `submit/route.ts`, `create.ts`, `create.test.ts`, `supabase-adapter.ts`, `broadcast-core.ts`, `ssrf.ts`, `tag-events.ts`, `api-context.ts`, `dashboard/page.tsx`, `business-reaction.ts`, `message-status-sync.ts`, `dependencies`, `resolve-import-tags.ts`, `package.json`, `toErrorResponse`, `template-webhook.ts`, `broadcast-recipient-webhook.ts`, `fallback.ts`, `callback.ts`, `paged-query.ts`, `broadcast-audience.test.ts`, `broadcast-audience.ts`, `contacts.ts`?**
-  _High betweenness centrality (0.066) - this node is a cross-community bridge._
+  _High betweenness centrality (0.071) - this node is a cross-community bridge._
 - **Should `checkRateLimit` be split into smaller, more focused modules?**
   _Cohesion score 0.045929798356982826 - nodes in this community are weakly interconnected._
