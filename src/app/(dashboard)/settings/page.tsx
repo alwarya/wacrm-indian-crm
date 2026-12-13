@@ -16,6 +16,7 @@ import { WhatsAppConfig } from '@/components/settings/whatsapp-config';
 import { TemplateManager } from '@/components/settings/template-manager';
 import { WebhooksSettings } from '@/components/settings/webhooks-settings';
 import { LeadSourcesSettings } from '@/components/settings/lead-sources-settings';
+import { InvoiceSettings } from '@/components/settings/invoice-settings';
 import { WelcomeMessageSettings } from '@/components/settings/welcome-message-settings';
 import { QuickRepliesManager } from '@/components/settings/quick-replies-manager';
 import { FieldsAndTagsPanel } from '@/components/settings/fields-and-tags-panel';
@@ -83,6 +84,7 @@ function SettingsPageInner() {
     whatsapp: <WhatsAppConfig />,
     templates: <TemplateManager />,
     'lead-sources': <LeadSourcesSettings />,
+    invoices: <InvoiceSettings />,
     welcome: <WelcomeMessageSettings />,
     'quick-replies': <QuickRepliesManager />,
     fields: <FieldsAndTagsPanel />,

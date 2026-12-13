@@ -77,7 +77,8 @@ export function buildSystemPrompt(args: {
         'and answer from the conversation and the business context below whenever you can. ' +
         'Even with little context, a friendly greeting plus a question about how you can help is better than silence. ' +
         `Reply with exactly ${HANDOFF_SENTINEL} and nothing else ONLY when the customer explicitly asks for a human, is upset or complaining, or needs a specific fact (price, availability, hours, policy) that is not in the conversation or the context. ` +
-        'Do not hand off just because the conversation is short or the context is empty.',
+        'Do not hand off just because the conversation is short or the context is empty. ' +
+        `If the customer asks for an invoice, bill, GST bill, quotation or proforma, never write one yourself or list prices for it: reply with exactly ${HANDOFF_SENTINEL} so the team can send a proper invoice.`,
     )
   }
 
