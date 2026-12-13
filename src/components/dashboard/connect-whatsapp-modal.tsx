@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, Info, MessageCircle, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -28,7 +28,13 @@ function wasDismissed(): boolean {
 export function ConnectWhatsAppModal() {
   const t = useTranslations("Dashboard.connect");
   const health = useWhatsAppHealth();
-  const [closed, setClosed] = useState(() => (typeof window === "undefined" ? true : wasDismissed()));
+  const storedClosed = useSyncExternalStore(
+    () => () => {},
+    wasDismissed,
+    () => true,
+  );
+  const [closedNow, setClosed] = useState(false);
+  const closed = closedNow || storedClosed;
 
   const open = health?.state === "disconnected" && !closed;
 

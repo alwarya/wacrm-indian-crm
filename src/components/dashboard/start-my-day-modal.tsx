@@ -401,7 +401,7 @@ export function StartMyDayModal({
               <Avatar className="h-12 w-12 shrink-0">
                 <AvatarImage src={current.avatarUrl ?? undefined} alt={current.name} />
                 <AvatarFallback className="bg-primary/15 font-bold text-primary">
-                  {current.name.charAt(0).toUpperCase()}
+                  {(current.name ?? '').charAt(0).toUpperCase() || '#'}
                 </AvatarFallback>
               </Avatar>
               <div className="min-w-0 flex-1">

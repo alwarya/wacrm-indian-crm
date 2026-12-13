@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Rocket, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -10,15 +10,19 @@ const KEY = "wacrm.contacts-getting-started.dismissed";
 /** Dismissible three-way "where do I start" card for an empty-ish Contacts page. */
 export function ContactsGettingStarted({ onImport, onAdd }: { onImport: () => void; onAdd: () => void }) {
   const t = useTranslations("Contacts.gettingStarted");
-  const [hidden, setHidden] = useState(() => {
-    if (typeof window === "undefined") return true;
-    try {
-      return window.localStorage.getItem(KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
-  if (hidden) return null;
+  const storedDismissed = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return window.localStorage.getItem(KEY) === "1";
+      } catch {
+        return false;
+      }
+    },
+    () => true,
+  );
+  const [dismissed, setHidden] = useState(false);
+  if (dismissed || storedDismissed) return null;
   const btn =
     "inline-flex h-10 cursor-pointer items-center rounded-lg border-[1.5px] border-primary bg-card px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (

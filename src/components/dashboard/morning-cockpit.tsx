@@ -307,7 +307,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       const activityAt = task.due_at;
       const isCold = nowMs - new Date(activityAt).getTime() > twentyFourHoursMs;
       const lastMsg = conv?.last_message_text || task.title;
-      const displayName = contact.name || contact.phone;
+      const displayName = contact.name || contact.phone || 'Customer';
       builtStories.push({
         id: `task-${task.id}`,
         taskId: task.id,
@@ -333,7 +333,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       const activityAt = conv.last_message_at || new Date().toISOString();
       const isCold = nowMs - new Date(activityAt).getTime() > twentyFourHoursMs;
       const lastMsg = conv.last_message_text || 'New WhatsApp inquiry';
-      const displayName = contact.name || contact.phone;
+      const displayName = contact.name || contact.phone || 'Customer';
       builtStories.push({
         id: `conv-${conv.id}`,
         contactId: contact.id,
@@ -359,8 +359,15 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     if (waitingTotal > 0 && typeof window !== 'undefined') {
       const { dateKey, hour } = getIstDateAndHour();
       const storageKey = `wacrm_10am_reminder_${accountId}_${dateKey}`;
-      if (hour >= 10 && !window.localStorage.getItem(storageKey)) {
-        window.localStorage.setItem(storageKey, '1');
+      let alreadyShown = false;
+      try {
+        // Storage can throw (iOS private browsing, blocked cookies).
+        alreadyShown = !!window.localStorage.getItem(storageKey);
+        if (hour >= 10 && !alreadyShown) window.localStorage.setItem(storageKey, '1');
+      } catch {
+        alreadyShown = true;
+      }
+      if (hour >= 10 && !alreadyShown) {
         setReminderBanner(waitingTotal);
         toast(t('reminderToast', { count: waitingTotal }), {
           description: t('reminderToastDesc'),
