@@ -1,7 +1,8 @@
 import { CREDIT_PRICE_INR } from '@/lib/billing/plans'
 
 /** Conversation credits a business earns for each business that signs up
- *  with its referral code. Change it here only. */
+ *  with its referral code and connects WhatsApp. The database grants it
+ *  (referral_reward_credits() in migration 074); keep the two equal. */
 export const REFERRAL_REWARD_CREDITS = 2000
 
 /** Rupee value of a number of credits (1 credit = CREDIT_PRICE_INR). */

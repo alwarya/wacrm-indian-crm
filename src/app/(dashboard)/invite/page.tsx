@@ -204,8 +204,13 @@ export default function InvitePage() {
                     <span className="truncate font-medium text-foreground">{r.name}</span>
                     <span className="text-muted-foreground">{date(r.joinedAt)}</span>
                     <span>
-                      <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
-                        {r.credits > 0 ? t("credited") : t("signedUp")}
+                      <span
+                        className={cn(
+                          "rounded-full px-2.5 py-0.5 text-xs font-semibold",
+                          r.credits > 0 ? "bg-primary-soft text-primary" : "bg-[#fef3dc] text-[#7a4a00]",
+                        )}
+                      >
+                        {r.credits > 0 ? t("credited") : t("awaitingWhatsApp")}
                       </span>
                     </span>
                     <span className="text-right tabular-nums text-foreground">

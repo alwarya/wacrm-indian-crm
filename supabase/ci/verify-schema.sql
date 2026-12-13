@@ -181,13 +181,19 @@ BEGIN
   IF to_regclass('public.credit_transactions') IS NULL THEN
     RAISE EXCEPTION 'credit_transactions is missing — migration 073 did not apply';
   END IF;
-  IF to_regprocedure('public.claim_referral(uuid,text,integer)') IS NULL
+  IF to_regprocedure('public.claim_referral(uuid,text)') IS NULL
      OR to_regprocedure('public.account_credit_balance(uuid)') IS NULL THEN
-    RAISE EXCEPTION 'credit ledger functions are missing — migration 073 did not apply';
+    RAISE EXCEPTION 'credit ledger functions are missing — migrations 073/074 did not apply';
   END IF;
-  IF has_function_privilege('anon', 'public.claim_referral(uuid,text,integer)', 'EXECUTE')
-     OR has_function_privilege('authenticated', 'public.claim_referral(uuid,text,integer)', 'EXECUTE') THEN
-    RAISE EXCEPTION 'clients can execute claim_referral — migration 073 grants are wrong';
+  IF has_function_privilege('anon', 'public.claim_referral(uuid,text)', 'EXECUTE')
+     OR has_function_privilege('authenticated', 'public.claim_referral(uuid,text)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'clients can execute claim_referral — migrations 073/074 grants are wrong';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'whatsapp_config_credit_referral') THEN
+    RAISE EXCEPTION 'referral credit trigger is missing — migration 074 did not apply';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.grant_referral_reward(uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'clients can execute grant_referral_reward — migration 074 grants are wrong';
   END IF;
   IF has_table_privilege('authenticated', 'public.credit_transactions', 'INSERT') THEN
     RAISE EXCEPTION 'authenticated can insert credit_transactions — migration 073 grants are wrong';
