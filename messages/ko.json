@@ -2488,9 +2488,14 @@
           "empty_response": "실패: AI가 빈 답변을 반환했습니다.",
           "newer_inbound": "건너뜀: 더 새로운 메시지가 도착해 이후 응답이 처리합니다.",
           "claim_failed": "건너뜀: 응답 슬롯을 확보하지 못했습니다.",
-          "sent": "답장을 보냈습니다."
+          "sent": "답장을 보냈습니다.",
+          "holding_sent": "팀에 넘김; 고객에게 대기 응답을 보냈습니다."
         }
-      }
+      },
+      "contextEmptyHint": "영업시간, 상품, 가격을 추가하면 AI가 질문에 답할 수 있습니다.",
+      "holdingReply": "AI가 넘길 때 보내는 대기 응답",
+      "holdingReplyPlaceholder": "메시지 감사합니다! 곧 팀원이 답변드리겠습니다.",
+      "holdingReplyDesc": "AI가 답할 수 없을 때 고객에게 채팅당 30분에 최대 한 번 보냅니다. 비워 두면 고객 언어의 기본 문구를 사용합니다. 사람이 인계받을 때까지 AI는 계속 답합니다."
     },
     "aiKnowledge": {
       "loadFailed": "지식베이스를 불러오지 못했습니다",

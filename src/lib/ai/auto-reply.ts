@@ -12,6 +12,10 @@ import {
   loadAccountMetaCredentials,
 } from '@/lib/flows/meta-send'
 import { sendTypingIndicator } from '@/lib/whatsapp/meta-api'
+import {
+  HOLDING_REPLY_WINDOW_MS,
+  pickHoldingReply,
+} from './handoff-reply'
 import { checkRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 export type AutoReplyStatus =
@@ -27,6 +31,7 @@ export type AutoReplyStatus =
   | 'newer_inbound'
   | 'claim_failed'
   | 'sent'
+  | 'holding_sent'
 
 interface DispatchArgs {
   /** Tenancy key — drives config, contact, and whatsapp_config lookups. */
@@ -219,20 +224,18 @@ export async function dispatchInboundToAiReply(
     })
 
     if (handoff || !text) {
-      // The model can't (or shouldn't) answer — stop auto-replying on
-      // this thread and hand it to a human. We (a) pause the bot here
-      // (sticky until re-enabled), (b) route the conversation to the
-      // configured handoff agent — null leaves it in the shared queue —
-      // and (c) leave a short internal note so whoever picks it up has
-      // context. Assigning fires the `on_conversation_assigned` trigger,
-      // which notifies the agent.
+      // The model can't (or shouldn't) answer. This is NOT a permanent
+      // pause: we flag the chat for a human (summary, plus assignment when a
+      // handoff agent is set) and tell the customer someone will reply, then
+      // keep the bot on so the next message gets another try. The bot pauses
+      // only when a human takes over (Take over, or an assigned agent).
       const summary = buildHandoffSummary({
         messages,
         replyCount: conv.ai_reply_count ?? 0,
       })
       await db
         .from('conversations')
-        .update({ ai_autoreply_disabled: true, ai_handoff_summary: summary })
+        .update({ ai_handoff_summary: summary })
         .eq('id', conversationId)
       // Only set the assignee when a target is configured AND the thread
       // isn't already owned — never stomp an existing human assignment.
@@ -243,7 +246,16 @@ export async function dispatchInboundToAiReply(
           .eq('id', conversationId)
           .is('assigned_agent_id', null)
       }
-      await record(text ? 'handed_off' : 'empty_response')
+      const sentHolding = await sendHoldingReply({
+        db,
+        accountId,
+        conversationId,
+        contactId,
+        configOwnerUserId,
+        maxReplies: config.autoReplyMaxPerConversation,
+        latestText: latestUserMessage(messages),
+      })
+      await record(sentHolding ? 'holding_sent' : text ? 'handed_off' : 'empty_response')
       return
     }
 
@@ -334,5 +346,77 @@ async function showTypingIndicator(
     })
   } catch (err) {
     console.warn('[ai auto-reply] typing indicator failed (continuing):', err)
+  }
+}
+
+/**
+ * Send the handoff holding reply, at most once per window per chat, and
+ * count it as an AI reply. Returns true when a message was sent. Never
+ * throws; on any failure the customer simply gets no holding reply.
+ */
+async function sendHoldingReply(args: {
+  db: ReturnType<typeof supabaseAdmin>
+  accountId: string
+  conversationId: string
+  contactId: string
+  configOwnerUserId: string
+  maxReplies: number
+  latestText: string
+}): Promise<boolean> {
+  const { db, accountId, conversationId, contactId, configOwnerUserId, maxReplies, latestText } = args
+  try {
+    // Atomic throttle: only one concurrent caller can move the timestamp.
+    const cutoff = new Date(Date.now() - HOLDING_REPLY_WINDOW_MS).toISOString()
+    const { data: won, error: throttleErr } = await db
+      .from('conversations')
+      .update({ ai_handoff_notified_at: new Date().toISOString() })
+      .eq('id', conversationId)
+      .or(`ai_handoff_notified_at.is.null,ai_handoff_notified_at.lt.${cutoff}`)
+      .select('id')
+    if (throttleErr) {
+      console.error('[ai auto-reply] holding-reply throttle failed (migration 069 applied?):', throttleErr)
+      return false
+    }
+    if (!won || won.length === 0) return false
+
+    // Optional account-level wording and the contact's language. Tolerant:
+    // a missing column just means the default text.
+    let custom: string | null = null
+    try {
+      const { data } = await db
+        .from('ai_configs')
+        .select('handoff_message')
+        .eq('account_id', accountId)
+        .maybeSingle()
+      custom = (data as { handoff_message?: string | null } | null)?.handoff_message ?? null
+    } catch {
+      custom = null
+    }
+    let language: string | null = null
+    try {
+      const { data } = await db.from('contacts').select('language').eq('id', contactId).maybeSingle()
+      language = (data as { language?: string | null } | null)?.language ?? null
+    } catch {
+      language = null
+    }
+
+    const { data: claimed, error: claimErr } = await db.rpc('claim_ai_reply_slot', {
+      conversation_id: conversationId,
+      max_replies: maxReplies,
+    })
+    if (claimErr || claimed !== true) return false
+
+    await engineSendText({
+      accountId,
+      userId: configOwnerUserId,
+      conversationId,
+      contactId,
+      text: pickHoldingReply({ custom, contactLanguage: language, latestText }),
+      aiGenerated: true,
+    })
+    return true
+  } catch (err) {
+    console.error('[ai auto-reply] holding reply failed:', err)
+    return false
   }
 }

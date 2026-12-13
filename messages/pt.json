@@ -2488,9 +2488,14 @@
           "empty_response": "Falhou: a IA retornou uma resposta vazia.",
           "newer_inbound": "Ignorado: chegou uma mensagem mais nova; uma resposta posterior a cobre.",
           "claim_failed": "Ignorado: não foi possível reservar um espaço de resposta.",
-          "sent": "Resposta enviada."
+          "sent": "Resposta enviada.",
+          "holding_sent": "Passado à sua equipe; o cliente recebeu uma resposta de espera."
         }
-      }
+      },
+      "contextEmptyHint": "Adicione seus horários, produtos e preços para a IA poder responder perguntas.",
+      "holdingReply": "Resposta de espera quando a IA passa o chat",
+      "holdingReplyPlaceholder": "Obrigado pela mensagem! Alguém da nossa equipe responderá em breve.",
+      "holdingReplyDesc": "Enviada ao cliente quando a IA não consegue responder, no máximo uma vez a cada 30 minutos por chat. Deixe vazio para usar o padrão no idioma do cliente. A IA continua respondendo até uma pessoa assumir."
     },
     "aiKnowledge": {
       "loadFailed": "Falha ao carregar a base de conhecimento",

@@ -31,6 +31,7 @@ import type { AiProvider } from '@/lib/ai/types';
 import type { AccountMember } from '@/types';
 import { fetchAccountMembers, memberLabel } from '@/lib/account/members';
 import { useTranslations } from 'next-intl';
+import { HOLDING_REPLY_MAX } from '@/lib/ai/handoff-reply';
 import { invalidateAiAccountStatus } from '@/lib/ai/account-status-cache';
 
 const MASKED_KEY = '••••••••••••••••';
@@ -74,6 +75,7 @@ export function AiConfig() {
   const [systemPrompt, setSystemPrompt] = useState('');
   const [isActive, setIsActive] = useState(false);
   const [autoReplyEnabled, setAutoReplyEnabled] = useState(false);
+  const [handoffMessage, setHandoffMessage] = useState('');
   const [lastReply, setLastReply] = useState<{ status: string | null; error: string | null; at: string | null }>({ status: null, error: null, at: null });
   const [maxPerConversation, setMaxPerConversation] = useState(3);
   // Empty string = leave unassigned (shared queue).
@@ -103,6 +105,7 @@ export function AiConfig() {
         setSystemPrompt(data.system_prompt ?? '');
         setIsActive(data.is_active);
         setAutoReplyEnabled(data.auto_reply_enabled);
+        setHandoffMessage(data.handoff_message ?? '');
         setLastReply({
           status: data.last_autoreply_status ?? null,
           error: data.last_autoreply_error ?? null,
@@ -174,6 +177,7 @@ export function AiConfig() {
     auto_reply_enabled: autoReplyEnabled,
     auto_reply_max_per_conversation: maxPerConversation,
     handoff_agent_id: handoffAgentId || null,
+    handoff_message: handoffMessage.trim() || null,
   });
 
   const handleTest = async () => {
@@ -463,6 +467,9 @@ export function AiConfig() {
                 rows={5}
                 disabled={disabled}
               />
+              {!systemPrompt.trim() && (
+                <p className="text-xs font-medium text-amber-700">{t('contextEmptyHint')}</p>
+              )}
             </div>
 
             <div className="flex items-center justify-between gap-4 rounded-md border border-border p-3">
@@ -546,6 +553,20 @@ export function AiConfig() {
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="ai-holding">{t('holdingReply')}</Label>
+              <Textarea
+                id="ai-holding"
+                value={handoffMessage}
+                onChange={(e) => setHandoffMessage(e.target.value)}
+                placeholder={t('holdingReplyPlaceholder')}
+                rows={2}
+                maxLength={HOLDING_REPLY_MAX}
+                disabled={disabled || !autoReplyEnabled}
+              />
+              <p className="text-xs text-muted-foreground">{t('holdingReplyDesc')}</p>
             </div>
 
             <div className="rounded-lg border border-border bg-muted/30 p-3" aria-live="polite">

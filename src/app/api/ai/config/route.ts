@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { HOLDING_REPLY_MAX } from '@/lib/ai/handoff-reply'
 import {
   getCurrentAccount,
   requireRole,
@@ -60,11 +61,12 @@ export async function GET() {
       last_autoreply_status: string | null
       last_autoreply_error: string | null
       last_autoreply_at: string | null
+      handoff_message?: string | null
     } | null = null
     try {
       const { data: last, error: lastErr } = await supabase
         .from('ai_configs')
-        .select('last_autoreply_status, last_autoreply_error, last_autoreply_at')
+        .select('last_autoreply_status, last_autoreply_error, last_autoreply_at, handoff_message')
         .eq('account_id', accountId)
         .maybeSingle()
       if (!lastErr && last) lastAutoreply = last
@@ -287,6 +289,17 @@ export async function POST(request: Request) {
           { status: 500 },
         )
       }
+    }
+
+    // Holding-reply wording (migration 069). Saved separately so a database
+    // without that column still saves everything else.
+    if ('handoff_message' in body) {
+      const raw = typeof body.handoff_message === 'string' ? body.handoff_message.trim() : ''
+      const { error: hmErr } = await supabase
+        .from('ai_configs')
+        .update({ handoff_message: raw ? raw.slice(0, HOLDING_REPLY_MAX) : null })
+        .eq('account_id', accountId)
+      if (hmErr) console.warn('[ai/config POST] handoff_message not saved (migration 069 applied?):', hmErr.message)
     }
 
     if (await isDemoModeServer()) {

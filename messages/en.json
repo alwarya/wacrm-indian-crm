@@ -2488,9 +2488,14 @@
           "empty_response": "Failed: the AI returned an empty answer.",
           "newer_inbound": "Skipped: a newer message arrived, so a later reply covers it.",
           "claim_failed": "Skipped: could not reserve a reply slot.",
-          "sent": "Reply sent."
+          "sent": "Reply sent.",
+          "holding_sent": "Handed to your team; the customer got a holding reply."
         }
-      }
+      },
+      "contextEmptyHint": "Add your hours, products and prices so the AI can answer questions.",
+      "holdingReply": "Holding reply when AI hands off",
+      "holdingReplyPlaceholder": "Thanks for your message! Someone from our team will reply shortly.",
+      "holdingReplyDesc": "Sent to the customer when the AI cannot answer, at most once every 30 minutes per chat. Leave empty to use the default in the customer's language. The AI keeps replying to later messages until a person takes over."
     },
     "aiKnowledge": {
       "loadFailed": "Failed to load knowledge base",

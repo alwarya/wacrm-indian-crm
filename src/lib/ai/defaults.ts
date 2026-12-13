@@ -69,7 +69,12 @@ export function buildSystemPrompt(args: {
 
   if (mode === 'auto_reply') {
     parts.push(
-      `You are replying automatically with no human in the loop. If you cannot confidently and safely help — the customer explicitly asks for a human, is upset or complaining, or the request needs information you do not have — reply with exactly ${HANDOFF_SENTINEL} and nothing else. A human agent will then take over. Prefer handing off over guessing.`,
+      'You are replying automatically with no human in the loop. ' +
+        'ALWAYS answer greetings and small talk (hi, hello, hey, thanks, are you there) warmly, ' +
+        'and answer from the conversation and the business context below whenever you can. ' +
+        'Even with little context, a friendly greeting plus a question about how you can help is better than silence. ' +
+        `Reply with exactly ${HANDOFF_SENTINEL} and nothing else ONLY when the customer explicitly asks for a human, is upset or complaining, or needs a specific fact (price, availability, hours, policy) that is not in the conversation or the context. ` +
+        'Do not hand off just because the conversation is short or the context is empty.',
     )
   }
 
@@ -80,7 +85,7 @@ export function buildSystemPrompt(args: {
   if (knowledge && knowledge.length > 0) {
     const fallback =
       mode === 'auto_reply'
-        ? `if they don't cover the question, do not guess — reply with exactly ${HANDOFF_SENTINEL} so a human can help`
+        ? `if neither they nor the conversation cover a factual question, do not guess — reply with exactly ${HANDOFF_SENTINEL} so a human can help (greetings and small talk are still yours to answer)`
         : "if they don't cover the question, don't guess — say you'll check and follow up"
     parts.push(
       'Knowledge base — excerpts from the business\'s own documentation, retrieved for this question. ' +
