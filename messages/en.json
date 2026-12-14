@@ -3365,7 +3365,7 @@
     "billing": {
       "notConfigured": "Online payment isn't set up yet.",
       "invalidItem": "That plan or pack isn't available.",
-      "orderFailed": "Couldn't start the payment with Razorpay. Please try again.",
+      "orderFailed": "Couldn't start the payment. Please try again.",
       "invalidSignature": "We couldn't verify this payment.",
       "fulfilFailed": "Payment received, but we couldn't apply it yet. It will be applied automatically shortly."
     }
@@ -3562,7 +3562,7 @@
     "colItem": "Item",
     "colAmount": "Amount",
     "colReference": "Payment ID",
-    "receiptNote": "Download an invoice for any payment. Razorpay also emails a receipt.",
+    "receiptNote": "Download an invoice for any payment. You also get a receipt by email.",
     "trialUntil": "Pro trial · ends {date}",
     "trial": "Trial",
     "invoicePdf": "Invoice PDF"
@@ -3806,7 +3806,7 @@
       "creditsDesc": "Top up any time. 1 credit = {price}. Credits are added as soon as the payment succeeds.",
       "note1": "Plans are prepaid for 1, 3 or 12 months and never renew automatically.",
       "note2": "WhatsApp conversation charges are billed by Meta directly.",
-      "note3": "Pay securely by UPI, card, net banking or wallet through Razorpay.",
+      "note3": "Pay securely by UPI, card, net banking or wallet.",
       "refundLink": "Read our refund and cancellation policy"
     },
     "footer": {

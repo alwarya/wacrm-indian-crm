@@ -3365,7 +3365,7 @@
     "billing": {
       "notConfigured": "O pagamento online ainda não está configurado.",
       "invalidItem": "Esse plano ou pacote não está disponível.",
-      "orderFailed": "Não foi possível iniciar o pagamento com a Razorpay. Tente novamente.",
+      "orderFailed": "Não foi possível iniciar o pagamento. Tente novamente.",
       "invalidSignature": "Não conseguimos verificar este pagamento.",
       "fulfilFailed": "Pagamento recebido, mas ainda não conseguimos aplicá-lo. Ele será aplicado automaticamente em breve."
     }
@@ -3562,7 +3562,7 @@
     "colItem": "Item",
     "colAmount": "Valor",
     "colReference": "ID do pagamento",
-    "receiptNote": "Baixe a fatura de qualquer pagamento. A Razorpay também envia um recibo por e-mail.",
+    "receiptNote": "Baixe a fatura de qualquer pagamento. Você também recebe um recibo por e-mail.",
     "trialUntil": "Teste Pro · termina em {date}",
     "trial": "Teste",
     "invoicePdf": "Fatura PDF"
@@ -3806,7 +3806,7 @@
       "creditsDesc": "Recarregue quando quiser. 1 crédito = {price}. Os créditos entram assim que o pagamento é concluído.",
       "note1": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente.",
       "note2": "A Meta cobra as conversas do WhatsApp diretamente.",
-      "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira pela Razorpay.",
+      "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira.",
       "refundLink": "Leia nossa política de reembolso e cancelamento"
     },
     "footer": {

@@ -40,13 +40,13 @@ export default function RefundPolicyPage() {
       <h2>5. Failed or duplicate payments</h2>
       <p>
         If money left your account but the plan or credits did not appear, or you were charged twice, contact us with
-        the Razorpay payment ID from your receipt. Amounts debited for a failed payment are usually reversed by your bank
+        the payment ID from your receipt. Amounts debited for a failed payment are usually reversed by your bank
         within 5–7 working days.
       </p>
 
       <h2>6. How refunds are paid</h2>
       <p>
-        Approved refunds go back to the original payment method through Razorpay within 5–7 working days of approval.
+        Approved refunds go back to the original payment method within 5–7 working days of approval.
       </p>
 
       <h2>7. Contact</h2>

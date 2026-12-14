@@ -15,7 +15,7 @@ export default function ContactPage() {
       <ContactLine label="Phone / WhatsApp" value={BUSINESS.supportPhone} href={`tel:${BUSINESS.supportPhone.replace(/\s/g, "")}`} />
       <ContactLine label="Support hours" value={BUSINESS.supportHours} />
       <ContactLine label="GSTIN" value={BUSINESS.gstin} />
-      <p>For a payment, include the Razorpay payment ID from your receipt so we can find it quickly.</p>
+      <p>For a payment, include the payment ID from your receipt so we can find it quickly.</p>
     </LegalDoc>
   );
 }
