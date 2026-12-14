@@ -49,10 +49,10 @@
     "menuSignOut": "Sign out",
     "integrations": "Integrations",
     "invite": "Invite & Earn",
-    "billing": "Bill & Pay",
+    "billing": "Billing",
     "liveChat": "Live Chat",
     "templates": "Templates",
-    "campaigns": "Campaigns",
+    "campaigns": "Broadcasts",
     "whatsappForms": "WhatsApp Forms",
     "aiChatbot": "AI Chatbot",
     "role": "Role",
@@ -98,7 +98,7 @@
     },
     "integrations": "Integrations",
     "invite": "Invite & Earn",
-    "billing": "Billing & Payments",
+    "billing": "Billing",
     "agents": "AI Agents",
     "flows": "Flows",
     "toggleMenu": "Collapse or expand menu",
@@ -1054,7 +1054,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Campaigns",
+      "title": "Broadcasts",
       "subtitle": "Send bulk messages to your contacts using approved templates.",
       "newBroadcast": "New Broadcast",
       "noBroadcastsYet": "No broadcasts yet",
@@ -1072,7 +1072,7 @@
       "errorLoad": "Failed to load broadcasts",
       "broadcastInProgress": "Broadcast in progress",
       "retry": "Retry",
-      "sumCampaigns": "Campaigns",
+      "sumCampaigns": "Broadcasts",
       "sumDelivered": "Delivered",
       "sumRead": "Read",
       "sumReplied": "Replied",
@@ -3489,7 +3489,7 @@
     "awaitingWhatsApp": "Waiting for WhatsApp"
   },
   "Billing": {
-    "title": "Billing & Payments",
+    "title": "Billing",
     "checkMeta": "Check Your Meta Bill",
     "recharge": "Recharge Credits",
     "soon": "Coming soon",

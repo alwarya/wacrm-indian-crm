@@ -52,7 +52,7 @@
     "billing": "결제",
     "liveChat": "라이브 채팅",
     "templates": "템플릿",
-    "campaigns": "캠페인",
+    "campaigns": "브로드캐스트",
     "whatsappForms": "WhatsApp 양식",
     "aiChatbot": "AI 챗봇",
     "role": "역할",
@@ -98,7 +98,7 @@
     },
     "integrations": "연동",
     "invite": "초대·보상",
-    "billing": "결제 및 요금",
+    "billing": "결제",
     "agents": "AI 에이전트",
     "flows": "Flows",
     "toggleMenu": "메뉴 접기/펼치기",
@@ -1054,7 +1054,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "캠페인",
+      "title": "브로드캐스트",
       "subtitle": "승인된 템플릿을 사용해 연락처에 대량 메시지를 보내세요.",
       "newBroadcast": "새 브로드캐스트",
       "noBroadcastsYet": "아직 브로드캐스트가 없습니다",
@@ -1072,7 +1072,7 @@
       "errorLoad": "브로드캐스트를 불러오지 못했습니다",
       "broadcastInProgress": "브로드캐스트 진행 중",
       "retry": "다시 시도",
-      "sumCampaigns": "캠페인",
+      "sumCampaigns": "브로드캐스트",
       "sumDelivered": "전달됨",
       "sumRead": "읽음",
       "sumReplied": "답장함",
@@ -3489,7 +3489,7 @@
     "awaitingWhatsApp": "WhatsApp 연결 대기"
   },
   "Billing": {
-    "title": "결제 및 요금",
+    "title": "결제",
     "checkMeta": "Meta 청구서 확인",
     "recharge": "크레딧 충전",
     "soon": "곧 제공",

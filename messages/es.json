@@ -49,10 +49,10 @@
     "menuSignOut": "Cerrar sesión",
     "integrations": "Integraciones",
     "invite": "Invitar y ganar",
-    "billing": "Facturas y pagos",
+    "billing": "Facturación",
     "liveChat": "Chat en vivo",
     "templates": "Plantillas",
-    "campaigns": "Campañas",
+    "campaigns": "Difusiones",
     "whatsappForms": "Formularios de WhatsApp",
     "aiChatbot": "Chatbot de IA",
     "role": "Rol",
@@ -98,7 +98,7 @@
     },
     "integrations": "Integraciones",
     "invite": "Invitar y ganar",
-    "billing": "Facturación y pagos",
+    "billing": "Facturación",
     "agents": "Agentes de IA",
     "flows": "Flows",
     "toggleMenu": "Contraer o expandir el menú",
@@ -1054,7 +1054,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Campañas",
+      "title": "Difusiones",
       "subtitle": "Envía mensajes masivos a tus contactos usando plantillas aprobadas.",
       "newBroadcast": "Nueva difusión",
       "noBroadcastsYet": "Aún no hay difusiones",
@@ -1072,7 +1072,7 @@
       "errorLoad": "Error al cargar las difusiones",
       "broadcastInProgress": "Difusión en curso",
       "retry": "Reintentar",
-      "sumCampaigns": "Campañas",
+      "sumCampaigns": "Difusiones",
       "sumDelivered": "Entregados",
       "sumRead": "Leídos",
       "sumReplied": "Respondidos",
@@ -3489,7 +3489,7 @@
     "awaitingWhatsApp": "Falta conectar WhatsApp"
   },
   "Billing": {
-    "title": "Facturación y pagos",
+    "title": "Facturación",
     "checkMeta": "Revisa tu factura de Meta",
     "recharge": "Recargar créditos",
     "soon": "Próximamente",

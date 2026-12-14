@@ -27,10 +27,10 @@
     "menuSignOut": "साइन आउट",
     "integrations": "इंटिग्रेशन",
     "invite": "रेफर करा",
-    "billing": "बिल आणि पेमेंट",
+    "billing": "बिलिंग",
     "liveChat": "लाइव्ह चॅट",
     "templates": "टेम्पलेट",
-    "campaigns": "कॅम्पेन",
+    "campaigns": "ब्रॉडकास्ट",
     "whatsappForms": "WhatsApp फॉर्म",
     "aiChatbot": "AI चॅटबॉट",
     "role": "भूमिका",
@@ -76,7 +76,7 @@
     },
     "integrations": "इंटिग्रेशन",
     "invite": "आमंत्रण आणि कमाई",
-    "billing": "बिलिंग आणि पेमेंट",
+    "billing": "बिलिंग",
     "agents": "AI एजंट",
     "flows": "Flows",
     "toggleMenu": "मेनू लहान/मोठा करा",
@@ -1579,7 +1579,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "कॅम्पेन",
+      "title": "ब्रॉडकास्ट",
       "subtitle": "मंजूर टेम्पलेट वापरून तुमच्या संपर्कांना एकाच वेळी मेसेज पाठवा.",
       "newBroadcast": "नवीन ब्रॉडकास्ट",
       "noBroadcastsYet": "अजून कोणताही ब्रॉडकास्ट नाही",
@@ -1597,7 +1597,7 @@
       "errorLoad": "ब्रॉडकास्ट लोड करता आले नाहीत",
       "broadcastInProgress": "ब्रॉडकास्ट सुरू आहे",
       "retry": "पुन्हा प्रयत्न करा",
-      "sumCampaigns": "कॅम्पेन",
+      "sumCampaigns": "ब्रॉडकास्ट",
       "sumDelivered": "पोहोचले",
       "sumRead": "वाचले",
       "sumReplied": "उत्तरे आली",
@@ -3489,7 +3489,7 @@
     "awaitingWhatsApp": "WhatsApp कनेक्ट होणे बाकी"
   },
   "Billing": {
-    "title": "बिलिंग आणि पेमेंट",
+    "title": "बिलिंग",
     "checkMeta": "तुमचे Meta बिल पहा",
     "recharge": "क्रेडिट रिचार्ज करा",
     "soon": "लवकरच येत आहे",

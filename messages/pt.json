@@ -52,7 +52,7 @@
     "billing": "Cobrança",
     "liveChat": "Chat ao vivo",
     "templates": "Modelos",
-    "campaigns": "Campanhas",
+    "campaigns": "Transmissões",
     "whatsappForms": "Formulários do WhatsApp",
     "aiChatbot": "Chatbot de IA",
     "role": "Função",
@@ -98,7 +98,7 @@
     },
     "integrations": "Integrações",
     "invite": "Convidar e ganhar",
-    "billing": "Cobrança e pagamentos",
+    "billing": "Cobrança",
     "agents": "Agentes de IA",
     "flows": "Flows",
     "toggleMenu": "Recolher ou expandir o menu",
@@ -1054,7 +1054,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Campanhas",
+      "title": "Transmissões",
       "subtitle": "Envie mensagens em massa para seus contatos usando modelos aprovados.",
       "newBroadcast": "Novo disparo",
       "noBroadcastsYet": "Nenhum disparo ainda",
@@ -1072,7 +1072,7 @@
       "errorLoad": "Falha ao carregar os disparos",
       "broadcastInProgress": "Disparo em andamento",
       "retry": "Tentar novamente",
-      "sumCampaigns": "Campanhas",
+      "sumCampaigns": "Transmissões",
       "sumDelivered": "Entregues",
       "sumRead": "Lidos",
       "sumReplied": "Respondidos",
@@ -3489,7 +3489,7 @@
     "awaitingWhatsApp": "Aguardando WhatsApp"
   },
   "Billing": {
-    "title": "Cobrança e pagamentos",
+    "title": "Cobrança",
     "checkMeta": "Veja sua fatura da Meta",
     "recharge": "Recarregar créditos",
     "soon": "Em breve",
