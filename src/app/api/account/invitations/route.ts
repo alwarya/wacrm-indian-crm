@@ -136,7 +136,7 @@ function getBaseUrl(request: Request): string {
       "[POST /api/account/invitations] could not derive base URL from request; falling back to marketing domain",
     );
   }
-  return "https://folloup-freemium.vercel.app";
+  return "https://folloup.in";
 }
 
 const MAX_LABEL_LEN = 80;
