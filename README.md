@@ -7,7 +7,7 @@
 
 ---
 
-# WACRM — WhatsApp Business CRM for Indian SMBs
+# FolloUp — WhatsApp Business CRM for Indian SMBs
 
 A complete, production-ready WhatsApp CRM built on Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, and Supabase — designed for Indian businesses (coaching centers, home bakers, boutiques, clinics) with INR (`₹`), `+91` mobile validation, `Asia/Kolkata` (IST) defaults, team inbox sharing, Kanban sales pipelines, WhatsApp-compliant template broadcasts, and visual no-code automations.
 
@@ -54,7 +54,7 @@ npm run dev
 
 1. Open <http://localhost:3000>.
 2. On `/login`, click **Launch Demo Mode** (or navigate straight to `/dashboard`).
-3. Use the role switcher pill in the top Demo banner (`Owner`, `Admin`, `Agent`) or click **Reset Demo** at any time to restore seeded state (`/tmp/wacrm-demo-db-v1.json`).
+3. Use the role switcher pill in the top Demo banner (`Owner`, `Admin`, `Agent`) or click **Reset Demo** at any time to restore seeded state (`/tmp/folloup-demo-db-v1.json`).
 4. Simulate inbound WhatsApp leads right from `/inbox` (**Simulate Reply**) or via `POST /api/webhook/whatsapp`:
 
 ```bash
@@ -101,7 +101,7 @@ npm run dev
 2. **Generate a Permanent System User Token:**
    - Open **Meta Business Suite → Business Settings → Users → System Users** → Create an Admin system user.
    - Assign your WhatsApp Business Account (WABA) and generate a permanent token with `whatsapp_business_messaging` and `whatsapp_business_management`.
-3. **Save Credentials in WACRM:**
+3. **Save Credentials in FolloUp:**
    - Navigate to `/settings?tab=whatsapp` inside your CRM.
    - Enter your **Phone Number ID**, **WhatsApp Business Account ID (WABA ID)**, **Permanent Access Token**, and choose a **Webhook Verify Token**.
    - Click **Save Configuration** and **Test API Connection**.

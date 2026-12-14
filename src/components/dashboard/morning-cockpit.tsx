@@ -345,7 +345,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     const waitingTotal = builtStories.length;
     if (waitingTotal > 0 && typeof window !== 'undefined') {
       const { dateKey, hour } = getIstDateAndHour();
-      const storageKey = `wacrm_10am_reminder_${accountId}_${dateKey}`;
+      const storageKey = `folloup_10am_reminder_${accountId}_${dateKey}`;
       let alreadyShown = false;
       try {
         // Storage can throw (iOS private browsing, blocked cookies).

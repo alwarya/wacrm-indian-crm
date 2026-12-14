@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useWhatsAppHealth } from "@/hooks/use-whatsapp-health";
 
-const DISMISS_KEY = "wacrm.connect-modal.dismissed";
+const DISMISS_KEY = "folloup.connect-modal.dismissed";
 const GUIDE_URL = "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started";
 
 function wasDismissed(): boolean {
@@ -55,7 +55,7 @@ export function ConnectWhatsAppModal() {
   function saveIds() {
     try {
       window.sessionStorage.setItem(
-        "wacrm.connect-prefill",
+        "folloup.connect-prefill",
         JSON.stringify({ wabaId: wabaId.trim(), phoneNumberId: phoneNumberId.trim() }),
       );
     } catch {

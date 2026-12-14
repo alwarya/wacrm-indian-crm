@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   API_KEY_PREFIX,
+  LEGACY_API_KEY_PREFIX,
   generateApiKey,
   hashApiKey,
   looksLikeApiKey,
@@ -46,6 +47,12 @@ describe('hashApiKey', () => {
 describe('looksLikeApiKey', () => {
   it('accepts a well-formed key', () => {
     expect(looksLikeApiKey(generateApiKey().plaintext)).toBe(true);
+  });
+
+  it('issues folloup_live_ keys but still accepts pre-rename wacrm_live_ keys', () => {
+    expect(API_KEY_PREFIX).toBe('folloup_live_');
+    expect(looksLikeApiKey('wacrm_live_abcdefgh12345678')).toBe(true);
+    expect(looksLikeApiKey(LEGACY_API_KEY_PREFIX)).toBe(false);
   });
 
   it('rejects the bare prefix, empty, and foreign tokens', () => {

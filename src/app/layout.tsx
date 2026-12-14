@@ -12,6 +12,7 @@ import {
   MODE_STORAGE_KEY,
   MODES,
 } from "@/lib/themes";
+import { LEGACY_STORAGE_MIGRATION_SCRIPT } from "@/lib/legacy-names";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -71,6 +72,7 @@ export const viewport: Viewport = {
 // sourced from the THEME_IDS / MODES constants so adding one doesn't
 // silently break the boot path.
 const THEME_BOOT_SCRIPT = `
+${LEGACY_STORAGE_MIGRATION_SCRIPT}
 (function(){
   var d = document.documentElement;
   try {

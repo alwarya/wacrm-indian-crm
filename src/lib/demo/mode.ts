@@ -1,9 +1,9 @@
 export const DEMO_BANNER_TEXT =
   'DEMO - Your Real Data Will Look Like This';
 
-export const DEMO_COOKIE_NAME = 'wacrm_demo_mode';
-export const DEMO_USER_COOKIE_NAME = 'wacrm_demo_user';
-export const DEMO_BUSINESS_COOKIE_NAME = 'wacrm_demo_business';
+export const DEMO_COOKIE_NAME = 'folloup_demo_mode';
+export const DEMO_USER_COOKIE_NAME = 'folloup_demo_user';
+export const DEMO_BUSINESS_COOKIE_NAME = 'folloup_demo_business';
 
 export type DemoBusinessType =
   | 'coaching'

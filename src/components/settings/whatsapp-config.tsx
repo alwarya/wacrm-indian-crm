@@ -180,7 +180,7 @@ export function WhatsAppConfig() {
         // The dashboard Connect popup can hand over the two public IDs.
         let prefill: { phoneNumberId?: string; wabaId?: string } = {};
         try {
-          prefill = JSON.parse(window.sessionStorage.getItem('wacrm.connect-prefill') ?? '{}');
+          prefill = JSON.parse(window.sessionStorage.getItem('folloup.connect-prefill') ?? '{}');
         } catch {
           prefill = {};
         }

@@ -29,7 +29,7 @@ const CTA =
 /**
  * Public home page. Signed-in users (and Demo Mode) go straight to the
  * dashboard; everyone else — customers, Meta, payment-gateway reviewers
- * — sees what WACRM is and who runs it.
+ * — sees what FolloUp is and who runs it.
  */
 export default async function HomePage() {
   const demo = (await cookies()).get(DEMO_COOKIE_NAME)?.value === "1";

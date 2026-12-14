@@ -22,7 +22,7 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0b5d4f", // primary (WACRM mint green)
+          background: "#0b5d4f", // primary (FolloUp mint green)
           borderRadius: 6,
         }}
       >

@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Sparkles, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-const KEY = "wacrm.free-plan-banner.dismissed";
+const KEY = "folloup.free-plan-banner.dismissed";
 
 /** Slim banner nudging free accounts to the Bill & Pay page. Dismissed per browser session. */
 export function FreePlanBanner() {

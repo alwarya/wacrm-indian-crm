@@ -1,12 +1,12 @@
 /**
  * Locales the UI can render. The active one is chosen per browser via the
- * `wacrm_locale` cookie (language switcher in the header); the
+ * `folloup_locale` cookie (language switcher in the header); the
  * `NEXT_PUBLIC_APP_LOCALE` build-time env remains the deployment default.
  */
 export const SUPPORTED_LOCALES = ['en', 'hi', 'mr', 'pt', 'es', 'ko'] as const
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
 
-export const LOCALE_COOKIE = 'wacrm_locale'
+export const LOCALE_COOKIE = 'folloup_locale'
 
 /** Native names shown in the language switcher. */
 export const LOCALE_LABELS: Record<AppLocale, string> = {

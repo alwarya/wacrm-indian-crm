@@ -1,6 +1,6 @@
 # 10-Minute Hinglish Demo Script — "Sharma Boutique, Nagpur"
 
-**Goal:** Show an Indian shop owner *their own shop, their own customers, and their own ₹ money* in 10 minutes using **WACRM** (`https://wacrm-indian-crm.vercel.app`).
+**Goal:** Show an Indian shop owner *their own shop, their own customers, and their own ₹ money* in 10 minutes using **FolloUp** (`https://wacrm-indian-crm.vercel.app`).
 
 ---
 

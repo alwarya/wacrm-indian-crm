@@ -11,7 +11,7 @@ import { getDemoDb, persistDemoDb } from '@/lib/demo/db'
  * ciphertext, and the whole payload is encrypted again) and re-hydrate the
  * demo DB from it on every request.
  */
-export const DEMO_AI_COOKIE = 'wacrm_demo_ai'
+export const DEMO_AI_COOKIE = 'folloup_demo_ai'
 const MAX_AGE = 60 * 60 * 24 * 7
 const MAX_PROMPT = 1200
 

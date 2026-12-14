@@ -1,7 +1,9 @@
 // ============================================================
 // Configuration — read once at startup from the environment.
 //
-// The server needs the URL of a wacrm instance and an API key.
+// The server needs the URL of a FolloUp instance and an API key.
+// Variables are named FOLLOUP_*; the pre-rename WACRM_* names are
+// still read as a fallback so existing MCP client configs keep working.
 // Two opt-in flags decide whether write / broadcast tools are
 // registered at all: by default the server is READ-ONLY, so an
 // MCP client can never see a tool that mutates data or sends a
@@ -23,18 +25,23 @@ function truthy(value: string | undefined): boolean {
   return v === '1' || v === 'true' || v === 'yes' || v === 'on';
 }
 
+/** Read FOLLOUP_<name>, falling back to the pre-rename WACRM_<name>. */
+function env(name: string): string | undefined {
+  return process.env[`FOLLOUP_${name}`] ?? process.env[`WACRM_${name}`];
+}
+
 export function loadConfig(): Config {
-  const baseUrlRaw = process.env.WACRM_BASE_URL?.trim();
-  const apiKey = process.env.WACRM_API_KEY?.trim();
+  const baseUrlRaw = env('BASE_URL')?.trim();
+  const apiKey = env('API_KEY')?.trim();
 
   const missing: string[] = [];
-  if (!baseUrlRaw) missing.push('WACRM_BASE_URL');
-  if (!apiKey) missing.push('WACRM_API_KEY');
+  if (!baseUrlRaw) missing.push('FOLLOUP_BASE_URL');
+  if (!apiKey) missing.push('FOLLOUP_API_KEY');
   if (missing.length > 0) {
     throw new Error(
       `Missing required environment variable(s): ${missing.join(', ')}. ` +
-        `Set WACRM_BASE_URL to your instance URL (e.g. https://crm.example.com) ` +
-        `and WACRM_API_KEY to a key from Settings → API keys.`,
+        `Set FOLLOUP_BASE_URL to your instance URL (e.g. https://crm.example.com) ` +
+        `and FOLLOUP_API_KEY to a key from Settings → API keys.`,
     );
   }
 
@@ -42,16 +49,16 @@ export function loadConfig(): Config {
   const baseUrl = baseUrlRaw!.replace(/\/+$/, '');
   if (!/^https?:\/\//.test(baseUrl)) {
     throw new Error(
-      `WACRM_BASE_URL must start with http:// or https:// (got "${baseUrl}").`,
+      `FOLLOUP_BASE_URL must start with http:// or https:// (got "${baseUrl}").`,
     );
   }
 
-  const enableWrites = truthy(process.env.WACRM_ENABLE_WRITES);
-  const enableBroadcasts = truthy(process.env.WACRM_ENABLE_BROADCASTS);
+  const enableWrites = truthy(env('ENABLE_WRITES'));
+  const enableBroadcasts = truthy(env('ENABLE_BROADCASTS'));
 
   if (enableBroadcasts && !enableWrites) {
     throw new Error(
-      'WACRM_ENABLE_BROADCASTS requires WACRM_ENABLE_WRITES to also be set.',
+      'FOLLOUP_ENABLE_BROADCASTS requires FOLLOUP_ENABLE_WRITES to also be set.',
     );
   }
 
