@@ -311,3 +311,9 @@ html[lang="mr"] body {
     font-size: 16px;
   }
 }
+
+/* iOS 26 Safari floats its address bar over the top of the keyboard but
+   still reports that strip as visible. Leave room for it while typing. */
+html[data-ios][data-keyboard="open"] {
+  --kb-gap: 24px;
+}

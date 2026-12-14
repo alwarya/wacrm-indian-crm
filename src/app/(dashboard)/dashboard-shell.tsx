@@ -60,7 +60,11 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
     // so the iPhone keyboard can't push the header away or hide the composer.
     <div
       className="fixed inset-x-0 flex overflow-hidden bg-background"
-      style={{ top: "var(--vv-top, 0px)", height: "var(--vv-height, 100dvh)" }}
+      style={{
+        top: "var(--vv-top, 0px)",
+        height: "var(--vv-height, 100dvh)",
+        paddingBottom: "var(--kb-gap, 0px)",
+      }}
     >
       <BrandingSync />
       {/* Reports this tab's online/away presence once we know a user is
