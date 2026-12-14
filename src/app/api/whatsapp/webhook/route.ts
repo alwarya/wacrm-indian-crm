@@ -186,7 +186,7 @@ export async function GET(request: Request) {
 
     // Fast path: one indexed lookup by keyed hash (migration 079).
     const tokenHash = verifyTokenLookupHash(verifyToken)
-    const { data: hashed } = await supabaseAdmin()
+    const { data: hashed, error: hashLookupErr } = await supabaseAdmin()
       .from('whatsapp_config')
       .select('id')
       .eq('verify_token_hash', tokenHash)
@@ -200,10 +200,13 @@ export async function GET(request: Request) {
 
     // Slow path, only for rows saved before the hash column existed:
     // decrypt and compare, then store the hash so the next call is fast.
-    const { data: configs, error: configError } = await supabaseAdmin()
+    // If the hash lookup itself failed (e.g. migration 079 not applied
+    // yet), scan every row as before rather than refuse Meta.
+    let legacyQuery = supabaseAdmin()
       .from('whatsapp_config')
       .select('id, verify_token')
-      .is('verify_token_hash', null)
+    if (!hashLookupErr) legacyQuery = legacyQuery.is('verify_token_hash', null)
+    const { data: configs, error: configError } = await legacyQuery
 
     if (configError || !configs) {
       console.error('Error fetching configs for verification:', configError)
@@ -234,17 +237,20 @@ export async function GET(request: Request) {
       // Store the lookup hash (and upgrade a legacy CBC token to GCM).
       // Awaited: this path runs once per row, and a serverless function
       // may stop as soon as the response is sent.
-      const { error: hashErr } = await supabaseAdmin()
-        .from('whatsapp_config')
-        .update({
-          verify_token_hash: tokenHash,
-          ...(isLegacyFormat(matchedConfig.verify_token)
-            ? { verify_token: encrypt(verifyToken) }
-            : {}),
-        })
-        .eq('id', matchedConfig.id)
-      if (hashErr) {
-        console.warn('[webhook] verify_token hash/GCM update failed:', hashErr.message ?? hashErr)
+      const patch = {
+        ...(hashLookupErr ? {} : { verify_token_hash: tokenHash }),
+        ...(isLegacyFormat(matchedConfig.verify_token)
+          ? { verify_token: encrypt(verifyToken) }
+          : {}),
+      }
+      if (Object.keys(patch).length > 0) {
+        const { error: hashErr } = await supabaseAdmin()
+          .from('whatsapp_config')
+          .update(patch)
+          .eq('id', matchedConfig.id)
+        if (hashErr) {
+          console.warn('[webhook] verify_token hash/GCM update failed:', hashErr.message ?? hashErr)
+        }
       }
       // Return challenge as plain text
       return new Response(challenge, {

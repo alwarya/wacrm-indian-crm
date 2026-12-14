@@ -549,10 +549,6 @@ export async function POST(request: Request) {
       waba_id: waba_id || null,
       access_token: encryptedAccessToken,
       verify_token: encryptedVerifyToken,
-      // Only when a new token was typed; otherwise the stored hash stays.
-      ...(verifyTokenHashForSave(verify_token) !== undefined
-        ? { verify_token_hash: verifyTokenHashForSave(verify_token) }
-        : {}),
       status: registrationError ? 'disconnected' : 'connected',
       connected_at: registrationError ? null : new Date().toISOString(),
       registered_at: registrationError ? null : registeredAt,
@@ -594,6 +590,18 @@ export async function POST(request: Request) {
           { status: 500 }
         )
       }
+    }
+
+    // Lookup hash for the public webhook verify (migration 079). Only when
+    // a new token was typed; otherwise the stored hash stays. Written
+    // separately so a missing column can never fail the save itself.
+    const newTokenHash = verifyTokenHashForSave(verify_token)
+    if (newTokenHash) {
+      const { error: hashErr } = await supabase
+        .from('whatsapp_config')
+        .update({ verify_token_hash: newTokenHash })
+        .eq('account_id', accountId)
+      if (hashErr) console.warn('[whatsapp/config] verify_token_hash not saved:', hashErr.message)
     }
 
     if (registrationError) {
