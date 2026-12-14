@@ -135,8 +135,10 @@ export async function GET(request: Request) {
   if (mode === 'subscribe') {
     const demoDb = getDemoDb()
     const cfg = demoDb.whatsapp_config[0] as { verify_token?: string } | undefined
-    const expected = cfg?.verify_token || 'wacrm_demo_verify_token'
-    if (!token || token === expected || token === 'wacrm_demo_verify_token') {
+    // Only the token this demo workspace configured. No missing-token or
+    // public default fallback: those let anyone complete a subscribe.
+    const expected = cfg?.verify_token
+    if (expected && token && token === expected) {
       return new NextResponse(challenge, { status: 200 })
     }
     return NextResponse.json({ error: 'Verify token mismatch' }, { status: 403 })

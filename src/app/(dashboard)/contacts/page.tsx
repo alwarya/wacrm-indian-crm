@@ -70,6 +70,7 @@ import {
   contactSearchPattern,
 } from '@/lib/contacts/search-filter';
 import { pageAfterRangeError, pageAfterShrink } from '@/lib/contacts/page-bounds';
+import { csvCell } from '@/lib/csv/cell';
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100] as const;
 
@@ -458,10 +459,7 @@ export default function ContactsPage() {
       'Tags',
       'Last Contacted',
     ];
-    const escapeCell = (v: unknown) => {
-      const s = v == null ? '' : String(v);
-      return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-    };
+    const escapeCell = (v: unknown) => csvCell(v);
     const rows = contacts.map((c) => [
       c.name ?? '',
       c.phone,

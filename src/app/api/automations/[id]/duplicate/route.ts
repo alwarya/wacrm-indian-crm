@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
 
 const t = getRequestT('Api')
 
@@ -36,7 +37,7 @@ export async function POST(
     .eq('id', id)
     .eq('account_id', accountId)
     .maybeSingle()
-  if (origErr) return NextResponse.json({ error: origErr.message }, { status: 500 })
+  if (origErr) return dbErrorResponse('/api/automations/[id]/duplicate', origErr)
   if (!original) return NextResponse.json({ error: t('common.notFound') }, { status: 404 })
 
   const { data: copy, error: copyErr } = await admin
@@ -57,7 +58,8 @@ export async function POST(
     .select()
     .single()
   if (copyErr || !copy) {
-    return NextResponse.json({ error: copyErr?.message ?? t('automations.copyFailed') }, { status: 500 })
+    console.error('[api/automations/duplicate] copy failed:', copyErr)
+    return NextResponse.json({ error: t('automations.copyFailed') }, { status: 500 })
   }
 
   const { data: steps } = await admin
@@ -86,7 +88,7 @@ export async function POST(
       position: row.position,
     }))
     const { error: insErr } = await admin.from('automation_steps').insert(rows)
-    if (insErr) return NextResponse.json({ error: insErr.message }, { status: 500 })
+    if (insErr) return dbErrorResponse('/api/automations/[id]/duplicate', insErr)
   }
 
   return NextResponse.json({ automation: copy }, { status: 201 })

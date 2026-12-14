@@ -27,7 +27,7 @@ import {
   phoneNumberBelongsToWaba,
 } from '@/lib/whatsapp/waba-pairing'
 import { encrypt, decrypt } from '@/lib/whatsapp/encryption'
-import { resolveVerifyTokenForSave } from '@/lib/whatsapp/verify-token'
+import { resolveVerifyTokenForSave, verifyTokenHashForSave } from '@/lib/whatsapp/verify-token'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { isDemoClient } from '@/lib/demo/mode'
 import { getRequestT } from '@/lib/i18n/translate-request'
@@ -283,7 +283,7 @@ export async function POST(request: Request) {
   try {
     const { supabase, accountId, userId } = await requireRole('admin')
 
-    const limit = checkRateLimit(`whatsapp-admin:${userId}`, RATE_LIMITS.whatsappAdmin)
+    const limit = await checkRateLimit(`whatsapp-admin:${userId}`, RATE_LIMITS.whatsappAdmin)
     if (!limit.success) return rateLimitResponse(limit)
 
     const body = await request.json()
@@ -341,7 +341,7 @@ export async function POST(request: Request) {
             phone_number_id: String(phone_number_id).trim(),
             waba_id: waba_id ? String(waba_id).trim() : null,
             access_token: 'demo_encrypted_token',
-            verify_token: verify_token ? String(verify_token).trim() : 'wacrm_demo_verify_token',
+            verify_token: verify_token ? String(verify_token).trim() : crypto.randomUUID(),
             status: 'connected',
           },
           { onConflict: 'account_id' },
@@ -590,6 +590,18 @@ export async function POST(request: Request) {
           { status: 500 }
         )
       }
+    }
+
+    // Lookup hash for the public webhook verify (migration 079). Only when
+    // a new token was typed; otherwise the stored hash stays. Written
+    // separately so a missing column can never fail the save itself.
+    const newTokenHash = verifyTokenHashForSave(verify_token)
+    if (newTokenHash) {
+      const { error: hashErr } = await supabase
+        .from('whatsapp_config')
+        .update({ verify_token_hash: newTokenHash })
+        .eq('account_id', accountId)
+      if (hashErr) console.warn('[whatsapp/config] verify_token_hash not saved:', hashErr.message)
     }
 
     if (registrationError) {

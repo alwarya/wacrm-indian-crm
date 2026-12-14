@@ -4,6 +4,8 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { getFlowTemplate } from '@/lib/flows/templates'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -43,7 +45,7 @@ export async function GET() {
     .select('*')
     .order('created_at', { ascending: false })
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return dbErrorResponse('/api/flows', error)
   }
   return NextResponse.json({ flows: data ?? [] })
 }
@@ -52,11 +54,14 @@ export async function POST(request: Request) {
   // Creating a flow is a write — the RLS flows_insert policy requires
   // `agent`, but this route inserts via the service-role client which
   // bypasses RLS, so the role must be enforced here.
+  let writerId: string
   try {
-    await requireRole('agent')
+    writerId = (await requireRole('agent')).userId
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${writerId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const guard = await requireUser()
   if (!guard.ok) {
@@ -125,8 +130,9 @@ export async function POST(request: Request) {
       .select()
       .single()
     if (flowErr || !flow) {
+      console.error('[api/flows] insert flow failed:', flowErr)
       return NextResponse.json(
-        { error: flowErr?.message ?? t('flows.insertFailed') },
+        { error: t('flows.insertFailed') },
         { status: 500 },
       )
     }
@@ -140,12 +146,13 @@ export async function POST(request: Request) {
         })),
       )
       if (nodesErr) {
+        console.error('[api/flows] insert nodes failed:', nodesErr)
         // Roll back the parent flow so a half-cloned template doesn't
         // sit as an empty draft. CASCADE on flow_id removes the
         // (probably zero) nodes too.
         await admin.from('flows').delete().eq('id', flow.id)
         return NextResponse.json(
-          { error: nodesErr.message },
+          { error: t('common.insertFailed') },
           { status: 500 },
         )
       }
@@ -173,8 +180,9 @@ export async function POST(request: Request) {
     .select()
     .single()
   if (error || !data) {
+    console.error('[api/flows] insert failed:', error)
     return NextResponse.json(
-      { error: error?.message ?? t('common.insertFailed') },
+      { error: t('common.insertFailed') },
       { status: 500 },
     )
   }

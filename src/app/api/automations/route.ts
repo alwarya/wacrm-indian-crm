@@ -9,6 +9,8 @@ import {
   validateTriggerForActivation,
 } from '@/lib/automations/validate'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -23,7 +25,7 @@ export async function GET() {
     .from('automations')
     .select('*')
     .order('created_at', { ascending: false })
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return dbErrorResponse('/api/automations', error)
   return NextResponse.json({ automations: data ?? [] })
 }
 
@@ -31,11 +33,14 @@ export async function POST(request: Request) {
   // Creating an automation is a write — the RLS automations_insert policy
   // requires `agent`, but this route inserts via the service-role client
   // which bypasses RLS, so the role must be enforced here.
+  let writerId: string
   try {
-    await requireRole('agent')
+    writerId = (await requireRole('agent')).userId
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${writerId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const supabase = await createClient()
   const {
@@ -123,8 +128,9 @@ export async function POST(request: Request) {
     .single()
 
   if (insertErr || !automation) {
+    console.error('[api/automations] insert failed:', insertErr)
     return NextResponse.json(
-      { error: insertErr?.message ?? t('common.insertFailed') },
+      { error: t('common.insertFailed') },
       { status: 500 },
     )
   }
