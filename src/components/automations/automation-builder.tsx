@@ -1419,7 +1419,7 @@ function ConditionBranches({
             scope={{ kind: "branch", parentCid: step.cid, branch: "yes" }}
           />
         </BranchColumn>
-        <BranchColumn label={t("branches.no")} color="text-rose-400">
+        <BranchColumn label={t("branches.no")} color="text-rose-700 dark:text-rose-400">
           <StepList
             {...props}
             steps={no}

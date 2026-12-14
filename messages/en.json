@@ -736,6 +736,11 @@
       "colStageLang": "Stage / Lang",
       "colSpentLastOrder": "Spent / Last Order",
       "colLeadScore": "Lead Score",
+      "leadScore": {
+        "hot": "Hot",
+        "warm": "Warm",
+        "cold": "Cold"
+      },
       "colLastContacted": "Last Contacted",
       "emptyTitle": "Add your first customers",
       "emptyDesc": "Bring in the people who already message you. It takes a minute.",

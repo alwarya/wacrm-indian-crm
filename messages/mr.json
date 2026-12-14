@@ -1261,6 +1261,11 @@
       "colStageLang": "स्टेज / भाषा",
       "colSpentLastOrder": "खर्च / मागील ऑर्डर",
       "colLeadScore": "लीड स्कोअर",
+      "leadScore": {
+        "hot": "हॉट",
+        "warm": "वॉर्म",
+        "cold": "कोल्ड"
+      },
       "colLastContacted": "शेवटचा संपर्क",
       "emptyTitle": "तुमचे पहिले ग्राहक जोडा",
       "emptyDesc": "जे लोक आधीच तुम्हाला मेसेज करतात त्यांना जोडा. फक्त एक मिनिट लागतो.",

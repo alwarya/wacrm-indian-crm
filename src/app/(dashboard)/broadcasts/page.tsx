@@ -318,7 +318,7 @@ export default function BroadcastsPage() {
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
           <Table>
-            <TableHeader className="bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] [&_th]:text-white">
+            <TableHeader className="bg-[#0b5d4f] [&_th]:text-white">
               <TableRow className="border-transparent hover:bg-transparent">
                 <TableHead className="text-muted-foreground">{t('table.name')}</TableHead>
                 <TableHead className="hidden md:table-cell">{t('table.template')}</TableHead>

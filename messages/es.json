@@ -736,6 +736,11 @@
       "colStageLang": "Etapa / Idioma",
       "colSpentLastOrder": "Gasto / Último pedido",
       "colLeadScore": "Puntuación",
+      "leadScore": {
+        "hot": "Caliente",
+        "warm": "Tibio",
+        "cold": "Frío"
+      },
       "colLastContacted": "Último contacto",
       "emptyTitle": "Añade tus primeros clientes",
       "emptyDesc": "Trae a quienes ya te escriben. Toma un minuto.",

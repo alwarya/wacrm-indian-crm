@@ -23,7 +23,7 @@ function TableHeader({ className, ...props }: React.ComponentProps<"thead">) {
   return (
     <thead
       data-slot="table-header"
-      className={cn("bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] [&_th]:text-white [&_tr]:border-b-0", className)}
+      className={cn("bg-[#0b5d4f] [&_th]:text-white [&_tr]:border-b-0", className)}
       {...props}
     />
   )
