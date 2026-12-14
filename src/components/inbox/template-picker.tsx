@@ -180,7 +180,7 @@ export function TemplatePicker({
         </DialogHeader>
 
         {!selected ? (
-          <div className="max-h-[60vh] space-y-2 overflow-y-auto">
+          <div className="max-h-[60vh] space-y-2 overflow-y-auto pb-1">
             {loading ? (
               <div className="flex items-center justify-center py-8">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
@@ -374,7 +374,7 @@ function NoTemplatesState({
         <Link
           href={`/templates?use=${FOLLOW_UP_TEMPLATE_NAME}`}
           onClick={onNavigate}
-          className={cn(buttonVariants(), "h-10 flex-1")}
+          className={cn(buttonVariants(), "h-10 w-full sm:w-auto sm:flex-1")}
         >
           <Plus className="h-4 w-4" aria-hidden />
           {t("createFollowUp")}
@@ -385,7 +385,7 @@ function NoTemplatesState({
           rel="noopener noreferrer"
           className={cn(
             buttonVariants({ variant: "outline" }),
-            "h-10 flex-1 border-primary text-primary hover:bg-primary/5",
+            "h-10 w-full border-primary text-primary hover:bg-primary/5 sm:w-auto sm:flex-1",
           )}
         >
           <ExternalLink className="h-4 w-4" aria-hidden />
