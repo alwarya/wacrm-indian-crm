@@ -1,6 +1,6 @@
 {
   "Sidebar": {
-    "title": "WhatsApp साठी CRM",
+    "title": "FolloUp — WhatsApp CRM",
     "primaryNav": "मुख्य मेनू",
     "dashboard": "डॅशबोर्ड",
     "inbox": "इनबॉक्स",
@@ -2908,7 +2908,7 @@
     "haveAccount": "माझे खाते आधीपासून आहे"
   },
   "Metadata": {
-    "description": "WhatsApp साठी सेल्फ-होस्ट करता येणारा CRM टेम्पलेट."
+    "description": "भारतीय छोट्या व्यवसायांसाठी WhatsApp CRM: एक शेअर्ड इनबॉक्स, फॉलो-अप, ब्रॉडकास्ट आणि UPI पेमेंट लिंक."
   },
   "ResetPasswordPage": {
     "title": "नवीन पासवर्ड निवडा",
@@ -2939,7 +2939,7 @@
     "titleJoin": "खाते तयार करा आणि सामील व्हा",
     "title": "खाते तयार करा",
     "descJoin": "तुमचा ईमेल व्हेरिफाय करा, मग तुमच्या टीममध्ये सामील होण्याचे आमंत्रण स्वीकारा.",
-    "desc": "WhatsApp साठी CRM टेम्पलेटसह सुरुवात करा",
+    "desc": "मोफत सुरू करा आणि काही मिनिटांत तुमचा WhatsApp इनबॉक्स सेट करा",
     "fullNameLabel": "पूर्ण नाव",
     "fullNamePlaceholder": "राहुल शर्मा",
     "emailLabel": "ईमेल",
