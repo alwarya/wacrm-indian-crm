@@ -709,8 +709,8 @@
       "resetting": "रीसेट हो रहा है...",
       "resetConfig": "कॉन्फ़िगरेशन रीसेट करें",
       "credentialsValid": "क्रेडेंशियल सही हैं",
+      "connectedShort": "Meta ने आपका एक्सेस टोकन मान लिया है।",
       "notConnected": "जुड़ा नहीं है",
-      "connectedDesc": "आपका एक्सेस टोकन Meta से प्रमाणित होता है। वेबहुक असल में जुड़े हैं या नहीं, यह नीचे रजिस्ट्रेशन स्टेटस में देखें।",
       "notConnectedDesc": "अपना WhatsApp Business अकाउंट जोड़ने के लिए नीचे अपने Meta API क्रेडेंशियल भरें।",
       "verifyWithMeta": "Meta से जाँचें",
       "liveTitle": "WhatsApp मैसेज आ रहे हैं",
@@ -808,7 +808,6 @@
       "metaErrorDetailsHint": "Meta सपोर्ट से संपर्क करते समय ये ब्यौरे बताएँ।",
       "phoneNumberIdNotNumeric": "फ़ोन नंबर ID में सिर्फ़ अंक होने चाहिए। Meta → WhatsApp → API Setup से संख्यात्मक ID कॉपी करें, फ़ोन नंबर नहीं।",
       "wabaIdNotNumeric": "WhatsApp Business अकाउंट ID में सिर्फ़ अंक होने चाहिए। इसे Meta → WhatsApp → API Setup से कॉपी करें।",
-      "wabaSubscribed": "WhatsApp Business अकाउंट इस ऐप को सब्सक्राइब है — आने वाले वेबहुक पहुँच सकते हैं।",
       "wabaNotSubscribed": "WhatsApp Business अकाउंट इस ऐप को सब्सक्राइब नहीं है, इसलिए Meta आने वाले वेबहुक नहीं भेजेगा। सब्सक्राइब करने के लिए एक्सेस टोकन दोबारा डालकर फिर सेव करें।"
     },
     "profile": {

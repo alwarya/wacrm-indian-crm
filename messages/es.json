@@ -2127,8 +2127,8 @@
       "resetting": "Restableciendo...",
       "resetConfig": "Restablecer configuración",
       "credentialsValid": "Credenciales válidas",
+      "connectedShort": "Meta aceptó tu token de acceso.",
       "notConnected": "No conectado",
-      "connectedDesc": "Tu token de acceso se autentica con Meta. Revisa el estado de registro abajo para saber si los webhooks están realmente conectados.",
       "notConnectedDesc": "Configura abajo tus credenciales de la API de Meta para conectar tu cuenta de WhatsApp Business.",
       "verifyWithMeta": "Comprobar con Meta",
       "liveTitle": "Recibiendo mensajes de WhatsApp",
@@ -2226,7 +2226,6 @@
       "metaErrorDetailsHint": "Cita estos detalles al contactar al soporte de Meta.",
       "phoneNumberIdNotNumeric": "El Phone Number ID debe contener solo dígitos. Copia el id numérico desde Meta → WhatsApp → Configuración de la API, no el número de teléfono en sí.",
       "wabaIdNotNumeric": "El ID de la cuenta de WhatsApp Business debe contener solo dígitos. Cópialo desde Meta → WhatsApp → Configuración de la API.",
-      "wabaSubscribed": "La cuenta de WhatsApp Business está suscrita a esta app: los webhooks entrantes pueden entregarse.",
       "wabaNotSubscribed": "La cuenta de WhatsApp Business no está suscrita a esta app, así que Meta no entregará webhooks entrantes. Vuelve a ingresar el token de acceso y guarda de nuevo para suscribirla."
     },
     "sections": {

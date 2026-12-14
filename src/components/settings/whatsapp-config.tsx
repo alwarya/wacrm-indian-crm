@@ -598,42 +598,33 @@ export function WhatsAppConfig() {
           </Alert>
         )}
 
-        {/* Connection Status */}
-        <Alert className="bg-card border-border">
-          <div className="flex items-center gap-2">
-            {connectionStatus === 'connected' ? (
-              <CheckCircle2 className="size-4 text-primary" />
-            ) : (
-              <XCircle className="size-4 text-red-500" />
-            )}
-            <AlertTitle className="text-foreground mb-0">
-              {connectionStatus === 'connected' ? t('credentialsValid') : t('notConnected')}
-            </AlertTitle>
-          </div>
-          <AlertDescription className="text-muted-foreground">
-            {connectionStatus === 'connected'
-              ? t('connectedDesc')
-              : statusMessage ||
-                t('notConnectedDesc')}
-          </AlertDescription>
-          {connectionStatus === 'connected' && wabaSubscription?.checked && (
-            <p
-              className={
-                'mt-1 text-xs ' +
-                (wabaSubscription.subscribed === false
-                  ? 'text-amber-300'
-                  : 'text-muted-foreground')
-              }
-            >
-              {wabaSubscription.subscribed === false
-                ? t('wabaNotSubscribed')
-                : wabaSubscription.subscribed === true
-                  ? t('wabaSubscribed')
-                  : wabaSubscription.error}
+        {/* Connection status: one compact row when the token works. The
+            "are messages arriving?" detail lives in the card below. */}
+        {connectionStatus === 'connected' ? (
+          <div className="rounded-xl border border-border bg-card px-4 py-3">
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+              <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden />
+              <span className="font-semibold text-foreground">{t('credentialsValid')}</span>
+              <span className="text-muted-foreground">{t('connectedShort')}</span>
             </p>
-          )}
-          {connectionStatus !== 'connected' && statusMeta && renderMetaDetails(statusMeta)}
-        </Alert>
+            {wabaSubscription?.checked && wabaSubscription.subscribed !== true && (
+              <p className="mt-1.5 pl-6 text-xs leading-5 text-status-warning">
+                {wabaSubscription.subscribed === false ? t('wabaNotSubscribed') : wabaSubscription.error}
+              </p>
+            )}
+          </div>
+        ) : (
+          <div className="rounded-xl border border-border bg-card px-4 py-3">
+            <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <XCircle className="size-4 shrink-0 text-status-critical" aria-hidden />
+              {t('notConnected')}
+            </p>
+            <p className="mt-1 pl-6 text-sm leading-5 text-muted-foreground">
+              {statusMessage || t('notConnectedDesc')}
+            </p>
+            {statusMeta && <div className="pl-6">{renderMetaDetails(statusMeta)}</div>}
+          </div>
+        )}
 
         {/* Registration status: is Meta actually delivering events? */}
         {config && (

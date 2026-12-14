@@ -2127,8 +2127,8 @@
       "resetting": "초기화 중...",
       "resetConfig": "설정 초기화",
       "credentialsValid": "자격 증명이 유효합니다",
+      "connectedShort": "Meta가 액세스 토큰을 승인했습니다.",
       "notConnected": "연결되지 않음",
-      "connectedDesc": "액세스 토큰으로 Meta 인증이 완료되었습니다. 웹훅이 실제로 연결되었는지는 아래 등록 상태를 확인하세요.",
       "notConnectedDesc": "아래에서 Meta API 자격 증명을 설정해 WhatsApp 비즈니스 계정을 연결하세요.",
       "verifyWithMeta": "Meta로 확인",
       "liveTitle": "WhatsApp 메시지 수신 중",
@@ -2226,7 +2226,6 @@
       "metaErrorDetailsHint": "Meta 지원팀에 문의할 때 이 정보를 함께 알려 주세요.",
       "phoneNumberIdNotNumeric": "전화번호 ID는 숫자만 포함해야 합니다. 전화번호가 아닌, Meta → WhatsApp → API 설정에 표시된 숫자 ID를 복사하세요.",
       "wabaIdNotNumeric": "WhatsApp 비즈니스 계정 ID는 숫자만 포함해야 합니다. Meta → WhatsApp → API 설정에서 복사하세요.",
-      "wabaSubscribed": "WhatsApp 비즈니스 계정이 이 앱에 구독되어 있어 수신 웹훅을 받을 수 있습니다.",
       "wabaNotSubscribed": "WhatsApp 비즈니스 계정이 이 앱에 구독되어 있지 않아 Meta가 수신 웹훅을 전달하지 않습니다. 액세스 토큰을 다시 입력하고 저장해 구독하세요."
     },
     "sections": {
