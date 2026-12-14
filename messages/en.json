@@ -3834,7 +3834,13 @@
       "subtitle": "One shared WhatsApp inbox for your whole team, with customer records, broadcasts, AI replies and GST invoices. Made for Indian shops, clinics, coaching classes and service businesses.",
       "cta": "Start free",
       "pricing": "See pricing",
-      "note": "Free plan available. Works with your own WhatsApp Business number."
+      "note": "Free plan available. Works with your own WhatsApp Business number.",
+      "demoCta": "Try a demo for my business",
+      "languages": "Works in"
+    },
+    "demo": {
+      "title": "See FolloUp set up for your business",
+      "subtitle": "Pick your business type and get a sample workspace with customers, chats and follow-ups in 5 seconds. No sign-up needed."
     },
     "features": {
       "title": "Everything you need to sell on WhatsApp",

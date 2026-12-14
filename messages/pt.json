@@ -3834,7 +3834,13 @@
       "subtitle": "Uma caixa de entrada do WhatsApp compartilhada para toda a equipe, com cadastro de clientes, transmissões, respostas com IA e faturas com GST. Feito para lojas, clínicas, cursos e serviços na Índia.",
       "cta": "Comece grátis",
       "pricing": "Ver preços",
-      "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business."
+      "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business.",
+      "demoCta": "Ver uma demo do meu negócio",
+      "languages": "Funciona em"
+    },
+    "demo": {
+      "title": "Veja o FolloUp configurado para o seu negócio",
+      "subtitle": "Escolha o tipo de negócio e receba um espaço de exemplo com clientes, conversas e follow-ups em 5 segundos. Sem cadastro."
     },
     "features": {
       "title": "Tudo o que você precisa para vender pelo WhatsApp",

@@ -3834,7 +3834,13 @@
       "subtitle": "팀 전체가 함께 쓰는 WhatsApp 받은편지함과 고객 기록, 단체 메시지, AI 답장, GST 인보이스. 인도의 상점, 병원, 학원, 서비스 업체를 위해 만들었습니다.",
       "cta": "무료로 시작",
       "pricing": "요금 보기",
-      "note": "무료 요금제가 있습니다. 내 WhatsApp Business 번호로 사용합니다."
+      "note": "무료 요금제가 있습니다. 내 WhatsApp Business 번호로 사용합니다.",
+      "demoCta": "내 비즈니스로 데모 보기",
+      "languages": "지원 언어"
+    },
+    "demo": {
+      "title": "내 비즈니스에 맞춘 FolloUp 보기",
+      "subtitle": "비즈니스 유형을 고르면 5초 만에 고객, 채팅, 후속 연락이 담긴 샘플 워크스페이스가 준비됩니다. 가입할 필요가 없습니다."
     },
     "features": {
       "title": "WhatsApp 판매에 필요한 모든 것",

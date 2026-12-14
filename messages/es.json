@@ -3834,7 +3834,13 @@
       "subtitle": "Una bandeja de WhatsApp compartida para todo tu equipo, con fichas de clientes, difusiones, respuestas con IA y facturas con GST. Hecho para tiendas, clínicas, academias y negocios de servicios en la India.",
       "cta": "Empieza gratis",
       "pricing": "Ver precios",
-      "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business."
+      "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business.",
+      "demoCta": "Probar una demo de mi negocio",
+      "languages": "Funciona en"
+    },
+    "demo": {
+      "title": "Mira FolloUp configurado para tu negocio",
+      "subtitle": "Elige tu tipo de negocio y obtén un espacio de ejemplo con clientes, chats y seguimientos en 5 segundos. Sin registrarte."
     },
     "features": {
       "title": "Todo lo que necesitas para vender por WhatsApp",
