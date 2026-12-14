@@ -29,7 +29,7 @@ export function TeamSetupStepper({
 
   return (
     <div className="overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
-      <div className="bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-5 py-4 text-white">
+      <div className="bg-[#0b5d4f] px-5 py-4 text-white">
         <h2 className="text-base font-semibold">{t('title')}</h2>
         <p className="mt-0.5 text-xs text-white/80">
           {t('subtitle')}

@@ -15,14 +15,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { MessageSquare, Sparkles, UsersRound } from "lucide-react";
+import { UsersRound } from "lucide-react";
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
+import { BUSINESS } from "@/lib/legal/business";
 import {
   DEMO_ADMIN_ID,
   DEMO_AGENT_ID,
   DEMO_OWNER_ID,
   enableDemoModeBrowser,
-  isSupabaseConfigured,
 } from "@/lib/demo/mode";
 
 // `useSearchParams` opts the component out of static prerendering
@@ -99,20 +99,22 @@ function LoginPageInner() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "enable", userId }),
     }).catch(() => {});
-    window.location.href = "/dashboard";
+    window.location.assign("/dashboard");
   };
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-background px-4 py-8">
       <Card className="w-full max-w-md border-border bg-card">
         <CardHeader className="items-center text-center">
-          <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
-            {inviteToken ? (
+          {inviteToken ? (
+            <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
               <UsersRound className="h-6 w-6 text-primary" />
-            ) : (
-              <MessageSquare className="h-6 w-6 text-primary" />
-            )}
-          </div>
+            </div>
+          ) : (
+            <Link href="/" className="mb-2 text-2xl font-bold tracking-tight text-primary">
+              {BUSINESS.brandName}
+            </Link>
+          )}
           <CardTitle className="text-xl text-foreground">
             {inviteToken ? t('titleAccept') : t('titleWelcome')}
           </CardTitle>
@@ -125,12 +127,12 @@ function LoginPageInner() {
         <CardContent>
           <form onSubmit={handleLogin} className="flex flex-col gap-4">
             {linkErrorMessage && !error && (
-              <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+              <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-sm text-amber-800">
                 {linkErrorMessage}
               </div>
             )}
             {error && (
-              <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
+              <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-700">
                 {error}
               </div>
             )}
@@ -199,46 +201,31 @@ function LoginPageInner() {
 
       <DemoMyBusinessCard className="w-full max-w-md" compact />
 
-      <Card className="w-full max-w-md border-amber-500/30 bg-amber-500/5">
-        <CardHeader className="pb-3">
-          <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <Sparkles className="h-4 w-4 text-amber-500" />
-            Try Demo Mode {!isSupabaseConfigured() ? "(Auto-ready — No API Keys Needed)" : ""}
-          </div>
-          <CardDescription className="text-xs">
-            Explore pre-seeded Indian SMB data (Sharma Classes Nagpur, Priya&apos;s Cakes, +91 leads, ₹ pipelines & automations) as:
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="grid grid-cols-3 gap-2 pt-0">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={loading}
-            onClick={() => void handleDemoLaunch(DEMO_OWNER_ID)}
-          >
-            Owner
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={loading}
-            onClick={() => void handleDemoLaunch(DEMO_ADMIN_ID)}
-          >
-            Admin
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={loading}
-            onClick={() => void handleDemoLaunch(DEMO_AGENT_ID)}
-          >
-            Agent
-          </Button>
-        </CardContent>
-      </Card>
+      <details className="group w-full max-w-md rounded-xl border border-border bg-card px-4 py-3 text-sm">
+        <summary className="cursor-pointer list-none font-semibold text-foreground marker:hidden">
+          {t('sampleDemoTitle')}
+          <span className="ml-1 text-muted-foreground group-open:hidden">›</span>
+        </summary>
+        <p className="mt-2 text-muted-foreground">{t('sampleDemoDesc')}</p>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          {([
+            [DEMO_OWNER_ID, 'sampleDemoOwner'],
+            [DEMO_ADMIN_ID, 'sampleDemoAdmin'],
+            [DEMO_AGENT_ID, 'sampleDemoAgent'],
+          ] as const).map(([id, key]) => (
+            <Button
+              key={id}
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={loading}
+              onClick={() => void handleDemoLaunch(id)}
+            >
+              {t(key)}
+            </Button>
+          ))}
+        </div>
+      </details>
     </div>
   );
 }

@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "또는 샘플 매장 둘러보기",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes 등 샘플 고객, 채팅, 자동화가 준비되어 있습니다. 다음 역할로 열기:",
+    "sampleDemoOwner": "소유자",
+    "sampleDemoAdmin": "관리자",
+    "sampleDemoAgent": "직원",
     "titleAccept": "로그인하여 수락하기",
     "titleWelcome": "다시 오신 것을 환영합니다",
     "descAccept": "로그인하시면 초대 페이지로 이동합니다.",
@@ -47,7 +52,7 @@
     "billing": "결제",
     "liveChat": "라이브 채팅",
     "templates": "템플릿",
-    "campaigns": "캠페인",
+    "campaigns": "브로드캐스트",
     "whatsappForms": "WhatsApp 양식",
     "aiChatbot": "AI 챗봇",
     "role": "역할",
@@ -94,7 +99,7 @@
     },
     "integrations": "연동",
     "invite": "초대·보상",
-    "billing": "결제 및 요금",
+    "billing": "결제",
     "agents": "AI 에이전트",
     "flows": "Flows",
     "toggleMenu": "메뉴 접기/펼치기",
@@ -739,6 +744,11 @@
       "colStageLang": "단계 / 언어",
       "colSpentLastOrder": "지출 / 최근 주문",
       "colLeadScore": "리드 점수",
+      "leadScore": {
+        "hot": "높음",
+        "warm": "중간",
+        "cold": "낮음"
+      },
       "colLastContacted": "마지막 연락",
       "emptyTitle": "첫 고객을 추가하세요",
       "emptyDesc": "이미 메시지를 보내는 사람들을 불러오세요. 1분이면 됩니다.",
@@ -1057,7 +1067,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "캠페인",
+      "title": "브로드캐스트",
       "subtitle": "승인된 템플릿을 사용해 연락처에 대량 메시지를 보내세요.",
       "newBroadcast": "새 브로드캐스트",
       "noBroadcastsYet": "아직 브로드캐스트가 없습니다",
@@ -1075,7 +1085,7 @@
       "errorLoad": "브로드캐스트를 불러오지 못했습니다",
       "broadcastInProgress": "브로드캐스트 진행 중",
       "retry": "다시 시도",
-      "sumCampaigns": "캠페인",
+      "sumCampaigns": "브로드캐스트",
       "sumDelivered": "전달됨",
       "sumRead": "읽음",
       "sumReplied": "답장함",
@@ -1261,7 +1271,7 @@
           "phone": "전화번호",
           "email": "이메일"
         },
-        "sampleName": "홍길동",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "예시 주식회사"
       },
       "scheduleSend": {
@@ -1308,10 +1318,10 @@
   "Automations": {
     "list": {
       "title": "자동화",
-      "subtitle": "WhatsApp® 이벤트에 자동으로 반응하는 워크플로를 만드세요.",
+      "subtitle": "바쁠 때도 알아서 돌아가는 자동 답장과 후속 연락.",
       "create": "자동화 만들기",
       "retry": "다시 시도",
-      "templatesTitle": "빠른 시작 템플릿",
+      "templatesTitle": "예시로 시작하기",
       "emptyTitle": "아직 자동화가 없습니다",
       "emptyDesc": "위의 템플릿을 선택하거나 처음부터 새로 만드세요.",
       "runs": "실행 {count}회",
@@ -1551,8 +1561,8 @@
     },
     "page": {
       "subtitleSuffix": "WHEN → IF → THEN 규칙을 시각적으로 구성",
-      "hideTemplates": "템플릿 5개 숨기기",
-      "showTemplates": "소상공인 템플릿 5개",
+      "hideTemplates": "예시 숨기기",
+      "showTemplates": "예시 보기",
       "templatesSuffix": "(바로 쓰는 소상공인 플로우 5개)",
       "test": "테스트",
       "testTitle": "자동화 테스트: {name}",
@@ -2665,7 +2675,7 @@
     "descJoin": "이메일을 인증한 뒤 초대를 수락해 팀에 참여하세요.",
     "desc": "무료로 시작하고 몇 분 만에 WhatsApp 받은편지함을 설정하세요",
     "fullNameLabel": "이름",
-    "fullNamePlaceholder": "홍길동",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "이메일",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "비밀번호",
@@ -3415,7 +3425,7 @@
   },
   "DemoBanner": {
     "text": "데모 - 실제 데이터는 이렇게 표시됩니다",
-    "textShort": "데모 모드",
+    "textShort": "데모",
     "tryAnother": "다른 비즈니스 체험",
     "switchShop": "가게 변경",
     "reset": "데모 초기화",
@@ -3501,7 +3511,7 @@
     "awaitingWhatsApp": "WhatsApp 연결 대기"
   },
   "Billing": {
-    "title": "결제 및 요금",
+    "title": "결제",
     "checkMeta": "Meta 청구서 확인",
     "recharge": "크레딧 충전",
     "soon": "곧 제공",

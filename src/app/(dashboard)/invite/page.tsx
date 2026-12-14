@@ -11,7 +11,7 @@ import type { ReferralSummary } from "@/app/api/referrals/route";
 import { REFERRAL_REWARD_CREDITS, creditsToInr, withRunningBalance } from "@/lib/referrals/reward";
 import { cn } from "@/lib/utils";
 
-const HEAD = "grid grid-cols-4 gap-3 bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-5 py-3 text-[13px] font-semibold text-white";
+const HEAD = "grid grid-cols-4 gap-3 bg-[#0b5d4f] px-5 py-3 text-[13px] font-semibold text-white";
 const ROW = "grid grid-cols-4 items-center gap-3 border-b border-border px-5 py-3.5 text-sm last:border-0";
 const EMPTY = "px-5 py-8 text-center text-[15px] text-muted-foreground";
 const CARD = "rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";

@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "Or look around a sample shop",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes and more, with sample customers, chats and automations. Open it as:",
+    "sampleDemoOwner": "Owner",
+    "sampleDemoAdmin": "Admin",
+    "sampleDemoAgent": "Staff",
     "titleAccept": "Sign in to accept",
     "titleWelcome": "Welcome back",
     "descAccept": "Sign in and we'll take you to the invitation.",
@@ -44,10 +49,10 @@
     "menuSignOut": "Sign out",
     "integrations": "Integrations",
     "invite": "Invite & Earn",
-    "billing": "Bill & Pay",
+    "billing": "Billing",
     "liveChat": "Live Chat",
     "templates": "Templates",
-    "campaigns": "Campaigns",
+    "campaigns": "Broadcasts",
     "whatsappForms": "WhatsApp Forms",
     "aiChatbot": "AI Chatbot",
     "role": "Role",
@@ -94,7 +99,7 @@
     },
     "integrations": "Integrations",
     "invite": "Invite & Earn",
-    "billing": "Billing & Payments",
+    "billing": "Billing",
     "agents": "AI Agents",
     "flows": "Flows",
     "toggleMenu": "Collapse or expand menu",
@@ -739,6 +744,11 @@
       "colStageLang": "Stage / Lang",
       "colSpentLastOrder": "Spent / Last Order",
       "colLeadScore": "Lead Score",
+      "leadScore": {
+        "hot": "Hot",
+        "warm": "Warm",
+        "cold": "Cold"
+      },
       "colLastContacted": "Last Contacted",
       "emptyTitle": "Add your first customers",
       "emptyDesc": "Bring in the people who already message you. It takes a minute.",
@@ -1057,7 +1067,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Campaigns",
+      "title": "Broadcasts",
       "subtitle": "Send bulk messages to your contacts using approved templates.",
       "newBroadcast": "New Broadcast",
       "noBroadcastsYet": "No broadcasts yet",
@@ -1075,7 +1085,7 @@
       "errorLoad": "Failed to load broadcasts",
       "broadcastInProgress": "Broadcast in progress",
       "retry": "Retry",
-      "sumCampaigns": "Campaigns",
+      "sumCampaigns": "Broadcasts",
       "sumDelivered": "Delivered",
       "sumRead": "Read",
       "sumReplied": "Replied",
@@ -1261,7 +1271,7 @@
           "phone": "Phone",
           "email": "Email"
         },
-        "sampleName": "John Doe",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "Acme Corp"
       },
       "scheduleSend": {
@@ -1308,10 +1318,10 @@
   "Automations": {
     "list": {
       "title": "Automations",
-      "subtitle": "Build workflows that react to WhatsApp® events automatically.",
+      "subtitle": "Auto-replies and follow-ups that run on their own, even when you are busy.",
       "create": "Create Automation",
       "retry": "Retry",
-      "templatesTitle": "Quick-start templates",
+      "templatesTitle": "Start from an example",
       "emptyTitle": "No automations yet",
       "emptyDesc": "Pick a template above or create one from scratch.",
       "runs": "{count} run",
@@ -1551,8 +1561,8 @@
     },
     "page": {
       "subtitleSuffix": "Visual WHEN → IF → THEN rule builder",
-      "hideTemplates": "Hide 5 Templates",
-      "showTemplates": "5 SMB Templates",
+      "hideTemplates": "Hide examples",
+      "showTemplates": "Show examples",
       "templatesSuffix": "(5 Ready-Made SMB Flows)",
       "test": "Test",
       "testTitle": "Test Automation: {name}",
@@ -2665,7 +2675,7 @@
     "descJoin": "Verify your email, then accept the invitation to join your team.",
     "desc": "Start free and set up your WhatsApp inbox in minutes",
     "fullNameLabel": "Full name",
-    "fullNamePlaceholder": "John Doe",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "Password",
@@ -3415,7 +3425,7 @@
   },
   "DemoBanner": {
     "text": "DEMO - Your Real Data Will Look Like This",
-    "textShort": "Demo mode",
+    "textShort": "Demo",
     "tryAnother": "Try Another Business",
     "switchShop": "Switch shop",
     "reset": "Reset Demo",
@@ -3501,7 +3511,7 @@
     "awaitingWhatsApp": "Waiting for WhatsApp"
   },
   "Billing": {
-    "title": "Billing & Payments",
+    "title": "Billing",
     "checkMeta": "Check Your Meta Bill",
     "recharge": "Recharge Credits",
     "soon": "Coming soon",

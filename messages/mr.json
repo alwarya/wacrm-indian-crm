@@ -27,10 +27,10 @@
     "menuSignOut": "साइन आउट",
     "integrations": "इंटिग्रेशन",
     "invite": "रेफर करा",
-    "billing": "बिल आणि पेमेंट",
+    "billing": "बिलिंग",
     "liveChat": "लाइव्ह चॅट",
     "templates": "टेम्पलेट",
-    "campaigns": "कॅम्पेन",
+    "campaigns": "ब्रॉडकास्ट",
     "whatsappForms": "WhatsApp फॉर्म",
     "aiChatbot": "AI चॅटबॉट",
     "role": "भूमिका",
@@ -77,7 +77,7 @@
     },
     "integrations": "इंटिग्रेशन",
     "invite": "आमंत्रण आणि कमाई",
-    "billing": "बिलिंग आणि पेमेंट",
+    "billing": "बिलिंग",
     "agents": "AI एजंट",
     "flows": "Flows",
     "toggleMenu": "मेनू लहान/मोठा करा",
@@ -90,6 +90,11 @@
     "loading": "लोड होत आहे..."
   },
   "LoginPage": {
+    "sampleDemoTitle": "किंवा एक सॅम्पल दुकान पहा",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes आणि इतर, सॅम्पल ग्राहक, चॅट आणि ऑटोमेशनसह. या रूपात उघडा:",
+    "sampleDemoOwner": "मालक",
+    "sampleDemoAdmin": "ॲडमिन",
+    "sampleDemoAgent": "स्टाफ",
     "titleAccept": "स्वीकारण्यासाठी साइन इन करा",
     "titleWelcome": "पुन्हा स्वागत आहे",
     "descAccept": "साइन इन करा, आम्ही तुम्हाला आमंत्रणाकडे नेऊ.",
@@ -159,7 +164,7 @@
   },
   "DemoBanner": {
     "text": "डेमो - तुमचा खरा डेटा असा दिसेल",
-    "textShort": "डेमो मोड",
+    "textShort": "डेमो",
     "tryAnother": "दुसरा व्यवसाय वापरून पाहा",
     "switchShop": "दुकान बदला",
     "reset": "डेमो रीसेट करा",
@@ -1273,6 +1278,11 @@
       "colStageLang": "स्टेज / भाषा",
       "colSpentLastOrder": "खर्च / मागील ऑर्डर",
       "colLeadScore": "लीड स्कोअर",
+      "leadScore": {
+        "hot": "हॉट",
+        "warm": "वॉर्म",
+        "cold": "कोल्ड"
+      },
       "colLastContacted": "शेवटचा संपर्क",
       "emptyTitle": "तुमचे पहिले ग्राहक जोडा",
       "emptyDesc": "जे लोक आधीच तुम्हाला मेसेज करतात त्यांना जोडा. फक्त एक मिनिट लागतो.",
@@ -1591,7 +1601,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "कॅम्पेन",
+      "title": "ब्रॉडकास्ट",
       "subtitle": "मंजूर टेम्पलेट वापरून तुमच्या संपर्कांना एकाच वेळी मेसेज पाठवा.",
       "newBroadcast": "नवीन ब्रॉडकास्ट",
       "noBroadcastsYet": "अजून कोणताही ब्रॉडकास्ट नाही",
@@ -1609,7 +1619,7 @@
       "errorLoad": "ब्रॉडकास्ट लोड करता आले नाहीत",
       "broadcastInProgress": "ब्रॉडकास्ट सुरू आहे",
       "retry": "पुन्हा प्रयत्न करा",
-      "sumCampaigns": "कॅम्पेन",
+      "sumCampaigns": "ब्रॉडकास्ट",
       "sumDelivered": "पोहोचले",
       "sumRead": "वाचले",
       "sumReplied": "उत्तरे आली",
@@ -2471,10 +2481,10 @@
   "Automations": {
     "list": {
       "title": "ऑटोमेशन",
-      "subtitle": "WhatsApp® इव्हेंटवर आपोआप चालणारे वर्कफ्लो तयार करा.",
+      "subtitle": "आपोआप चालणारे ऑटो-रिप्लाय आणि फॉलो-अप, तुम्ही व्यस्त असतानाही.",
       "create": "ऑटोमेशन तयार करा",
       "retry": "पुन्हा प्रयत्न करा",
-      "templatesTitle": "झटपट सुरुवातीचे टेम्पलेट",
+      "templatesTitle": "एखाद्या उदाहरणापासून सुरू करा",
       "emptyTitle": "अजून ऑटोमेशन नाहीत",
       "emptyDesc": "वरून एखादा टेम्पलेट निवडा किंवा शून्यापासून तयार करा.",
       "runs": "{count} रन",
@@ -2714,8 +2724,8 @@
     },
     "page": {
       "subtitleSuffix": "व्हिज्युअल केव्हा → जर → तर रूल बिल्डर",
-      "hideTemplates": "5 टेम्पलेट लपवा",
-      "showTemplates": "छोट्या व्यवसायांचे 5 टेम्पलेट",
+      "hideTemplates": "उदाहरणे लपवा",
+      "showTemplates": "उदाहरणे पहा",
       "templatesSuffix": "(छोट्या व्यवसायांचे 5 तयार फ्लो)",
       "test": "टेस्ट",
       "testTitle": "ऑटोमेशन टेस्ट: {name}",
@@ -3501,7 +3511,7 @@
     "awaitingWhatsApp": "WhatsApp कनेक्ट होणे बाकी"
   },
   "Billing": {
-    "title": "बिलिंग आणि पेमेंट",
+    "title": "बिलिंग",
     "checkMeta": "तुमचे Meta बिल पहा",
     "recharge": "क्रेडिट रिचार्ज करा",
     "soon": "लवकरच येत आहे",

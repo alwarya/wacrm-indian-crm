@@ -18,7 +18,7 @@ export function SetupChecklist({ setup }: { setup: OverviewSetup }) {
   return (
     <div className="space-y-4">
       <Card className="overflow-hidden rounded-3xl border-border/60 py-0 shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
-        <div className="bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-5 py-4 text-white">
+        <div className="bg-[#0b5d4f] px-5 py-4 text-white">
           <h2 className="text-base font-semibold">{t('title')}</h2>
           <p className="mt-0.5 text-xs text-white/80">{t('progress', { done, total: steps.length })}</p>
           <div

@@ -156,7 +156,7 @@ export function WelcomeMessageSettings() {
       />
 
       <div className="overflow-hidden rounded-2xl bg-card shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]">
-        <div className="flex items-center justify-between gap-4 bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] px-6 py-5 text-white">
+        <div className="flex items-center justify-between gap-4 bg-[#0b5d4f] px-6 py-5 text-white">
           <div>
             <h2 className="text-lg font-semibold">
               {enabled ? t('statusOn') : t('statusOff')}

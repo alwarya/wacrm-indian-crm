@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "Ou explore uma loja de exemplo",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes e mais, com clientes, conversas e automações de exemplo. Abra como:",
+    "sampleDemoOwner": "Dono",
+    "sampleDemoAdmin": "Admin",
+    "sampleDemoAgent": "Equipe",
     "titleAccept": "Entre para aceitar",
     "titleWelcome": "Bem-vindo de volta",
     "descAccept": "Entre e levaremos você até o convite.",
@@ -47,7 +52,7 @@
     "billing": "Cobrança",
     "liveChat": "Chat ao vivo",
     "templates": "Modelos",
-    "campaigns": "Campanhas",
+    "campaigns": "Transmissões",
     "whatsappForms": "Formulários do WhatsApp",
     "aiChatbot": "Chatbot de IA",
     "role": "Função",
@@ -94,7 +99,7 @@
     },
     "integrations": "Integrações",
     "invite": "Convidar e ganhar",
-    "billing": "Cobrança e pagamentos",
+    "billing": "Cobrança",
     "agents": "Agentes de IA",
     "flows": "Flows",
     "toggleMenu": "Recolher ou expandir o menu",
@@ -739,6 +744,11 @@
       "colStageLang": "Etapa / Idioma",
       "colSpentLastOrder": "Gasto / Último pedido",
       "colLeadScore": "Pontuação",
+      "leadScore": {
+        "hot": "Quente",
+        "warm": "Morno",
+        "cold": "Frio"
+      },
       "colLastContacted": "Último contato",
       "emptyTitle": "Adicione seus primeiros clientes",
       "emptyDesc": "Traga quem já escreve para você. Leva um minuto.",
@@ -1057,7 +1067,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Campanhas",
+      "title": "Transmissões",
       "subtitle": "Envie mensagens em massa para seus contatos usando modelos aprovados.",
       "newBroadcast": "Novo disparo",
       "noBroadcastsYet": "Nenhum disparo ainda",
@@ -1075,7 +1085,7 @@
       "errorLoad": "Falha ao carregar os disparos",
       "broadcastInProgress": "Disparo em andamento",
       "retry": "Tentar novamente",
-      "sumCampaigns": "Campanhas",
+      "sumCampaigns": "Transmissões",
       "sumDelivered": "Entregues",
       "sumRead": "Lidos",
       "sumReplied": "Respondidos",
@@ -1261,7 +1271,7 @@
           "phone": "Telefone",
           "email": "E-mail"
         },
-        "sampleName": "João Silva",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "Empresa Exemplo Ltda."
       },
       "scheduleSend": {
@@ -1308,10 +1318,10 @@
   "Automations": {
     "list": {
       "title": "Automações",
-      "subtitle": "Crie fluxos de trabalho que reagem automaticamente a eventos do WhatsApp®.",
+      "subtitle": "Respostas automáticas e follow-ups que funcionam sozinhos, mesmo quando você está ocupado.",
       "create": "Criar automação",
       "retry": "Tentar novamente",
-      "templatesTitle": "Modelos para começar rápido",
+      "templatesTitle": "Comece com um exemplo",
       "emptyTitle": "Nenhuma automação ainda",
       "emptyDesc": "Escolha um modelo acima ou crie uma do zero.",
       "runs": "{count} execução",
@@ -1551,8 +1561,8 @@
     },
     "page": {
       "subtitleSuffix": "Construtor visual de regras QUANDO → SE → ENTÃO",
-      "hideTemplates": "Ocultar 5 modelos",
-      "showTemplates": "5 modelos para pequenos negócios",
+      "hideTemplates": "Ocultar exemplos",
+      "showTemplates": "Ver exemplos",
       "templatesSuffix": "(5 fluxos prontos para pequenos negócios)",
       "test": "Testar",
       "testTitle": "Testar automação: {name}",
@@ -2665,7 +2675,7 @@
     "descJoin": "Confirme seu e-mail e depois aceite o convite para entrar na sua equipe.",
     "desc": "Comece grátis e configure sua caixa de entrada do WhatsApp em minutos",
     "fullNameLabel": "Nome completo",
-    "fullNamePlaceholder": "João Silva",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "E-mail",
     "emailPlaceholder": "voce@exemplo.com",
     "passwordLabel": "Senha",
@@ -3415,7 +3425,7 @@
   },
   "DemoBanner": {
     "text": "DEMO - Seus dados reais ficarão assim",
-    "textShort": "Modo demo",
+    "textShort": "Demo",
     "tryAnother": "Testar outro negócio",
     "switchShop": "Trocar loja",
     "reset": "Redefinir demo",
@@ -3501,7 +3511,7 @@
     "awaitingWhatsApp": "Aguardando WhatsApp"
   },
   "Billing": {
-    "title": "Cobrança e pagamentos",
+    "title": "Cobrança",
     "checkMeta": "Veja sua fatura da Meta",
     "recharge": "Recarregar créditos",
     "soon": "Em breve",

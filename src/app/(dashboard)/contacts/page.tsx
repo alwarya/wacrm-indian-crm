@@ -827,7 +827,7 @@ export default function ContactsPage() {
       {/* Table */}
       <div className="overflow-hidden rounded-2xl border border-border/60 shadow-[0_1px_2px_rgba(11,20,26,0.06),0_8px_24px_-12px_rgba(11,20,26,0.18)]">
         <Table>
-          <TableHeader className="bg-gradient-to-r from-[#0b5d4f] to-[#128c7e] [&_th]:text-white">
+          <TableHeader className="bg-[#0b5d4f] [&_th]:text-white">
             <TableRow className="border-transparent hover:bg-transparent">
               <TableHead className="w-10">
                 <Checkbox
@@ -841,7 +841,7 @@ export default function ContactsPage() {
               </TableHead>
               <TableHead className="">{t('tableColumns.name')}</TableHead>
               <TableHead className="">{t('tableColumns.phone')}</TableHead>
-              <TableHead className="hidden xl:table-cell">{t('colEmail')}</TableHead>
+              <TableHead className="hidden 2xl:table-cell">{t('colEmail')}</TableHead>
               <TableHead className="hidden 2xl:table-cell">{t('colNotes')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('colCitySource')}</TableHead>
               <TableHead className="hidden lg:table-cell">{t('colStageLang')}</TableHead>
@@ -940,7 +940,7 @@ export default function ContactsPage() {
                       </span>
                     </div>
                   </TableCell>
-                  <TableCell className="hidden max-w-48 truncate text-xs text-muted-foreground xl:table-cell">
+                  <TableCell className="hidden max-w-48 truncate text-xs text-muted-foreground 2xl:table-cell">
                     {contact.email || '—'}
                   </TableCell>
                   <TableCell
@@ -1015,7 +1015,7 @@ export default function ContactsPage() {
                       const score = crmMetricsMap[contact.id]?.leadScore ?? 'Cold';
                       return (
                         <span
-                          className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ${
+                          className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold before:size-1.5 before:rounded-full before:bg-current before:content-[''] ${
                             score === 'Hot'
                               ? 'bg-red-500/15 text-red-600 dark:text-red-300'
                               : score === 'Warm'
@@ -1023,7 +1023,7 @@ export default function ContactsPage() {
                                 : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
                           }`}
                         >
-                          {score === 'Hot' ? '🔥 Hot' : score === 'Warm' ? '☀️ Warm' : '❄️ Cold'}
+                          {t(`leadScore.${score.toLowerCase()}`)}
                         </span>
                       );
                     })()}

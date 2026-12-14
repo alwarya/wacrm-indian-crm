@@ -168,7 +168,7 @@ export default function AutomationsPage() {
   if (error) {
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-2">
-        <p className="text-sm text-red-400">{error}</p>
+        <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
         <Button variant="outline" onClick={() => window.location.reload()}>
           {t("retry")}
         </Button>
@@ -219,7 +219,7 @@ export default function AutomationsPage() {
         <div>
           <h1 className="text-[28px] font-semibold tracking-tight text-primary">{t("title")}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            {t("subtitle")} · {tp("subtitleSuffix")}
+            {t("subtitle")}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -247,7 +247,7 @@ export default function AutomationsPage() {
       {showTemplates && (
         <section>
           <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
-            {t("templatesTitle")} {tp("templatesSuffix")}
+            {t("templatesTitle")}
           </h2>
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-5">
             {TEMPLATE_ORDER.map((slug) => {

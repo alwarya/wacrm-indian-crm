@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "O explora una tienda de ejemplo",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes y más, con clientes, chats y automatizaciones de ejemplo. Ábrela como:",
+    "sampleDemoOwner": "Dueño",
+    "sampleDemoAdmin": "Admin",
+    "sampleDemoAgent": "Personal",
     "titleAccept": "Inicia sesión para aceptar",
     "titleWelcome": "Bienvenido de nuevo",
     "descAccept": "Inicia sesión y te llevaremos a la invitación.",
@@ -44,10 +49,10 @@
     "menuSignOut": "Cerrar sesión",
     "integrations": "Integraciones",
     "invite": "Invitar y ganar",
-    "billing": "Facturas y pagos",
+    "billing": "Facturación",
     "liveChat": "Chat en vivo",
     "templates": "Plantillas",
-    "campaigns": "Campañas",
+    "campaigns": "Difusiones",
     "whatsappForms": "Formularios de WhatsApp",
     "aiChatbot": "Chatbot de IA",
     "role": "Rol",
@@ -94,7 +99,7 @@
     },
     "integrations": "Integraciones",
     "invite": "Invitar y ganar",
-    "billing": "Facturación y pagos",
+    "billing": "Facturación",
     "agents": "Agentes de IA",
     "flows": "Flows",
     "toggleMenu": "Contraer o expandir el menú",
@@ -739,6 +744,11 @@
       "colStageLang": "Etapa / Idioma",
       "colSpentLastOrder": "Gasto / Último pedido",
       "colLeadScore": "Puntuación",
+      "leadScore": {
+        "hot": "Caliente",
+        "warm": "Tibio",
+        "cold": "Frío"
+      },
       "colLastContacted": "Último contacto",
       "emptyTitle": "Añade tus primeros clientes",
       "emptyDesc": "Trae a quienes ya te escriben. Toma un minuto.",
@@ -1057,7 +1067,7 @@
   },
   "Broadcasts": {
     "page": {
-      "title": "Campañas",
+      "title": "Difusiones",
       "subtitle": "Envía mensajes masivos a tus contactos usando plantillas aprobadas.",
       "newBroadcast": "Nueva difusión",
       "noBroadcastsYet": "Aún no hay difusiones",
@@ -1075,7 +1085,7 @@
       "errorLoad": "Error al cargar las difusiones",
       "broadcastInProgress": "Difusión en curso",
       "retry": "Reintentar",
-      "sumCampaigns": "Campañas",
+      "sumCampaigns": "Difusiones",
       "sumDelivered": "Entregados",
       "sumRead": "Leídos",
       "sumReplied": "Respondidos",
@@ -1261,7 +1271,7 @@
           "phone": "Teléfono",
           "email": "Correo"
         },
-        "sampleName": "Juan Pérez",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "Empresa Ejemplo S.A."
       },
       "scheduleSend": {
@@ -1308,10 +1318,10 @@
   "Automations": {
     "list": {
       "title": "Automatizaciones",
-      "subtitle": "Crea flujos de trabajo que reaccionan automáticamente a eventos de WhatsApp®.",
+      "subtitle": "Respuestas automáticas y seguimientos que funcionan solos, incluso cuando estás ocupado.",
       "create": "Crear automatización",
       "retry": "Reintentar",
-      "templatesTitle": "Plantillas de inicio rápido",
+      "templatesTitle": "Empieza con un ejemplo",
       "emptyTitle": "Aún no hay automatizaciones",
       "emptyDesc": "Elige una plantilla de arriba o crea una desde cero.",
       "runs": "{count} ejecución",
@@ -1551,8 +1561,8 @@
     },
     "page": {
       "subtitleSuffix": "Constructor visual de reglas CUANDO → SI → ENTONCES",
-      "hideTemplates": "Ocultar 5 plantillas",
-      "showTemplates": "5 plantillas para pymes",
+      "hideTemplates": "Ocultar ejemplos",
+      "showTemplates": "Ver ejemplos",
       "templatesSuffix": "(5 flujos listos para pymes)",
       "test": "Probar",
       "testTitle": "Probar automatización: {name}",
@@ -2665,7 +2675,7 @@
     "descJoin": "Verifica tu correo y luego acepta la invitación para unirte a tu equipo.",
     "desc": "Empieza gratis y configura tu bandeja de WhatsApp en minutos",
     "fullNameLabel": "Nombre completo",
-    "fullNamePlaceholder": "Juan Pérez",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "Correo electrónico",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "Contraseña",
@@ -3415,7 +3425,7 @@
   },
   "DemoBanner": {
     "text": "DEMO - Tus datos reales se verán así",
-    "textShort": "Modo demo",
+    "textShort": "Demo",
     "tryAnother": "Probar otro negocio",
     "switchShop": "Cambiar tienda",
     "reset": "Restablecer demo",
@@ -3501,7 +3511,7 @@
     "awaitingWhatsApp": "Falta conectar WhatsApp"
   },
   "Billing": {
-    "title": "Facturación y pagos",
+    "title": "Facturación",
     "checkMeta": "Revisa tu factura de Meta",
     "recharge": "Recargar créditos",
     "soon": "Próximamente",
