@@ -21,7 +21,7 @@ export const BUSINESS = {
   city: 'Nagpur',
   supportEmail: 'support@folloup.in',
   /** +91 number shown for support, e.g. "+91 98765 43210". */
-  supportPhone: '+91 96966 26418',
+  supportPhone: '+91 96996 26418',
   /** Support hours, e.g. "Mon–Sat, 10 am – 7 pm IST". */
   supportHours: '',
   /** GSTIN, if registered. */

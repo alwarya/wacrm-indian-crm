@@ -3836,10 +3836,11 @@
       "terms": "Termos",
       "privacy": "Privacidade",
       "refund-policy": "Reembolsos e cancelamento",
-      "contact": "Contato"
+      "contact": "Contato",
+      "features": "Recursos"
     },
     "pricing": {
-      "title": "Preços simples para vender pelo WhatsApp",
+      "title": "Preços do CRM de WhatsApp para empresas indianas",
       "subtitle": "Comece grátis. Faça upgrade quando sua equipe precisar. Preços em INR, com impostos incluídos.",
       "creditsTitle": "Créditos de conversa",
       "creditsDesc": "Recarregue quando quiser. 1 crédito = {price}. Os créditos entram assim que o pagamento é concluído.",
@@ -3865,23 +3866,25 @@
   "Landing": {
     "nav": {
       "pricing": "Preços",
-      "login": "Entrar"
+      "login": "Entrar",
+      "features": "Recursos"
     },
     "hero": {
-      "title": "Venda mais pelo WhatsApp sem perder nenhum cliente",
+      "title": "CRM de WhatsApp para empresas indianas",
       "subtitle": "Uma caixa de entrada do WhatsApp compartilhada para toda a equipe, com cadastro de clientes, transmissões, respostas com IA e faturas com GST. Feito para lojas, clínicas, cursos e serviços na Índia.",
       "cta": "Comece grátis",
       "pricing": "Ver preços",
       "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business.",
       "demoCta": "Ver uma demo do meu negócio",
-      "languages": "Funciona em"
+      "languages": "Funciona em",
+      "tagline": "Venda mais pelo WhatsApp sem perder nenhum cliente"
     },
     "demo": {
       "title": "Veja o FolloUp configurado para o seu negócio",
       "subtitle": "Escolha o tipo de negócio e receba um espaço de exemplo com clientes, conversas e follow-ups em 5 segundos. Sem cadastro."
     },
     "features": {
-      "title": "Tudo o que você precisa para vender pelo WhatsApp",
+      "title": "O que o FolloUp faz",
       "inbox": {
         "title": "Caixa de entrada compartilhada",
         "desc": "Todas as conversas em um só lugar. Atribua clientes à equipe e nunca perca uma resposta."
@@ -3905,7 +3908,9 @@
       "automations": {
         "title": "Automações",
         "desc": "Mensagens de boas-vindas, respostas automáticas e formulários do WhatsApp que trabalham por você."
-      }
+      },
+      "subtitle": "Tudo o que você precisa para vender pelo WhatsApp, na API oficial do WhatsApp Business Cloud da Meta.",
+      "more": "Ver todos os recursos"
     },
     "steps": {
       "title": "Comece em três passos",
@@ -3924,12 +3929,147 @@
     },
     "cta": {
       "title": "Pronto para crescer no WhatsApp?",
-      "subtitle": "Comece no plano gratuito e faça upgrade quando a equipe precisar."
+      "subtitle": "Comece no plano gratuito e faça upgrade quando a equipe precisar.",
+      "whatsapp": "Conversar no WhatsApp",
+      "whatsappNote": "Dúvidas? Fale conosco no WhatsApp: {phone}"
+    },
+    "who": {
+      "title": "Para quem é o FolloUp",
+      "subtitle": "Pequenas empresas em Nagpur e em toda a Índia que falam com os clientes pelo WhatsApp.",
+      "shops": {
+        "title": "Lojas e varejo",
+        "desc": "Mostre produtos, receba pedidos e envie os dados de pagamento UPI no próprio chat."
+      },
+      "clinics": {
+        "title": "Clínicas e salões",
+        "desc": "Confirme horários e envie lembretes para menos clientes faltarem."
+      },
+      "coaching": {
+        "title": "Cursos e aulas",
+        "desc": "Faça follow-up de cada consulta e envie avisos de turma para alunos e pais."
+      },
+      "services": {
+        "title": "Prestadores de serviço",
+        "desc": "Envie orçamentos, receba sinais e mantenha o histórico de cada cliente em um só lugar."
+      }
+    },
+    "pricing": {
+      "title": "Preços simples em rúpias",
+      "subtitle": "Comece grátis. Faça upgrade quando a equipe precisar de mais.",
+      "trial": "{days} dias de teste grátis do Pro",
+      "cta": "Ver todos os preços"
+    },
+    "faq": {
+      "title": "Perguntas frequentes",
+      "what": {
+        "q": "O que é o FolloUp?",
+        "a": "O FolloUp é um CRM de WhatsApp para pequenas empresas indianas. Sua equipe responde aos clientes em uma caixa de entrada compartilhada, acompanha leads e follow-ups, envia transmissões e cria faturas GST, tudo no WhatsApp."
+      },
+      "official": {
+        "q": "O FolloUp usa a API oficial do WhatsApp Business?",
+        "a": "Sim. O FolloUp funciona apenas com a API oficial do WhatsApp Business Cloud da Meta. Não usa WhatsApp Web, login por QR code nem ferramentas não oficiais."
+      },
+      "free": {
+        "q": "Existe um plano grátis?",
+        "a": "Sim. O plano Starter é grátis para até 2 membros da equipe, e o Pro tem {days} dias de teste grátis. As tarifas de conversa do WhatsApp são cobradas diretamente pela Meta."
+      },
+      "languages": {
+        "q": "Em quais idiomas o FolloUp funciona?",
+        "a": "Você pode usar o FolloUp em inglês, hindi ou marata, e as respostas com IA atendem seus clientes nos três idiomas."
+      },
+      "nagpur": {
+        "q": "O FolloUp está disponível em Nagpur?",
+        "a": "Sim. O FolloUp é administrado em Nagpur e atende empresas em toda a Índia. Mande uma mensagem no WhatsApp para {phone} se precisar de ajuda para começar."
+      },
+      "payments": {
+        "q": "Como funcionam os pagamentos?",
+        "a": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente. Você pode pagar com UPI, cartão, internet banking ou carteira digital."
+      }
     }
   },
   "LowCredits": {
     "low": "Saldo baixo: restam {count} créditos. Transmissões e respostas de IA pausam em 0.",
     "empty": "Seus créditos acabaram. Transmissões e respostas automáticas de IA estão pausadas; você ainda pode responder manualmente.",
     "cta": "Recarregar"
+  },
+  "Seo": {
+    "home": {
+      "title": "CRM de WhatsApp para empresas indianas | FolloUp",
+      "description": "FolloUp é um CRM de WhatsApp para pequenas empresas indianas: leads, follow-ups e clientes recorrentes na API oficial do WhatsApp Business. Feito em Nagpur."
+    },
+    "features": {
+      "title": "Recursos do CRM de WhatsApp: caixa de entrada e IA | FolloUp",
+      "description": "Caixa de entrada compartilhada, follow-up de leads, transmissões, respostas com IA, faturas GST e automações para pequenas empresas, na API oficial do WhatsApp Business."
+    },
+    "pricing": {
+      "title": "Preços do CRM de WhatsApp na Índia, comece grátis | FolloUp",
+      "description": "Preços do FolloUp em rúpias: plano Starter grátis, Pro por {pro} ao mês com {days} dias de teste grátis e Enterprise com mensagens ilimitadas. Sem renovação automática."
+    },
+    "contact": {
+      "title": "Fale com a FolloUp, CRM de WhatsApp em Nagpur | FolloUp",
+      "description": "Fale com a FolloUp, o CRM de WhatsApp para pequenas empresas indianas, com sede em Nagpur. Ligue, mande WhatsApp ou e-mail para ajuda com configuração, cobrança ou conta."
+    },
+    "softwareDescription": "CRM de WhatsApp para pequenas empresas indianas: caixa de entrada da equipe, follow-up de leads, transmissões, respostas com IA e faturas GST na API oficial do WhatsApp Business Cloud.",
+    "businessDescription": "A FolloUp cria um CRM de WhatsApp para pequenas empresas em Nagpur e em toda a Índia.",
+    "priceRange": "Grátis até ₹{high} por mês"
+  },
+  "Features": {
+    "title": "Recursos do CRM de WhatsApp para empresas indianas",
+    "subtitle": "Tudo o que o FolloUp faz para sua equipe responder mais rápido, acompanhar cada lead e conquistar clientes recorrentes no WhatsApp.",
+    "official": {
+      "title": "Somente a API oficial do WhatsApp Business Cloud",
+      "desc": "O FolloUp conecta seu número pela API oficial Cloud da Meta. Sem WhatsApp Web, sem login por QR code e sem ferramentas não oficiais, para manter seu número comercial seguro."
+    },
+    "groups": {
+      "chat": "Converse com clientes",
+      "sell": "Venda e faça follow-up",
+      "grow": "Cresça e automatize"
+    },
+    "items": {
+      "inbox": {
+        "title": "Caixa de entrada da equipe",
+        "desc": "Todos os chats do WhatsApp em um só lugar. Atribua clientes à equipe, veja quem respondeu e não perca nenhuma mensagem."
+      },
+      "templates": {
+        "title": "Modelos de mensagem",
+        "desc": "Escreva modelos de mensagem e envie para aprovação da Meta sem sair do FolloUp."
+      },
+      "ai": {
+        "title": "Respostas com IA",
+        "desc": "Responda na hora perguntas sobre produtos e preços em inglês, hindi ou marata, até de madrugada."
+      },
+      "contacts": {
+        "title": "Clientes e follow-ups",
+        "desc": "Etiquetas, notas e lembretes em cada cliente, para que todo lead receba follow-up no prazo."
+      },
+      "pipelines": {
+        "title": "Funis de vendas",
+        "desc": "Mova cada negócio pelas etapas que você escolher e veja de relance com quem falar hoje."
+      },
+      "invoices": {
+        "title": "Faturas GST e UPI",
+        "desc": "Crie uma fatura ou orçamento com GST, envie o PDF no chat e compartilhe seu ID UPI para pagamento."
+      },
+      "broadcasts": {
+        "title": "Transmissões",
+        "desc": "Envie ofertas e lembretes aos clientes certos com modelos aprovados pela Meta."
+      },
+      "automations": {
+        "title": "Automações",
+        "desc": "Mensagens de boas-vindas e respostas automáticas que atendem os clientes enquanto você está ocupado."
+      },
+      "forms": {
+        "title": "Formulários no WhatsApp",
+        "desc": "Colete nomes, reservas e pedidos com formulários dentro do WhatsApp e salve as respostas nos contatos."
+      },
+      "team": {
+        "title": "Funções da equipe",
+        "desc": "Adicione agentes e escolha o que cada pessoa pode ver e fazer."
+      }
+    },
+    "cta": {
+      "title": "Experimente o FolloUp grátis",
+      "subtitle": "Comece no plano grátis ou fale conosco no WhatsApp e ajudamos na configuração."
+    }
   }
 }

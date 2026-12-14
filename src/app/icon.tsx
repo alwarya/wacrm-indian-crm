@@ -9,7 +9,8 @@ import { ImageResponse } from "next/og";
 // Next.js default and can stay on disk harmlessly (or be removed).
 
 export const runtime = "edge";
-export const size = { width: 32, height: 32 };
+// 48px: Google Search shows favicons that are a multiple of 48px.
+export const size = { width: 48, height: 48 };
 export const contentType = "image/png";
 
 export default function Icon() {
@@ -23,12 +24,12 @@ export default function Icon() {
           alignItems: "center",
           justifyContent: "center",
           background: "#0b5d4f", // primary (FolloUp mint green)
-          borderRadius: 6,
+          borderRadius: 9,
         }}
       >
         <svg
-          width="20"
-          height="20"
+          width="30"
+          height="30"
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"

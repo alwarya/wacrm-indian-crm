@@ -2,19 +2,55 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Bot, CheckCheck, FileText, IndianRupee, Megaphone, MessageCircle, Users, Workflow } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import {
+  ArrowRight,
+  Bot,
+  CheckCheck,
+  ChevronDown,
+  FileText,
+  GraduationCap,
+  IndianRupee,
+  Megaphone,
+  MessageCircle,
+  Stethoscope,
+  Store,
+  Users,
+  Workflow,
+  Wrench,
+} from "lucide-react";
+import { getFormatter, getTranslations } from "next-intl/server";
 
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
 import { LanguageChips } from "@/components/landing/language-chips";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
+import { PLANS, TRIAL_DAYS } from "@/lib/billing/plans";
 import { BUSINESS } from "@/lib/legal/business";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import {
+  jsonLd,
+  postalAddress,
+  PRICE_HIGH_INR,
+  PRICE_LOW_INR,
+  schemaPhone,
+  SITE_URL,
+  whatsappUrl,
+} from "@/lib/seo/site";
 import { createClient } from "@/lib/supabase/server";
 
-export const metadata: Metadata = {
-  title: { absolute: `${BUSINESS.brandName} — WhatsApp CRM for Indian businesses` },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Seo.home");
+  return pageMetadata({ title: t("title"), description: t("description"), path: "/" });
+}
+
+const AUDIENCES = [
+  { key: "shops", icon: Store },
+  { key: "clinics", icon: Stethoscope },
+  { key: "coaching", icon: GraduationCap },
+  { key: "services", icon: Wrench },
+] as const;
+
+const FAQ_KEYS = ["what", "official", "free", "languages", "nagpur", "payments"] as const;
 
 const FEATURES = [
   { key: "inbox", icon: MessageCircle },
@@ -42,6 +78,67 @@ export default async function HomePage() {
   if (user) redirect("/dashboard");
 
   const t = await getTranslations("Landing");
+  const tSeo = await getTranslations("Seo");
+  const tBilling = await getTranslations("Billing");
+  const format = await getFormatter();
+  const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
+  const phone = BUSINESS.supportPhone;
+  const faqParams = { days: TRIAL_DAYS, phone };
+  const faqs = FAQ_KEYS.map((k) => ({ key: k, q: t(`faq.${k}.q`), a: t(`faq.${k}.a`, faqParams) }));
+
+  const address = postalAddress();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#software`,
+        name: BUSINESS.brandName,
+        url: SITE_URL,
+        description: tSeo("softwareDescription"),
+        applicationCategory: "BusinessApplication",
+        applicationSubCategory: "CRM",
+        operatingSystem: "Web",
+        inLanguage: ["en", "hi", "mr"],
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "INR",
+          lowPrice: PRICE_LOW_INR,
+          highPrice: PRICE_HIGH_INR,
+          offerCount: PLANS.length,
+          url: `${SITE_URL}/pricing`,
+        },
+        provider: { "@id": `${SITE_URL}/#business` },
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": `${SITE_URL}/#business`,
+        name: BUSINESS.brandName,
+        url: SITE_URL,
+        image: `${SITE_URL}/opengraph-image`,
+        description: tSeo("businessDescription"),
+        telephone: schemaPhone(),
+        email: BUSINESS.supportEmail,
+        ...(address ? { address } : {}),
+        areaServed: [
+          { "@type": "City", name: "Nagpur" },
+          { "@type": "Country", name: "India" },
+        ],
+        priceRange: tSeo("priceRange", { high: format.number(PRICE_HIGH_INR) }),
+        founder: { "@type": "Person", name: BUSINESS.proprietor },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/#faq`,
+        mainEntity: faqs.map(({ q, a }) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border bg-card">
@@ -50,6 +147,9 @@ export default async function HomePage() {
             {BUSINESS.brandName}
           </Link>
           <nav className="flex items-center gap-2 sm:gap-4">
+            <Link href="/features" className="hidden text-[15px] font-semibold text-muted-foreground hover:text-primary sm:inline">
+              {t("nav.features")}
+            </Link>
             <Link href="/pricing" className="text-[15px] font-semibold text-muted-foreground hover:text-primary">
               {t("nav.pricing")}
             </Link>
@@ -66,7 +166,8 @@ export default async function HomePage() {
             <h1 className="text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[44px]">
               {t("hero.title")}
             </h1>
-            <p className="mt-4 text-[17px] leading-relaxed text-muted-foreground">{t("hero.subtitle")}</p>
+            <p className="mt-4 text-xl font-semibold leading-snug text-primary">{t("hero.tagline")}</p>
+            <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{t("hero.subtitle")}</p>
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link href="/signup" className={`${CTA} bg-primary text-primary-foreground hover:bg-primary-hover`}>
                 {t("hero.cta")}
@@ -91,6 +192,7 @@ export default async function HomePage() {
 
         <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
           <h2 className="text-center text-2xl font-bold text-foreground">{t("features.title")}</h2>
+          <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("features.subtitle")}</p>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(({ key, icon: Icon }) => (
               <li key={key} className="rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
@@ -102,9 +204,31 @@ export default async function HomePage() {
               </li>
             ))}
           </ul>
+          <p className="mt-8 text-center">
+            <Link href="/features" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {t("features.more")}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </p>
         </section>
 
         <section className="bg-card py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <h2 className="text-center text-2xl font-bold text-foreground">{t("who.title")}</h2>
+            <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("who.subtitle")}</p>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {AUDIENCES.map(({ key, icon: Icon }) => (
+                <li key={key} className="rounded-2xl border border-border p-6">
+                  <Icon className="size-6 text-primary" strokeWidth={1.5} aria-hidden />
+                  <h3 className="mt-4 text-base font-bold text-foreground">{t(`who.${key}.title`)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`who.${key}.desc`)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 className="text-center text-2xl font-bold text-foreground">{t("steps.title")}</h2>
             <ol className="mt-8 grid gap-5 sm:grid-cols-3">
@@ -119,16 +243,82 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6">
-          <h2 className="text-2xl font-bold text-foreground">{t("cta.title")}</h2>
-          <p className="mt-2 text-[15px] text-muted-foreground">{t("cta.subtitle")}</p>
-          <Link href="/signup" className={`${CTA} mt-6 bg-primary text-primary-foreground hover:bg-primary-hover`}>
-            {t("hero.cta")}
-          </Link>
+        <section className="bg-card py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <h2 className="text-center text-2xl font-bold text-foreground">{t("pricing.title")}</h2>
+            <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("pricing.subtitle")}</p>
+            <ul className="mt-8 grid gap-5 sm:grid-cols-3">
+              {PLANS.map((plan) => (
+                <li
+                  key={plan.id}
+                  className={`rounded-2xl bg-card p-6 ${plan.id === "pro" ? "border-2 border-primary" : "border border-border"}`}
+                >
+                  <h3 className="text-base font-bold text-foreground">{tBilling(`plan.${plan.id}.name`)}</h3>
+                  <p className="mt-2 tabular-nums">
+                    {plan.monthlyInr === 0 ? (
+                      <span className="text-3xl font-bold text-foreground">{tBilling("free")}</span>
+                    ) : (
+                      <>
+                        <span className="text-3xl font-bold text-foreground">{inr(plan.monthlyInr)}</span>
+                        <span className="text-sm font-semibold text-muted-foreground">{tBilling("per.monthly")}</span>
+                      </>
+                    )}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {plan.id === "pro" ? t("pricing.trial", { days: TRIAL_DAYS }) : tBilling(`plan.${plan.id}.tagline`)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-center">
+              <Link href="/pricing" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                {t("pricing.cta")}
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+          <h2 className="text-center text-2xl font-bold text-foreground">{t("faq.title")}</h2>
+          <div className="mt-8 divide-y divide-border rounded-2xl border border-border bg-card">
+            {faqs.map(({ key, q, a }) => (
+              <details key={key} className="group px-6 py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-base font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                  <h3>{q}</h3>
+                  <ChevronDown className="size-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180" aria-hidden />
+                </summary>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-primary-soft py-16">
+          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
+            <h2 className="text-2xl font-bold text-foreground">{t("cta.title")}</h2>
+            <p className="mt-2 text-[15px] text-muted-foreground">{t("cta.subtitle")}</p>
+            <div className="mt-6 flex flex-wrap justify-center gap-3">
+              <Link href="/signup" className={`${CTA} bg-primary text-primary-foreground hover:bg-primary-hover`}>
+                {t("hero.cta")}
+              </Link>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${CTA} gap-2 border border-primary bg-card text-primary hover:bg-primary-soft`}
+              >
+                <MessageCircle className="size-5" aria-hidden />
+                {t("cta.whatsapp")}
+              </a>
+            </div>
+            <p className="mt-3 text-[13px] text-muted-foreground">{t("cta.whatsappNote", { phone })}</p>
+          </div>
         </section>
       </main>
 
       <BusinessFooter />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
     </div>
   );
 }

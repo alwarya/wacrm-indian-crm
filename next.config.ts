@@ -169,6 +169,29 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Public marketing pages hold no per-user data, so they use
+        // no-cache instead of no-store: still revalidated on every load
+        // and never kept by a shared CDN, but the browser may keep them
+        // in its back/forward cache (instant Back, a Lighthouse audit).
+        // The logged-in app keeps no-store so Back after logout can't
+        // show it.
+        source: "/:page(|features|pricing|contact|terms|privacy|refund-policy)",
+        headers: [{ key: "Cache-Control", value: "private, no-cache" }],
+      },
+      {
+        // Keep the logged-in app and the API out of search results even
+        // when a crawler only sees the login redirect (the pages' own
+        // noindex meta never reaches it). Marketing pages stay indexable.
+        source:
+          "/:area(api|auth|join|dashboard|inbox|contacts|pipelines|broadcasts|automations|flows|agents|notifications|settings|integrations|invite|billing|role|projects|templates)/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source:
+          "/:area(api|auth|join|dashboard|inbox|contacts|pipelines|broadcasts|automations|flows|agents|notifications|settings|integrations|invite|billing|role|projects|templates)",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // Security headers on every response, including /_next/static
         // assets (nosniff matters there) and /api/* (HSTS + referrer-
         // policy don't hurt).

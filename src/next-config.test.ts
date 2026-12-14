@@ -13,7 +13,14 @@ async function cacheControlFor(pathname: string) {
 }
 
 describe("next.config Cache-Control", () => {
-  it.each(["/", "/login", "/signup", "/dashboard", "/inbox/123", "/settings/team", "/join/abc"])(
+  it.each(["/", "/features", "/pricing", "/contact", "/terms"])(
+    "lets public page %s use the back/forward cache but not shared caches",
+    async (pathname) => {
+      expect(await cacheControlFor(pathname)).toBe("private, no-cache");
+    },
+  );
+
+  it.each(["/login", "/signup", "/dashboard", "/inbox/123", "/settings/team", "/join/abc"])(
     "keeps %s out of shared caches",
     async (pathname) => {
       const value = await cacheControlFor(pathname);

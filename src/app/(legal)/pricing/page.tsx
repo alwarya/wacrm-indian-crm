@@ -5,8 +5,21 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import { CREDIT_PACKS, termPriceInr } from "@/lib/billing/catalogue";
 import { CREDIT_PRICE_INR, PLANS, TRIAL_DAYS } from "@/lib/billing/plans";
+import { pageMetadata } from "@/lib/seo/page-metadata";
 
-export const metadata: Metadata = { title: "Pricing" };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Seo.pricing");
+  const format = await getFormatter();
+  const pro = PLANS.find((p) => p.id === "pro")?.monthlyInr ?? 0;
+  return pageMetadata({
+    title: t("title"),
+    description: t("description", {
+      pro: format.number(pro, { style: "currency", currency: "INR", maximumFractionDigits: 0 }),
+      days: TRIAL_DAYS,
+    }),
+    path: "/pricing",
+  });
+}
 
 export default async function PricingPage() {
   const t = await getTranslations("Billing");

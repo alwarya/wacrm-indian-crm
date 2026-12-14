@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 
 import { ContactLine, LegalDoc } from "@/components/legal/legal-doc";
-import { BUSINESS, businessName } from "@/lib/legal/business";
+import { getTranslations } from "next-intl/server";
 
-export const metadata: Metadata = { title: "Contact Us" };
+import { BUSINESS, businessName } from "@/lib/legal/business";
+import { pageMetadata } from "@/lib/seo/page-metadata";
+import { whatsappUrl } from "@/lib/seo/site";
+
+// The policy pages are English-only by design, so the title and
+// description stay English too (one language per page).
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations({ locale: "en", namespace: "Seo.contact" });
+  return pageMetadata({ title: t("title"), description: t("description"), path: "/contact" });
+}
 
 export default function ContactPage() {
   return (
@@ -13,6 +22,7 @@ export default function ContactPage() {
       <ContactLine label="Registered address" value={BUSINESS.address} />
       <ContactLine label="Email" value={BUSINESS.supportEmail} href={`mailto:${BUSINESS.supportEmail}`} />
       <ContactLine label="Phone / WhatsApp" value={BUSINESS.supportPhone} href={`tel:${BUSINESS.supportPhone.replace(/\s/g, "")}`} />
+      <ContactLine label="WhatsApp chat" value={whatsappUrl().replace("https://", "")} href={whatsappUrl()} />
       <ContactLine label="Support hours" value={BUSINESS.supportHours} />
       <ContactLine label="GSTIN" value={BUSINESS.gstin} />
       <p>For a payment, include the payment ID from your receipt so we can find it quickly.</p>
