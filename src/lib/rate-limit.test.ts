@@ -1,20 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   __resetRateLimitForTests,
-  checkRateLimit,
+  checkRateLimitLocal,
   getClientIp,
   rateLimitResponse,
 } from "./rate-limit";
 
 const OPTS = { limit: 3, windowMs: 60_000 };
 
-describe("checkRateLimit", () => {
+describe("checkRateLimitLocal", () => {
   beforeEach(() => {
     __resetRateLimitForTests();
   });
 
   it("permits the first request and decrements remaining", () => {
-    const result = checkRateLimit("user:1", OPTS);
+    const result = checkRateLimitLocal("user:1", OPTS);
     expect(result).toMatchObject({
       success: true,
       remaining: 2,
@@ -24,20 +24,20 @@ describe("checkRateLimit", () => {
   });
 
   it("permits exactly `limit` requests then rejects the next", () => {
-    expect(checkRateLimit("user:1", OPTS).success).toBe(true);
-    expect(checkRateLimit("user:1", OPTS).success).toBe(true);
-    expect(checkRateLimit("user:1", OPTS).success).toBe(true);
-    const over = checkRateLimit("user:1", OPTS);
+    expect(checkRateLimitLocal("user:1", OPTS).success).toBe(true);
+    expect(checkRateLimitLocal("user:1", OPTS).success).toBe(true);
+    expect(checkRateLimitLocal("user:1", OPTS).success).toBe(true);
+    const over = checkRateLimitLocal("user:1", OPTS);
     expect(over.success).toBe(false);
     expect(over.remaining).toBe(0);
   });
 
   it("keeps separate counters per key", () => {
-    checkRateLimit("user:1", OPTS);
-    checkRateLimit("user:1", OPTS);
-    checkRateLimit("user:1", OPTS);
+    checkRateLimitLocal("user:1", OPTS);
+    checkRateLimitLocal("user:1", OPTS);
+    checkRateLimitLocal("user:1", OPTS);
     // user:1 is at the cap, user:2 should still be unaffected.
-    const other = checkRateLimit("user:2", OPTS);
+    const other = checkRateLimitLocal("user:2", OPTS);
     expect(other.success).toBe(true);
     expect(other.remaining).toBe(2);
   });
@@ -49,14 +49,14 @@ describe("checkRateLimit", () => {
       vi.setSystemTime(t0);
       __resetRateLimitForTests();
 
-      checkRateLimit("user:1", OPTS);
-      checkRateLimit("user:1", OPTS);
-      checkRateLimit("user:1", OPTS);
-      expect(checkRateLimit("user:1", OPTS).success).toBe(false);
+      checkRateLimitLocal("user:1", OPTS);
+      checkRateLimitLocal("user:1", OPTS);
+      checkRateLimitLocal("user:1", OPTS);
+      expect(checkRateLimitLocal("user:1", OPTS).success).toBe(false);
 
       // Jump just past the window.
       vi.setSystemTime(t0 + OPTS.windowMs + 1);
-      const refreshed = checkRateLimit("user:1", OPTS);
+      const refreshed = checkRateLimitLocal("user:1", OPTS);
       expect(refreshed.success).toBe(true);
       expect(refreshed.remaining).toBe(2);
     } finally {

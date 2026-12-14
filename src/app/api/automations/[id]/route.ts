@@ -12,6 +12,7 @@ import {
 } from '@/lib/automations/validate'
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -76,6 +77,8 @@ export async function PATCH(
   try {
     const ctx = await requireRole('agent')
     accountId = ctx.accountId
+    const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+    if (limited) return limited
   } catch (err) {
     return toErrorResponse(err)
   }
@@ -164,6 +167,8 @@ export async function DELETE(
   try {
     const ctx = await requireRole('agent')
     accountId = ctx.accountId
+    const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+    if (limited) return limited
   } catch (err) {
     return toErrorResponse(err)
   }

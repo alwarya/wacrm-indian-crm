@@ -4,6 +4,7 @@ import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -34,6 +35,8 @@ export async function POST(request: Request) {
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const body = await request.json().catch(() => null)
   if (!body) return NextResponse.json({ error: t('common.invalidJson') }, { status: 400 })

@@ -1,6 +1,7 @@
 import { NextResponse, after } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
 import { decrypt, encrypt, isLegacyFormat } from '@/lib/whatsapp/encryption'
+import { verifyTokenLookupHash } from '@/lib/whatsapp/verify-token'
 import { getMediaUrl, downloadMedia } from '@/lib/whatsapp/meta-api'
 import { mirrorInboundMedia } from '@/lib/whatsapp/mirror-inbound-media'
 import { normalizePhone } from '@/lib/whatsapp/phone-utils'
@@ -180,13 +181,29 @@ export async function GET(request: Request) {
 
     // Public and unauthenticated, and every attempt below decrypts all
     // stored verify tokens: cap attempts per IP.
-    const limit = checkRateLimit(`webhook-verify:${getClientIp(request)}`, RATE_LIMITS.webhookVerify)
+    const limit = await checkRateLimit(`webhook-verify:${getClientIp(request)}`, RATE_LIMITS.webhookVerify)
     if (!limit.success) return rateLimitResponse(limit)
 
-    // Fetch all whatsapp configs to check verify tokens
+    // Fast path: one indexed lookup by keyed hash (migration 079).
+    const tokenHash = verifyTokenLookupHash(verifyToken)
+    const { data: hashed } = await supabaseAdmin()
+      .from('whatsapp_config')
+      .select('id')
+      .eq('verify_token_hash', tokenHash)
+      .limit(1)
+    if (hashed && hashed.length > 0) {
+      return new Response(challenge, {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain' },
+      })
+    }
+
+    // Slow path, only for rows saved before the hash column existed:
+    // decrypt and compare, then store the hash so the next call is fast.
     const { data: configs, error: configError } = await supabaseAdmin()
       .from('whatsapp_config')
       .select('id, verify_token')
+      .is('verify_token_hash', null)
 
     if (configError || !configs) {
       console.error('Error fetching configs for verification:', configError)
@@ -214,21 +231,20 @@ export async function GET(request: Request) {
     }
 
     if (matchedConfig) {
-      // Fire-and-forget GCM upgrade. Safe to run on every subscribe
-      // since it's a no-op once the column is already GCM.
-      if (isLegacyFormat(matchedConfig.verify_token)) {
-        void supabaseAdmin()
-          .from('whatsapp_config')
-          .update({ verify_token: encrypt(verifyToken) })
-          .eq('id', matchedConfig.id)
-          .then(({ error }: { error: unknown }) => {
-            if (error) {
-              console.warn(
-                '[webhook] verify_token GCM upgrade failed:',
-                (error as { message?: string })?.message ?? error,
-              )
-            }
-          })
+      // Store the lookup hash (and upgrade a legacy CBC token to GCM).
+      // Awaited: this path runs once per row, and a serverless function
+      // may stop as soon as the response is sent.
+      const { error: hashErr } = await supabaseAdmin()
+        .from('whatsapp_config')
+        .update({
+          verify_token_hash: tokenHash,
+          ...(isLegacyFormat(matchedConfig.verify_token)
+            ? { verify_token: encrypt(verifyToken) }
+            : {}),
+        })
+        .eq('id', matchedConfig.id)
+      if (hashErr) {
+        console.warn('[webhook] verify_token hash/GCM update failed:', hashErr.message ?? hashErr)
       }
       // Return challenge as plain text
       return new Response(challenge, {

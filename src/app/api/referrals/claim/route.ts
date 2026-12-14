@@ -3,6 +3,7 @@ import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
 import { isDemoModeServer } from '@/lib/demo/server-mode'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const CODE_RE = /^WA-[A-Z]{3}-[0-9A-F]{6}$/
 
@@ -17,6 +18,8 @@ const CODE_RE = /^WA-[A-Z]{3}-[0-9A-F]{6}$/
 export async function POST(request: Request) {
   try {
     const { accountId } = await getCurrentAccount()
+    const limited = await enforceRateLimit(`billing:${accountId}`, RATE_LIMITS.billing)
+    if (limited) return limited
     // Demo visitors share one fake account, so there is nothing to claim.
     if (!isSupabaseConfigured() || (await isDemoModeServer())) {
       return NextResponse.json({ claimed: false })

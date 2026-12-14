@@ -10,8 +10,11 @@ import {
   type CustomDemoBusinessConfig,
   type DemoBusinessType,
 } from '@/lib/demo/mode';
+import { enforceRateLimit, getClientIp, RATE_LIMITS } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
+  const limited = await enforceRateLimit(`demo-session:${getClientIp(request)}`, RATE_LIMITS.demoSession)
+  if (limited) return limited
   const body = await request.json().catch(() => ({}));
   const businessName = String(body?.businessName ?? '').trim();
   const rawType = String(body?.businessType ?? 'boutique') as DemoBusinessType;
@@ -57,7 +60,9 @@ export async function POST(request: Request) {
   return res;
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  const limited = await enforceRateLimit(`demo-session:${getClientIp(request)}`, RATE_LIMITS.demoSession)
+  if (limited) return limited
   resetDemoDb();
   const res = NextResponse.json({ ok: true });
   res.cookies.set(DEMO_COOKIE_NAME, '', { path: '/', maxAge: 0 });

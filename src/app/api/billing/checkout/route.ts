@@ -6,6 +6,7 @@ import { createRazorpayOrder, razorpayKeys } from '@/lib/billing/razorpay'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
 import { isDemoModeServer } from '@/lib/demo/server-mode'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 /**
  * Starts a payment: prices the requested plan or credit pack on the
@@ -16,6 +17,8 @@ export async function POST(request: Request) {
   const t = getRequestT('Api.billing')
   try {
     const { accountId, userId, account } = await requireRole('admin')
+    const limited = await enforceRateLimit(`billing:${accountId}`, RATE_LIMITS.billing)
+    if (limited) return limited
     const keys = razorpayKeys()
     // Demo visitors (cookie or env) must never create real Razorpay orders.
     if (!keys || !isSupabaseConfigured() || (await isDemoModeServer())) {

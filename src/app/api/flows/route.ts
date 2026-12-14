@@ -5,6 +5,7 @@ import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { getFlowTemplate } from '@/lib/flows/templates'
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -53,11 +54,14 @@ export async function POST(request: Request) {
   // Creating a flow is a write — the RLS flows_insert policy requires
   // `agent`, but this route inserts via the service-role client which
   // bypasses RLS, so the role must be enforced here.
+  let writerId: string
   try {
-    await requireRole('agent')
+    writerId = (await requireRole('agent')).userId
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${writerId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const guard = await requireUser()
   if (!guard.ok) {

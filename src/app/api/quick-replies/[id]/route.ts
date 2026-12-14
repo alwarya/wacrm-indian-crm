@@ -8,6 +8,7 @@ import {
 } from '@/lib/quick-replies/patch'
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -31,6 +32,8 @@ export async function PATCH(
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const body = await request.json().catch(() => null)
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -74,6 +77,8 @@ export async function DELETE(
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   if (!isUuid(id)) return notFound()
 

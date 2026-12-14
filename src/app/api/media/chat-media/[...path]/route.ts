@@ -45,7 +45,7 @@ export async function GET(
     return toErrorResponse(err)
   }
 
-  const limit = checkRateLimit(`chat-media:${ctx.userId}`, RATE_LIMITS.whatsappMedia)
+  const limit = await checkRateLimit(`chat-media:${ctx.userId}`, RATE_LIMITS.whatsappMedia)
   if (!limit.success) return rateLimitResponse(limit)
 
   // Same answer for "another account's file" and "no such file", so the

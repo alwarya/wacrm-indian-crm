@@ -1,3 +1,4 @@
+import { createHmac } from 'node:crypto';
 import { encrypt } from './encryption';
 
 /**
@@ -22,4 +23,23 @@ export function resolveVerifyTokenForSave(
   const trimmed = typeof incoming === 'string' ? incoming.trim() : '';
   if (trimmed) return encrypt(trimmed);
   return existingEncrypted ?? null;
+}
+
+/**
+ * Keyed hash of a verify token, stored in `whatsapp_config.verify_token_hash`
+ * (migration 079) so the public webhook GET can find the matching row with
+ * one indexed lookup instead of decrypting every stored token.
+ */
+export function verifyTokenLookupHash(token: string): string {
+  return createHmac('sha256', process.env.ENCRYPTION_KEY ?? '')
+    .update(`webhook-verify-token:${token.trim()}`)
+    .digest('hex');
+}
+
+/** The hash to store on save, or undefined to keep the stored one. */
+export function verifyTokenHashForSave(
+  incoming: string | null | undefined,
+): string | undefined {
+  const trimmed = typeof incoming === 'string' ? incoming.trim() : '';
+  return trimmed ? verifyTokenLookupHash(trimmed) : undefined;
 }
