@@ -11,6 +11,7 @@ const PRIORITY: Record<(typeof INDEXABLE_PATHS)[number], number> = {
   "/terms": 0.3,
   "/privacy": 0.3,
   "/refund-policy": 0.3,
+  "/data-deletion": 0.2,
 };
 
 const isPolicy = (path: string) => (POLICY_PATHS as readonly string[]).includes(path);
