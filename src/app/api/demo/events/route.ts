@@ -11,7 +11,12 @@ export const dynamic = 'force-dynamic';
 // realtime events.
 const STREAM_LIFETIME_MS = 25_000;
 const RECONNECT_DELAY_MS = 1_000;
-export const maxDuration = 30;
+// No `maxDuration` export here on purpose: a route with its own function
+// config is deployed as a separate Vercel function, i.e. separate
+// instances. Demo writes (send, /api/demo/query) emit on the in-memory
+// event bus of *their* instance, so a split-off stream never hears them
+// and the inbox list stops updating live. The self-close above already
+// bounds each stream to 25s.
 
 export async function GET(request: Request) {
   if (!(await isDemoModeServer())) {

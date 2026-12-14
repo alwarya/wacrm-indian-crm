@@ -11,7 +11,8 @@ vi.mock('@/lib/demo/db', () => ({
   getDemoEvents: () => emitter,
 }))
 
-import { GET, maxDuration } from './route'
+import * as route from './route'
+const { GET } = route
 
 async function readAll(res: Response): Promise<string> {
   const reader = res.body!.getReader()
@@ -41,7 +42,9 @@ describe('GET /api/demo/events', () => {
   })
 
   it('closes the stream well before the platform timeout', async () => {
-    expect(maxDuration).toBeLessThanOrEqual(30)
+    // Its own function config would split it from the routes that emit
+    // demo events (separate Vercel instances), so it must not export one.
+    expect('maxDuration' in route).toBe(false)
     const res = await GET(new Request('http://x/api/demo/events'))
     const body = readAll(res)
     emitter.emit('change', { table: 'messages', eventType: 'INSERT', new: {}, old: {} })
