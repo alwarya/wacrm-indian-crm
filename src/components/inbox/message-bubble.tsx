@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import type {
   Message,
@@ -21,6 +22,9 @@ import {
   Phone,
   Copy,
   Lock,
+  AlertCircle,
+  RotateCw,
+  Settings,
   type LucideIcon,
 } from "lucide-react";
 import { format } from "date-fns";
@@ -40,6 +44,13 @@ import {
   type TemplateMessageHeader,
 } from "@/lib/whatsapp/template-message-view";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import {
+  explainSendError,
+  sendErrorDetails,
+  type SendErrorAction,
+  type SendErrorInfo,
+} from "@/lib/whatsapp/send-error-explain";
 
 interface MessageBubbleProps {
   message: Message;
@@ -54,6 +65,10 @@ interface MessageBubbleProps {
    * stays inline and non-clickable.
    */
   onOpenMedia?: (messageId: string) => void;
+  /** Resend a failed optimistic send. Only set when a retry is possible. */
+  onRetry?: () => void;
+  /** Runs a failed bubble's in-chat action (e.g. open the template picker). */
+  onFailureAction?: (action: SendErrorAction) => void;
 }
 
 /**
@@ -380,6 +395,8 @@ export function MessageBubble({
   reactions,
   onToggleReaction,
   onOpenMedia,
+  onRetry,
+  onFailureAction,
 }: MessageBubbleProps) {
   const t = useTranslations("Inbox.bubble");
 
@@ -387,6 +404,14 @@ export function MessageBubble({
   const isInternal = Boolean(message.is_internal);
   const time = format(new Date(message.created_at), "HH:mm");
   const failure = isAgent && !isInternal ? failureReason(message) : null;
+  const failedSend =
+    isAgent && !isInternal && message.status === "failed"
+      ? explainSendError({
+          metaCode: message.error_code ?? null,
+          appCode: message.send_error_code ?? null,
+          raw: failure,
+        })
+      : null;
 
   if (isInternal) {
     return (
@@ -476,19 +501,92 @@ export function MessageBubble({
           {isAgent && <StatusIcon status={message.status} title={failure} />}
         </div>
       </div>
-      {failure && (
-        <p
-          className="mt-0.5 px-1 text-xs leading-tight text-muted-foreground"
-          title={failure}
-        >
-          {t("notDelivered")}: {failure}
-        </p>
+      {failedSend && (
+        <SendFailureNote
+          info={failedSend}
+          onRetry={onRetry}
+          onAction={onFailureAction}
+        />
       )}
       {reactions && reactions.length > 0 && onToggleReaction && (
         <MessageReactions
           reactions={reactions}
           onToggle={onToggleReaction}
         />
+      )}
+    </div>
+  );
+}
+
+/**
+ * Under a failed outbound bubble: what went wrong in plain words, the next
+ * step, one action, and Meta's raw reason as a small "Details" line.
+ */
+function SendFailureNote({
+  info,
+  onRetry,
+  onAction,
+}: {
+  info: SendErrorInfo;
+  onRetry?: () => void;
+  onAction?: (action: SendErrorAction) => void;
+}) {
+  const t = useTranslations("Inbox.sendError");
+  const details = sendErrorDetails(info);
+  const actionClass =
+    "inline-flex min-h-9 items-center gap-1 rounded-lg border border-primary/40 bg-white px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-transparent";
+
+  let action: ReactNode = null;
+  if (info.action === "retry" && onRetry) {
+    action = (
+      <button type="button" onClick={onRetry} className={actionClass}>
+        <RotateCw className="h-3.5 w-3.5" aria-hidden />
+        {t("actions.retry")}
+      </button>
+    );
+  } else if (info.action === "pick_template" && onAction) {
+    action = (
+      <button type="button" onClick={() => onAction("pick_template")} className={actionClass}>
+        <LayoutTemplate className="h-3.5 w-3.5" aria-hidden />
+        {t("actions.pick_template")}
+      </button>
+    );
+  } else if (info.action === "open_templates") {
+    action = (
+      <Link href="/templates" className={actionClass}>
+        <LayoutTemplate className="h-3.5 w-3.5" aria-hidden />
+        {t("actions.open_templates")}
+      </Link>
+    );
+  } else if (info.action === "open_settings") {
+    action = (
+      <Link href="/settings?tab=whatsapp" className={actionClass}>
+        <Settings className="h-3.5 w-3.5" aria-hidden />
+        {t("actions.open_settings")}
+      </Link>
+    );
+  }
+
+  return (
+    <div
+      role="status"
+      className="mt-1 w-full max-w-sm rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-left dark:border-red-900/50 dark:bg-red-950/30"
+    >
+      <p className="flex items-start gap-1.5 text-xs font-semibold text-red-700 dark:text-red-300">
+        <AlertCircle className="mt-px h-3.5 w-3.5 flex-shrink-0" aria-hidden />
+        {t(`${info.kind}.title`)}
+      </p>
+      <p className="mt-0.5 text-xs leading-relaxed text-foreground/80">
+        {t(`${info.kind}.hint`)}
+      </p>
+      {action && <div className="mt-2">{action}</div>}
+      {details && (
+        <p
+          className="mt-1.5 line-clamp-2 break-words text-xs text-muted-foreground"
+          title={details}
+        >
+          {t("details", { text: details })}
+        </p>
       )}
     </div>
   );

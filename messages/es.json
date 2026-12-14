@@ -583,7 +583,9 @@
       "notePlaceholder": "Nota para tu equipo…",
       "switchToNote": "Escribir nota interna",
       "switchToReply": "Volver a respuesta de WhatsApp",
-      "saveNote": "Guardar nota"
+      "saveNote": "Guardar nota",
+      "sessionExpiredNoTemplates": "Ventana de 24 horas cerrada. Necesitas una plantilla aprobada para volver a escribirle.",
+      "createTemplate": "Crear plantilla"
     },
     "bubble": {
       "photo": "Foto",
@@ -655,7 +657,13 @@
       "send": "Enviar plantilla",
       "headerVarLabel": "Encabezado {var}",
       "bodyVarLabel": "Cuerpo {var}",
-      "urlButtonVarLabel": "Botón de URL \"{text}\": valor para {var}"
+      "urlButtonVarLabel": "Botón de URL \"{text}\": valor para {var}",
+      "emptyTitle": "Aún no tienes plantillas propias",
+      "emptyBody": "Pasadas 24 horas, WhatsApp solo permite plantillas aprobadas. Crea una aquí. Meta suele aprobarla en minutos o pocas horas.",
+      "suggestLabel": "Una buena primera plantilla",
+      "createFollowUp": "Crear plantilla de seguimiento",
+      "openManager": "Abrir WhatsApp Manager",
+      "samplesHidden": "Las plantillas de ejemplo de Meta, como hello_world, están ocultas. Solo funcionan desde números de prueba."
     },
     "sidebar": {
       "contactInfo": "Información del contacto",
@@ -687,6 +695,79 @@
       "resumed": "IA reanudada.",
       "updateError": "No se pudo actualizar el asistente de IA.",
       "networkError": "No se pudo conectar con el servidor."
+    },
+    "sendError": {
+      "sample_template": {
+        "title": "No se puede enviar la plantilla de ejemplo",
+        "hint": "La plantilla hello_world de Meta solo funciona desde números de prueba. Elige una de tus plantillas aprobadas."
+      },
+      "window_closed": {
+        "title": "Ventana de 24 horas cerrada",
+        "hint": "Este cliente escribió hace más de 24 horas. Envía una plantilla aprobada para retomar el contacto."
+      },
+      "template_missing": {
+        "title": "Plantilla no encontrada",
+        "hint": "Meta no tiene una plantilla aprobada con este nombre e idioma. Revísala en Plantillas."
+      },
+      "template_params": {
+        "title": "Los valores de la plantilla no coinciden",
+        "hint": "Un marcador está vacío o tiene un formato incorrecto. Vuelve a elegir la plantilla y completa todos los valores."
+      },
+      "template_paused": {
+        "title": "Meta pausó la plantilla",
+        "hint": "Los clientes la reportaron y Meta la pausó. Edítala o usa otra."
+      },
+      "undeliverable": {
+        "title": "No se pudo llegar a este número",
+        "hint": "Puede que el número no tenga WhatsApp o que su app esté desactualizada. Revisa el número o llámale."
+      },
+      "opted_out": {
+        "title": "El cliente detuvo los mensajes de marketing",
+        "hint": "Eligió no recibir mensajes de marketing. Envía una plantilla de utilidad o espera a que te escriba."
+      },
+      "meta_limited": {
+        "title": "Meta retuvo este mensaje",
+        "hint": "Meta limita cuántos mensajes de marketing recibe una persona. Inténtalo mañana o espera su respuesta."
+      },
+      "pair_rate_limit": {
+        "title": "Demasiados mensajes a este cliente",
+        "hint": "Meta limita la velocidad de envío a un mismo número. Espera un minuto y reintenta."
+      },
+      "rate_limit": {
+        "title": "Envías demasiado rápido",
+        "hint": "Meta está frenando los envíos desde tu número. Espera unos minutos y reintenta."
+      },
+      "payment": {
+        "title": "Problema de facturación en Meta",
+        "hint": "Agrega o corrige el método de pago en Meta Business Settings, Facturación. Luego reintenta."
+      },
+      "not_allowed": {
+        "title": "Número fuera de la lista de prueba",
+        "hint": "Un número de prueba solo puede escribir a números añadidos en API Setup de Meta. Añádelo allí o conecta tu número real."
+      },
+      "not_connected": {
+        "title": "WhatsApp no está conectado",
+        "hint": "Vuelve a conectar WhatsApp en Configuración y reintenta."
+      },
+      "temporary": {
+        "title": "Fallo temporal de Meta",
+        "hint": "El problema es de Meta. Reintenta en un minuto."
+      },
+      "network": {
+        "title": "Sin conexión a internet",
+        "hint": "Revisa tu conexión y reintenta."
+      },
+      "unknown": {
+        "title": "Mensaje no enviado",
+        "hint": "Reintenta. Si sigue fallando, comparte los detalles de abajo con soporte."
+      },
+      "actions": {
+        "retry": "Reintentar",
+        "pick_template": "Elegir plantilla",
+        "open_templates": "Abrir plantillas",
+        "open_settings": "Abrir configuración"
+      },
+      "details": "Detalles: {text}"
     }
   },
   "Contacts": {

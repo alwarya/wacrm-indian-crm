@@ -583,7 +583,9 @@
       "notePlaceholder": "Nota para a equipe…",
       "switchToNote": "Escrever nota interna",
       "switchToReply": "Voltar para resposta do WhatsApp",
-      "saveNote": "Salvar nota"
+      "saveNote": "Salvar nota",
+      "sessionExpiredNoTemplates": "Janela de 24 horas fechada. Você precisa de um modelo aprovado para escrever de novo.",
+      "createTemplate": "Criar modelo"
     },
     "bubble": {
       "photo": "Foto",
@@ -655,7 +657,13 @@
       "send": "Enviar modelo",
       "headerVarLabel": "Cabeçalho {var}",
       "bodyVarLabel": "Corpo {var}",
-      "urlButtonVarLabel": "Botão de URL \"{text}\" — valor para {var}"
+      "urlButtonVarLabel": "Botão de URL \"{text}\" — valor para {var}",
+      "emptyTitle": "Você ainda não tem modelos próprios",
+      "emptyBody": "Depois de 24 horas, o WhatsApp só permite modelos aprovados. Crie um aqui. A Meta costuma aprovar em minutos ou poucas horas.",
+      "suggestLabel": "Um bom primeiro modelo",
+      "createFollowUp": "Criar modelo de acompanhamento",
+      "openManager": "Abrir WhatsApp Manager",
+      "samplesHidden": "Os modelos de exemplo da Meta, como hello_world, estão ocultos. Eles só funcionam em números de teste."
     },
     "sidebar": {
       "contactInfo": "Informações do contato",
@@ -687,6 +695,79 @@
       "resumed": "IA retomada.",
       "updateError": "Não foi possível atualizar o assistente de IA.",
       "networkError": "Não foi possível conectar ao servidor."
+    },
+    "sendError": {
+      "sample_template": {
+        "title": "Não é possível enviar o modelo de exemplo",
+        "hint": "O modelo hello_world da Meta só funciona em números de teste. Escolha um dos seus modelos aprovados."
+      },
+      "window_closed": {
+        "title": "Janela de 24 horas fechada",
+        "hint": "Este cliente escreveu há mais de 24 horas. Envie um modelo aprovado para retomar o contato."
+      },
+      "template_missing": {
+        "title": "Modelo não encontrado",
+        "hint": "A Meta não tem um modelo aprovado com este nome e idioma. Confira em Modelos."
+      },
+      "template_params": {
+        "title": "Os valores do modelo não batem",
+        "hint": "Um marcador está vazio ou em formato errado. Escolha o modelo de novo e preencha todos os valores."
+      },
+      "template_paused": {
+        "title": "A Meta pausou o modelo",
+        "hint": "Clientes denunciaram este modelo e a Meta o pausou. Edite-o ou use outro."
+      },
+      "undeliverable": {
+        "title": "Não foi possível alcançar este número",
+        "hint": "O número pode não ter WhatsApp ou o app está desatualizado. Confira o número ou ligue."
+      },
+      "opted_out": {
+        "title": "O cliente parou as mensagens de marketing",
+        "hint": "Ele escolheu não receber marketing. Envie um modelo de utilidade ou espere ele escrever."
+      },
+      "meta_limited": {
+        "title": "A Meta segurou esta mensagem",
+        "hint": "A Meta limita quantas mensagens de marketing uma pessoa recebe. Tente amanhã ou espere a resposta."
+      },
+      "pair_rate_limit": {
+        "title": "Mensagens demais para este cliente",
+        "hint": "A Meta limita a velocidade de envio para um número. Espere um minuto e tente de novo."
+      },
+      "rate_limit": {
+        "title": "Envios rápidos demais",
+        "hint": "A Meta está freando os envios do seu número. Espere alguns minutos e tente de novo."
+      },
+      "payment": {
+        "title": "Problema de cobrança na Meta",
+        "hint": "Adicione ou corrija a forma de pagamento em Meta Business Settings, Cobrança. Depois tente de novo."
+      },
+      "not_allowed": {
+        "title": "Número fora da lista de teste",
+        "hint": "Um número de teste só envia para números adicionados no API Setup da Meta. Adicione lá ou conecte seu número real."
+      },
+      "not_connected": {
+        "title": "WhatsApp não está conectado",
+        "hint": "Reconecte o WhatsApp em Configurações e tente de novo."
+      },
+      "temporary": {
+        "title": "Falha temporária da Meta",
+        "hint": "O problema é da Meta. Tente de novo em um minuto."
+      },
+      "network": {
+        "title": "Sem conexão com a internet",
+        "hint": "Confira sua conexão e tente de novo."
+      },
+      "unknown": {
+        "title": "Mensagem não enviada",
+        "hint": "Tente de novo. Se continuar falhando, envie os detalhes abaixo ao suporte."
+      },
+      "actions": {
+        "retry": "Tentar de novo",
+        "pick_template": "Escolher modelo",
+        "open_templates": "Abrir modelos",
+        "open_settings": "Abrir configurações"
+      },
+      "details": "Detalhes: {text}"
     }
   },
   "Contacts": {

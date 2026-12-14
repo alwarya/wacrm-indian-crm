@@ -28,6 +28,8 @@ import {
   IndianRupee,
   CalendarClock,
 } from "lucide-react";
+import Link from "next/link";
+import { FOLLOW_UP_TEMPLATE_NAME } from "@/lib/templates/library";
 import {
   Popover,
   PopoverContent,
@@ -131,6 +133,11 @@ const QUICK_EMOJIS = [
 interface MessageComposerProps {
   conversationId: string;
   sessionExpired: boolean;
+  /**
+   * Whether the account has an approved template it can send (Meta's
+   * samples excluded). null while loading. Drives the expired-window bar.
+   */
+  hasApprovedTemplates?: boolean | null;
   onSend: (text: string, replyToId?: string) => void;
   onSendNote?: (text: string) => void;
   onSendMedia: (payload: SendMediaPayload) => void;
@@ -160,6 +167,7 @@ const OPUS_ENCODER_PATH = "/opus/encoderWorker.min.js";
 export function MessageComposer({
   conversationId,
   sessionExpired,
+  hasApprovedTemplates = null,
   onSend,
   onSendNote,
   onSendMedia,
@@ -622,19 +630,31 @@ export function MessageComposer({
         </div>
       )}
       {sessionExpired && (
-        <div className="mb-2 flex items-center justify-between rounded-lg bg-amber-500/10 px-3 py-2">
-          <p className="text-xs text-amber-400">
-            {t("sessionExpiredHint")}
+        <div className="mb-2 flex items-center justify-between gap-2 rounded-lg bg-amber-500/10 px-3 py-2">
+          <p className="text-xs text-amber-800 dark:text-amber-300">
+            {hasApprovedTemplates === false
+              ? t("sessionExpiredNoTemplates")
+              : t("sessionExpiredHint")}
           </p>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 text-xs text-amber-400 hover:text-amber-300"
-            onClick={onOpenTemplates}
-          >
-            <LayoutTemplate className="mr-1 h-3 w-3" />
-            {t("templates")}
-          </Button>
+          {hasApprovedTemplates === false ? (
+            <Link
+              href={`/templates?use=${FOLLOW_UP_TEMPLATE_NAME}`}
+              className="inline-flex min-h-9 flex-shrink-0 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-amber-800 hover:bg-amber-500/10 dark:text-amber-300"
+            >
+              <Plus className="h-3.5 w-3.5" aria-hidden />
+              {t("createTemplate")}
+            </Link>
+          ) : (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-7 flex-shrink-0 text-xs text-amber-800 hover:text-amber-900 dark:text-amber-300 dark:hover:text-amber-200"
+              onClick={onOpenTemplates}
+            >
+              <LayoutTemplate className="mr-1 h-3 w-3" />
+              {t("templates")}
+            </Button>
+          )}
         </div>
       )}
 

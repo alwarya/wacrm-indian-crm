@@ -31,11 +31,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
 import { TemplateGallery } from './template-gallery';
-import { templateIn, type LibraryLanguage, type LibraryTemplate } from '@/lib/templates/library';
+import {
+  TEMPLATE_LIBRARY,
+  libraryLanguageForLocale,
+  templateIn,
+  type LibraryLanguage,
+  type LibraryTemplate,
+} from '@/lib/templates/library';
 import {
   Dialog,
   DialogContent,
@@ -307,7 +313,7 @@ export function TemplateManager() {
     setDialogOpen(true);
   }
 
-  function useLibraryTemplate(tpl: LibraryTemplate, language: LibraryLanguage) {
+  function startFromLibrary(tpl: LibraryTemplate, language: LibraryLanguage) {
     const content = templateIn(tpl, language);
     setEditingId(null);
     setForm({
@@ -323,6 +329,24 @@ export function TemplateManager() {
     });
     setDialogOpen(true);
   }
+
+  // Live Chat links here as /templates?use=<library name> (for example the
+  // follow-up suggestion after the 24-hour window). Open the builder
+  // pre-filled with that template once, then drop the query so a refresh
+  // doesn't reopen it. Read from window (not useSearchParams) so the page
+  // needs no Suspense boundary.
+  const locale = useLocale();
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get('use');
+    if (!name) return;
+    const tpl = TEMPLATE_LIBRARY.find((x) => x.name === name);
+    if (tpl) startFromLibrary(tpl, libraryLanguageForLocale(locale));
+    params.delete('use');
+    const qs = params.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${qs ? `?${qs}` : ''}`);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function handleSubmit() {
     // AUTHENTICATION is blocked by the persistent banner + disabled
@@ -605,7 +629,7 @@ export function TemplateManager() {
       {/* A new account sees the ready-made templates first. Once the owner
           has templates of their own, those (with status) come first and the
           gallery moves below them. */}
-      {templates.length === 0 && <TemplateGallery onUse={useLibraryTemplate} />}
+      {templates.length === 0 && <TemplateGallery onUse={startFromLibrary} />}
 
       <h2 className="pt-2 text-base font-bold text-foreground">{t('yourTemplates')}</h2>
 
@@ -824,7 +848,7 @@ export function TemplateManager() {
 
       {templates.length > 0 && (
         <div className="pt-4">
-          <TemplateGallery onUse={useLibraryTemplate} />
+          <TemplateGallery onUse={startFromLibrary} />
         </div>
       )}
 

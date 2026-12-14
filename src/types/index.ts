@@ -312,6 +312,12 @@ export interface Message {
   error_code?: number | null;
   error_title?: string | null;
   error_details?: string | null;
+  /**
+   * Client-only: our own send-route error code (`window_closed`,
+   * `whatsapp_not_configured`, `network`) for an optimistic bubble whose
+   * send failed before reaching Meta. Never stored.
+   */
+  send_error_code?: string | null;
   is_internal?: boolean;
 }
 
