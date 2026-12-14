@@ -257,7 +257,7 @@ export function MediaDocumentBubble({
   const { downloading, download } = useMediaDownload(message, t);
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 items-center gap-2">
       <a
         href={displayMediaUrl(message.media_url)}
         target="_blank"
@@ -271,7 +271,12 @@ export function MediaDocumentBubble({
         className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-muted/50 px-3 py-2 text-sm hover:bg-muted"
       >
         <FileText className="h-5 w-5 shrink-0 text-muted-foreground" />
-        <span className="truncate">{message.content_text || t("document")}</span>
+        {/* Up to three lines, broken anywhere, so names like
+            "Proforma Invoice PI/26-27/0003 Total: ₹10,000.00" stay readable
+            and never widen the bubble. */}
+        <span className="line-clamp-3 min-w-0 break-words [overflow-wrap:anywhere]">
+          {message.content_text || t("document")}
+        </span>
       </a>
       <MediaActionButton
         icon={Download}
