@@ -90,7 +90,8 @@ export function AiThreadBanner({
               : {}
             : { assigned_agent_id: null }),
         });
-        toast.success(paused ? t("tookOver") : t("resumed"));
+        // No success toast: the banner itself flips at once, and on phones
+        // a toast would sit on top of the message box.
       } catch {
         toast.error(t("networkError"));
       } finally {

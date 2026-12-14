@@ -595,7 +595,7 @@ function InboxPageInner() {
       {/* WhatsApp connection banner — in the flex column, not absolute,
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (
-        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-[#f3d9a4] bg-[#fef3c7] px-4 py-2 text-[#92400e]">
+        <div className="kb-hide flex shrink-0 items-center justify-center gap-2 border-b border-[#f3d9a4] bg-[#fef3c7] px-4 py-2 text-[#92400e]">
           <WifiOff className="h-4 w-4 shrink-0" aria-hidden />
           <p className="text-xs font-medium">
             {t("whatsappNotConnected")}{" "}

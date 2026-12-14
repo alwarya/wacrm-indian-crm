@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { AuthProvider, useAuth } from "@/hooks/use-auth";
+import { useVisualViewportVars } from "@/hooks/use-visual-viewport-vars";
 import { claimPendingReferral } from "@/lib/referrals/pending";
 import { Sidebar } from "@/components/layout/sidebar";
 import { PageHeaderBar } from "@/components/layout/page-header-bar";
@@ -24,6 +25,7 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const fullBleed = usePathname().startsWith("/inbox");
   const t = useTranslations("DashboardShell");
+  useVisualViewportVars();
 
   // Sidebar drawer state — only used on mobile. On lg+ the sidebar is
   // always visible and this stays at `false` (ignored by the component).
@@ -54,7 +56,12 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
   if (!user) return null;
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-background">
+    // Pinned to the visible part of the screen (see useVisualViewportVars),
+    // so the iPhone keyboard can't push the header away or hide the composer.
+    <div
+      className="fixed inset-x-0 flex overflow-hidden bg-background"
+      style={{ top: "var(--vv-top, 0px)", height: "var(--vv-height, 100dvh)" }}
+    >
       <BrandingSync />
       {/* Reports this tab's online/away presence once we know a user is
           signed in. Headless — renders nothing. */}
@@ -64,18 +71,26 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
       <BrowserNotificationsListener />
       <Sidebar open={sidebarOpen} onClose={closeSidebar} />
       <div className="flex flex-1 flex-col overflow-hidden">
-        <DemoBanner />
-        <Header onOpenSidebar={() => setSidebarOpen(true)} />
+        {/* In Live Chat, .kb-hide steps aside on phones while the keyboard
+            is open, so the chat and its composer keep the room that is left. */}
+        <div className={fullBleed ? "kb-hide contents" : "contents"}>
+          <DemoBanner />
+          <Header onOpenSidebar={() => setSidebarOpen(true)} />
+        </div>
         {/* Thinner horizontal padding on mobile so cards have room to breathe. */}
         <main className={fullBleed ? "flex min-h-0 flex-1 flex-col overflow-hidden" : "flex-1 overflow-y-auto p-4 sm:p-6 lg:p-10"}>
           {/* Above every page: writes are being rejected and here's why.
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />
-          <PageHeaderBar />
+          <div className={fullBleed ? "kb-hide contents" : "contents"}>
+            <PageHeaderBar />
+          </div>
           {children}
           {/* Credits warning sits under the page on phones; desktop shows
               it as a header pill. */}
-          <LowCreditBanner />
+          <div className={fullBleed ? "kb-hide contents" : "contents"}>
+            <LowCreditBanner />
+          </div>
         </main>
       </div>
     </div>

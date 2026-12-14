@@ -235,6 +235,14 @@ export function MessageThread({
   );
   const [tookOverByHuman, setTookOverByHuman] = useState(false);
   const [aiToggleBusy, setAiToggleBusy] = useState(false);
+  // Short-lived "You took over · AI paused" line above the composer.
+  const [aiNotice, setAiNotice] = useState<"tookOver" | "paused" | "resumed" | null>(null);
+  useEffect(() => {
+    if (!aiNotice) return;
+    const id = window.setTimeout(() => setAiNotice(null), 4000);
+    return () => window.clearTimeout(id);
+  }, [aiNotice]);
+  useEffect(() => setAiNotice(null), [conversation?.id]);
 
   useEffect(() => {
     setAiPaused(Boolean(conversation?.ai_autoreply_disabled));
@@ -284,22 +292,19 @@ export function MessageThread({
             throw new Error("Failed to update AI status");
           }
         }
-        toast.success(
-          tookOver
-            ? "You took over. AI paused."
-            : paused
-              ? "AI paused"
-              : "AI resumed",
-        );
+        // A small chip above the composer, not a toast: on phones a toast
+        // lands right on top of the message box while the person types.
+        setAiNotice(tookOver ? "tookOver" : paused ? "paused" : "resumed");
       } catch {
         setAiPaused(!paused);
         setTookOverByHuman(false);
-        toast.error("Could not update AI status");
+        setAiNotice(null);
+        toast.error(t("aiStatusFailed"));
       } finally {
         setAiToggleBusy(false);
       }
     },
-    [conversation, isDemoMode],
+    [conversation, isDemoMode, t],
   );
 
   const handleHumanTyping = useCallback(() => {
@@ -687,6 +692,29 @@ export function MessageThread({
     }
     el.scrollTop = el.scrollHeight;
   }, [messages]);
+
+  // Keep the latest message in view when the message area shrinks, e.g.
+  // the phone keyboard opens, the composer grows, or a chip appears above
+  // it. Only while the person was already at (or near) the bottom, so
+  // reading older messages is never interrupted.
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const NEAR_BOTTOM_PX = 96;
+    let pinned = true;
+    const onScroll = () => {
+      pinned = el.scrollHeight - el.scrollTop - el.clientHeight < NEAR_BOTTOM_PX;
+    };
+    const ro = new ResizeObserver(() => {
+      if (pinned) el.scrollTop = el.scrollHeight;
+    });
+    el.addEventListener("scroll", onScroll, { passive: true });
+    ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      ro.disconnect();
+    };
+  }, [conversation?.id]);
 
   const handleSendNote = useCallback(
     async (text: string) => {
@@ -1674,6 +1702,24 @@ export function MessageThread({
         error={conversation.last_autoreply_error}
         at={conversation.last_autoreply_at}
       />
+
+      {aiNotice && (
+        <div className="flex justify-end px-3 pt-1.5 sm:px-4" role="status" aria-live="polite">
+          <span
+            data-testid="ai-notice"
+            className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-xs text-muted-foreground"
+          >
+            {aiNotice === "resumed" ? (
+              <Bot className="size-3 shrink-0 text-primary" aria-hidden />
+            ) : aiNotice === "tookOver" ? (
+              <UserRound className="size-3 shrink-0 text-primary" aria-hidden />
+            ) : (
+              <Pause className="size-3 shrink-0" aria-hidden />
+            )}
+            <span className="truncate">{t(`aiNotice.${aiNotice}`)}</span>
+          </span>
+        </div>
+      )}
 
       {/* Composer */}
       <MessageComposer

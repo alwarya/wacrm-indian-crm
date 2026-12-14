@@ -11,6 +11,22 @@ import { DEFAULT_MODE } from "@/lib/themes";
 // server vs client. Lets us match the server-rendered default on first
 // paint, then adopt the real mode.
 const noopSubscribe = () => () => {};
+// Phones get toasts at the top: at the bottom they cover the chat composer
+// (and the keyboard) while the person is typing.
+const PHONE_QUERY = "(max-width: 639px)";
+function subscribePhone(cb: () => void) {
+  const mq = window.matchMedia(PHONE_QUERY);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+}
+function useIsPhone() {
+  return useSyncExternalStore(
+    subscribePhone,
+    () => window.matchMedia(PHONE_QUERY).matches,
+    () => false,
+  );
+}
+
 function useIsClient() {
   return useSyncExternalStore(
     noopSubscribe,
@@ -35,10 +51,11 @@ function useIsClient() {
 export function ThemedToaster() {
   const { mode } = useTheme();
   const isClient = useIsClient();
+  const isPhone = useIsPhone();
   return (
     <Toaster
       theme={isClient ? mode : DEFAULT_MODE}
-      position="bottom-right"
+      position={isPhone ? "top-center" : "bottom-right"}
       toastOptions={{
         classNames: { error: "!border-l-4 !border-l-[#dc2626]" },
         style: {
