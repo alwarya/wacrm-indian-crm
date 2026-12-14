@@ -1,5 +1,6 @@
 import { getDemoEvents, type DemoRealtimeEvent } from '@/lib/demo/db';
 import { isDemoModeServer } from '@/lib/demo/server-mode';
+import { enforceRateLimit, getClientIp, RATE_LIMITS } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,6 +20,8 @@ const RECONNECT_DELAY_MS = 1_000;
 // bounds each stream to 25s.
 
 export async function GET(request: Request) {
+  const limited = await enforceRateLimit(`demo-session:${getClientIp(request)}`, RATE_LIMITS.demoSession)
+  if (limited) return limited
   if (!(await isDemoModeServer())) {
     return new Response('Demo mode inactive', { status: 403 });
   }

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { authenticateCron } from '@/lib/cron-auth'
 import { supabaseAdmin } from '@/lib/flows/admin-client'
 import { checkRunTimeout, markRunTimedOut } from '@/lib/flows/timeout'
+import { dbErrorResponse } from '@/lib/api/db-error'
 
 const TIMEOUT_SWEEP_PAGE_SIZE = 500
 const TIMEOUT_SWEEP_MAX_PAGES = 20
@@ -55,7 +56,7 @@ export async function GET(request: Request) {
     })
     if (error) {
       console.error('[flows-cron] timed-out run scan failed:', error.message)
-      return NextResponse.json({ error: error.message, swept }, { status: 500 })
+      return dbErrorResponse('/api/flows/cron', error, { swept })
     }
 
     const rows = (runs ?? []) as TimedOutRunRow[]

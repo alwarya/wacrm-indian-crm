@@ -4,6 +4,7 @@ import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { razorpayKeys, verifyCheckoutSignature } from '@/lib/billing/razorpay'
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { isDemoModeServer } from '@/lib/demo/server-mode'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 /**
  * Checkout's success handler posts here. A valid signature proves
@@ -15,6 +16,8 @@ export async function POST(request: Request) {
   const t = getRequestT('Api.billing')
   try {
     const { accountId } = await getCurrentAccount()
+    const limited = await enforceRateLimit(`billing:${accountId}`, RATE_LIMITS.billing)
+    if (limited) return limited
     const keys = razorpayKeys()
     // Demo visitors never have a real order to fulfil.
     if (!keys || (await isDemoModeServer())) return NextResponse.json({ error: t('notConfigured') }, { status: 503 })

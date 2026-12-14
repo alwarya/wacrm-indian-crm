@@ -1,27 +1,21 @@
 /**
- * In-memory per-key rate limiter.
+ * Fixed-window rate limiter shared by every server instance.
  *
- * Fixed-window counter (not token bucket): every identifier gets a
- * fresh N-request budget each window. Simple, allocation-light, and
- * fine for a single-instance VPS — which is how forkers of this
- * template will usually deploy.
+ * Counts live in Postgres (`public.rate_limits`, migration 080) and are
+ * bumped atomically by the `rate_limit_hit` RPC, so a limit holds across
+ * Vercel instances, regions and cold starts. Keys are SHA-256 hashed
+ * before they are stored, so IPs and user ids never land in the table.
  *
- * Trade-off: a single Node process holds the Map, so horizontal scale
- * (multiple regions, multiple Hostinger nodes, Vercel serverless fan-
- * out) silently defeats the limit. If you scale beyond one instance,
- * swap the `check` implementation for Redis / Upstash / Cloudflare
- * Durable Objects keeping the same return shape. The call sites won't
- * change.
- *
- * Memory: entries are ~50 bytes each. With LIGHT_SWEEP below, expired
- * keys get cleared opportunistically on every ~1 000th call, so a
- * healthy instance stays in the low-MB range even with thousands of
- * distinct users. No background timer — works in serverless edge
- * runtimes that don't keep timers alive across requests.
+ * If the shared store can't be reached (no Supabase configured, demo
+ * env, a network error) the call falls back to the per-instance Map
+ * below: limits get weaker, but requests are never refused because the
+ * limiter itself failed. Tests use the Map directly.
  */
 
+import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { getT } from '@/lib/i18n/translate';
+import { isSupabaseConfigured, isDemoEnvForced } from '@/lib/demo/mode';
 
 const t = getT('LibErrors');
 
@@ -60,7 +54,8 @@ function sweepExpired(now: number) {
   }
 }
 
-export function checkRateLimit(
+/** Per-instance fallback. Exported for tests. */
+export function checkRateLimitLocal(
   key: string,
   { limit, windowMs }: RateLimitOptions,
 ): RateLimitResult {
@@ -90,6 +85,55 @@ export function checkRateLimit(
     reset: entry.resetAt,
     limit,
   };
+}
+
+interface RateLimitRpcRow {
+  allowed: boolean;
+  remaining: number;
+  reset_at: string;
+}
+
+/** Shared store only on a real deployment; never in unit tests. */
+function sharedStoreEnabled(): boolean {
+  if (process.env.VITEST) return false;
+  return isSupabaseConfigured() && !isDemoEnvForced();
+}
+
+let warnedFallback = false;
+
+/**
+ * Count one request against `key` and say whether it's allowed. Await it:
+ * the shared count is a database round trip.
+ */
+export async function checkRateLimit(
+  key: string,
+  options: RateLimitOptions,
+): Promise<RateLimitResult> {
+  if (!sharedStoreEnabled()) return checkRateLimitLocal(key, options);
+  try {
+    // Imported here so this module stays light for the routes that only
+    // need the helpers, and so tests never construct a client.
+    const { supabaseAdmin } = await import('@/lib/automations/admin-client');
+    const { data, error } = await supabaseAdmin().rpc('rate_limit_hit', {
+      p_key: createHash('sha256').update(key).digest('hex'),
+      p_limit: options.limit,
+      p_window_ms: options.windowMs,
+    });
+    const row = (Array.isArray(data) ? data[0] : data) as RateLimitRpcRow | null;
+    if (error || !row) throw error ?? new Error('rate_limit_hit returned no row');
+    return {
+      success: row.allowed,
+      remaining: row.remaining,
+      reset: new Date(row.reset_at).getTime(),
+      limit: options.limit,
+    };
+  } catch (err) {
+    if (!warnedFallback) {
+      warnedFallback = true;
+      console.warn('[rate-limit] shared store unavailable, using per-instance limits:', err);
+    }
+    return checkRateLimitLocal(key, options);
+  }
 }
 
 /**
@@ -128,6 +172,15 @@ export function rateLimitResponse(result: RateLimitResult): NextResponse {
       },
     },
   );
+}
+
+/** `checkRateLimit` + `rateLimitResponse`: a 429 to return, or null. */
+export async function enforceRateLimit(
+  key: string,
+  options: RateLimitOptions,
+): Promise<NextResponse | null> {
+  const result = await checkRateLimit(key, options);
+  return result.success ? null : rateLimitResponse(result);
 }
 
 /** Preconfigured budgets, tweak here not at call sites. */
@@ -200,6 +253,18 @@ export const RATE_LIMITS = {
   whatsappHealth: { limit: 30, windowMs: 60_000 },
   whatsappMedia: { limit: 240, windowMs: 60_000 },
   automationTrigger: { limit: 30, windowMs: 60_000 },
+  /** Billing checkout/verify and referral claims, per account. Real use
+   *  is a handful of clicks; this bounds a script against Razorpay and
+   *  the credit ledger. */
+  billing: { limit: 20, windowMs: 60_000 },
+  /** Create/edit/delete of quick replies, flows and automations, per
+   *  user. A flow editor autosaving is well under this. */
+  contentWrite: { limit: 60, windowMs: 60_000 },
+  /** Demo data API, per IP. Every demo page load makes several queries. */
+  demoQuery: { limit: 600, windowMs: 60_000 },
+  /** Demo session/reset/custom and the live-update stream, per IP. The
+   *  stream reconnects about every 25 s. */
+  demoSession: { limit: 30, windowMs: 60_000 },
 } as const;
 
 /** Test-only helper. Clears the in-memory state so unit tests don't

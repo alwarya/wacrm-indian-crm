@@ -10,8 +10,11 @@ import {
   getDemoUserIdServer,
   isDemoModeServer,
 } from '@/lib/demo/server-mode';
+import { enforceRateLimit, getClientIp, RATE_LIMITS } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
+  const limited = await enforceRateLimit(`demo-query:${getClientIp(request)}`, RATE_LIMITS.demoQuery)
+  if (limited) return limited
   if (!(await isDemoModeServer())) {
     return NextResponse.json({ error: 'Demo mode is not active' }, { status: 403 });
   }

@@ -478,8 +478,10 @@ export async function sendMessageToConversation(
   }
 
   if (hasValidPhone && workingPhone !== sanitizedPhone) {
+    // Customer numbers stay out of logs; the last 4 digits are enough to
+    // match a support report.
     console.log(
-      `[send-message] Auto-corrected contact phone: ${sanitizedPhone} → ${workingPhone}`
+      `[send-message] Auto-corrected contact phone: …${sanitizedPhone.slice(-4)} → …${workingPhone.slice(-4)}`
     );
     await db
       .from('contacts')

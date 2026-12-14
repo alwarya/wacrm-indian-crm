@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     // Same role as sending a message: the invoice goes to the customer.
     const { supabase, accountId, userId } = await requireRole('agent')
 
-    const limit = checkRateLimit(`invoice:${userId}`, RATE_LIMITS.send)
+    const limit = await checkRateLimit(`invoice:${userId}`, RATE_LIMITS.send)
     if (!limit.success) return rateLimitResponse(limit)
 
     let body: Record<string, unknown>

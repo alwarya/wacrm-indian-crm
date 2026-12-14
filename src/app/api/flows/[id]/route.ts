@@ -6,6 +6,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { validateFlowForActivation } from '@/lib/flows/validate'
 import { MAX_FLOW_TIMEOUT_HOURS } from '@/lib/flows/types'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -99,11 +101,14 @@ export async function PUT(
   // Writes require at least `agent` — the RLS flows_update policy demands
   // it, but this route mutates via the service-role client which bypasses
   // RLS, so the role must be enforced here (a viewer passes ownership).
+  let writerId: string
   try {
-    await requireRole('agent')
+    writerId = (await requireRole('agent')).userId
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${writerId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const guard = await requireOwnership(id)
   if (!guard.ok) return NextResponse.json(guard.body, { status: guard.status })
@@ -161,7 +166,7 @@ export async function PUT(
       p_flow: flowPatch,
     })
     if (graphErr) {
-      return NextResponse.json({ error: graphErr.message }, { status: 500 })
+      return dbErrorResponse('/api/flows/[id]', graphErr)
     }
   } else {
     const { error: updErr } = await admin
@@ -169,7 +174,7 @@ export async function PUT(
       .update({ ...flowPatch, updated_at: new Date().toISOString() })
       .eq('id', id)
     if (updErr) {
-      return NextResponse.json({ error: updErr.message }, { status: 500 })
+      return dbErrorResponse('/api/flows/[id]', updErr)
     }
   }
 
@@ -243,11 +248,14 @@ export async function DELETE(
 
   // Writes require at least `agent` — see the PUT handler note. The
   // service-role client below bypasses the agent-gated flows_delete RLS.
+  let writerId: string
   try {
-    await requireRole('agent')
+    writerId = (await requireRole('agent')).userId
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${writerId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const guard = await requireOwnership(id)
   if (!guard.ok) return NextResponse.json(guard.body, { status: guard.status })
@@ -259,7 +267,7 @@ export async function DELETE(
   // free up the contact for new triggers immediately.
   const { error } = await (await adminClientForRequest()).from('flows').delete().eq('id', id)
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return dbErrorResponse('/api/flows/[id]', error)
   }
   return NextResponse.json({ ok: true })
 }

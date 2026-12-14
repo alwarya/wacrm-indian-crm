@@ -7,6 +7,8 @@ import {
   type StoredQuickReply,
 } from '@/lib/quick-replies/patch'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 const t = getRequestT('Api')
 
@@ -30,6 +32,8 @@ export async function PATCH(
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   const body = await request.json().catch(() => null)
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
@@ -43,7 +47,7 @@ export async function PATCH(
     .eq('id', id)
     .eq('account_id', ctx.accountId)
     .maybeSingle()
-  if (loadError) return NextResponse.json({ error: loadError.message }, { status: 500 })
+  if (loadError) return dbErrorResponse('/api/quick-replies/[id]', loadError)
   if (!stored) return notFound()
 
   const patch = resolveQuickReplyPatch(body, stored as StoredQuickReply)
@@ -58,7 +62,7 @@ export async function PATCH(
     .update(patch.update)
     .eq('id', id)
     .eq('account_id', ctx.accountId)
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return dbErrorResponse('/api/quick-replies/[id]', error)
   return NextResponse.json({ ok: true })
 }
 
@@ -73,6 +77,8 @@ export async function DELETE(
   } catch (err) {
     return toErrorResponse(err)
   }
+  const limited = await enforceRateLimit(`content-write:${ctx.userId}`, RATE_LIMITS.contentWrite)
+  if (limited) return limited
 
   if (!isUuid(id)) return notFound()
 
@@ -82,7 +88,7 @@ export async function DELETE(
     .eq('id', id)
     .eq('account_id', ctx.accountId)
     .select('id')
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return dbErrorResponse('/api/quick-replies/[id]', error)
   if (!deleted || deleted.length === 0) return notFound()
   return NextResponse.json({ ok: true })
 }
