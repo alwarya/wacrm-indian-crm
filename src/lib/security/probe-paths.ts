@@ -19,5 +19,8 @@ export function isProbePath(pathname: string): boolean {
   } catch {
     // Malformed escapes: match on the raw path.
   }
+  // Chat attachments keep the uploader's file name, so a real document
+  // can end in .log, .zip and the like. The route checks the session.
+  if (path.startsWith('/api/media/')) return false
   return PROBE_PREFIX.test(path) || PROBE_SUFFIX.test(path)
 }

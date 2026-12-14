@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { isProxiedMediaUrl, loadMediaBlob } from "@/lib/media/blob-cache";
+import { displayMediaUrl } from "@/lib/storage/chat-media-url";
 
 export type MediaLoadStatus = "idle" | "loading" | "ready" | "error";
 
@@ -64,7 +65,9 @@ export function useMediaBlobUrl(url: string | undefined): MediaBlobUrlState {
 
   // Nothing to load for a public URL — derived here rather than pushed
   // through state so the first paint already has the image.
-  if (!isProxiedMediaUrl(url)) return { src: url, status: "ready" };
+  // chat-media is private, so its stored URL goes through the
+  // same-origin redirect route; the browser still caches it.
+  if (!isProxiedMediaUrl(url)) return { src: displayMediaUrl(url), status: "ready" };
 
   // A result for a *previous* URL is stale; the new URL's load is already
   // in flight, so report loading rather than flashing the old image.

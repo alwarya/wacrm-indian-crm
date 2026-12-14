@@ -1,3 +1,5 @@
+import { displayMediaUrl } from "@/lib/storage/chat-media-url";
+
 /**
  * Shared loader for chat-media bytes.
  *
@@ -8,8 +10,9 @@
  *      the bytes to a request carrying the account's access token, so the
  *      browser can't reach them on its own.
  *
- *   2. OUTBOUND — a public `chat-media` bucket URL (migration 023). Plain
- *      https that the browser fetches and caches like any other image.
+ *   2. OUTBOUND — a stored `chat-media` bucket URL (migration 023). The
+ *      bucket is private (migration 077), so the browser loads it through
+ *      `/api/media/chat-media/<path>`, which redirects to a signed URL.
  *
  * The thumbnail, the lightbox and a download all want the same bytes. For
  * (1) that would otherwise be three separate multi-MB round trips through
@@ -85,9 +88,11 @@ function remember(url: string, blob: Blob): void {
  * genuinely retries.
  */
 export async function loadMediaBlob(
-  url: string,
+  storedUrl: string,
   fetchImpl: MediaFetch = defaultFetch,
 ): Promise<Blob> {
+  // chat-media is private: go through the same-origin redirect route.
+  const url = displayMediaUrl(storedUrl);
   if (!isProxiedMediaUrl(url)) {
     const res = await fetchImpl(url);
     if (!res.ok) throw new MediaResponseError(res.status);

@@ -19,6 +19,7 @@ import {
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { chargeConversations, creditStatus } from '@/lib/billing/credits'
+import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign'
 
 const t = getRequestT('Api')
 
@@ -208,6 +209,7 @@ export async function POST(request: Request) {
           const result = await sendTemplateMessage({
             phoneNumberId: config.phone_number_id,
             accessToken,
+            signMediaLink: chatMediaLinkSigner(accountId),
             to: variant,
             templateName: template_name,
             language: resolvedTemplate.language,

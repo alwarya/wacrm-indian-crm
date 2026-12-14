@@ -14,7 +14,10 @@ import {
   buildPage,
 } from '@/lib/api/v1/pagination';
 import { serializeMessage } from '@/lib/api/v1/conversations';
+import { signChatMediaUrl } from '@/lib/storage/chat-media-sign';
 import type { Message } from '@/types';
+
+const API_MEDIA_URL_TTL_SECONDS = 60 * 60;
 
 export async function GET(
   request: Request,
@@ -55,10 +58,26 @@ export async function GET(
       (data ?? []) as Array<{ created_at: string; id: string }>,
       limit
     );
-    return okList(
-      items.map((m) => serializeMessage(m as unknown as Message)),
-      nextCursor
+    // chat-media is private: hand API clients a signed URL (1 hour)
+    // instead of the stored reference, which no longer opens on its own.
+    const serialized = await Promise.all(
+      items.map(async (m) => {
+        const out = serializeMessage(m as unknown as Message);
+        if (out.media_url) {
+          try {
+            out.media_url = await signChatMediaUrl(
+              out.media_url,
+              ctx.accountId,
+              API_MEDIA_URL_TTL_SECONDS
+            );
+          } catch (err) {
+            console.warn('[api/v1/messages] could not sign media_url:', err);
+          }
+        }
+        return out;
+      })
     );
+    return okList(serialized, nextCursor);
   } catch (err) {
     return toApiErrorResponse(err);
   }

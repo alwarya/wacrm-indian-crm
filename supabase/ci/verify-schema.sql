@@ -36,6 +36,9 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'flow-media') THEN
     RAISE EXCEPTION 'the flow-media bucket row was not created (migration 016)';
   END IF;
+  IF EXISTS (SELECT 1 FROM storage.buckets WHERE id = 'chat-media' AND public) THEN
+    RAISE EXCEPTION 'the chat-media bucket is still public (migration 077)';
+  END IF;
 
   -- Account scoping (017) is load-bearing for every RLS policy.
   IF to_regclass('public.accounts') IS NULL THEN

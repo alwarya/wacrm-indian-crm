@@ -25,6 +25,7 @@ function okFetch() {
 const BASE = {
   phoneNumberId: "test-phone",
   accessToken: "test-token",
+  signMediaLink: async (link: string) => link,
   to: "1234567890",
   link: "https://cdn.example.com/file",
 } as const;
@@ -75,5 +76,39 @@ describe("sendMediaMessage — payload shape", () => {
     await expect(
       sendMediaMessage({ ...BASE, link: "", kind: "image" }),
     ).rejects.toThrow(/requires a link/);
+  });
+});
+
+describe("sendMediaMessage — link signing", () => {
+  beforeEach(() => {
+    captured = null;
+    vi.stubGlobal("fetch", okFetch());
+  });
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it("sends the signed link, not the stored one", async () => {
+    await sendMediaMessage({
+      ...BASE,
+      kind: "image",
+      signMediaLink: async (link) => `${link}?token=signed`,
+    });
+    expect(captured?.image).toEqual({ link: `${BASE.link}?token=signed` });
+  });
+
+  it("does not call Meta when signing is refused", async () => {
+    const fetchMock = okFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(
+      sendMediaMessage({
+        ...BASE,
+        kind: "image",
+        signMediaLink: async () => {
+          throw new Error("This media file belongs to another account.");
+        },
+      }),
+    ).rejects.toThrow(/another account/);
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

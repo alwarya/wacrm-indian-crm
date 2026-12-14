@@ -18,6 +18,9 @@ describe('isProbePath', () => {
     '/.well-known/security.txt', '/.well-known/acme-challenge/x',
     '/opus/encoderWorker.min.js', '/icon', '/billing', '/templates',
     '/%E0%A4%A',
+    // Chat attachments keep the uploader's file name.
+    '/api/media/chat-media/account-a/r/server.log',
+    '/api/media/chat-media/account-a/r/photos.zip',
   ])('allows %s', (path) => {
     expect(isProbePath(path)).toBe(false)
   })

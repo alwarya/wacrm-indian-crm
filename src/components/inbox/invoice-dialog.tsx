@@ -29,6 +29,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { displayMediaUrl } from '@/lib/storage/chat-media-url';
 
 const selectClass =
   'h-10 w-full rounded-[10px] border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
@@ -238,7 +239,7 @@ export function InvoiceDialog({
         return;
       }
       const action = body.pdf_url
-        ? { label: t('openPdf'), onClick: () => window.open(body.pdf_url, '_blank', 'noopener') }
+        ? { label: t('openPdf'), onClick: () => window.open(displayMediaUrl(body.pdf_url), '_blank', 'noopener') }
         : undefined;
       if (body.sent) {
         toast.success(t('sent', { number: body.invoice_number ?? '' }), { action });
