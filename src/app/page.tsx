@@ -6,6 +6,7 @@ import { Bot, CheckCheck, FileText, IndianRupee, Megaphone, MessageCircle, Users
 import { getTranslations } from "next-intl/server";
 
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
+import { LanguageChips } from "@/components/landing/language-chips";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
 import { BUSINESS } from "@/lib/legal/business";
@@ -75,14 +76,7 @@ export default async function HomePage() {
               </a>
             </div>
             <p className="mt-3 text-[13px] text-muted-foreground">{t("hero.note")}</p>
-            <p className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm text-muted-foreground lg:justify-start">
-              <span>{t("hero.languages")}</span>
-              {["English", "हिंदी", "मराठी"].map((lang) => (
-                <span key={lang} lang={lang === "English" ? "en" : lang === "हिंदी" ? "hi" : "mr"} className="rounded-full border border-border bg-card px-3 py-1 font-semibold text-foreground">
-                  {lang}
-                </span>
-              ))}
-            </p>
+            <LanguageChips label={t("hero.languages")} />
           </div>
           <ChatPreview />
         </section>

@@ -3,6 +3,14 @@ import { CREDIT_PRICE_INR, PLANS, type BillingCycle, type PlanId } from './plans
 /** Months each billing cycle prepays. */
 export const TERM_MONTHS: Record<BillingCycle, number> = { monthly: 1, quarterly: 3, yearly: 12 }
 
+/** Months actually charged for each cycle: yearly is 2 months free (pay 10, get 12). */
+export const PAID_MONTHS: Record<BillingCycle, number> = { monthly: 1, quarterly: 3, yearly: 10 }
+
+/** Rupee price of a plan for a whole billing term. */
+export function termPriceInr(monthlyInr: number, cycle: BillingCycle): number {
+  return monthlyInr * PAID_MONTHS[cycle]
+}
+
 /** Credit top-up packs offered on the Billing page (priced at CREDIT_PRICE_INR). */
 export const CREDIT_PACKS: ReadonlyArray<number> = [1000, 5000, 25000]
 
@@ -38,7 +46,7 @@ export function priceItem(item: PurchasableItem): PricedItem | null {
   const months = TERM_MONTHS[item.cycle]
   if (!plan || plan.monthlyInr <= 0 || !months) return null
   return {
-    amountPaise: plan.monthlyInr * months * 100,
+    amountPaise: termPriceInr(plan.monthlyInr, item.cycle) * 100,
     credits: plan.freeCredits ? Math.round((plan.freeCredits / 12) * months) : 0,
     planId: item.planId,
     termMonths: months,
