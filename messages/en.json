@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "Or look around a sample shop",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes and more, with sample customers, chats and automations. Open it as:",
+    "sampleDemoOwner": "Owner",
+    "sampleDemoAdmin": "Admin",
+    "sampleDemoAgent": "Staff",
     "titleAccept": "Sign in to accept",
     "titleWelcome": "Welcome back",
     "descAccept": "Sign in and we'll take you to the invitation.",
@@ -1253,7 +1258,7 @@
           "phone": "Phone",
           "email": "Email"
         },
-        "sampleName": "John Doe",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "Acme Corp"
       },
       "scheduleSend": {
@@ -2648,7 +2653,7 @@
     "descJoin": "Verify your email, then accept the invitation to join your team.",
     "desc": "Start free and set up your WhatsApp inbox in minutes",
     "fullNameLabel": "Full name",
-    "fullNamePlaceholder": "John Doe",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "Password",

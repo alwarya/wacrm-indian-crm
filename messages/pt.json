@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "Ou explore uma loja de exemplo",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes e mais, com clientes, conversas e automações de exemplo. Abra como:",
+    "sampleDemoOwner": "Dono",
+    "sampleDemoAdmin": "Admin",
+    "sampleDemoAgent": "Equipe",
     "titleAccept": "Entre para aceitar",
     "titleWelcome": "Bem-vindo de volta",
     "descAccept": "Entre e levaremos você até o convite.",
@@ -1253,7 +1258,7 @@
           "phone": "Telefone",
           "email": "E-mail"
         },
-        "sampleName": "João Silva",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "Empresa Exemplo Ltda."
       },
       "scheduleSend": {
@@ -2648,7 +2653,7 @@
     "descJoin": "Confirme seu e-mail e depois aceite o convite para entrar na sua equipe.",
     "desc": "Comece grátis e configure sua caixa de entrada do WhatsApp em minutos",
     "fullNameLabel": "Nome completo",
-    "fullNamePlaceholder": "João Silva",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "E-mail",
     "emailPlaceholder": "voce@exemplo.com",
     "passwordLabel": "Senha",

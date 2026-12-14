@@ -89,6 +89,11 @@
     "loading": "लोड होत आहे..."
   },
   "LoginPage": {
+    "sampleDemoTitle": "किंवा एक सॅम्पल दुकान पहा",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes आणि इतर, सॅम्पल ग्राहक, चॅट आणि ऑटोमेशनसह. या रूपात उघडा:",
+    "sampleDemoOwner": "मालक",
+    "sampleDemoAdmin": "ॲडमिन",
+    "sampleDemoAgent": "स्टाफ",
     "titleAccept": "स्वीकारण्यासाठी साइन इन करा",
     "titleWelcome": "पुन्हा स्वागत आहे",
     "descAccept": "साइन इन करा, आम्ही तुम्हाला आमंत्रणाकडे नेऊ.",

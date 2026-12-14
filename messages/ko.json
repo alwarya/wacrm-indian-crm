@@ -1,5 +1,10 @@
 {
   "LoginPage": {
+    "sampleDemoTitle": "또는 샘플 매장 둘러보기",
+    "sampleDemoDesc": "Sharma Classes, Priya's Cakes 등 샘플 고객, 채팅, 자동화가 준비되어 있습니다. 다음 역할로 열기:",
+    "sampleDemoOwner": "소유자",
+    "sampleDemoAdmin": "관리자",
+    "sampleDemoAgent": "직원",
     "titleAccept": "로그인하여 수락하기",
     "titleWelcome": "다시 오신 것을 환영합니다",
     "descAccept": "로그인하시면 초대 페이지로 이동합니다.",
@@ -1253,7 +1258,7 @@
           "phone": "전화번호",
           "email": "이메일"
         },
-        "sampleName": "홍길동",
+        "sampleName": "Priya Sharma",
         "sampleCompany": "예시 주식회사"
       },
       "scheduleSend": {
@@ -2648,7 +2653,7 @@
     "descJoin": "이메일을 인증한 뒤 초대를 수락해 팀에 참여하세요.",
     "desc": "무료로 시작하고 몇 분 만에 WhatsApp 받은편지함을 설정하세요",
     "fullNameLabel": "이름",
-    "fullNamePlaceholder": "홍길동",
+    "fullNamePlaceholder": "Priya Sharma",
     "emailLabel": "이메일",
     "emailPlaceholder": "you@example.com",
     "passwordLabel": "비밀번호",
