@@ -38,7 +38,7 @@ export function AiLastOutcome({
     ? new Date(at).toLocaleTimeString(locale === "en" ? "en-IN" : locale, { hour: "numeric", minute: "2-digit" })
     : null;
   return (
-    <div className="flex justify-end px-3 pt-1.5 sm:px-4">
+    <div className="kb-hide flex justify-end px-3 pt-1.5 sm:px-4">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
