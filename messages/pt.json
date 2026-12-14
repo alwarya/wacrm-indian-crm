@@ -505,7 +505,13 @@
       "resolve": "Resolver",
       "reopen": "Reabrir",
       "resolveTitle": "Resolver e arquivar a conversa",
-      "reopenTitle": "Reabrir a conversa"
+      "reopenTitle": "Reabrir a conversa",
+      "aiStatusFailed": "Não foi possível atualizar o status da IA",
+      "aiNotice": {
+        "tookOver": "Você assumiu · IA pausada",
+        "paused": "IA pausada",
+        "resumed": "IA retomada"
+      }
     },
     "sessionTimer": {
       "expired": "Expirada",

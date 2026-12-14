@@ -292,3 +292,11 @@ html[lang="hi"] body,
 html[lang="mr"] body {
   font-family: var(--font-devanagari), var(--font-sans), system-ui, sans-serif;
 }
+
+/* Phones: while the on-screen keyboard is open (see useVisualViewportVars),
+   hide app chrome marked .kb-hide so the chat and composer stay visible. */
+@media (max-width: 1023px) {
+  html[data-keyboard="open"] .kb-hide {
+    display: none !important;
+  }
+}

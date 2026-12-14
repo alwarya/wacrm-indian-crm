@@ -255,7 +255,13 @@
       "resolve": "हल करें",
       "reopen": "फिर खोलें",
       "resolveTitle": "बातचीत हल करें और संग्रहित करें",
-      "reopenTitle": "बातचीत फिर खोलें"
+      "reopenTitle": "बातचीत फिर खोलें",
+      "aiStatusFailed": "AI की स्थिति नहीं बदल सकी",
+      "aiNotice": {
+        "tookOver": "आपने संभाला · AI रुका",
+        "paused": "AI रुका",
+        "resumed": "AI फिर चालू"
+      }
     },
     "sessionTimer": {
       "expired": "समाप्त",

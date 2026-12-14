@@ -255,7 +255,13 @@
       "resolve": "निकाली काढा",
       "reopen": "पुन्हा उघडा",
       "resolveTitle": "संभाषण निकाली काढा आणि संग्रहित करा",
-      "reopenTitle": "संभाषण पुन्हा उघडा"
+      "reopenTitle": "संभाषण पुन्हा उघडा",
+      "aiStatusFailed": "AI ची स्थिती बदलता आली नाही",
+      "aiNotice": {
+        "tookOver": "तुम्ही हाती घेतले · AI थांबले",
+        "paused": "AI थांबले",
+        "resumed": "AI पुन्हा सुरू"
+      }
     },
     "sessionTimer": {
       "expired": "संपले",

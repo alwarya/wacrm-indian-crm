@@ -505,7 +505,13 @@
       "resolve": "Resolve",
       "reopen": "Reopen",
       "resolveTitle": "Resolve & archive conversation",
-      "reopenTitle": "Reopen conversation"
+      "reopenTitle": "Reopen conversation",
+      "aiStatusFailed": "Could not update AI status",
+      "aiNotice": {
+        "tookOver": "You took over · AI paused",
+        "paused": "AI paused",
+        "resumed": "AI resumed"
+      }
     },
     "sessionTimer": {
       "expired": "Expired",
