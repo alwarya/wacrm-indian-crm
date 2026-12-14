@@ -120,16 +120,7 @@ export default function BillingPage() {
             >
               <Plus className="size-4" aria-hidden /> {t("recharge")}
             </button>
-          ) : (
-            <button
-              type="button"
-              disabled
-              title={t("soon")}
-              className="inline-flex h-11 cursor-not-allowed items-center gap-2 rounded-lg bg-[#e9ecec] px-4 text-[15px] font-semibold text-[#9aa5a0]"
-            >
-              <Plus className="size-4" aria-hidden /> {t("recharge")}
-            </button>
-          )}
+          ) : null}
         </div>
       </div>
 

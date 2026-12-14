@@ -1305,10 +1305,10 @@
   "Automations": {
     "list": {
       "title": "Automations",
-      "subtitle": "Build workflows that react to WhatsApp® events automatically.",
+      "subtitle": "Auto-replies and follow-ups that run on their own, even when you are busy.",
       "create": "Create Automation",
       "retry": "Retry",
-      "templatesTitle": "Quick-start templates",
+      "templatesTitle": "Start from an example",
       "emptyTitle": "No automations yet",
       "emptyDesc": "Pick a template above or create one from scratch.",
       "runs": "{count} run",
@@ -1548,8 +1548,8 @@
     },
     "page": {
       "subtitleSuffix": "Visual WHEN → IF → THEN rule builder",
-      "hideTemplates": "Hide 5 Templates",
-      "showTemplates": "5 SMB Templates",
+      "hideTemplates": "Hide examples",
+      "showTemplates": "Show examples",
       "templatesSuffix": "(5 Ready-Made SMB Flows)",
       "test": "Test",
       "testTitle": "Test Automation: {name}",

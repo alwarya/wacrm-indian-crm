@@ -1305,10 +1305,10 @@
   "Automations": {
     "list": {
       "title": "자동화",
-      "subtitle": "WhatsApp® 이벤트에 자동으로 반응하는 워크플로를 만드세요.",
+      "subtitle": "바쁠 때도 알아서 돌아가는 자동 답장과 후속 연락.",
       "create": "자동화 만들기",
       "retry": "다시 시도",
-      "templatesTitle": "빠른 시작 템플릿",
+      "templatesTitle": "예시로 시작하기",
       "emptyTitle": "아직 자동화가 없습니다",
       "emptyDesc": "위의 템플릿을 선택하거나 처음부터 새로 만드세요.",
       "runs": "실행 {count}회",
@@ -1548,8 +1548,8 @@
     },
     "page": {
       "subtitleSuffix": "WHEN → IF → THEN 규칙을 시각적으로 구성",
-      "hideTemplates": "템플릿 5개 숨기기",
-      "showTemplates": "소상공인 템플릿 5개",
+      "hideTemplates": "예시 숨기기",
+      "showTemplates": "예시 보기",
       "templatesSuffix": "(바로 쓰는 소상공인 플로우 5개)",
       "test": "테스트",
       "testTitle": "자동화 테스트: {name}",

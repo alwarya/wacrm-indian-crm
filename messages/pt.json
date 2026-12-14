@@ -1305,10 +1305,10 @@
   "Automations": {
     "list": {
       "title": "Automações",
-      "subtitle": "Crie fluxos de trabalho que reagem automaticamente a eventos do WhatsApp®.",
+      "subtitle": "Respostas automáticas e follow-ups que funcionam sozinhos, mesmo quando você está ocupado.",
       "create": "Criar automação",
       "retry": "Tentar novamente",
-      "templatesTitle": "Modelos para começar rápido",
+      "templatesTitle": "Comece com um exemplo",
       "emptyTitle": "Nenhuma automação ainda",
       "emptyDesc": "Escolha um modelo acima ou crie uma do zero.",
       "runs": "{count} execução",
@@ -1548,8 +1548,8 @@
     },
     "page": {
       "subtitleSuffix": "Construtor visual de regras QUANDO → SE → ENTÃO",
-      "hideTemplates": "Ocultar 5 modelos",
-      "showTemplates": "5 modelos para pequenos negócios",
+      "hideTemplates": "Ocultar exemplos",
+      "showTemplates": "Ver exemplos",
       "templatesSuffix": "(5 fluxos prontos para pequenos negócios)",
       "test": "Testar",
       "testTitle": "Testar automação: {name}",
