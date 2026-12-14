@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import type { QualityRating } from "@/lib/whatsapp/phone-health";
 import { useWhatsAppHealth } from "@/hooks/use-whatsapp-health";
 import { useTotalUnread } from "@/hooks/use-total-unread";
 import { cn } from "@/lib/utils";
+import { LOW_CREDIT_THRESHOLD } from "@/lib/billing/plans";
+import { useCreditSummary } from "./low-credit-banner";
 
 type Tone = "good" | "warn" | "bad" | "idle";
 
@@ -75,8 +77,16 @@ function Pill({
  */
 export function HeaderStatusPills() {
   const t = useTranslations("Header.status");
+  const tLow = useTranslations("LowCredits");
   const health = useWhatsAppHealth();
   const unread = useTotalUnread();
+  const format = useFormatter();
+  const credits = useCreditSummary();
+  const showCredits = Boolean(credits?.metered && credits.plan !== "enterprise");
+  const balance = credits?.creditBalance ?? 0;
+  const creditTone: Tone = balance <= 0 ? "bad" : balance <= LOW_CREDIT_THRESHOLD ? "warn" : "idle";
+  const creditTitle =
+    balance <= 0 ? tLow("empty") : balance <= LOW_CREDIT_THRESHOLD ? tLow("low", { count: format.number(balance) }) : t("creditsTitle");
 
   let apiValue = t("checking");
   let apiTone: Tone = "idle";
@@ -119,6 +129,16 @@ export function HeaderStatusPills() {
         tone={QUALITY_TONE[quality]}
         title={`${t("qualityLabel")}: ${qualityValue}`}
       />
+      {showCredits ? (
+        <Pill
+          href="/billing"
+          label={t("credits")}
+          value={format.number(balance)}
+          tone={creditTone}
+          title={creditTitle}
+          showDot={creditTone !== "idle"}
+        />
+      ) : null}
     </div>
   );
 }

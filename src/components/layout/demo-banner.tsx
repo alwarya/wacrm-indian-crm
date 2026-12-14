@@ -26,15 +26,19 @@ import {
   disableDemoModeBrowser,
   enableDemoModeBrowser,
 } from '@/lib/demo/mode';
+import { hasSavedWhatsAppNumber } from '@/lib/whatsapp/connection';
 
+// Role only: the people's names differ per demo business (a "Demo My
+// Business" shop has its own owner), so a fixed "Rajesh" was wrong there.
 const DEMO_USERS = [
-  { id: DEMO_OWNER_ID, label: 'Owner (Rajesh)' },
-  { id: DEMO_ADMIN_ID, label: 'Admin (Priya)' },
-  { id: DEMO_AGENT_ID, label: 'Agent (Aman)' },
+  { id: DEMO_OWNER_ID, role: 'owner' },
+  { id: DEMO_ADMIN_ID, role: 'admin' },
+  { id: DEMO_AGENT_ID, role: 'agent' },
 ] as const;
 
 export function DemoBanner() {
   const t = useTranslations('DemoBanner');
+  const tRoles = useTranslations('Settings.roles');
   const { user, accountId, isDemoMode, refreshProfile } = useAuth();
   const [waConnected, setWaConnected] = useState<boolean | null>(null);
   const [resetting, setResetting] = useState(false);
@@ -47,12 +51,12 @@ export function DemoBanner() {
     const supabase = createClient();
     supabase
       .from('whatsapp_config')
-      .select('status')
+      .select('phone_number_id')
       .eq('account_id', accountId)
       .maybeSingle()
       .then(({ data }) => {
         if (!cancelled) {
-          setWaConnected(data?.status === 'connected');
+          setWaConnected(hasSavedWhatsAppNumber(data));
         }
       });
     return () => {
@@ -136,7 +140,7 @@ export function DemoBanner() {
                 >
                   {DEMO_USERS.map((u) => (
                     <option key={u.id} value={u.id}>
-                      {u.label}
+                      {tRoles(u.role)}
                     </option>
                   ))}
                 </select>

@@ -161,7 +161,6 @@ function DashboardPageInner() {
         </>
       ) : null}
 
-      <FreePlanBanner />
       <ConnectWhatsAppCard />
 
       {data && needsSetup(data.setup) ? (
@@ -203,6 +202,8 @@ function DashboardPageInner() {
       )}
 
       <ResourceCards />
+      {/* Plan nudge last: useful, but not the first thing a visitor reads. */}
+      <FreePlanBanner />
     </div>
   )
 }

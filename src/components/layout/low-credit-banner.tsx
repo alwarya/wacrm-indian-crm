@@ -14,9 +14,8 @@ import { LOW_CREDIT_THRESHOLD } from "@/lib/billing/plans";
  * what stops at zero. Hidden on Enterprise (unlimited) and when billing
  * can't be read. Re-checks on navigation so a recharge clears it.
  */
-export function LowCreditBanner() {
-  const t = useTranslations("LowCredits");
-  const format = useFormatter();
+/** Billing summary for the signed-in account, re-read on navigation. */
+export function useCreditSummary(): BillingSummary | null {
   const pathname = usePathname();
   const [summary, setSummary] = useState<BillingSummary | null>(null);
 
@@ -32,6 +31,18 @@ export function LowCreditBanner() {
       cancelled = true;
     };
   }, [pathname]);
+  return summary;
+}
+
+/**
+ * Phones only, at the bottom of the page: desktop shows the balance as a
+ * header pill instead, so the first thing on screen is the work, not a
+ * warning.
+ */
+export function LowCreditBanner() {
+  const t = useTranslations("LowCredits");
+  const format = useFormatter();
+  const summary = useCreditSummary();
 
   if (!summary || !summary.metered || summary.plan === "enterprise" || summary.creditBalance > LOW_CREDIT_THRESHOLD) return null;
   const empty = summary.creditBalance <= 0;
@@ -40,8 +51,8 @@ export function LowCreditBanner() {
       role="status"
       className={
         empty
-          ? "mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#f3c1bc] bg-[#feeceb] px-4 py-3 text-sm text-[#8a1c12]"
-          : "mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-[#f5dfa8] bg-[#fef3c7] px-4 py-3 text-sm text-[#7a4a00]"
+          ? "mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[#f3c1bc] md:hidden bg-[#feeceb] px-4 py-3 text-sm text-[#8a1c12]"
+          : "mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[#f5dfa8] md:hidden bg-[#fef3c7] px-4 py-3 text-sm text-[#7a4a00]"
       }
     >
       <AlertTriangle className="size-4 shrink-0" aria-hidden />

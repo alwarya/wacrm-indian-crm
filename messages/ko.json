@@ -82,6 +82,8 @@
     "language": "언어",
     "status": {
       "group": "계정 상태",
+      "credits": "크레딧",
+      "creditsTitle": "남은 대화 크레딧입니다. 눌러서 충전하세요.",
       "apiStatus": "WhatsApp",
       "connected": "연결됨",
       "notConnected": "연결 안 됨",
@@ -197,6 +199,7 @@
       },
       "attention": {
         "waiting": "답장 대기",
+        "allClear": "지금 처리할 일이 없습니다. 모든 채팅에 답장했습니다.",
         "waitingMeta": "최장 {wait} · 목표 초과 {count}건",
         "waitingNone": "모든 고객에게 답장함",
         "unassigned": "미배정",
@@ -217,6 +220,7 @@
       },
       "kpi": {
         "newConversations": "새 대화",
+        "heading": "주요 지표",
         "newConversationsInfo": "이 기간에 시작된 대화입니다.",
         "medianReply": "첫 답장 중앙값",
         "medianReplyInfo": "고객의 첫 미답장 메시지부터 팀원의 답장까지 걸린 일반적인 시간입니다. AI와 자동화 답장은 포함하지 않습니다.",
@@ -3541,6 +3545,7 @@
       "yearly": "연간"
     },
     "cycleNote": "분기·연간 요금제는 전체 기간분을 미리 청구합니다.",
+    "yearlySaving": "2개월 무료",
     "current": "현재",
     "plan": {
       "starter": {
@@ -3845,7 +3850,7 @@
       "recommended": "추천",
       "members": "{count, plural, other {최대 #명의 팀원}}",
       "unlimitedMembers": "팀원 무제한",
-      "orPrepaid": "또는 3개월 {quarter}, 1년 {year}",
+      "orPrepaid": "또는 3개월 {quarter}, 1년 {year} (2개월 무료)",
       "ctaFree": "무료로 시작",
       "ctaTrial": "Pro {days}일 무료 체험",
       "ctaPlan": "{plan} 선택",

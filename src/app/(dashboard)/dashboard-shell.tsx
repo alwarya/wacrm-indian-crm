@@ -83,10 +83,14 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />
           <div className={fullBleed ? "kb-hide contents" : "contents"}>
-            <LowCreditBanner />
             <PageHeaderBar />
           </div>
           {children}
+          {/* Credits warning sits under the page on phones; desktop shows
+              it as a header pill. */}
+          <div className={fullBleed ? "kb-hide contents" : "contents"}>
+            <LowCreditBanner />
+          </div>
         </main>
       </div>
     </div>

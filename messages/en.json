@@ -82,6 +82,8 @@
     "language": "Language",
     "status": {
       "group": "Account status",
+      "credits": "Credits",
+      "creditsTitle": "Conversation credits left. Tap to recharge.",
       "apiStatus": "WhatsApp",
       "connected": "Connected",
       "notConnected": "Not connected",
@@ -197,6 +199,7 @@
       },
       "attention": {
         "waiting": "Waiting for a reply",
+        "allClear": "Nothing needs you right now. All chats are answered.",
         "waitingMeta": "Oldest {wait} · {count} over target",
         "waitingNone": "Everyone has a reply",
         "unassigned": "Unassigned",
@@ -217,6 +220,7 @@
       },
       "kpi": {
         "newConversations": "New conversations",
+        "heading": "Key numbers",
         "newConversationsInfo": "Conversations started in this period.",
         "medianReply": "Median first reply",
         "medianReplyInfo": "Typical time from a customer's first unanswered message to a reply from a teammate. AI and automation replies aren't counted.",
@@ -3541,6 +3545,7 @@
       "yearly": "Yearly"
     },
     "cycleNote": "Quarterly and yearly plans are billed upfront for the full term.",
+    "yearlySaving": "2 months free",
     "current": "Current",
     "plan": {
       "starter": {
@@ -3845,7 +3850,7 @@
       "recommended": "Recommended",
       "members": "{count, plural, one {# team member} other {Up to # team members}}",
       "unlimitedMembers": "Unlimited team members",
-      "orPrepaid": "or {quarter} for 3 months, {year} for a year",
+      "orPrepaid": "or {quarter} for 3 months, {year} for a year (2 months free)",
       "ctaFree": "Start free",
       "ctaTrial": "Try Pro free for {days} days",
       "ctaPlan": "Get {plan}",

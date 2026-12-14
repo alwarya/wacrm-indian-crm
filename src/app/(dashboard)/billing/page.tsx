@@ -8,7 +8,7 @@ import { toast } from "sonner";
 
 import type { BillingSummary, PaymentRow } from "@/app/api/billing/route";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CREDIT_PACKS, TERM_MONTHS, priceItem, type PurchasableItem } from "@/lib/billing/catalogue";
+import { CREDIT_PACKS, TERM_MONTHS, priceItem, termPriceInr, type PurchasableItem } from "@/lib/billing/catalogue";
 import { CheckoutError, payWithRazorpay } from "@/lib/billing/checkout-client";
 import { CREDIT_PRICE_INR, CYCLES, PLANS, type BillingCycle, type Plan, type PlanId } from "@/lib/billing/plans";
 import { createClient } from "@/lib/supabase/client";
@@ -228,7 +228,7 @@ export default function BillingPage() {
               const lower = PLAN_RANK[plan.id] < PLAN_RANK[currentPlan];
               const key = `${plan.id}:${cycle}`;
               const name = t(`plan.${plan.id}.name`);
-              const price = inr(plan.monthlyInr * TERM_MONTHS[cycle]);
+              const price = inr(termPriceInr(plan.monthlyInr, cycle));
               return (
                 <article
                   key={plan.id}
@@ -246,7 +246,7 @@ export default function BillingPage() {
                     {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t(`per.${cycle}`)}</span>}
                   </p>
                   {!free && cycle !== "monthly" ? (
-                    <p className="mt-1 text-sm text-muted-foreground">{t("equivalent", { amount: inr(plan.monthlyInr) })}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{t("equivalent", { amount: inr(Math.round(termPriceInr(plan.monthlyInr, cycle) / TERM_MONTHS[cycle])) })}{cycle === "yearly" ? ` · ${t("yearlySaving")}` : null}</p>
                   ) : null}
                   <div className="mt-4 space-y-2 text-sm font-semibold text-primary">
                     <p>{t("perConversation", { price: format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}</p>

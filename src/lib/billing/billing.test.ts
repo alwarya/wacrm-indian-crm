@@ -8,7 +8,7 @@ describe('priceItem', () => {
     expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'monthly' })).toEqual({
       amountPaise: 91700, credits: 1000, planId: 'pro', termMonths: 1,
     })
-    expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })?.amountPaise).toBe(917 * 12 * 100)
+    expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })?.amountPaise).toBe(917 * 10 * 100)
     expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })?.credits).toBe(12000)
     expect(priceItem({ kind: 'plan', planId: 'enterprise', cycle: 'quarterly' })).toEqual({
       amountPaise: 1999 * 3 * 100, credits: 0, planId: 'enterprise', termMonths: 3,
