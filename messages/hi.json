@@ -3535,6 +3535,7 @@
       "yearly": "वार्षिक"
     },
     "cycleNote": "तिमाही और वार्षिक प्लान का पूरा भुगतान पहले ही लिया जाता है।",
+    "yearlySaving": "2 महीने मुफ़्त",
     "current": "मौजूदा",
     "plan": {
       "starter": {
@@ -3839,7 +3840,7 @@
       "recommended": "सुझाया गया",
       "members": "{count, plural, one {# टीम सदस्य} other {# तक टीम सदस्य}}",
       "unlimitedMembers": "असीमित टीम सदस्य",
-      "orPrepaid": "या 3 महीने के लिए {quarter}, एक साल के लिए {year}",
+      "orPrepaid": "या 3 महीने के लिए {quarter}, एक साल के लिए {year} (2 महीने मुफ़्त)",
       "ctaFree": "मुफ़्त शुरू करें",
       "ctaTrial": "Pro {days} दिन मुफ़्त आज़माएँ",
       "ctaPlan": "{plan} लें",

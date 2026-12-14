@@ -3535,6 +3535,7 @@
       "yearly": "연간"
     },
     "cycleNote": "분기·연간 요금제는 전체 기간분을 미리 청구합니다.",
+    "yearlySaving": "2개월 무료",
     "current": "현재",
     "plan": {
       "starter": {
@@ -3839,7 +3840,7 @@
       "recommended": "추천",
       "members": "{count, plural, other {최대 #명의 팀원}}",
       "unlimitedMembers": "팀원 무제한",
-      "orPrepaid": "또는 3개월 {quarter}, 1년 {year}",
+      "orPrepaid": "또는 3개월 {quarter}, 1년 {year} (2개월 무료)",
       "ctaFree": "무료로 시작",
       "ctaTrial": "Pro {days}일 무료 체험",
       "ctaPlan": "{plan} 선택",
