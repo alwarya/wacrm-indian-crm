@@ -64,7 +64,9 @@ const SECURITY_HEADERS = [
       "font-src 'self' data:",
       // Supabase REST + realtime (WSS). All Meta API calls happen
       // server-side, so graph.facebook.com does not belong here.
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://vercel.live wss://ws-us3.pusher.com https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://googleads.g.doubleclick.net https://www.googleadservices.com",
+      // Google hosts: GA4 hits (analytics.google.com, *.g.doubleclick.net
+      // for Signals) and Google Ads, sent by tags inside GTM.
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://vercel.live wss://ws-us3.pusher.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://www.google.co.in https://www.googleadservices.com",
       "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",
