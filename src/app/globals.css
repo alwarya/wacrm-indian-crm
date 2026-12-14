@@ -300,3 +300,14 @@ html[lang="mr"] body {
     display: none !important;
   }
 }
+
+/* Phones and tablets: iOS Safari zooms the whole page in when a text field
+   under 16px gets focus, which breaks the chat layout around the keyboard.
+   Unlayered on purpose, so it wins over Tailwind's text-sm on inputs. */
+@media (pointer: coarse) and (max-width: 1023px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
