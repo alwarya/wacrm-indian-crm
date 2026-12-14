@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
+import { hasSavedWhatsAppNumber } from '@/lib/whatsapp/connection'
 import { decrypt } from '@/lib/whatsapp/encryption'
 import { getPhoneNumberHealth } from '@/lib/whatsapp/meta-api'
 import {
@@ -10,9 +11,14 @@ import {
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 
 const CACHE_HEADERS = { 'Cache-Control': 'private, max-age=300' }
+// A "not connected" answer must not be reused: the owner may connect in
+// Settings and come straight back to the dashboard.
+const NO_STORE = { 'Cache-Control': 'no-store' }
 
 function reply(body: PhoneHealth) {
-  return NextResponse.json(body, { headers: CACHE_HEADERS })
+  return NextResponse.json(body, {
+    headers: body.state === 'connected' ? CACHE_HEADERS : NO_STORE,
+  })
 }
 
 const EMPTY: Omit<PhoneHealth, 'state'> = {
@@ -30,11 +36,14 @@ export async function GET() {
 
     const { data: config } = await supabase
       .from('whatsapp_config')
-      .select('phone_number_id, access_token, status')
+      .select('phone_number_id, access_token')
       .eq('account_id', accountId)
       .maybeSingle()
 
-    if (!config || config.status !== 'connected' || !config.phone_number_id) {
+    // Same rule as Settings > WhatsApp: a saved number counts, and Meta
+    // decides below whether it works. `status` is not checked (see
+    // hasSavedWhatsAppNumber).
+    if (!config || !hasSavedWhatsAppNumber(config) || !config.access_token) {
       return reply({ state: 'disconnected', ...EMPTY })
     }
 

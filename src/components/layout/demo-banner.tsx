@@ -26,6 +26,7 @@ import {
   disableDemoModeBrowser,
   enableDemoModeBrowser,
 } from '@/lib/demo/mode';
+import { hasSavedWhatsAppNumber } from '@/lib/whatsapp/connection';
 
 const DEMO_USERS = [
   { id: DEMO_OWNER_ID, label: 'Owner (Rajesh)' },
@@ -47,12 +48,12 @@ export function DemoBanner() {
     const supabase = createClient();
     supabase
       .from('whatsapp_config')
-      .select('status')
+      .select('phone_number_id')
       .eq('account_id', accountId)
       .maybeSingle()
       .then(({ data }) => {
         if (!cancelled) {
-          setWaConnected(data?.status === 'connected');
+          setWaConnected(hasSavedWhatsAppNumber(data));
         }
       });
     return () => {
