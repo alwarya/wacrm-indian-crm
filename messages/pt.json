@@ -3793,6 +3793,7 @@
     "nav": {
       "label": "Políticas",
       "login": "Entrar",
+      "signup": "Comece grátis",
       "pricing": "Preços",
       "terms": "Termos",
       "privacy": "Privacidade",
@@ -3807,7 +3808,15 @@
       "note1": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente.",
       "note2": "A Meta cobra as conversas do WhatsApp diretamente.",
       "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira.",
-      "refundLink": "Leia nossa política de reembolso e cancelamento"
+      "refundLink": "Leia nossa política de reembolso e cancelamento",
+      "recommended": "Recomendado",
+      "members": "{count, plural, one {# membro da equipe} other {Até # membros da equipe}}",
+      "unlimitedMembers": "Membros da equipe ilimitados",
+      "orPrepaid": "ou {quarter} por 3 meses, {year} por um ano",
+      "ctaFree": "Comece grátis",
+      "ctaTrial": "Teste o Pro grátis por {days} dias",
+      "ctaPlan": "Escolher {plan}",
+      "everyPlan": "Todos os planos incluem"
     },
     "footer": {
       "phone": "Telefone",

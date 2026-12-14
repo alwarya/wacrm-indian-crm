@@ -3793,6 +3793,7 @@
     "nav": {
       "label": "Policies",
       "login": "Log in",
+      "signup": "Start free",
       "pricing": "Pricing",
       "terms": "Terms",
       "privacy": "Privacy",
@@ -3807,7 +3808,15 @@
       "note1": "Plans are prepaid for 1, 3 or 12 months and never renew automatically.",
       "note2": "WhatsApp conversation charges are billed by Meta directly.",
       "note3": "Pay securely by UPI, card, net banking or wallet.",
-      "refundLink": "Read our refund and cancellation policy"
+      "refundLink": "Read our refund and cancellation policy",
+      "recommended": "Recommended",
+      "members": "{count, plural, one {# team member} other {Up to # team members}}",
+      "unlimitedMembers": "Unlimited team members",
+      "orPrepaid": "or {quarter} for 3 months, {year} for a year",
+      "ctaFree": "Start free",
+      "ctaTrial": "Try Pro free for {days} days",
+      "ctaPlan": "Get {plan}",
+      "everyPlan": "Every plan includes"
     },
     "footer": {
       "phone": "Phone",
