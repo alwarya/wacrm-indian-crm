@@ -81,8 +81,8 @@
       "notConnected": "연결 안 됨",
       "checking": "확인 중…",
       "unavailable": "확인 불가",
-      "conversations": "대기 중",
-      "conversationsTitle": "답장을 기다리는 대화 {count}개",
+      "conversations": "읽지 않음",
+      "conversationsTitle": "읽지 않은 메시지가 있는 대화 {count}개",
       "qualityLabel": "품질",
       "quality": {
         "GREEN": "높음",

@@ -81,8 +81,8 @@
       "notConnected": "No conectado",
       "checking": "Comprobando…",
       "unavailable": "No se pudo comprobar",
-      "conversations": "Pendientes",
-      "conversationsTitle": "{count, plural, one {# conversación esperando respuesta} other {# conversaciones esperando respuesta}}",
+      "conversations": "Sin leer",
+      "conversationsTitle": "{count, plural, one {# conversación con mensajes sin leer} other {# conversaciones con mensajes sin leer}}",
       "qualityLabel": "Calidad",
       "quality": {
         "GREEN": "Alta",

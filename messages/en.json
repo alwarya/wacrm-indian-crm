@@ -81,8 +81,8 @@
       "notConnected": "Not connected",
       "checking": "Checking…",
       "unavailable": "Can't check",
-      "conversations": "Waiting",
-      "conversationsTitle": "{count, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}",
+      "conversations": "Unread",
+      "conversationsTitle": "{count, plural, one {# conversation with unread messages} other {# conversations with unread messages}}",
       "qualityLabel": "Quality",
       "quality": {
         "GREEN": "High",

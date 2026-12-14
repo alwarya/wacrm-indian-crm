@@ -64,8 +64,8 @@
       "notConnected": "जोडलेले नाही",
       "checking": "तपासत आहे…",
       "unavailable": "तपासता आले नाही",
-      "conversations": "वाट पाहत आहेत",
-      "conversationsTitle": "{count, plural, one {# संभाषण उत्तराची वाट पाहत आहे} other {# संभाषणे उत्तराची वाट पाहत आहेत}}",
+      "conversations": "न वाचलेले",
+      "conversationsTitle": "{count, plural, one {# संभाषणात न वाचलेले मेसेज} other {# संभाषणांमध्ये न वाचलेले मेसेज}}",
       "qualityLabel": "दर्जा",
       "quality": {
         "GREEN": "चांगला",

@@ -64,8 +64,8 @@
       "notConnected": "जुड़ा नहीं",
       "checking": "जाँच रहे हैं…",
       "unavailable": "जाँच नहीं हो सकी",
-      "conversations": "इंतज़ार में",
-      "conversationsTitle": "{count, plural, one {# बातचीत जवाब का इंतज़ार कर रही है} other {# बातचीत जवाब का इंतज़ार कर रही हैं}}",
+      "conversations": "अनपढ़े",
+      "conversationsTitle": "{count, plural, one {# बातचीत में अनपढ़े मैसेज} other {# बातचीत में अनपढ़े मैसेज}}",
       "qualityLabel": "क्वालिटी",
       "quality": {
         "GREEN": "अच्छी",
