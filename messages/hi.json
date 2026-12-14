@@ -60,6 +60,8 @@
     "language": "भाषा",
     "status": {
       "group": "खाते की स्थिति",
+      "credits": "क्रेडिट",
+      "creditsTitle": "बचे हुए बातचीत क्रेडिट। रिचार्ज के लिए दबाएँ।",
       "apiStatus": "WhatsApp",
       "connected": "जुड़ा है",
       "notConnected": "जुड़ा नहीं",
@@ -1969,6 +1971,7 @@
       },
       "attention": {
         "waiting": "जवाब का इंतज़ार",
+        "allClear": "अभी कुछ बाकी नहीं है। सभी चैट का जवाब दिया जा चुका है।",
         "waitingMeta": "सबसे पुराना {wait} · {count} लक्ष्य से ऊपर",
         "waitingNone": "सबको जवाब मिल गया",
         "unassigned": "किसी को सौंपा नहीं",
@@ -1989,6 +1992,7 @@
       },
       "kpi": {
         "newConversations": "नई बातचीत",
+        "heading": "मुख्य आँकड़े",
         "newConversationsInfo": "इस अवधि में शुरू हुई बातचीत।",
         "medianReply": "पहले जवाब का औसत समय",
         "medianReplyInfo": "ग्राहक के पहले बिना जवाब वाले मैसेज से टीम के जवाब तक का सामान्य समय। AI और ऑटोमेशन के जवाब नहीं गिने जाते।",

@@ -26,7 +26,7 @@ export function KpiRow({
 
   if (!data) {
     return (
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {Array.from({ length: 5 }).map((_, i) => (
           <KpiTileSkeleton key={i} />
         ))}
@@ -41,7 +41,15 @@ export function KpiRow({
   const percent = (v: number) => format.number(v, { style: 'percent', maximumFractionDigits: 0 })
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
+    <section aria-label={t('heading')} className="space-y-2">
+      {/* Desktop: one quiet panel with the period stated once, instead of
+          five boxed tiles each repeating "vs previous 7 days" over a chart.
+          Phones keep the separate tiles, which read well stacked. */}
+      <p className="hidden text-sm font-semibold text-foreground lg:block">
+        {t('heading')}
+        <span className="font-normal text-muted-foreground"> · {comparisonLabel}</span>
+      </p>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-0 lg:divide-x lg:divide-border lg:overflow-hidden lg:rounded-2xl lg:border lg:border-border lg:bg-card lg:shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
       <KpiTile
         title={t('newConversations')}
         info={t('newConversationsInfo')}
@@ -93,5 +101,6 @@ export function KpiRow({
         }
       />
     </div>
+    </section>
   )
 }

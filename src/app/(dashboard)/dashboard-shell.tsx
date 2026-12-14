@@ -71,9 +71,11 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
           {/* Above every page: writes are being rejected and here's why.
               Renders nothing unless the account/role failed to resolve. */}
           <AccountAccessAlert />
-          <LowCreditBanner />
           <PageHeaderBar />
           {children}
+          {/* Credits warning sits under the page on phones; desktop shows
+              it as a header pill. */}
+          <LowCreditBanner />
         </main>
       </div>
     </div>

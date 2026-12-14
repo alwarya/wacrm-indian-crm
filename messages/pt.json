@@ -82,6 +82,8 @@
     "language": "Idioma",
     "status": {
       "group": "Status da conta",
+      "credits": "Créditos",
+      "creditsTitle": "Créditos de conversa restantes. Toque para recarregar.",
       "apiStatus": "WhatsApp",
       "connected": "Conectado",
       "notConnected": "Não conectado",
@@ -197,6 +199,7 @@
       },
       "attention": {
         "waiting": "Aguardando resposta",
+        "allClear": "Nada precisa de você agora. Todas as conversas foram respondidas.",
         "waitingMeta": "Maior espera: {wait} · {count} acima da meta",
         "waitingNone": "Todos foram respondidos",
         "unassigned": "Sem responsável",
@@ -217,6 +220,7 @@
       },
       "kpi": {
         "newConversations": "Novas conversas",
+        "heading": "Números principais",
         "newConversationsInfo": "Conversas iniciadas neste período.",
         "medianReply": "Tempo mediano da primeira resposta",
         "medianReplyInfo": "Tempo típico entre a primeira mensagem sem resposta de um cliente e a resposta de um colega. Respostas da IA e de automações não contam.",

@@ -57,6 +57,8 @@ interface MorningCockpitProps {
   onRefreshDashboard?: () => void;
 }
 
+const PLACEHOLDER_NAMES = new Set(['owner', 'admin', 'user', 'team', 'member', 'demo']);
+
 export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   const t = useTranslations('Home');
   const { accountId, account, profile } = useAuth();
@@ -374,7 +376,12 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     void loadMorningData();
   }, [loadMorningData]);
 
-  const ownerFirst = (profile?.full_name ?? '').trim().split(' ')[0];
+  // Demo accounts made with "Demo My Business" have the placeholder name
+  // "Owner"; greeting someone as "Namaste, Owner" reads badly, so greet the
+  // business instead.
+  const rawFirst = (profile?.full_name ?? '').trim().split(' ')[0];
+  const ownerFirst = PLACEHOLDER_NAMES.has(rawFirst.toLowerCase()) ? '' : rawFirst;
+  const greetName = ownerFirst || businessName.trim();
   const waiting = stories.length;
 
   return (
@@ -388,9 +395,9 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         </span>
         <div className="min-w-0">
           <h2 className="truncate text-2xl font-bold leading-8 tracking-tight text-foreground">
-            {ownerFirst ? t('greeting', { name: ownerFirst }) : t('greetingNoName')}
+            {greetName ? t('greeting', { name: greetName }) : t('greetingNoName')}
           </h2>
-          <p className="truncate text-sm text-muted-foreground">{businessName}</p>
+          {ownerFirst && <p className="truncate text-sm text-muted-foreground">{businessName}</p>}
         </div>
       </div>
 
