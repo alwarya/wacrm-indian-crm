@@ -24,6 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Switch } from '@/components/ui/switch';
 import { SettingsPanelHead } from './settings-panel-head';
+import { EmbeddedSignupCard } from './embedded-signup-card';
 import { WebhookRegistrationStatus, type RegistrationProbe } from './webhook-registration-status';
 import {
   Accordion,
@@ -241,6 +242,10 @@ export function WhatsAppConfig() {
     loadedAccountIdRef.current = accountId;
     fetchConfig(accountId);
   }, [authLoading, profileLoading, user?.id, accountId, fetchConfig]);
+
+  const handleEmbeddedConnected = useCallback(() => {
+    if (accountId) fetchConfig(accountId);
+  }, [accountId, fetchConfig]);
 
   async function handleToggleMirrorMedia(next: boolean) {
     if (!config || !accountId || savingMirror) return;
@@ -581,6 +586,12 @@ export function WhatsAppConfig() {
             </div>
           </Alert>
         )}
+
+        {/* Meta Embedded Signup: one-click connect, and its result */}
+        <EmbeddedSignupCard
+          canEdit={canEditSettings}
+          onConnected={handleEmbeddedConnected}
+        />
 
         {/* Last save failed — why, which field, and what to quote to Meta */}
         {saveFailure && (
