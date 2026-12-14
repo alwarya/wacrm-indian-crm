@@ -9,6 +9,10 @@
 export const BUSINESS = {
   /** Registered legal name (as on PAN / GST certificate). */
   legalName: 'FolloUp',
+  /** Owner of the sole proprietorship who manages the business. */
+  proprietor: 'Aishwarya Chandrashekhar Thorat',
+  /** Legal form of the business. */
+  entityType: 'sole proprietorship',
   /** Name customers know you by. */
   brandName: 'FolloUp',
   /** Full registered address, one line. */
@@ -25,7 +29,7 @@ export const BUSINESS = {
   /** Grievance officer (IT Rules 2021 / DPDP Act); defaults to support contact. */
   grievanceOfficer: '',
   /** Date the policies were last changed, ISO (YYYY-MM-DD). */
-  policiesUpdated: '2026-12-13',
+  policiesUpdated: '2026-12-14',
 } as const
 
 export const businessName = (): string => BUSINESS.legalName || BUSINESS.brandName
