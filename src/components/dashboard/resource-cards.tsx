@@ -9,7 +9,7 @@ import { CREDIT_PRICE_INR } from "@/lib/billing/plans";
 import { RESOURCE_LINKS } from "@/lib/dashboard/resources";
 
 const CTA =
-  "inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+  "inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:h-10 lg:w-auto lg:shrink-0 lg:border lg:border-primary lg:bg-card lg:text-sm lg:text-primary lg:hover:bg-primary-soft";
 const CTA_OFF =
   "inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-lg bg-[#e9ecec] px-5 text-[15px] font-semibold text-[#9aa5a0]";
 
@@ -32,16 +32,18 @@ export function ResourceCards() {
   const t = useTranslations("Dashboard.resources");
 
   return (
-    <section aria-label={t("heading")} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <section aria-label={t("heading")} className="grid grid-cols-1 gap-4 md:grid-cols-2">
       {/* Cards without a link yet stay hidden instead of showing "Coming soon". */}
       {CARDS.filter(({ href }) => href !== "").map(({ key, icon: Icon, href, external }) => {
         const live = href !== "";
         return (
           <article
             key={key}
-            className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
+            className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] lg:flex-row lg:items-center lg:p-5"
           >
-            <span className="flex size-12 items-center justify-center rounded-xl bg-[#e6f2ed] text-primary">
+            {/* Desktop: a compact row with an outline button, so these
+                extras sit quietly under the day's work. */}
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e6f2ed] text-primary">
               <Icon className="size-6" strokeWidth={1.5} />
             </span>
             <div className="flex-1 space-y-1">

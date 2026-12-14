@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { useState, type ComponentType, type ReactNode } from 'react'
-import { AlertTriangle, ChevronRight, Clock, MessageSquare, UserPlus } from 'lucide-react'
+import { AlertTriangle, CheckCircle2, ChevronRight, Clock, MessageSquare, UserPlus } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import type { DashboardOverview } from '@/lib/dashboard/overview'
@@ -78,11 +78,21 @@ export function AttentionRow({
   }
 
   const a = data.attention
+  // Desktop hides tiles at zero so a new visitor sees only what needs them;
+  // phones keep all four (they stack and read fine there).
+  const quiet = (n: number) => (n === 0 ? 'lg:hidden' : '')
+  const allQuiet = a.waiting + a.unassigned + a.windowsClosing + a.failed === 0
   const oldest = a.oldestWaitingSince ? formatDuration(minutesBetween(a.oldestWaitingSince, now)) : null
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-      <Link href="/inbox?filter=waiting" className={TILE_CLASS}>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:flex lg:flex-wrap">
+      {allQuiet && (
+        <p className="hidden items-center gap-2 rounded-xl bg-card px-4 py-3 text-sm text-muted-foreground ring-1 ring-foreground/10 lg:flex lg:flex-1">
+          <CheckCircle2 className="size-4 text-primary" aria-hidden />
+          {t('allClear')}
+        </p>
+      )}
+      <Link href="/inbox?filter=waiting" className={cn(TILE_CLASS, 'lg:min-w-[240px] lg:flex-1', quiet(a.waiting))}>
         <TileBody
           icon={MessageSquare}
           tone={a.waitingOverTarget > 0 ? 'critical' : a.waiting > 0 ? 'warning' : 'calm'}
@@ -95,7 +105,7 @@ export function AttentionRow({
           }
         />
       </Link>
-      <Link href="/inbox?filter=unassigned" className={TILE_CLASS}>
+      <Link href="/inbox?filter=unassigned" className={cn(TILE_CLASS, 'lg:min-w-[240px] lg:flex-1', quiet(a.unassigned))}>
         <TileBody
           icon={UserPlus}
           tone={a.unassigned > 0 ? 'warning' : 'calm'}
@@ -104,7 +114,7 @@ export function AttentionRow({
           meta={t('onlineNow', { count: onlineCount })}
         />
       </Link>
-      <Link href="/inbox?filter=expiring" className={TILE_CLASS}>
+      <Link href="/inbox?filter=expiring" className={cn(TILE_CLASS, 'lg:min-w-[240px] lg:flex-1', quiet(a.windowsClosing))}>
         <TileBody
           icon={Clock}
           tone={a.windowsClosing > 0 ? 'serious' : 'calm'}
@@ -113,7 +123,11 @@ export function AttentionRow({
           meta={t('closingMeta')}
         />
       </Link>
-      <button type="button" className={TILE_CLASS} onClick={() => setFailedOpen(true)}>
+      <button
+        type="button"
+        className={cn(TILE_CLASS, 'lg:min-w-[240px] lg:flex-1', quiet(a.failed))}
+        onClick={() => setFailedOpen(true)}
+      >
         <TileBody
           icon={AlertTriangle}
           tone={a.failed > 0 ? 'critical' : 'calm'}

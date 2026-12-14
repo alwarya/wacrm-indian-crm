@@ -53,7 +53,9 @@ export function OverviewHeader({
   const t = useTranslations('Dashboard.overview.header')
   const router = useRouter()
   const formatDuration = useFormatDuration()
-  const firstName = name?.trim().split(/\s+/)[0] || null
+  const rawFirst = name?.trim().split(/\s+/)[0] || null
+  // "Owner" is the placeholder name of a Demo My Business account.
+  const firstName = rawFirst && rawFirst.toLowerCase() !== 'owner' ? rawFirst : null
 
   let context: string | null = null
   if (data) {
