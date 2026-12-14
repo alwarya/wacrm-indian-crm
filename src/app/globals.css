@@ -189,7 +189,7 @@ html[data-theme="mint"][data-mode="light"] {
   --secondary: #eef3f3;
   --secondary-foreground: #162d28;
   --muted: #eef3f3;
-  --muted-foreground: #6b7280;
+  --muted-foreground: #5a6b66; /* wacrm-design text-muted; 5:1 on the mint page bg (WCAG AA) */
   --accent: #eaf4f1;
   --accent-foreground: #0b5d4f;
   --border: #e4ecec;

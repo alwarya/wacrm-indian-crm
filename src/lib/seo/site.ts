@@ -1,0 +1,50 @@
+import { BUSINESS } from "@/lib/legal/business";
+import { PLANS } from "@/lib/billing/plans";
+
+/**
+ * Absolute site origin for canonical URLs, the sitemap and JSON-LD.
+ * Follows NEXT_PUBLIC_SITE_URL so a preview still links to itself;
+ * production is https://folloup.in.
+ */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://folloup.in";
+
+/** Public marketing pages that search engines may index (also the sitemap). */
+export const INDEXABLE_PATHS = ["/", "/features", "/pricing", "/contact"] as const;
+
+/** Digits only, with country code: "+91 96996 26418" -> "919699626418". */
+export const whatsappDigits = (): string => BUSINESS.supportPhone.replace(/\D/g, "");
+
+/** Click-to-chat link for the business WhatsApp number. */
+export const whatsappUrl = (): string => `https://wa.me/${whatsappDigits()}`;
+
+/** E.164-style phone for schema.org: "+91-9699626418". */
+export const schemaPhone = (): string => {
+  const d = whatsappDigits();
+  return d.startsWith("91") ? `+91-${d.slice(2)}` : `+${d}`;
+};
+
+const paid = PLANS.filter((p) => p.monthlyInr > 0).map((p) => p.monthlyInr);
+export const PRICE_LOW_INR = Math.min(...PLANS.map((p) => p.monthlyInr));
+export const PRICE_HIGH_INR = Math.max(...paid);
+
+/** Serialize JSON-LD for a <script> tag without allowing `</script>` breakouts. */
+export const jsonLd = (data: unknown): string => JSON.stringify(data).replace(/</g, "\\u003c");
+
+/**
+ * Split the one-line BUSINESS.address ("street…, Nagpur, Maharashtra 440027, India")
+ * into schema.org PostalAddress parts. Returns null when it doesn't match,
+ * so no half-guessed address is published.
+ */
+export function postalAddress(): Record<string, string> | null {
+  const m = BUSINESS.address.match(/^(.*),\s*([^,]+),\s*([^,]+?)\s+(\d{6}),\s*India$/);
+  if (!m) return null;
+  return {
+    "@type": "PostalAddress",
+    streetAddress: m[1],
+    addressLocality: m[2],
+    addressRegion: m[3],
+    postalCode: m[4],
+    addressCountry: "IN",
+  };
+}

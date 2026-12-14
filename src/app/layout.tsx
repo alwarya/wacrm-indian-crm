@@ -13,6 +13,7 @@ import {
   MODES,
 } from "@/lib/themes";
 import { LEGACY_STORAGE_MIGRATION_SCRIPT } from "@/lib/legacy-names";
+import { SITE_URL } from "@/lib/seo/site";
 
 const inter = Inter({
   variable: "--font-sans",
@@ -20,27 +21,42 @@ const inter = Inter({
 });
 
 // Hindi / Marathi (Devanagari) glyphs; applied via html[lang] in globals.css.
+// Not preloaded: most visitors read English, so the Devanagari files
+// would compete with the page's critical requests. They still load on
+// demand (display: swap) as soon as Hindi / Marathi text is on screen.
 const devanagari = Noto_Sans_Devanagari({
   variable: "--font-devanagari",
   subsets: ["devanagari", "latin"],
   display: "swap",
+  preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
+  const description = t("description");
   return {
     ...metadata,
-    description: t("description"),
+    description,
+    openGraph: {
+      type: "website",
+      siteName: "FolloUp",
+      locale: "en_IN",
+      title: "FolloUp",
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: "FolloUp",
+      description,
+    },
   };
 }
 
-// Absolute base for canonical, Open Graph and icon URLs. Follows
-// NEXT_PUBLIC_SITE_URL so a preview or the old vercel.app host still
-// resolves its own links; production points at folloup.in.
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
-  "https://folloup.in";
 
+// metadataBase is the absolute base for canonical, Open Graph and icon
+// URLs (SITE_URL follows NEXT_PUBLIC_SITE_URL; production is folloup.in).
+// Public pages are indexable by default; the app, auth and invite route
+// groups set noindex in their own layouts.
 const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -48,11 +64,8 @@ const metadata: Metadata = {
     template: "%s — FolloUp",
   },
   robots: {
-    index: false,
-    follow: false,
-  },
-  icons: {
-    icon: [{ url: "/icon" }],
+    index: true,
+    follow: true,
   },
   formatDetection: {
     email: false,
