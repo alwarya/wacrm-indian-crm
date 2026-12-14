@@ -3408,7 +3408,7 @@
   },
   "DemoBanner": {
     "text": "데모 - 실제 데이터는 이렇게 표시됩니다",
-    "textShort": "데모 모드",
+    "textShort": "데모",
     "tryAnother": "다른 비즈니스 체험",
     "switchShop": "가게 변경",
     "reset": "데모 초기화",

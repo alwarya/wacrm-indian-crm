@@ -3408,7 +3408,7 @@
   },
   "DemoBanner": {
     "text": "DEMO - Tus datos reales se verán así",
-    "textShort": "Modo demo",
+    "textShort": "Demo",
     "tryAnother": "Probar otro negocio",
     "switchShop": "Cambiar tienda",
     "reset": "Restablecer demo",

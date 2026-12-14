@@ -107,7 +107,7 @@ export function DemoBanner() {
         className="flex items-center justify-between gap-3 border-b border-[#d1d7db] bg-[#eaf4f1] px-3 py-1.5 text-xs text-[#111b21] dark:border-[#222d34] dark:bg-[#005c4b] dark:text-[#e9edef] sm:px-4"
       >
         <div className="flex min-w-0 items-center gap-2 font-medium">
-          <AlertTriangle className="h-4 w-4 shrink-0 text-[#0b5d4f] dark:text-[#25d366]" />
+          <AlertTriangle className="hidden h-4 w-4 shrink-0 text-[#0b5d4f] sm:block dark:text-[#25d366]" />
           <span className="truncate"><span className="sm:hidden">{t('textShort')}</span><span className="hidden sm:inline">{t('text')}</span></span>
         </div>
 
