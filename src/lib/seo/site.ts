@@ -9,8 +9,13 @@ import { PLANS } from "@/lib/billing/plans";
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") || "https://folloup.in";
 
-/** Public marketing pages that search engines may index (also the sitemap). */
-export const INDEXABLE_PATHS = ["/", "/features", "/pricing", "/contact"] as const;
+/**
+ * Public pages that search engines may index (also the sitemap). The
+ * language is a cookie, not part of the URL, so each page has one URL.
+ */
+export const MARKETING_PATHS = ["/", "/features", "/pricing", "/contact"] as const;
+export const POLICY_PATHS = ["/terms", "/privacy", "/refund-policy"] as const;
+export const INDEXABLE_PATHS = [...MARKETING_PATHS, ...POLICY_PATHS] as const;
 
 /** Digits only, with country code: "+91 96996 26418" -> "919699626418". */
 export const whatsappDigits = (): string => BUSINESS.supportPhone.replace(/\D/g, "");

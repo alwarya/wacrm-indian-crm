@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ContactLine, LegalDoc } from "@/components/legal/legal-doc";
 import { BUSINESS, businessName } from "@/lib/legal/business";
 
-export const metadata: Metadata = { title: "Privacy Policy" };
+export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
 
 export default function PrivacyPage() {
   const name = businessName();

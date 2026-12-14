@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ContactLine, LegalDoc } from "@/components/legal/legal-doc";
 import { BUSINESS, businessName } from "@/lib/legal/business";
 
-export const metadata: Metadata = { title: "Terms and Conditions" };
+export const metadata: Metadata = { title: "Terms and Conditions", alternates: { canonical: "/terms" } };
 
 export default function TermsPage() {
   const name = businessName();
