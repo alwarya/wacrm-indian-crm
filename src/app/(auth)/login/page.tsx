@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import { UsersRound } from "lucide-react";
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { BUSINESS } from "@/lib/legal/business";
 import {
   DEMO_ADMIN_ID,
@@ -115,8 +116,8 @@ function LoginPageInner() {
               <UsersRound className="h-6 w-6 text-primary" />
             </div>
           ) : (
-            <Link href="/" className="mb-2 text-2xl font-bold tracking-tight text-primary">
-              {BUSINESS.brandName}
+            <Link href="/" aria-label={BUSINESS.brandName} className="mx-auto mb-2 block w-fit rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <BrandLogo className="h-11" alt={BUSINESS.brandName} />
             </Link>
           )}
           <CardTitle className="text-xl text-foreground">

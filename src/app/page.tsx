@@ -23,6 +23,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
 import { LanguageChips } from "@/components/landing/language-chips";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
 import { PLANS, TRIAL_DAYS } from "@/lib/billing/plans";
@@ -117,6 +118,7 @@ export default async function HomePage() {
         name: BUSINESS.brandName,
         url: SITE_URL,
         image: `${SITE_URL}/opengraph-image`,
+        logo: `${SITE_URL}/brand/folloup-logo-square-512.png`,
         description: tSeo("businessDescription"),
         telephone: schemaPhone(),
         email: BUSINESS.contactEmail,
@@ -153,8 +155,8 @@ export default async function HomePage() {
       <GoogleTagManager />
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Link href="/" className="text-xl font-bold tracking-tight text-primary">
-            {BUSINESS.brandName}
+          <Link href="/" aria-label={BUSINESS.brandName} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <BrandLogo className="h-9" alt={BUSINESS.brandName} />
           </Link>
           <nav className="flex items-center gap-2 sm:gap-4">
             <Link href="/features" className="hidden text-[15px] font-semibold text-muted-foreground hover:text-primary sm:inline">
