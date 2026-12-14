@@ -341,7 +341,7 @@ export async function POST(request: Request) {
             phone_number_id: String(phone_number_id).trim(),
             waba_id: waba_id ? String(waba_id).trim() : null,
             access_token: 'demo_encrypted_token',
-            verify_token: verify_token ? String(verify_token).trim() : 'wacrm_demo_verify_token',
+            verify_token: verify_token ? String(verify_token).trim() : crypto.randomUUID(),
             status: 'connected',
           },
           { onConflict: 'account_id' },

@@ -9,6 +9,7 @@ import {
   validateTriggerForActivation,
 } from '@/lib/automations/validate'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
 
 const t = getRequestT('Api')
 
@@ -23,7 +24,7 @@ export async function GET() {
     .from('automations')
     .select('*')
     .order('created_at', { ascending: false })
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return dbErrorResponse('/api/automations', error)
   return NextResponse.json({ automations: data ?? [] })
 }
 
@@ -123,8 +124,9 @@ export async function POST(request: Request) {
     .single()
 
   if (insertErr || !automation) {
+    console.error('[api/automations] insert failed:', insertErr)
     return NextResponse.json(
-      { error: insertErr?.message ?? t('common.insertFailed') },
+      { error: t('common.insertFailed') },
       { status: 500 },
     )
   }

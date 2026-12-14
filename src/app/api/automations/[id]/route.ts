@@ -11,6 +11,7 @@ import {
   validateTriggerForActivation,
 } from '@/lib/automations/validate'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
 
 const t = getRequestT('Api')
 
@@ -55,7 +56,7 @@ export async function GET(
     .eq('account_id', accountId)
     .maybeSingle()
 
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return dbErrorResponse('/api/automations/[id]', error)
   if (!automation) return NextResponse.json({ error: t('common.notFound') }, { status: 404 })
 
   const steps = await loadStepsTree(id)
@@ -140,7 +141,7 @@ export async function PATCH(
       .update(update)
       .eq('id', id)
       .eq('account_id', accountId)
-    if (updErr) return NextResponse.json({ error: updErr.message }, { status: 500 })
+    if (updErr) return dbErrorResponse('/api/automations/[id]', updErr)
   }
 
   if (Array.isArray(body.steps)) {
@@ -173,7 +174,7 @@ export async function DELETE(
     .eq('id', id)
     .eq('account_id', accountId)
     .select('id')
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  if (error) return dbErrorResponse('/api/automations/[id]', error)
   if (!deleted || deleted.length === 0) {
     return NextResponse.json({ error: t('common.notFound') }, { status: 404 })
   }

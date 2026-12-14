@@ -6,6 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { validateFlowForActivation } from '@/lib/flows/validate'
 import { MAX_FLOW_TIMEOUT_HOURS } from '@/lib/flows/types'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { dbErrorResponse } from '@/lib/api/db-error'
 
 const t = getRequestT('Api')
 
@@ -161,7 +162,7 @@ export async function PUT(
       p_flow: flowPatch,
     })
     if (graphErr) {
-      return NextResponse.json({ error: graphErr.message }, { status: 500 })
+      return dbErrorResponse('/api/flows/[id]', graphErr)
     }
   } else {
     const { error: updErr } = await admin
@@ -169,7 +170,7 @@ export async function PUT(
       .update({ ...flowPatch, updated_at: new Date().toISOString() })
       .eq('id', id)
     if (updErr) {
-      return NextResponse.json({ error: updErr.message }, { status: 500 })
+      return dbErrorResponse('/api/flows/[id]', updErr)
     }
   }
 
@@ -259,7 +260,7 @@ export async function DELETE(
   // free up the contact for new triggers immediately.
   const { error } = await (await adminClientForRequest()).from('flows').delete().eq('id', id)
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 })
+    return dbErrorResponse('/api/flows/[id]', error)
   }
   return NextResponse.json({ ok: true })
 }

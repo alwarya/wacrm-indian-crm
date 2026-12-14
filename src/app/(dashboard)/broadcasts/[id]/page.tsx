@@ -45,6 +45,7 @@ import {
 } from '@/lib/broadcast-status';
 import { isBroadcastDeliveryInFlight } from '@/lib/whatsapp/broadcast-delivery-lease';
 import { useTranslations } from 'next-intl';
+import { csvCell } from '@/lib/csv/cell';
 
 interface StatCardProps {
   label: string;
@@ -133,8 +134,8 @@ const RECIPIENT_STATUSES: readonly RecipientStatus[] = [
  * commas/newlines/quotes round-trip cleanly.
  */
 function toCsv(rows: string[][]): string {
-  const escape = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  return rows.map((r) => r.map(escape).join(',')).join('\n');
+  // csvCell neutralises formulas (=, +, -, @) from customer-supplied text.
+  return rows.map((r) => r.map(csvCell).join(',')).join('\n');
 }
 
 function downloadBlob(filename: string, content: string) {

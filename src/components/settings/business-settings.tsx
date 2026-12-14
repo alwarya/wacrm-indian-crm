@@ -28,6 +28,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { SettingsPanelHead } from './settings-panel-head';
+import { csvCell } from '@/lib/csv/cell';
 
 const TIMEZONE_OPTIONS = [
   { value: 'Asia/Kolkata', label: 'Asia/Kolkata (IST +05:30)' },
@@ -38,13 +39,6 @@ const TIMEZONE_OPTIONS = [
   { value: 'UTC', label: 'UTC' },
 ];
 
-function csvCell(val: unknown): string {
-  const s = val == null ? '' : String(val);
-  if (/[",\n\r]/.test(s)) {
-    return `"${s.replace(/"/g, '""')}"`;
-  }
-  return s;
-}
 
 function downloadCsv(filename: string, headers: string[], rows: unknown[][]) {
   const lines = [
