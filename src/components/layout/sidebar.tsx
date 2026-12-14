@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useSidebarCollapsed } from "@/hooks/use-sidebar-collapsed";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
@@ -68,9 +68,50 @@ interface SidebarProps {
 
 import { useTranslations } from "next-intl";
 
+// Hover-to-peek timings. The open delay stops a pointer that is only
+// crossing the rail (on its way to the page) from flashing the menu open;
+// the close delay forgives a pointer that slips off the edge for a moment.
+const PEEK_OPEN_MS = 120;
+const PEEK_CLOSE_MS = 220;
+const DESKTOP_QUERY = "(min-width: 1024px)";
+
 export function Sidebar({ open = false, onClose }: SidebarProps) {
   const t = useTranslations("Sidebar");
   const [collapsed, toggleCollapsed] = useSidebarCollapsed();
+  // While the desktop rail is collapsed, hovering it with a mouse (or
+  // tabbing into it) "peeks" the full menu over the page without moving
+  // the layout. Touch never peeks: it keeps tap-to-navigate as before.
+  const [peek, setPeek] = useState(false);
+  const peekTimer = useRef<number | null>(null);
+  // Set after the pin button is clicked, so the menu does not stay peeked
+  // open under the pointer right after the user asked it to collapse.
+  const peekSuppressed = useRef(false);
+  const expanded = !collapsed || peek;
+
+  const schedulePeek = useCallback((next: boolean, delay: number) => {
+    if (peekTimer.current !== null) window.clearTimeout(peekTimer.current);
+    peekTimer.current = window.setTimeout(() => {
+      peekTimer.current = null;
+      setPeek(next);
+    }, delay);
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (peekTimer.current !== null) window.clearTimeout(peekTimer.current);
+    },
+    [],
+  );
+
+  const canPeek = () => collapsed && !peekSuppressed.current && window.matchMedia(DESKTOP_QUERY).matches;
+
+  const toggleLabel = !collapsed ? t("collapse") : peek ? t("pin") : t("expand");
+
+  const handleToggle = () => {
+    peekSuppressed.current = true;
+    schedulePeek(false, 0);
+    toggleCollapsed();
+  };
   const pathname = usePathname();
   const { account } = useAuth();
   const totalUnread = useTotalUnread();
@@ -115,15 +156,48 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         )}
       />
 
+      {/* Desktop: this wrapper holds the rail's place in the page row at
+          its pinned width, so a peeked (hover-expanded) menu floats over
+          the page instead of pushing it sideways. Mobile: `contents`, so
+          the drawer below stays a plain fixed element. */}
+      <div
+        className={cn(
+          "contents lg:relative lg:block lg:h-full lg:shrink-0",
+          "lg:transition-[width] lg:duration-200 lg:ease-out motion-reduce:lg:transition-none",
+          collapsed ? "lg:w-[84px]" : "lg:w-[140px]",
+        )}
+      >
       <aside
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse" && canPeek()) schedulePeek(true, PEEK_OPEN_MS);
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return;
+          peekSuppressed.current = false;
+          if (peek || peekTimer.current !== null) schedulePeek(false, PEEK_CLOSE_MS);
+        }}
+        onFocus={(e) => {
+          // Keyboard users get the labels too. Only for focus that came
+          // from the keyboard, so a mouse click never re-opens it.
+          if (canPeek() && e.target.matches(":focus-visible")) schedulePeek(true, 0);
+        }}
+        onBlur={(e) => {
+          if (peek && !e.currentTarget.contains(e.relatedTarget as Node | null)) schedulePeek(false, 0);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && peek) schedulePeek(false, 0);
+        }}
+        data-peek={peek ? "" : undefined}
         className={cn(
           // Mobile: fixed drawer that slides in from the left.
           "fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col bg-sidebar text-sidebar-foreground",
           "transition-transform duration-200 ease-out will-change-transform",
           open ? "translate-x-0" : "-translate-x-full",
-          // Desktop: static rail, always visible.
-          "lg:static lg:z-0 lg:translate-x-0 lg:transition-[width]",
-          collapsed ? "lg:w-[84px]" : "lg:w-[140px]",
+          // Desktop: rail pinned to the wrapper's left edge; it widens over
+          // the page when peeked.
+          "lg:absolute lg:z-40 lg:translate-x-0 lg:transition-[width,box-shadow] motion-reduce:lg:transition-none",
+          expanded ? "lg:w-[140px]" : "lg:w-[84px]",
+          peek && "lg:shadow-[6px_0_24px_-4px_rgba(3,62,46,0.28)]",
         )}
         aria-label={t("primaryNav")}
       >
@@ -154,23 +228,24 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
         </div>
 
         <nav className="flex-1 overflow-y-auto px-2 pb-2">
-          <NavList items={navItems} pathname={pathname} collapsed={collapsed} t={t} totalUnread={totalUnread} />
+          <NavList items={navItems} pathname={pathname} collapsed={!expanded} t={t} totalUnread={totalUnread} />
           <div className="mx-3 my-3 border-t border-white/15" />
-          <NavList items={bottomNavItems} pathname={pathname} collapsed={collapsed} t={t} totalUnread={0} />
+          <NavList items={bottomNavItems} pathname={pathname} collapsed={!expanded} t={t} totalUnread={0} />
         </nav>
 
         <div className="hidden shrink-0 border-t border-white/10 p-2 lg:block">
           <button
             type="button"
-            onClick={toggleCollapsed}
-            aria-label={collapsed ? t("expand") : t("collapse")}
-            title={collapsed ? t("expand") : t("collapse")}
+            onClick={handleToggle}
+            aria-label={toggleLabel}
+            title={toggleLabel}
             className="flex h-10 w-full items-center justify-center rounded-lg text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25d366]/70"
           >
             {collapsed ? <PanelLeftOpen className="size-5" strokeWidth={1.5} /> : <PanelLeftClose className="size-5" strokeWidth={1.5} />}
           </button>
         </div>
       </aside>
+      </div>
     </>
   );
 }
