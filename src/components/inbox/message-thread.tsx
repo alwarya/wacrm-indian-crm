@@ -35,6 +35,12 @@ import {
   CheckCircle2,
   RotateCcw,
   MessageSquarePlus,
+  Bot,
+  Pause,
+  Play,
+  FlaskConical,
+  UserRound,
+  AlertTriangle,
 } from "lucide-react";
 import {
   Dialog,
@@ -69,6 +75,7 @@ import { deleteAccountMedia } from "@/lib/storage/upload-media";
 import { TemplatePicker } from "./template-picker";
 import { AiThreadBanner } from "./ai-thread-banner";
 import { AiLastOutcome } from "./ai-last-outcome";
+import { avatarColor } from "@/lib/avatar-color";
 import { buildReplyPreview } from "./reply-quote";
 import { InvoiceDialog } from "@/components/inbox/invoice-dialog";
 import {
@@ -1300,7 +1307,10 @@ export function MessageThread({
               <ArrowLeft className="h-5 w-5" />
             </button>
           )}
-          <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#0b5d4f] text-sm font-semibold text-white">
+          <div
+            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
+            style={{ backgroundColor: avatarColor(contact?.id ?? conversation.id) }}
+          >
             {displayName.charAt(0).toUpperCase()}
           </div>
           <div className="min-w-0 flex-1">
@@ -1377,42 +1387,59 @@ export function MessageThread({
               data-testid="needs-human-badge"
               className="inline-flex h-7 items-center gap-1 rounded-full border border-orange-500/40 bg-orange-500/15 px-2.5 text-xs font-semibold text-orange-700 dark:text-orange-300"
             >
-              ⚠️ {t("needsHuman")}
+              <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+              {t("needsHuman")}
             </span>
           )}
 
-          {/* Module 4: Visible AI Takeover pill + Pause/Resume toggle */}
-          <div className="inline-flex items-center gap-1 rounded-full border border-border bg-muted/60 px-2 py-0.5 text-xs">
-            <span className="font-semibold text-foreground" data-testid="ai-status-pill">
-              {!aiPaused
-                ? `🤖 ${t("aiReplying")}`
-                : tookOverByHuman
-                  ? `🧑 ${t("youTookOver")}`
-                  : `⏸️ ${t("aiPaused")}`}
-            </span>
-            <button
-              type="button"
+          {/* AI auto-reply: one chip that shows the state and opens a
+              menu with Pause/Resume (and Test AI in demo mode). Keeps the
+              header on one line on phones. */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={t("aiMenu")}
               disabled={aiToggleBusy}
-              onClick={() => void handleToggleAi(!aiPaused, !aiPaused)}
-              className="ml-1 rounded-full bg-background px-2 py-0.5 text-xs font-semibold text-primary shadow-xs transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
+              className={cn(
+                "inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors hover:bg-muted disabled:opacity-50",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                !aiPaused ? "border-primary/30 bg-primary-soft text-primary" : "border-border bg-card text-muted-foreground",
+              )}
             >
-              {aiPaused ? t("resumeAi") : t("pauseAi")}
-            </button>
-          </div>
-
-          {isDemoMode && (
-            <button
-              type="button"
-              onClick={() => {
-                setSimText("10% discount milega?");
-                setSimModalOpen(true);
-              }}
-              title={t("testAiTitle")}
-              className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 text-xs font-semibold text-amber-700 hover:bg-amber-500/20 dark:text-amber-300"
-            >
-              <span>{t("testAi")} 🧪</span>
-            </button>
-          )}
+              {!aiPaused ? (
+                <Bot className="h-3.5 w-3.5" aria-hidden />
+              ) : tookOverByHuman ? (
+                <UserRound className="h-3.5 w-3.5" aria-hidden />
+              ) : (
+                <Pause className="h-3.5 w-3.5" aria-hidden />
+              )}
+              <span data-testid="ai-status-pill">
+                {!aiPaused ? t("aiReplying") : tookOverByHuman ? t("youTookOver") : t("aiPaused")}
+              </span>
+              <ChevronDown className="h-3 w-3" aria-hidden />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="border-border bg-popover">
+              <DropdownMenuItem
+                onClick={() => void handleToggleAi(!aiPaused, !aiPaused)}
+                className="text-sm"
+              >
+                {aiPaused ? <Play className="mr-2 h-3.5 w-3.5" /> : <Pause className="mr-2 h-3.5 w-3.5" />}
+                {aiPaused ? t("resumeAi") : t("pauseAi")}
+              </DropdownMenuItem>
+              {isDemoMode && (
+                <DropdownMenuItem
+                  onClick={() => {
+                    setSimText("10% discount milega?");
+                    setSimModalOpen(true);
+                  }}
+                  title={t("testAiTitle")}
+                  className="text-sm"
+                >
+                  <FlaskConical className="mr-2 h-3.5 w-3.5" />
+                  {t("testAi")}
+                </DropdownMenuItem>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           {/* 1-click Resolve / Reopen */}
           <button

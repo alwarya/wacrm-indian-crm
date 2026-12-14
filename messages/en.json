@@ -420,7 +420,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® is not connected. Go to Settings to connect your account."
+      "whatsappNotConnected": "WhatsApp® is not connected, so new messages won't arrive.",
+      "connectWhatsapp": "Connect now"
     },
     "conversationList": {
       "searchPlaceholder": "Search conversations...",
@@ -434,6 +435,11 @@
       "filterClosed": "Closed",
       "tags": "Tags",
       "company": "Company",
+      "moreFilters": "More filters",
+      "moreViews": "More views",
+      "needsReply": "Needs reply",
+      "statusPending": "Pending",
+      "statusClosed": "Closed",
       "allCompanies": "All companies",
       "clearAll": "Clear all",
       "noConversations": "No conversations found",
@@ -490,6 +496,7 @@
       "pauseAi": "Pause AI",
       "testAi": "Test AI",
       "testAiTitle": "Simulate an incoming WhatsApp message from this customer to test the AI",
+      "aiMenu": "AI auto-reply options",
       "resolve": "Resolve",
       "reopen": "Reopen",
       "resolveTitle": "Resolve & archive conversation",

@@ -170,7 +170,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® जुड़ा हुआ नहीं है। अपना खाता जोड़ने के लिए सेटिंग्स में जाएँ।"
+      "whatsappNotConnected": "WhatsApp® जुड़ा नहीं है, इसलिए नए मैसेज नहीं आएँगे।",
+      "connectWhatsapp": "अभी जोड़ें"
     },
     "conversationList": {
       "searchPlaceholder": "बातचीत खोजें...",
@@ -184,6 +185,11 @@
       "filterClosed": "बंद",
       "tags": "टैग",
       "company": "कंपनी",
+      "moreFilters": "और फ़िल्टर",
+      "moreViews": "और व्यू",
+      "needsReply": "जवाब बाकी",
+      "statusPending": "लंबित",
+      "statusClosed": "बंद",
       "allCompanies": "सभी कंपनियाँ",
       "clearAll": "सब हटाएँ",
       "noConversations": "कोई बातचीत नहीं मिली",
@@ -240,6 +246,7 @@
       "pauseAi": "AI रोकें",
       "testAi": "AI टेस्ट करें",
       "testAiTitle": "इस ग्राहक के WhatsApp संदेश का सिमुलेशन करके AI को टेस्ट करें",
+      "aiMenu": "AI ऑटो-रिप्लाई विकल्प",
       "resolve": "हल करें",
       "reopen": "फिर खोलें",
       "resolveTitle": "बातचीत हल करें और संग्रहित करें",

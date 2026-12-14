@@ -420,7 +420,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp®이 연결되어 있지 않습니다. 설정으로 이동해 계정을 연결하세요."
+      "whatsappNotConnected": "WhatsApp®이 연결되어 있지 않아 새 메시지를 받을 수 없습니다.",
+      "connectWhatsapp": "지금 연결"
     },
     "conversationList": {
       "searchPlaceholder": "대화 검색...",
@@ -434,6 +435,11 @@
       "filterClosed": "닫힘",
       "tags": "태그",
       "company": "회사",
+      "moreFilters": "필터 더보기",
+      "moreViews": "다른 보기",
+      "needsReply": "답장 필요",
+      "statusPending": "대기 중",
+      "statusClosed": "닫힘",
       "allCompanies": "전체 회사",
       "clearAll": "모두 지우기",
       "noConversations": "대화를 찾을 수 없습니다",
@@ -490,6 +496,7 @@
       "pauseAi": "AI 일시정지",
       "testAi": "AI 테스트",
       "testAiTitle": "이 고객이 보낸 WhatsApp 메시지를 시뮬레이션하여 AI를 테스트합니다",
+      "aiMenu": "AI 자동 답장 옵션",
       "resolve": "해결",
       "reopen": "다시 열기",
       "resolveTitle": "대화 해결 및 보관",

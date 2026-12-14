@@ -170,7 +170,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® जोडलेले नाही. तुमचे खाते जोडण्यासाठी सेटिंग्जमध्ये जा."
+      "whatsappNotConnected": "WhatsApp® जोडलेले नाही, त्यामुळे नवीन मेसेज येणार नाहीत.",
+      "connectWhatsapp": "आता जोडा"
     },
     "conversationList": {
       "searchPlaceholder": "संभाषणे शोधा...",
@@ -184,6 +185,11 @@
       "filterClosed": "बंद",
       "tags": "टॅग",
       "company": "कंपनी",
+      "moreFilters": "अधिक फिल्टर",
+      "moreViews": "अधिक व्ह्यू",
+      "needsReply": "उत्तर बाकी",
+      "statusPending": "प्रलंबित",
+      "statusClosed": "बंद",
       "allCompanies": "सर्व कंपन्या",
       "clearAll": "सर्व काढा",
       "noConversations": "कोणतेही संभाषण सापडले नाही",
@@ -240,6 +246,7 @@
       "pauseAi": "AI थांबवा",
       "testAi": "AI चाचणी",
       "testAiTitle": "या ग्राहकाच्या WhatsApp मेसेजचे सिम्युलेशन करून AI तपासा",
+      "aiMenu": "AI ऑटो-रिप्लाय पर्याय",
       "resolve": "निकाली काढा",
       "reopen": "पुन्हा उघडा",
       "resolveTitle": "संभाषण निकाली काढा आणि संग्रहित करा",

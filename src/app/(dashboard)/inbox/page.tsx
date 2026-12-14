@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { Suspense, useState, useCallback, useEffect, useRef } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -592,10 +594,16 @@ function InboxPageInner() {
       {/* WhatsApp connection banner — in the flex column, not absolute,
           so it pushes the panels down instead of overlapping them. */}
       {whatsappConnected === false && (
-        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-500/10 px-4 py-2">
-          <WifiOff className="h-4 w-4 text-amber-400" />
-          <p className="text-xs text-amber-400">
-            {t("whatsappNotConnected")}
+        <div className="flex shrink-0 items-center justify-center gap-2 border-b border-[#f3d9a4] bg-[#fef3c7] px-4 py-2 text-[#92400e]">
+          <WifiOff className="h-4 w-4 shrink-0" aria-hidden />
+          <p className="text-xs font-medium">
+            {t("whatsappNotConnected")}{" "}
+            <Link
+              href="/settings?tab=whatsapp"
+              className="font-semibold underline underline-offset-2 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              {t("connectWhatsapp")}
+            </Link>
           </p>
         </div>
       )}
