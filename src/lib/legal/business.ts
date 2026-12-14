@@ -10,7 +10,7 @@ export const BUSINESS = {
   /** Registered legal name (as on PAN / GST certificate). */
   legalName: 'FolloUp',
   /** Owner of the sole proprietorship who manages the business. */
-  proprietor: 'Aishwarya Thorat',
+  proprietor: 'Aishwarya Chandrashekhar Thorat',
   /** Legal form of the business. */
   entityType: 'sole proprietorship',
   /** Name customers know you by. */
