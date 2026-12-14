@@ -420,7 +420,9 @@ export function MessageBubble({
     >
       <div
         className={cn(
-          "relative rounded-2xl px-3 py-2",
+          // max-w-full: a long unbroken line (a document name, a URL) must
+          // never push the bubble wider than the row on a phone.
+          "relative max-w-full rounded-2xl px-3 py-2",
           isAgent
             ? "rounded-br-md bg-[#d9fdd3] text-[#111b21]"
             : "rounded-bl-md bg-card text-foreground shadow-[0_1px_0.5px_rgb(0_0_0/0.1)]",
