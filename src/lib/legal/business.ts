@@ -19,7 +19,10 @@ export const BUSINESS = {
   address: '204 Mayee Apartment, Kukde Layout, Rameshwari Road, Nagpur, Maharashtra 440027, India',
   /** City whose courts have jurisdiction (usually the registered city). */
   city: 'Nagpur',
+  /** Customer support: account, billing, payments, grievances. */
   supportEmail: 'support@folloup.in',
+  /** General and admin contact: sales, partnerships, everything else. */
+  contactEmail: 'hello@folloup.in',
   /** +91 number shown for support, e.g. "+91 98765 43210". */
   supportPhone: '+91 96996 26418',
   /** Support hours, e.g. "Mon–Sat, 10 am – 7 pm IST". */

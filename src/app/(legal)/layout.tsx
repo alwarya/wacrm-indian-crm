@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { BUSINESS } from "@/lib/legal/business";
 
@@ -11,6 +12,7 @@ export default async function LegalLayout({ children }: { children: ReactNode })
   const t = await getTranslations("Legal.nav");
   return (
     <div className="min-h-screen bg-background">
+      <GoogleTagManager />
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="text-xl font-bold tracking-tight text-primary">
