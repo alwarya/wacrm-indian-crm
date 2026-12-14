@@ -37,6 +37,7 @@
     "allProjects": "सभी प्रोजेक्ट",
     "collapse": "मेनू छोटा करें",
     "expand": "मेनू बड़ा करें",
+    "pin": "मेनू खुला रखें",
     "home": "होम",
     "breadcrumb": "ब्रेडक्रम्ब"
   },
@@ -169,7 +170,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® जुड़ा हुआ नहीं है। अपना खाता जोड़ने के लिए सेटिंग्स में जाएँ।"
+      "whatsappNotConnected": "WhatsApp® जुड़ा नहीं है, इसलिए नए मैसेज नहीं आएँगे।",
+      "connectWhatsapp": "अभी जोड़ें"
     },
     "conversationList": {
       "searchPlaceholder": "बातचीत खोजें...",
@@ -183,6 +185,11 @@
       "filterClosed": "बंद",
       "tags": "टैग",
       "company": "कंपनी",
+      "moreFilters": "और फ़िल्टर",
+      "moreViews": "और व्यू",
+      "needsReply": "जवाब बाकी",
+      "statusPending": "लंबित",
+      "statusClosed": "बंद",
       "allCompanies": "सभी कंपनियाँ",
       "clearAll": "सब हटाएँ",
       "noConversations": "कोई बातचीत नहीं मिली",
@@ -239,6 +246,7 @@
       "pauseAi": "AI रोकें",
       "testAi": "AI टेस्ट करें",
       "testAiTitle": "इस ग्राहक के WhatsApp संदेश का सिमुलेशन करके AI को टेस्ट करें",
+      "aiMenu": "AI ऑटो-रिप्लाई विकल्प",
       "resolve": "हल करें",
       "reopen": "फिर खोलें",
       "resolveTitle": "बातचीत हल करें और संग्रहित करें",
@@ -708,14 +716,18 @@
       "resetting": "रीसेट हो रहा है...",
       "resetConfig": "कॉन्फ़िगरेशन रीसेट करें",
       "credentialsValid": "क्रेडेंशियल सही हैं",
+      "connectedShort": "Meta ने आपका एक्सेस टोकन मान लिया है।",
       "notConnected": "जुड़ा नहीं है",
-      "connectedDesc": "आपका एक्सेस टोकन Meta से प्रमाणित होता है। वेबहुक असल में जुड़े हैं या नहीं, यह नीचे रजिस्ट्रेशन स्टेटस में देखें।",
       "notConnectedDesc": "अपना WhatsApp Business अकाउंट जोड़ने के लिए नीचे अपने Meta API क्रेडेंशियल भरें।",
-      "registered": "रजिस्टर है — Meta इवेंट FolloUp को भेजेगा",
-      "notRegistered": "रजिस्टर नहीं है — Meta इवेंट नहीं भेजेगा",
       "verifyWithMeta": "Meta से जाँचें",
-      "subscribedSince": "{date} से सब्सक्राइब है। इवेंट आना बंद हो जाएँ तो \"Meta से जाँचें\" दबाएँ।",
-      "unknownDate": "अज्ञात",
+      "liveTitle": "WhatsApp मैसेज आ रहे हैं",
+      "livePill": "चालू",
+      "liveSince": "{date} को जुड़ा <nowrap>({ago})</nowrap>",
+      "liveSinceUnknown": "Meta से जुड़ा है",
+      "liveHint": "ग्राहकों के मैसेज और डिलीवरी अपडेट अपने आप Live Chat में आते हैं। अगर आना बंद हो जाएँ, तो Meta से जाँचें।",
+      "notLiveTitle": "अभी मैसेज नहीं आ रहे",
+      "needsSetupPill": "सेटअप बाकी",
+      "checking": "जाँच रहे हैं…",
       "lastAttemptFailed": "पिछली कोशिश इस वजह से विफल रही: ",
       "retryHint": "नीचे 2-स्टेप PIN डालें (या सुधारें) और दोबारा कोशिश के लिए \"कॉन्फ़िगरेशन सेव करें\" दबाएँ।",
       "noRegistrationHint": "यह नंबर रजिस्ट्रेशन ट्रैकिंग शुरू होने से पहले सेव हुआ था, या रजिस्ट्रेशन छोड़ दिया गया था। सब्सक्राइब करने के लिए नीचे 2-स्टेप PIN डालें और \"कॉन्फ़िगरेशन सेव करें\" दबाएँ।",
@@ -803,7 +815,6 @@
       "metaErrorDetailsHint": "Meta सपोर्ट से संपर्क करते समय ये ब्यौरे बताएँ।",
       "phoneNumberIdNotNumeric": "फ़ोन नंबर ID में सिर्फ़ अंक होने चाहिए। Meta → WhatsApp → API Setup से संख्यात्मक ID कॉपी करें, फ़ोन नंबर नहीं।",
       "wabaIdNotNumeric": "WhatsApp Business अकाउंट ID में सिर्फ़ अंक होने चाहिए। इसे Meta → WhatsApp → API Setup से कॉपी करें।",
-      "wabaSubscribed": "WhatsApp Business अकाउंट इस ऐप को सब्सक्राइब है — आने वाले वेबहुक पहुँच सकते हैं।",
       "wabaNotSubscribed": "WhatsApp Business अकाउंट इस ऐप को सब्सक्राइब नहीं है, इसलिए Meta आने वाले वेबहुक नहीं भेजेगा। सब्सक्राइब करने के लिए एक्सेस टोकन दोबारा डालकर फिर सेव करें।"
     },
     "profile": {
@@ -1040,6 +1051,12 @@
       "lastReply": {
         "title": "पिछला ऑटो-रिप्लाई",
         "never": "अभी तक कोई आने वाला मैसेज प्रोसेस नहीं हुआ।",
+        "chip": {
+          "replied": "AI ने जवाब दिया",
+          "skipped": "AI ने छोड़ा",
+          "failed": "AI फेल हुआ",
+          "paused": "AI रुका है"
+        },
         "status": {
           "disabled": "AI या ऑटो-रिप्लाई बंद है।",
           "automation_active": "छोड़ा गया: एक चालू ऑटोमेशन नए मैसेज का जवाब देता है।",

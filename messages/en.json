@@ -54,6 +54,7 @@
     "allProjects": "All Projects",
     "collapse": "Collapse menu",
     "expand": "Expand menu",
+    "pin": "Keep menu open",
     "home": "Home",
     "breadcrumb": "Breadcrumb"
   },
@@ -419,7 +420,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® is not connected. Go to Settings to connect your account."
+      "whatsappNotConnected": "WhatsApp® is not connected, so new messages won't arrive.",
+      "connectWhatsapp": "Connect now"
     },
     "conversationList": {
       "searchPlaceholder": "Search conversations...",
@@ -433,6 +435,11 @@
       "filterClosed": "Closed",
       "tags": "Tags",
       "company": "Company",
+      "moreFilters": "More filters",
+      "moreViews": "More views",
+      "needsReply": "Needs reply",
+      "statusPending": "Pending",
+      "statusClosed": "Closed",
       "allCompanies": "All companies",
       "clearAll": "Clear all",
       "noConversations": "No conversations found",
@@ -489,6 +496,7 @@
       "pauseAi": "Pause AI",
       "testAi": "Test AI",
       "testAiTitle": "Simulate an incoming WhatsApp message from this customer to test the AI",
+      "aiMenu": "AI auto-reply options",
       "resolve": "Resolve",
       "reopen": "Reopen",
       "resolveTitle": "Resolve & archive conversation",
@@ -2126,14 +2134,18 @@
       "resetting": "Resetting...",
       "resetConfig": "Reset Configuration",
       "credentialsValid": "Credentials valid",
+      "connectedShort": "Meta accepted your access token.",
       "notConnected": "Not Connected",
-      "connectedDesc": "Your access token authenticates with Meta. See Registration status below for whether webhooks are actually wired.",
       "notConnectedDesc": "Configure your Meta API credentials below to connect your WhatsApp Business account.",
-      "registered": "Registered — Meta will deliver events to FolloUp",
-      "notRegistered": "Not registered — Meta will not deliver events",
-      "verifyWithMeta": "Verify with Meta",
-      "subscribedSince": "Subscribed since {date}. Click Verify with Meta if events stop arriving.",
-      "unknownDate": "unknown",
+      "verifyWithMeta": "Check with Meta",
+      "liveTitle": "Receiving WhatsApp messages",
+      "livePill": "Live",
+      "liveSince": "Connected on {date} <nowrap>({ago})</nowrap>",
+      "liveSinceUnknown": "Connected to Meta",
+      "liveHint": "Customer messages and delivery updates reach Live Chat on their own. If they stop, check with Meta.",
+      "notLiveTitle": "Not receiving messages yet",
+      "needsSetupPill": "Needs setup",
+      "checking": "Checking…",
       "lastAttemptFailed": "Last attempt failed with: ",
       "retryHint": "Enter (or correct) the 2-step PIN below and click Save Configuration to retry.",
       "noRegistrationHint": "This number was saved before registration tracking existed, or registration was skipped. Enter the 2-step PIN below and click Save Configuration to subscribe it.",
@@ -2221,7 +2233,6 @@
       "metaErrorDetailsHint": "Quote these details when contacting Meta support.",
       "phoneNumberIdNotNumeric": "Phone Number ID must contain only digits. Copy the numeric id from Meta → WhatsApp → API Setup, not the phone number itself.",
       "wabaIdNotNumeric": "WhatsApp Business Account ID must contain only digits. Copy it from Meta → WhatsApp → API Setup.",
-      "wabaSubscribed": "The WhatsApp Business Account is subscribed to this app — inbound webhooks can be delivered.",
       "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it."
     },
     "sections": {
@@ -2486,6 +2497,12 @@
       "lastReply": {
         "title": "Last auto-reply",
         "never": "No inbound message has been processed yet.",
+        "chip": {
+          "replied": "AI replied",
+          "skipped": "AI skipped",
+          "failed": "AI failed",
+          "paused": "AI paused"
+        },
         "status": {
           "disabled": "AI or auto-reply is switched off.",
           "automation_active": "Skipped: an active automation answers new messages.",

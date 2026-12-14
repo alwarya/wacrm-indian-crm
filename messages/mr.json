@@ -37,6 +37,7 @@
     "allProjects": "सर्व प्रोजेक्ट",
     "collapse": "मेनू लहान करा",
     "expand": "मेनू मोठा करा",
+    "pin": "मेनू उघडा ठेवा",
     "home": "होम",
     "breadcrumb": "ब्रेडक्रम्ब"
   },
@@ -169,7 +170,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® जोडलेले नाही. तुमचे खाते जोडण्यासाठी सेटिंग्जमध्ये जा."
+      "whatsappNotConnected": "WhatsApp® जोडलेले नाही, त्यामुळे नवीन मेसेज येणार नाहीत.",
+      "connectWhatsapp": "आता जोडा"
     },
     "conversationList": {
       "searchPlaceholder": "संभाषणे शोधा...",
@@ -183,6 +185,11 @@
       "filterClosed": "बंद",
       "tags": "टॅग",
       "company": "कंपनी",
+      "moreFilters": "अधिक फिल्टर",
+      "moreViews": "अधिक व्ह्यू",
+      "needsReply": "उत्तर बाकी",
+      "statusPending": "प्रलंबित",
+      "statusClosed": "बंद",
       "allCompanies": "सर्व कंपन्या",
       "clearAll": "सर्व काढा",
       "noConversations": "कोणतेही संभाषण सापडले नाही",
@@ -239,6 +246,7 @@
       "pauseAi": "AI थांबवा",
       "testAi": "AI चाचणी",
       "testAiTitle": "या ग्राहकाच्या WhatsApp मेसेजचे सिम्युलेशन करून AI तपासा",
+      "aiMenu": "AI ऑटो-रिप्लाय पर्याय",
       "resolve": "निकाली काढा",
       "reopen": "पुन्हा उघडा",
       "resolveTitle": "संभाषण निकाली काढा आणि संग्रहित करा",
@@ -708,14 +716,18 @@
       "resetting": "रीसेट होत आहे...",
       "resetConfig": "कॉन्फिगरेशन रीसेट करा",
       "credentialsValid": "क्रेडेन्शियल बरोबर आहेत",
+      "connectedShort": "Meta ने तुमचा ॲक्सेस टोकन स्वीकारला आहे.",
       "notConnected": "जोडलेले नाही",
-      "connectedDesc": "तुमचा ॲक्सेस टोकन Meta कडे प्रमाणित होतो. वेबहुक खरोखर जोडले आहेत का हे खाली रजिस्ट्रेशन स्टेटसमध्ये पहा.",
       "notConnectedDesc": "तुमचे WhatsApp Business खाते जोडण्यासाठी खाली तुमचे Meta API क्रेडेन्शियल भरा.",
-      "registered": "रजिस्टर आहे — Meta इव्हेंट FolloUp ला पाठवेल",
-      "notRegistered": "रजिस्टर नाही — Meta इव्हेंट पाठवणार नाही",
       "verifyWithMeta": "Meta कडून तपासा",
-      "subscribedSince": "{date} पासून सबस्क्राइब आहे. इव्हेंट येणे थांबले तर \"Meta कडून तपासा\" दाबा.",
-      "unknownDate": "अज्ञात",
+      "liveTitle": "WhatsApp मेसेज येत आहेत",
+      "livePill": "सुरू",
+      "liveSince": "{date} रोजी जोडले <nowrap>({ago})</nowrap>",
+      "liveSinceUnknown": "Meta शी जोडले आहे",
+      "liveHint": "ग्राहकांचे मेसेज आणि डिलिव्हरी अपडेट आपोआप Live Chat मध्ये येतात. येणे थांबले तर Meta कडून तपासा.",
+      "notLiveTitle": "अजून मेसेज येत नाहीत",
+      "needsSetupPill": "सेटअप बाकी",
+      "checking": "तपासत आहे…",
       "lastAttemptFailed": "मागील प्रयत्न या कारणाने अयशस्वी झाला:",
       "retryHint": "खाली 2-स्टेप PIN टाका (किंवा दुरुस्त करा) आणि पुन्हा प्रयत्नासाठी \"कॉन्फिगरेशन सेव्ह करा\" दाबा.",
       "noRegistrationHint": "हा नंबर रजिस्ट्रेशन ट्रॅकिंग सुरू होण्यापूर्वी सेव्ह झाला होता, किंवा रजिस्ट्रेशन वगळले होते. सबस्क्राइब करण्यासाठी खाली 2-स्टेप PIN टाका आणि \"कॉन्फिगरेशन सेव्ह करा\" दाबा.",
@@ -803,7 +815,6 @@
       "metaErrorDetailsHint": "Meta सपोर्टशी संपर्क करताना हा तपशील द्या.",
       "phoneNumberIdNotNumeric": "फोन नंबर ID मध्ये फक्त अंक असावेत. Meta → WhatsApp → API Setup मधून अंकी ID कॉपी करा, फोन नंबर नव्हे.",
       "wabaIdNotNumeric": "WhatsApp Business खाते ID मध्ये फक्त अंक असावेत. ते Meta → WhatsApp → API Setup मधून कॉपी करा.",
-      "wabaSubscribed": "WhatsApp Business खाते या अॅपला सबस्क्राइब आहे — येणारे वेबहुक पोहोचू शकतात.",
       "wabaNotSubscribed": "WhatsApp Business खाते या अॅपला सबस्क्राइब नाही, त्यामुळे Meta येणारे वेबहुक पाठवणार नाही. सबस्क्राइब करण्यासाठी ॲक्सेस टोकन पुन्हा टाकून परत सेव्ह करा."
     },
     "profile": {
@@ -1040,6 +1051,12 @@
       "lastReply": {
         "title": "शेवटचा ऑटो-रिप्लाय",
         "never": "अजून कोणताही येणारा मेसेज प्रोसेस झालेला नाही.",
+        "chip": {
+          "replied": "AI ने उत्तर दिले",
+          "skipped": "AI ने वगळले",
+          "failed": "AI अयशस्वी",
+          "paused": "AI थांबले आहे"
+        },
         "status": {
           "disabled": "AI किंवा ऑटो-रिप्लाय बंद आहे.",
           "automation_active": "वगळले: चालू ऑटोमेशन नवीन मेसेजना उत्तर देते.",

@@ -54,6 +54,7 @@
     "allProjects": "Todos los proyectos",
     "collapse": "Contraer menú",
     "expand": "Expandir menú",
+    "pin": "Mantener menú abierto",
     "home": "Inicio",
     "breadcrumb": "Ruta de navegación"
   },
@@ -419,7 +420,8 @@
   },
   "Inbox": {
     "page": {
-      "whatsappNotConnected": "WhatsApp® no está conectado. Ve a Configuración para conectar tu cuenta."
+      "whatsappNotConnected": "WhatsApp® no está conectado, así que no llegarán mensajes nuevos.",
+      "connectWhatsapp": "Conectar ahora"
     },
     "conversationList": {
       "searchPlaceholder": "Buscar conversaciones...",
@@ -433,6 +435,11 @@
       "filterClosed": "Cerradas",
       "tags": "Etiquetas",
       "company": "Empresa",
+      "moreFilters": "Más filtros",
+      "moreViews": "Más vistas",
+      "needsReply": "Por responder",
+      "statusPending": "Pendiente",
+      "statusClosed": "Cerrada",
       "allCompanies": "Todas las empresas",
       "clearAll": "Limpiar todo",
       "noConversations": "No se encontraron conversaciones",
@@ -489,6 +496,7 @@
       "pauseAi": "Pausar IA",
       "testAi": "Probar IA",
       "testAiTitle": "Simula un mensaje entrante de WhatsApp de este cliente para probar la IA",
+      "aiMenu": "Opciones de respuesta automática con IA",
       "resolve": "Resolver",
       "reopen": "Reabrir",
       "resolveTitle": "Resolver y archivar la conversación",
@@ -2126,14 +2134,18 @@
       "resetting": "Restableciendo...",
       "resetConfig": "Restablecer configuración",
       "credentialsValid": "Credenciales válidas",
+      "connectedShort": "Meta aceptó tu token de acceso.",
       "notConnected": "No conectado",
-      "connectedDesc": "Tu token de acceso se autentica con Meta. Revisa el estado de registro abajo para saber si los webhooks están realmente conectados.",
       "notConnectedDesc": "Configura abajo tus credenciales de la API de Meta para conectar tu cuenta de WhatsApp Business.",
-      "registered": "Registrado: Meta entregará los eventos a FolloUp",
-      "notRegistered": "No registrado: Meta no entregará eventos",
-      "verifyWithMeta": "Verificar con Meta",
-      "subscribedSince": "Suscrito desde {date}. Haz clic en Verificar con Meta si los eventos dejan de llegar.",
-      "unknownDate": "desconocida",
+      "verifyWithMeta": "Comprobar con Meta",
+      "liveTitle": "Recibiendo mensajes de WhatsApp",
+      "livePill": "Activo",
+      "liveSince": "Conectado el {date} <nowrap>({ago})</nowrap>",
+      "liveSinceUnknown": "Conectado a Meta",
+      "liveHint": "Los mensajes de clientes y las confirmaciones de entrega llegan solos al chat en vivo. Si dejan de llegar, comprueba con Meta.",
+      "notLiveTitle": "Aún no se reciben mensajes",
+      "needsSetupPill": "Falta configurar",
+      "checking": "Comprobando…",
       "lastAttemptFailed": "El último intento falló con: ",
       "retryHint": "Ingresa (o corrige) el PIN de dos pasos abajo y haz clic en Guardar configuración para reintentar.",
       "noRegistrationHint": "Este número se guardó antes de que existiera el seguimiento de registro, o el registro se omitió. Ingresa el PIN de dos pasos abajo y haz clic en Guardar configuración para suscribirlo.",
@@ -2221,7 +2233,6 @@
       "metaErrorDetailsHint": "Cita estos detalles al contactar al soporte de Meta.",
       "phoneNumberIdNotNumeric": "El Phone Number ID debe contener solo dígitos. Copia el id numérico desde Meta → WhatsApp → Configuración de la API, no el número de teléfono en sí.",
       "wabaIdNotNumeric": "El ID de la cuenta de WhatsApp Business debe contener solo dígitos. Cópialo desde Meta → WhatsApp → Configuración de la API.",
-      "wabaSubscribed": "La cuenta de WhatsApp Business está suscrita a esta app: los webhooks entrantes pueden entregarse.",
       "wabaNotSubscribed": "La cuenta de WhatsApp Business no está suscrita a esta app, así que Meta no entregará webhooks entrantes. Vuelve a ingresar el token de acceso y guarda de nuevo para suscribirla."
     },
     "sections": {
@@ -2486,6 +2497,12 @@
       "lastReply": {
         "title": "Última respuesta automática",
         "never": "Aún no se ha procesado ningún mensaje entrante.",
+        "chip": {
+          "replied": "La IA respondió",
+          "skipped": "La IA omitió",
+          "failed": "La IA falló",
+          "paused": "IA en pausa"
+        },
         "status": {
           "disabled": "La IA o la respuesta automática está desactivada.",
           "automation_active": "Omitido: una automatización activa responde los mensajes nuevos.",

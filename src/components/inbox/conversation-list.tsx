@@ -7,10 +7,11 @@ import {
   matchesContactFilters,
   normalizeConversations,
 } from "@/lib/inbox/conversations";
-import { applyInboxFilter, type InboxFilter } from "@/lib/inbox/inbox-filters";
+import { applyInboxFilter, isAwaitingReply, type InboxFilter } from "@/lib/inbox/inbox-filters";
+import { avatarColor } from "@/lib/avatar-color";
 import { cn } from "@/lib/utils";
-import type { Conversation, ConversationStatus, Tag } from "@/types";
-import { Search, ChevronDown, X } from "lucide-react";
+import type { Conversation, Tag } from "@/types";
+import { Search, ChevronDown, X, Check, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { isDemoModeBrowser } from "@/lib/demo/mode";
 import { useAuth } from "@/hooks/use-auth";
@@ -27,7 +28,10 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -47,11 +51,6 @@ interface ConversationListProps {
   initialFilter?: InboxFilter;
 }
 
-const STATUS_COLORS: Record<ConversationStatus, string> = {
-  open: "bg-primary",
-  pending: "bg-amber-500",
-  closed: "bg-muted-foreground",
-};
 
 
 export function ConversationList({
@@ -84,11 +83,8 @@ export function ConversationList({
     () => [
       { label: t("filterAll"), value: "all" },
       { label: t("filterUnread"), value: "unread" },
-      { label: t("filterReplied"), value: "replied" },
       { label: t("filterMine"), value: "assigned_to_me" },
-      { label: t("filterUnassigned"), value: "unassigned" },
       { label: t("filterMissedLeads"), value: "missed_leads" },
-      { label: t("filterArchived"), value: "archived" },
     ],
     [t],
   );
@@ -248,6 +244,12 @@ export function ConversationList({
   );
 
   const activeFilter = FILTER_OPTIONS.find((o) => o.value === filter);
+  const isQuickFilter = QUICK_TABS.some((tab) => tab.value === filter);
+  const MORE_OPTIONS = FILTER_OPTIONS.filter(
+    (o) => o.value !== "all" && !QUICK_TABS.some((tab) => tab.value === o.value),
+  );
+  const moreCount = selectedTagIds.length + (selectedCompany !== null ? 1 : 0);
+  const moreActive = !isQuickFilter || moreCount > 0;
 
   return (
     // w-full on mobile so the list occupies the whole viewport when it's
@@ -266,139 +268,113 @@ export function ConversationList({
           />
         </div>
 
-        {/* Quick view pills */}
-        <div className="flex flex-wrap items-center gap-1">
-          {QUICK_TABS.map((tab) => (
-            <button
-              key={tab.value}
-              type="button"
-              onClick={() => setFilter(tab.value)}
+        {/* Four everyday views as chips; every other view, tags and
+            company live in one "More" menu so the list starts higher. */}
+        <div className="flex items-center gap-1">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+            {QUICK_TABS.map((tab) => (
+              <button
+                key={tab.value}
+                type="button"
+                onClick={() => setFilter(tab.value)}
+                aria-pressed={filter === tab.value}
+                className={cn(
+                  "whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium transition-colors",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  filter === tab.value
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label={t("moreFilters")}
+              title={t("moreFilters")}
               className={cn(
-                "rounded-full px-2.5 py-0.5 text-xs font-medium transition-colors",
-                filter === tab.value
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted text-muted-foreground hover:text-foreground",
+                "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                moreActive
+                  ? "bg-primary-soft text-primary"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
               )}
             >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1">
-          <DropdownMenu>
-            <DropdownMenuTrigger className="inline-flex items-center justify-center h-7 gap-1 px-2 text-xs text-muted-foreground hover:text-foreground rounded-md hover:bg-muted">
-                {activeFilter?.label ?? t("filterAll")}
-                <ChevronDown className="h-3 w-3" />
+              <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />
+              {!isQuickFilter && <span className="max-w-24 truncate">{activeFilter?.label}</span>}
+              {moreCount > 0 && (
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[11px] font-bold text-primary-foreground">
+                  {moreCount}
+                </span>
+              )}
+              <ChevronDown className="h-3 w-3" aria-hidden />
             </DropdownMenuTrigger>
-            <DropdownMenuContent
-              align="start"
-              className="border-border bg-popover"
-            >
-              {FILTER_OPTIONS.map((opt) => (
+            <DropdownMenuContent align="end" className="max-h-96 w-60 border-border bg-popover">
+              <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-xs text-muted-foreground">{t("moreViews")}</DropdownMenuLabel>
+              {MORE_OPTIONS.map((opt) => (
                 <DropdownMenuItem
                   key={opt.value}
                   onClick={() => setFilter(opt.value)}
-                  className={cn(
-                    "text-sm",
-                    filter === opt.value
-                      ? "text-primary"
-                      : "text-popover-foreground"
-                  )}
+                  className={cn("text-sm", filter === opt.value ? "text-primary" : "text-popover-foreground")}
                 >
-                  {opt.label}
+                  <span className="flex-1">{opt.label}</span>
+                  {filter === opt.value && <Check className="h-3.5 w-3.5" aria-hidden />}
                 </DropdownMenuItem>
               ))}
+              </DropdownMenuGroup>
+
+              {tags.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                  <DropdownMenuLabel className="text-xs text-muted-foreground">{t("tags")}</DropdownMenuLabel>
+                  {tags.map((tag) => (
+                    <DropdownMenuCheckboxItem
+                      key={tag.id}
+                      checked={selectedTagIds.includes(tag.id)}
+                      onCheckedChange={() => toggleTag(tag.id)}
+                      onSelect={(e) => e.preventDefault()}
+                      className="text-sm text-popover-foreground"
+                    >
+                      <span className="flex items-center gap-2">
+                        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: tag.color }} />
+                        <span className="truncate">{tag.name}</span>
+                      </span>
+                    </DropdownMenuCheckboxItem>
+                  ))}
+                  </DropdownMenuGroup>
+                </>
+              )}
+
+              {companies.length > 0 && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuGroup>
+                  <DropdownMenuLabel className="text-xs text-muted-foreground">{t("company")}</DropdownMenuLabel>
+                  <DropdownMenuItem
+                    onClick={() => setSelectedCompany(null)}
+                    className={cn("text-sm", selectedCompany === null ? "text-primary" : "text-popover-foreground")}
+                  >
+                    {t("allCompanies")}
+                  </DropdownMenuItem>
+                  {companies.map((co) => (
+                    <DropdownMenuItem
+                      key={co}
+                      onClick={() => setSelectedCompany(co)}
+                      className={cn("text-sm", selectedCompany === co ? "text-primary" : "text-popover-foreground")}
+                    >
+                      <span className="truncate">{co}</span>
+                    </DropdownMenuItem>
+                  ))}
+                  </DropdownMenuGroup>
+                </>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
-
-          {tags.length > 0 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={cn(
-                  "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-                  selectedTagIds.length > 0
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {t("tags")}
-                {selectedTagIds.length > 0 && (
-                  <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
-                    {selectedTagIds.length}
-                  </span>
-                )}
-                <ChevronDown className="h-3 w-3" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="max-h-64 w-56 border-border bg-popover"
-              >
-                {tags.map((t) => (
-                  <DropdownMenuCheckboxItem
-                    key={t.id}
-                    checked={selectedTagIds.includes(t.id)}
-                    onCheckedChange={() => toggleTag(t.id)}
-                    className="text-sm text-popover-foreground"
-                  >
-                    <span className="flex items-center gap-2">
-                      <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{ backgroundColor: t.color }}
-                      />
-                      <span className="truncate">{t.name}</span>
-                    </span>
-                  </DropdownMenuCheckboxItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-
-          {companies.length > 0 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={cn(
-                  "inline-flex max-w-40 items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
-                  selectedCompany
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <span className="truncate">{selectedCompany ?? t("company")}</span>
-                <ChevronDown className="h-3 w-3 shrink-0" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="start"
-                className="max-h-64 w-56 border-border bg-popover"
-              >
-                <DropdownMenuItem
-                  onClick={() => setSelectedCompany(null)}
-                  className={cn(
-                    "text-sm",
-                    selectedCompany === null
-                      ? "text-primary"
-                      : "text-popover-foreground"
-                  )}
-                >
-                  {t("allCompanies")}
-                </DropdownMenuItem>
-                {companies.map((co) => (
-                  <DropdownMenuItem
-                    key={co}
-                    onClick={() => setSelectedCompany(co)}
-                    className={cn(
-                      "text-sm",
-                      selectedCompany === co
-                        ? "text-primary"
-                        : "text-popover-foreground"
-                    )}
-                  >
-                    <span className="truncate">{co}</span>
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
         </div>
 
         {hasContactFilters && (
@@ -591,6 +567,17 @@ function ConversationItem({
     }
   };
 
+  // A word instead of an unexplained coloured dot. Open chats that are
+  // already answered stay quiet; the unread badge covers new messages.
+  const statusWord =
+    conversation.status === "closed"
+      ? { label: t("statusClosed"), className: "bg-muted text-muted-foreground" }
+      : conversation.status === "pending"
+        ? { label: t("statusPending"), className: "bg-[#fef3c7] text-[#92400e]" }
+        : isAwaitingReply(conversation)
+          ? { label: t("needsReply"), className: "bg-primary-soft text-primary" }
+          : null;
+
   return (
     <div
       role="button"
@@ -608,7 +595,10 @@ function ConversationItem({
       )}
     >
       {/* Avatar */}
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0b5d4f] text-base font-semibold text-white">
+      <div
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-base font-semibold text-white"
+        style={{ backgroundColor: avatarColor(contact?.id ?? conversation.id) }}
+      >
         {contact?.avatar_url ? (
           <img
             src={contact.avatar_url}
@@ -638,13 +628,16 @@ function ConversationItem({
                 {conversation.unread_count}
               </span>
             )}
-            <span
-              className={cn(
-                "h-2 w-2 rounded-full",
-                STATUS_COLORS[conversation.status]
-              )}
-              title={conversation.status}
-            />
+            {statusWord && (
+              <span
+                className={cn(
+                  "whitespace-nowrap rounded-full px-1.5 py-px text-[11px] font-semibold",
+                  statusWord.className,
+                )}
+              >
+                {statusWord.label}
+              </span>
+            )}
           </div>
         </div>
         {contact?.tags && contact.tags.length > 0 && (
