@@ -3,6 +3,16 @@ import { isDemoModeServer } from '@/lib/demo/server-mode';
 
 export const dynamic = 'force-dynamic';
 
+// The demo cookie can be set by anyone, so this stream is effectively
+// public. An open-ended stream holds a function for the platform's full
+// timeout (300s) on every hit, which bots can turn into cost. Close each
+// stream after STREAM_LIFETIME_MS instead: the browser's EventSource
+// reconnects on its own after `retry` ms, so the demo keeps receiving
+// realtime events.
+const STREAM_LIFETIME_MS = 25_000;
+const RECONNECT_DELAY_MS = 1_000;
+export const maxDuration = 30;
+
 export async function GET(request: Request) {
   if (!(await isDemoModeServer())) {
     return new Response('Demo mode inactive', { status: 403 });
@@ -14,6 +24,8 @@ export async function GET(request: Request) {
 
   const stream = new ReadableStream({
     start(controller) {
+      controller.enqueue(encoder.encode(`retry: ${RECONNECT_DELAY_MS}\n\n`));
+
       const send = (evt: DemoRealtimeEvent) => {
         try {
           controller.enqueue(encoder.encode(`data: ${JSON.stringify(evt)}\n\n`));
@@ -32,19 +44,24 @@ export async function GET(request: Request) {
 
       events.on('change', send);
 
-      cleanup = () => {
-        clearInterval(keepalive);
-        events.off('change', send);
-      };
-
-      request.signal.addEventListener('abort', () => {
+      const close = () => {
         cleanup?.();
         try {
           controller.close();
         } catch {
           // ignore
         }
-      });
+      };
+
+      const lifetime = setTimeout(close, STREAM_LIFETIME_MS);
+
+      cleanup = () => {
+        clearInterval(keepalive);
+        clearTimeout(lifetime);
+        events.off('change', send);
+      };
+
+      request.signal.addEventListener('abort', close);
     },
     cancel() {
       cleanup?.();

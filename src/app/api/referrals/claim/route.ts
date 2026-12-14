@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
+import { isDemoModeServer } from '@/lib/demo/server-mode'
 
 const CODE_RE = /^WA-[A-Z]{3}-[0-9A-F]{6}$/
 
@@ -16,13 +17,16 @@ const CODE_RE = /^WA-[A-Z]{3}-[0-9A-F]{6}$/
 export async function POST(request: Request) {
   try {
     const { accountId } = await getCurrentAccount()
-    if (!isSupabaseConfigured()) return NextResponse.json({ claimed: false })
+    // Demo visitors share one fake account, so there is nothing to claim.
+    if (!isSupabaseConfigured() || (await isDemoModeServer())) {
+      return NextResponse.json({ claimed: false })
+    }
 
     const body = (await request.json().catch(() => null)) as { code?: unknown } | null
     const code = typeof body?.code === 'string' ? body.code.trim().toUpperCase() : ''
     if (!CODE_RE.test(code)) return NextResponse.json({ claimed: false })
 
-    const { data, error } = await supabaseAdmin().rpc('claim_referral', {
+    const { data, error } = await (await adminClientForRequest()).rpc('claim_referral', {
       p_account_id: accountId,
       p_code: code,
     })

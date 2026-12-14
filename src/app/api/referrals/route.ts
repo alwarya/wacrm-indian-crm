@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
 
 export interface ReferralRow {
@@ -51,7 +51,7 @@ export async function GET() {
     // Referred accounts belong to other tenants, so RLS would hide them;
     // read only their name and sign-up date with the service role.
     const [{ data: rows }, ledger, balanceRes, earnedRes] = await Promise.all([
-      supabaseAdmin()
+      (await adminClientForRequest())
         .from('accounts')
         .select('id, name, referred_at, created_at')
         .eq('referred_by', accountId)

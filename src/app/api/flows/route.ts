@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/flows/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { getFlowTemplate } from '@/lib/flows/templates'
 import { getRequestT } from '@/lib/i18n/translate-request'
 
@@ -99,7 +99,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: t('common.invalidJson') }, { status: 400 })
   }
 
-  const admin = supabaseAdmin()
+  const admin = await adminClientForRequest()
 
   // -------- Template clone path --------
   if (body.template_slug) {

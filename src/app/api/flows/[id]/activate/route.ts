@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/flows/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { validateFlowForActivation } from '@/lib/flows/validate'
 import { getRequestT } from '@/lib/i18n/translate-request'
 
@@ -66,7 +66,7 @@ export async function POST(
     return NextResponse.json({ error: t('common.notFound') }, { status: 404 })
   }
 
-  const admin = supabaseAdmin()
+  const admin = await adminClientForRequest()
 
   if (status === 'active') {
     // Re-load with the full payload the validator needs.

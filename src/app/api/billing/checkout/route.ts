@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { parseItem, priceItem } from '@/lib/billing/catalogue'
 import { createRazorpayOrder, razorpayKeys } from '@/lib/billing/razorpay'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
+import { isDemoModeServer } from '@/lib/demo/server-mode'
 import { getRequestT } from '@/lib/i18n/translate-request'
 
 /**
@@ -16,7 +17,8 @@ export async function POST(request: Request) {
   try {
     const { accountId, userId, account } = await requireRole('admin')
     const keys = razorpayKeys()
-    if (!keys || !isSupabaseConfigured()) {
+    // Demo visitors (cookie or env) must never create real Razorpay orders.
+    if (!keys || !isSupabaseConfigured() || (await isDemoModeServer())) {
       return NextResponse.json({ error: t('notConfigured') }, { status: 503 })
     }
 
@@ -41,7 +43,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: t('orderFailed') }, { status: 502 })
     }
 
-    const { error } = await supabaseAdmin().from('payments').insert({
+    const { error } = await (await adminClientForRequest()).from('payments').insert({
       account_id: accountId,
       user_id: userId,
       kind: item.kind,

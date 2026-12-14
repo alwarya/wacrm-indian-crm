@@ -121,6 +121,12 @@ function chain(table: string, op: string) {
   return api
 }
 
+// Routes reach the service-role client through adminClientForRequest
+// (demo-cookie guard); point it at the mocked admin client below.
+vi.mock('@/lib/supabase/request-admin', async () => {
+  const { supabaseAdmin } = await import('@/lib/automations/admin-client')
+  return { adminClientForRequest: async () => supabaseAdmin() }
+})
 vi.mock('@/lib/automations/admin-client', () => ({
   supabaseAdmin: () => ({
     from: (table: string) => ({
