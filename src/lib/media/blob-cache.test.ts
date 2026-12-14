@@ -63,9 +63,11 @@ describe("loadMediaBlob", () => {
     // The bucket is private, so the browser goes through the same-origin
     // redirect route. The browser's HTTP cache already covers these, and a
     // 16 MB video has no business being pinned in JS memory.
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://x.supabase.co");
     const fetchImpl = trackingFetch();
     await loadMediaBlob(BUCKET, fetchImpl);
     await loadMediaBlob(BUCKET, fetchImpl);
+    vi.unstubAllEnvs();
 
     const viaRoute = "/api/media/chat-media/a/1-p.png";
     expect(fetchImpl.calls).toEqual([viaRoute, viaRoute]);
