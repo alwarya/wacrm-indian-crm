@@ -154,7 +154,7 @@
     "details": "दाखवा",
     "detailsHide": "लपवा",
     "reminderToast": "{count} ग्राहक तुमची वाट पाहत आहेत",
-    "reminderToastDesc": "दररोज सकाळी 10 वाजता (Asia/Kolkata) फॉलो-अप रिमाइंडर"
+    "reminderToastDesc": "दररोज सकाळी 10 वाजता (IST) फॉलो-अप रिमाइंडर"
   },
   "DemoBanner": {
     "text": "डेमो - तुमचा खरा डेटा असा दिसेल",

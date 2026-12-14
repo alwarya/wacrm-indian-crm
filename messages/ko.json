@@ -3394,7 +3394,7 @@
     "details": "보기",
     "detailsHide": "숨기기",
     "reminderToast": "{count}명의 고객이 기다리고 있어요",
-    "reminderToastDesc": "매일 오전 10시(Asia/Kolkata) 후속 조치 알림"
+    "reminderToastDesc": "매일 오전 10시(IST) 후속 조치 알림"
   },
   "DemoBanner": {
     "text": "데모 - 실제 데이터는 이렇게 표시됩니다",

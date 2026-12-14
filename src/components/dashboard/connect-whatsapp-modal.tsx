@@ -14,7 +14,7 @@ const GUIDE_URL = "https://developers.facebook.com/docs/whatsapp/cloud-api/get-s
 
 function wasDismissed(): boolean {
   try {
-    return window.sessionStorage.getItem(DISMISS_KEY) === "1";
+    return window.localStorage.getItem(DISMISS_KEY) === "1";
   } catch {
     return false;
   }
@@ -22,7 +22,7 @@ function wasDismissed(): boolean {
 
 /**
  * Popup shown on the dashboard while no WhatsApp number is connected. It is
- * dismissed per browser session; the inline card on the page stays as the way
+ * shown once per browser (closing it is remembered); the inline card on the page stays as the way
  * back in. Everything here uses the official Cloud API set-up in Settings.
  */
 export function ConnectWhatsAppModal() {
@@ -41,7 +41,7 @@ export function ConnectWhatsAppModal() {
   function close() {
     setClosed(true);
     try {
-      window.sessionStorage.setItem(DISMISS_KEY, "1");
+      window.localStorage.setItem(DISMISS_KEY, "1");
     } catch {
       /* ignore: the popup just returns on the next visit */
     }

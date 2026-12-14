@@ -3394,7 +3394,7 @@
     "details": "Show",
     "detailsHide": "Hide",
     "reminderToast": "{count} customers are waiting for you",
-    "reminderToastDesc": "10 AM Asia/Kolkata daily follow-up reminder"
+    "reminderToastDesc": "Your daily 10 AM (IST) follow-up reminder"
   },
   "DemoBanner": {
     "text": "DEMO - Your Real Data Will Look Like This",

@@ -3394,7 +3394,7 @@
     "details": "Mostrar",
     "detailsHide": "Ocultar",
     "reminderToast": "{count} clientes te están esperando",
-    "reminderToastDesc": "Recordatorio diario de seguimiento a las 10 AM (Asia/Kolkata)"
+    "reminderToastDesc": "Tu recordatorio diario de seguimiento a las 10 AM (IST)"
   },
   "DemoBanner": {
     "text": "DEMO - Tus datos reales se verán así",

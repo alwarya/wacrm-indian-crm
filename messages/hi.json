@@ -154,7 +154,7 @@
     "details": "दिखाएँ",
     "detailsHide": "छिपाएँ",
     "reminderToast": "{count} ग्राहक आपका इंतज़ार कर रहे हैं",
-    "reminderToastDesc": "रोज़ सुबह 10 बजे (Asia/Kolkata) फ़ॉलो-अप रिमाइंडर"
+    "reminderToastDesc": "रोज़ सुबह 10 बजे (IST) का फ़ॉलो-अप रिमाइंडर"
   },
   "DemoBanner": {
     "text": "डेमो - आपका असली डेटा ऐसा दिखेगा",
