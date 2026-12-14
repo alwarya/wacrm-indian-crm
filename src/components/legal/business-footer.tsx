@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { LegalLinks } from "@/components/legal/legal-links";
 import { BUSINESS, businessName } from "@/lib/legal/business";
 
@@ -15,6 +16,7 @@ export async function BusinessFooter() {
   return (
     <footer className="border-t border-border bg-card">
       <div className="mx-auto max-w-5xl space-y-4 px-4 py-8 text-center text-[13px] text-muted-foreground sm:px-6">
+        <BrandLogo className="mx-auto h-8" alt={BUSINESS.brandName} />
         <LegalLinks />
         <address className="space-y-1 not-italic">
           <p className="font-semibold text-foreground">{businessName()}</p>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSidebarCollapsed } from "@/hooks/use-sidebar-collapsed";
+import { BrandLogo } from "@/components/brand/brand-logo";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/use-auth";
 import { useTotalUnread } from "@/hooks/use-total-unread";
@@ -210,10 +211,12 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
             {account?.logo_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={account.logo_url} alt={account.name} className="size-11 shrink-0 rounded-xl object-cover" />
-            ) : (
+            ) : account?.name ? (
               <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white text-lg font-bold text-sidebar">
-                {account?.name ? account.name.trim().charAt(0).toUpperCase() : <MessageSquare className="size-5" />}
+                {account.name.trim().charAt(0).toUpperCase()}
               </div>
+            ) : (
+              <BrandLogo variant="mark" className="size-11" alt="" />
             )}
             <span className="min-w-0 truncate text-sm font-semibold text-white lg:hidden">{account?.name || "FolloUp"}</span>
           </Link>
