@@ -10,6 +10,12 @@ vi.mock('@/lib/auth/account', () => ({
   toErrorResponse: vi.fn(() => Response.json({ error: 'auth failed' }, { status: 403 })),
 }))
 
+// Routes reach the service-role client through adminClientForRequest
+// (demo-cookie guard); point it at the mocked admin client below.
+vi.mock('@/lib/supabase/request-admin', async () => {
+  const { supabaseAdmin } = await import('@/lib/flows/admin-client')
+  return { adminClientForRequest: async () => supabaseAdmin() }
+})
 vi.mock('@/lib/flows/admin-client', async () => {
   const { createFakeDb } = await import('@/lib/flows/fake-db.test-helper')
   return { supabaseAdmin: () => createFakeDb(h.tables as FakeTables) }

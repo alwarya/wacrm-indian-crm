@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { getTemplate } from '@/lib/automations/templates'
 import { insertSteps, type BuilderStepInput } from '@/lib/automations/steps-tree'
 import {
@@ -107,7 +107,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const admin = supabaseAdmin()
+  const admin = await adminClientForRequest()
   const { data: automation, error: insertErr } = await admin
     .from('automations')
     .insert({

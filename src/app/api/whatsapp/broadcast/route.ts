@@ -17,7 +17,7 @@ import {
   RATE_LIMITS,
 } from '@/lib/rate-limit'
 import { getRequestT } from '@/lib/i18n/translate-request'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { chargeConversations, creditStatus } from '@/lib/billing/credits'
 
 const t = getRequestT('Api')
@@ -254,7 +254,7 @@ export async function POST(request: Request) {
     // 1 credit per recipient with no conversation open in the last 24h.
     if (!simulateInDemo) {
       const delivered = results.filter((r) => r.status === 'sent').map((r) => r.phone)
-      await chargeConversations(supabaseAdmin(), accountId, delivered)
+      await chargeConversations(await adminClientForRequest(), accountId, delivered)
     }
 
     return NextResponse.json({

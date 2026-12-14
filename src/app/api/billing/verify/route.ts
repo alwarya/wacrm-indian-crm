@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { razorpayKeys, verifyCheckoutSignature } from '@/lib/billing/razorpay'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { isDemoModeServer } from '@/lib/demo/server-mode'
 
 /**
  * Checkout's success handler posts here. A valid signature proves
@@ -15,7 +16,8 @@ export async function POST(request: Request) {
   try {
     const { accountId } = await getCurrentAccount()
     const keys = razorpayKeys()
-    if (!keys) return NextResponse.json({ error: t('notConfigured') }, { status: 503 })
+    // Demo visitors never have a real order to fulfil.
+    if (!keys || (await isDemoModeServer())) return NextResponse.json({ error: t('notConfigured') }, { status: 503 })
 
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null
     const orderId = typeof body?.razorpay_order_id === 'string' ? body.razorpay_order_id : ''
@@ -25,7 +27,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: t('invalidSignature') }, { status: 400 })
     }
 
-    const admin = supabaseAdmin()
+    const admin = await adminClientForRequest()
     const { data: payment } = await admin
       .from('payments')
       .select('account_id, amount_paise, status')

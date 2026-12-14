@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/flows/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import { validateFlowForActivation } from '@/lib/flows/validate'
 import { MAX_FLOW_TIMEOUT_HOURS } from '@/lib/flows/types'
 import { getRequestT } from '@/lib/i18n/translate-request'
@@ -125,7 +126,7 @@ export async function PUT(
     )
   }
 
-  const admin = supabaseAdmin()
+  const admin = await adminClientForRequest()
 
   const activeBlockers = await validateIfActive(admin, id, body)
   if (activeBlockers) {
@@ -199,7 +200,7 @@ function isValidFallbackPolicy(policy: unknown): boolean {
 }
 
 async function validateIfActive(
-  admin: ReturnType<typeof supabaseAdmin>,
+  admin: SupabaseClient,
   flowId: string,
   body: PutBody,
 ): Promise<ReturnType<typeof validateFlowForActivation> | null> {
@@ -256,7 +257,7 @@ export async function DELETE(
   // mechanism in v1, but that's intentional: deleting a flow is a
   // deliberate destructive action and the partial unique index will
   // free up the contact for new triggers immediately.
-  const { error } = await supabaseAdmin().from('flows').delete().eq('id', id)
+  const { error } = await (await adminClientForRequest()).from('flows').delete().eq('id', id)
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 })
   }

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
-import { supabaseAdmin } from '@/lib/automations/admin-client'
+import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { getRequestT } from '@/lib/i18n/translate-request'
 
 const t = getRequestT('Api')
@@ -29,7 +29,7 @@ export async function POST(
   // author and survives removal from the account, so scoping the source
   // row by it let an ex-member clone an automation straight back into
   // the account they no longer belong to.
-  const admin = supabaseAdmin()
+  const admin = await adminClientForRequest()
   const { data: original, error: origErr } = await admin
     .from('automations')
     .select('*')
