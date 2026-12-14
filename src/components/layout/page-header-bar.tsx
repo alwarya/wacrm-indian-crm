@@ -24,7 +24,7 @@ const CRUMBS: ReadonlyArray<readonly [string, string]> = [
   ["/notifications", "notifications"],
 ];
 
-/** Dark-teal "Home / Page" bar shown above every page except the full-height inbox. */
+/** Small text "Home > Page" breadcrumb shown above every page except the full-height inbox. */
 export function PageHeaderBar() {
   const t = useTranslations("Sidebar");
   const pathname = usePathname();
@@ -34,13 +34,16 @@ export function PageHeaderBar() {
   return (
     <nav
       aria-label={t("breadcrumb")}
-      className="mb-6 flex items-center gap-2 rounded-2xl bg-[#023d39] px-6 py-4 text-[15px] text-white"
+      className="mb-3 flex items-center gap-1.5 text-[13px] text-muted-foreground"
     >
-      <Link href="/dashboard" className="font-medium text-white/80 hover:text-white">
+      <Link
+        href="/dashboard"
+        className="rounded font-medium hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
         {t("home")}
       </Link>
-      <ChevronRight className="size-4 text-white/60" aria-hidden />
-      <span className="font-semibold" aria-current="page">
+      <ChevronRight className="size-3.5" aria-hidden />
+      <span className="font-semibold text-foreground" aria-current="page">
         {t(hit[1])}
       </span>
     </nav>
