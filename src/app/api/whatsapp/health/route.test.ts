@@ -42,6 +42,18 @@ describe('GET /api/whatsapp/health', () => {
     const res = await GET()
     expect(await res.json()).toMatchObject({ state: 'disconnected', quality: 'UNKNOWN', limit: null })
     expect(getPhoneNumberHealth).not.toHaveBeenCalled()
+    // Not cached, so connecting in Settings shows up on the next visit.
+    expect(res.headers.get('Cache-Control')).toBe('no-store')
+  })
+
+  it('treats a saved number as connected even when the status column says disconnected', async () => {
+    // Settings > WhatsApp shows this number as live; the dashboard's
+    // Connect WhatsApp card must not appear for it.
+    storedConfig = { phone_number_id: 'pn-1', access_token: 'enc', status: 'disconnected' }
+    getPhoneNumberHealth.mockResolvedValue({ id: 'pn-1', quality_rating: 'GREEN' })
+    const res = await GET()
+    expect(getPhoneNumberHealth).toHaveBeenCalled()
+    expect(await res.json()).toMatchObject({ state: 'connected' })
   })
 
   it('returns the quality rating and messaging limit from Meta', async () => {
