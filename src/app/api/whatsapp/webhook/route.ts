@@ -20,6 +20,7 @@ import {
   verifyTokenMatches,
 } from '@/lib/whatsapp/webhook-signature'
 import { readCappedBody } from '@/lib/whatsapp/webhook-body'
+import { RATE_LIMITS, checkRateLimit, getClientIp, rateLimitResponse } from '@/lib/rate-limit'
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
@@ -176,6 +177,11 @@ export async function GET(request: Request) {
         { status: 400 }
       )
     }
+
+    // Public and unauthenticated, and every attempt below decrypts all
+    // stored verify tokens: cap attempts per IP.
+    const limit = checkRateLimit(`webhook-verify:${getClientIp(request)}`, RATE_LIMITS.webhookVerify)
+    if (!limit.success) return rateLimitResponse(limit)
 
     // Fetch all whatsapp configs to check verify tokens
     const { data: configs, error: configError } = await supabaseAdmin()

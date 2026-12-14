@@ -9,8 +9,27 @@ import {
   applyLegacyCookieRenames,
   migrateLegacyCookies,
 } from '@/lib/legacy-names'
+import { isProbePath } from '@/lib/security/probe-paths'
 
 export async function middleware(request: NextRequest) {
+  // Bot scanners (/.env, /.git, /wp-login.php, backups...): empty 404,
+  // no auth or Supabase work, and one log line for monitoring. Logs only
+  // path, IP and user agent: never headers, cookies or query strings.
+  if (isProbePath(request.nextUrl.pathname)) {
+    console.warn(
+      '[probe]',
+      JSON.stringify({
+        path: request.nextUrl.pathname.slice(0, 200),
+        ip: request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',').pop()?.trim() ?? 'unknown',
+        ua: (request.headers.get('user-agent') ?? '').slice(0, 200),
+      }),
+    )
+    return new NextResponse(null, {
+      status: 404,
+      headers: { 'Cache-Control': 'no-store' },
+    })
+  }
+
   // WACRM → FolloUp rename: move old-name cookies to their new names
   // before anything reads them. Must run before NextResponse.next().
   const legacyRenames = migrateLegacyCookies(request)
