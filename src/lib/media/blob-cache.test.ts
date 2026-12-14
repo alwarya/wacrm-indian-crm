@@ -59,14 +59,16 @@ describe("loadMediaBlob", () => {
     expect(a).toBe(b);
   });
 
-  it("does not cache public bucket URLs", async () => {
-    // The browser's HTTP cache already covers these, and a 16 MB video has
-    // no business being pinned in JS memory.
+  it("loads bucket URLs through the media route without caching them", async () => {
+    // The bucket is private, so the browser goes through the same-origin
+    // redirect route. The browser's HTTP cache already covers these, and a
+    // 16 MB video has no business being pinned in JS memory.
     const fetchImpl = trackingFetch();
     await loadMediaBlob(BUCKET, fetchImpl);
     await loadMediaBlob(BUCKET, fetchImpl);
 
-    expect(fetchImpl.calls).toEqual([BUCKET, BUCKET]);
+    const viaRoute = "/api/media/chat-media/a/1-p.png";
+    expect(fetchImpl.calls).toEqual([viaRoute, viaRoute]);
   });
 
   it("evicts the least-recently-used entry past the cap", async () => {

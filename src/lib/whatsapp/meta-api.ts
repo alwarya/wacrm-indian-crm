@@ -425,9 +425,14 @@ export type MediaKind = 'image' | 'video' | 'document' | 'audio'
 export interface SendMediaMessageArgs {
   phoneNumberId: string
   accessToken: string
+  /**
+   * The sending account. A `chat-media` link is signed for Meta only
+   * when it lives in this account's folder (see chat-media-sign.ts).
+   */
+  accountId: string
   to: string
   kind: MediaKind
-  /** Public URL Meta fetches at send time. */
+  /** Media URL. A stored `chat-media` URL is signed before Meta fetches it. */
   link: string
   /** Optional caption — Meta caps at 1024 chars. Documents + images + videos accept it; audio does NOT. */
   caption?: string
@@ -451,8 +456,9 @@ export interface SendMediaMessageArgs {
 export async function sendMediaMessage(
   args: SendMediaMessageArgs,
 ): Promise<MetaSendResult> {
-  const { phoneNumberId, accessToken, to, kind, link, caption, filename, contextMessageId } = args
-  if (!link) throw new Error('sendMediaMessage requires a link.')
+  const { phoneNumberId, accessToken, accountId, to, kind, caption, filename, contextMessageId } = args
+  if (!args.link) throw new Error('sendMediaMessage requires a link.')
+  const link = await signChatMediaUrl(args.link, accountId)
   const url = `${META_API_BASE}/${phoneNumberId}/messages`
 
   // Audio accepts neither caption nor filename per Meta's spec — adding
@@ -486,6 +492,7 @@ export async function sendMediaMessage(
 }
 
 import type { MessageTemplate } from '@/types'
+import { signChatMediaLinks, signChatMediaUrl } from '@/lib/storage/chat-media-sign'
 import {
   buildSendComponents,
   type SendTimeParams,
@@ -494,6 +501,11 @@ import {
 export interface SendTemplateMessageArgs {
   phoneNumberId: string
   accessToken: string
+  /**
+   * The sending account. A `chat-media` header link is signed for Meta
+   * only when it lives in this account's folder (see chat-media-sign.ts).
+   */
+  accountId: string
   to: string
   templateName: string
   language?: string
@@ -546,6 +558,7 @@ export async function sendTemplateMessage(
     template,
     messageParams,
     contextMessageId,
+    accountId,
   } = args
   const url = `${META_API_BASE}/${phoneNumberId}/messages`
 
@@ -565,7 +578,8 @@ export async function sendTemplateMessage(
       buttonParams: messageParams?.buttonParams,
     })
     if (components.length > 0) {
-      templatePayload.components = components
+      // Media headers carry a `link` Meta fetches; sign chat-media ones.
+      templatePayload.components = await signChatMediaLinks(components, accountId)
     }
   } else if (params && params.length > 0) {
     // Legacy body-only path — no template row available.

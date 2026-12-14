@@ -25,6 +25,7 @@ function okFetch() {
 const BASE = {
   phoneNumberId: "test-phone",
   accessToken: "test-token",
+  accountId: "acc-1",
   to: "1234567890",
   link: "https://cdn.example.com/file",
 } as const;

@@ -242,6 +242,7 @@ export async function engineSendMedia(
     const r = await sendMediaMessage({
       phoneNumberId,
       accessToken,
+      accountId: args.accountId,
       to: phone,
       kind: args.kind,
       link: args.link,

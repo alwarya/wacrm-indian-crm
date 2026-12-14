@@ -3,6 +3,7 @@ import { MEDIA_HEADER_SPECS, isMediaHeaderKind } from '@/lib/whatsapp/media-head
 import type { TemplatePayload } from '@/lib/whatsapp/template-validators'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { getT } from '@/lib/i18n/translate'
+import { signChatMediaUrl } from '@/lib/storage/chat-media-sign'
 
 /**
  * Meta requires an `example.header_handle` (from the Resumable Upload
@@ -28,6 +29,7 @@ const unreachableMessage = () => t('headerUrlUnreachable')
 export async function ensureMediaHeaderHandle(
   payload: TemplatePayload,
   accessToken: string,
+  accountId: string,
 ): Promise<void> {
   const kind = payload.header_type
   if (!isMediaHeaderKind(kind)) return
@@ -51,11 +53,20 @@ export async function ensureMediaHeaderHandle(
     throw new Error(unreachableMessage())
   }
 
+  // Our own chat-media bucket is private: sign the stored URL (only for
+  // this account's folder). A pasted external link is used as is.
+  let fetchUrl: string
+  try {
+    fetchUrl = await signChatMediaUrl(payload.header_media_url, accountId)
+  } catch {
+    throw new Error(unreachableMessage())
+  }
+
   // Fetch the sample bytes (works for our uploaded chat-media URL and for
   // a manually-pasted public link).
   let res: Response
   try {
-    res = await fetch(payload.header_media_url, {
+    res = await fetch(fetchUrl, {
       // Do NOT follow redirects — a public URL could 3xx-bounce to an
       // internal address, defeating the guard above. Bound the request so
       // a hung host can't tie up the template-submit handler.
