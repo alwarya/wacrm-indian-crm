@@ -138,3 +138,31 @@ describe("middleware — every dashboard route requires a session", () => {
     expect(new URL(res.headers.get("location")!).pathname).toBe("/login");
   });
 });
+
+describe("middleware — bot probe paths", () => {
+  it("answers /.env with an empty 404 and never asks Supabase who the user is", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    mockUser = { id: "u1" };
+    refreshedCookies = [ROTATED];
+    const res = await middleware(
+      new NextRequest("https://app.example.com/.env?x=secret", {
+        headers: { "user-agent": "zgrab/0.x", "x-real-ip": "203.0.113.9" },
+      }),
+    );
+    expect(res.status).toBe(404);
+    expect(await res.text()).toBe("");
+    // No Supabase round-trip, so no rotated cookie lands on the response.
+    expect(res.cookies.get(ROTATED.name)).toBeUndefined();
+    const logged = String(warn.mock.calls[0]?.[1] ?? "");
+    expect(logged).toContain('"path":"/.env"');
+    expect(logged).toContain("203.0.113.9");
+    expect(logged).not.toContain("secret");
+    warn.mockRestore();
+  });
+
+  it("still serves normal pages", async () => {
+    mockUser = { id: "u1" };
+    const res = await middleware(new NextRequest("https://app.example.com/dashboard"));
+    expect(res.status).toBe(200);
+  });
+});

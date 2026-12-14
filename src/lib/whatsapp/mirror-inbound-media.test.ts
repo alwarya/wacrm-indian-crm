@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
+  mirrorPathToken,
   MIRROR_BUCKET,
   mirrorFileName,
   mirrorInboundMedia,
@@ -153,13 +154,25 @@ describe("mirrorInboundMedia", () => {
 
     expect(uploads).toHaveLength(1);
     expect(uploads[0].bucket).toBe(MIRROR_BUCKET);
+    const token = mirrorPathToken(ACCOUNT, MEDIA_ID);
+    expect(token).toMatch(/^[0-9a-f]{32}$/);
     expect(uploads[0].path).toBe(
-      `account-${ACCOUNT}/inbound/${MEDIA_ID}-image-1754899200.jpg`,
+      `account-${ACCOUNT}/inbound/${token}/${MEDIA_ID}-image-1754899200.jpg`,
     );
     expect(uploads[0].options.contentType).toBe("image/jpeg");
     expect(url).toBe(
-      `https://cdn.test/storage/chat-media/account-${ACCOUNT}/inbound/${MEDIA_ID}-image-1754899200.jpg`,
+      `https://cdn.test/storage/chat-media/account-${ACCOUNT}/inbound/${token}/${MEDIA_ID}-image-1754899200.jpg`,
     );
+  });
+
+  it("keys the folder on a server secret, so it can't be derived from the media id", () => {
+    const before = process.env.ENCRYPTION_KEY;
+    const a = mirrorPathToken(ACCOUNT, MEDIA_ID);
+    process.env.ENCRYPTION_KEY = "1".repeat(64);
+    const b = mirrorPathToken(ACCOUNT, MEDIA_ID);
+    process.env.ENCRYPTION_KEY = before;
+    expect(a).not.toBe(b);
+    expect(mirrorPathToken(ACCOUNT, MEDIA_ID)).toBe(a);
   });
 
   it("writes the same path on a redelivery, so a retry can't orphan a copy", async () => {

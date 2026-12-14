@@ -1,3 +1,4 @@
+import { createHmac } from "node:crypto";
 import { downloadMedia } from "./meta-api";
 import { extensionForMime } from "@/lib/media/filename";
 import { buildMediaPath, MEDIA_MAX_BYTES } from "@/lib/storage/upload-media";
@@ -45,6 +46,20 @@ export const MIRROR_BUCKET = "chat-media";
  * extra level is free.
  */
 export const MIRROR_FOLDER = "inbound";
+
+/**
+ * Stable but unguessable folder for one mirrored media id. chat-media is
+ * a public bucket, so the path must not be derivable from data a third
+ * party can see (account id, Meta media id). An HMAC keyed with the
+ * server's ENCRYPTION_KEY keeps the same media id on the same path, which
+ * is what makes a Meta redelivery idempotent.
+ */
+export function mirrorPathToken(accountId: string, mediaId: string): string {
+  return createHmac("sha256", process.env.ENCRYPTION_KEY ?? "")
+    .update(`chat-media-mirror:${accountId}:${mediaId}`)
+    .digest("hex")
+    .slice(0, 32);
+}
 
 export interface MirrorInboundMediaArgs {
   /** Service-role `supabase.storage` — RLS is bypassed, MIME/size limits are not. */
@@ -205,7 +220,12 @@ export async function mirrorInboundMedia(
     // `null` suppresses buildMediaPath's wall-clock stamp: the media id
     // already makes this path unique AND stable, and it's the stability
     // that makes a redelivery idempotent rather than duplicative.
-    const path = buildMediaPath(accountId, objectName, null, MIRROR_FOLDER);
+    const path = buildMediaPath(
+      accountId,
+      objectName,
+      null,
+      `${MIRROR_FOLDER}/${mirrorPathToken(accountId, mediaId)}`,
+    );
 
     // `upsert: true` for that same reason: on the rare Meta redelivery
     // the second pass rewrites byte-identical content at the same key
