@@ -1,5 +1,6 @@
 "use client";
 
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -22,9 +23,12 @@ import { MessageSquare, CheckCircle, UsersRound } from "lucide-react";
 // unless wrapped in Suspense — same pattern as /login.
 export default function SignupPage() {
   return (
-    <Suspense fallback={null}>
-      <SignupPageInner />
-    </Suspense>
+    <>
+      <GoogleTagManager />
+      <Suspense fallback={null}>
+        <SignupPageInner />
+      </Suspense>
+    </>
   );
 }
 

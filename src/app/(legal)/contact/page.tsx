@@ -20,7 +20,8 @@ export default function ContactPage() {
       <p>Questions about {BUSINESS.brandName}, your plan or a payment? Reach us here.</p>
       <ContactLine label="Business" value={businessName()} />
       <ContactLine label="Registered address" value={BUSINESS.address} />
-      <ContactLine label="Email" value={BUSINESS.supportEmail} href={`mailto:${BUSINESS.supportEmail}`} />
+      <ContactLine label="Support email" value={BUSINESS.supportEmail} href={`mailto:${BUSINESS.supportEmail}`} />
+      <ContactLine label="General enquiries" value={BUSINESS.contactEmail} href={`mailto:${BUSINESS.contactEmail}`} />
       <ContactLine label="Phone / WhatsApp" value={BUSINESS.supportPhone} href={`tel:${BUSINESS.supportPhone.replace(/\s/g, "")}`} />
       <ContactLine label="WhatsApp chat" value={whatsappUrl().replace("https://", "")} href={whatsappUrl()} />
       <ContactLine label="Support hours" value={BUSINESS.supportHours} />

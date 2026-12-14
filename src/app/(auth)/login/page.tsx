@@ -1,5 +1,6 @@
 "use client";
 
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -32,9 +33,12 @@ import {
 // string on the client.
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
-      <LoginPageInner />
-    </Suspense>
+    <>
+      <GoogleTagManager />
+      <Suspense fallback={null}>
+        <LoginPageInner />
+      </Suspense>
+    </>
   );
 }
 

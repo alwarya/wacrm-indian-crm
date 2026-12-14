@@ -1,3 +1,4 @@
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
@@ -118,7 +119,15 @@ export default async function HomePage() {
         image: `${SITE_URL}/opengraph-image`,
         description: tSeo("businessDescription"),
         telephone: schemaPhone(),
-        email: BUSINESS.supportEmail,
+        email: BUSINESS.contactEmail,
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "customer support",
+          email: BUSINESS.supportEmail,
+          telephone: schemaPhone(),
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Marathi"],
+        },
         ...(address ? { address } : {}),
         areaServed: [
           { "@type": "City", name: "Nagpur" },
@@ -141,6 +150,7 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <GoogleTagManager />
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link href="/" className="text-xl font-bold tracking-tight text-primary">

@@ -47,8 +47,10 @@ const SECURITY_HEADERS = [
       // Nonce-based CSP is a later project.
       // checkout.razorpay.com: Razorpay Checkout on the Billing page.
       // vercel.live: the Vercel toolbar on preview deployments.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://vercel.live",
-      "frame-src https://api.razorpay.com https://checkout.razorpay.com https://vercel.live",
+      // googletagmanager.com: Google Tag Manager (GTM-NLDRHZDJ) on the
+      // public pages, plus the GA4 / Google Ads tags it loads.
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://vercel.live https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com",
+      "frame-src https://api.razorpay.com https://checkout.razorpay.com https://vercel.live https://www.googletagmanager.com https://td.doubleclick.net",
       // Tailwind + inline style attributes on lots of components.
       "style-src 'self' 'unsafe-inline'",
       // Supabase public-bucket avatars, contact avatars (arbitrary
@@ -62,7 +64,9 @@ const SECURITY_HEADERS = [
       "font-src 'self' data:",
       // Supabase REST + realtime (WSS). All Meta API calls happen
       // server-side, so graph.facebook.com does not belong here.
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://vercel.live wss://ws-us3.pusher.com",
+      // Google hosts: GA4 hits (analytics.google.com, *.g.doubleclick.net
+      // for Signals) and Google Ads, sent by tags inside GTM.
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.razorpay.com https://lumberjack.razorpay.com https://vercel.live wss://ws-us3.pusher.com https://*.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://*.google.com https://www.google.co.in https://www.googleadservices.com",
       "frame-ancestors 'none'",
       "object-src 'none'",
       "base-uri 'self'",
