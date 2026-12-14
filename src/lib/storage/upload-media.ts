@@ -56,11 +56,21 @@ export const MEDIA_MAX_BYTES_BY_KIND = {
  * write policies only match the FIRST path segment (migrations 020/023),
  * so nesting below it is free.
  */
+/** 128 random bits, hex. Works in the browser and in Node. */
+export function randomPathSegment(): string {
+  return globalThis.crypto.randomUUID().replace(/-/g, "");
+}
+
 export function buildMediaPath(
   accountId: string,
   fileName: string,
   now: number | null = Date.now(),
   subfolder?: string,
+  // Random folder that makes the public URL unguessable. chat-media is a
+  // public bucket, so without it a URL is just account id + millisecond
+  // timestamp + file name. Callers that pass `now: null` need a stable
+  // path and must bring their own unguessable segment in `subfolder`.
+  randomSegment: string | null = now === null ? null : randomPathSegment(),
 ): string {
   // Only treat the trailing segment as an extension when there's a real
   // one — a bare name like "README" has no extension and falls back to
@@ -72,9 +82,10 @@ export function buildMediaPath(
       .replace(/\.[^.]+$/, "")
       .replace(/[^a-zA-Z0-9_-]+/g, "_")
       .slice(0, 40) || "file";
-  const dir = subfolder
+  const base = subfolder
     ? `account-${accountId}/${subfolder}`
     : `account-${accountId}`;
+  const dir = randomSegment ? `${base}/${randomSegment}` : base;
   const stamp = now === null ? "" : `${now}-`;
   return `${dir}/${stamp}${safeBase}.${ext}`;
 }
