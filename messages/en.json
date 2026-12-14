@@ -3539,6 +3539,7 @@
       "yearly": "Yearly"
     },
     "cycleNote": "Quarterly and yearly plans are billed upfront for the full term.",
+    "yearlySaving": "2 months free",
     "current": "Current",
     "plan": {
       "starter": {
@@ -3843,7 +3844,7 @@
       "recommended": "Recommended",
       "members": "{count, plural, one {# team member} other {Up to # team members}}",
       "unlimitedMembers": "Unlimited team members",
-      "orPrepaid": "or {quarter} for 3 months, {year} for a year",
+      "orPrepaid": "or {quarter} for 3 months, {year} for a year (2 months free)",
       "ctaFree": "Start free",
       "ctaTrial": "Try Pro free for {days} days",
       "ctaPlan": "Get {plan}",

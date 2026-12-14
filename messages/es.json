@@ -3539,6 +3539,7 @@
       "yearly": "Anual"
     },
     "cycleNote": "Los planes trimestral y anual se facturan por adelantado por todo el periodo.",
+    "yearlySaving": "2 meses gratis",
     "current": "Actual",
     "plan": {
       "starter": {
@@ -3843,7 +3844,7 @@
       "recommended": "Recomendado",
       "members": "{count, plural, one {# miembro del equipo} other {Hasta # miembros del equipo}}",
       "unlimitedMembers": "Miembros del equipo ilimitados",
-      "orPrepaid": "o {quarter} por 3 meses, {year} por un año",
+      "orPrepaid": "o {quarter} por 3 meses, {year} por un año (2 meses gratis)",
       "ctaFree": "Empieza gratis",
       "ctaTrial": "Prueba Pro gratis {days} días",
       "ctaPlan": "Elegir {plan}",

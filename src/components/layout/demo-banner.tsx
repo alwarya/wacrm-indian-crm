@@ -26,6 +26,7 @@ import {
   disableDemoModeBrowser,
   enableDemoModeBrowser,
 } from '@/lib/demo/mode';
+import { hasSavedWhatsAppNumber } from '@/lib/whatsapp/connection';
 
 // Role only: the people's names differ per demo business (a "Demo My
 // Business" shop has its own owner), so a fixed "Rajesh" was wrong there.
@@ -50,12 +51,12 @@ export function DemoBanner() {
     const supabase = createClient();
     supabase
       .from('whatsapp_config')
-      .select('status')
+      .select('phone_number_id')
       .eq('account_id', accountId)
       .maybeSingle()
       .then(({ data }) => {
         if (!cancelled) {
-          setWaConnected(data?.status === 'connected');
+          setWaConnected(hasSavedWhatsAppNumber(data));
         }
       });
     return () => {

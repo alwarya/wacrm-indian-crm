@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 
-import { CREDIT_PACKS, TERM_MONTHS } from "@/lib/billing/catalogue";
+import { CREDIT_PACKS, termPriceInr } from "@/lib/billing/catalogue";
 import { CREDIT_PRICE_INR, PLANS, TRIAL_DAYS } from "@/lib/billing/plans";
 
 export const metadata: Metadata = { title: "Pricing" };
@@ -55,8 +55,8 @@ export default async function PricingPage() {
                   </p>
                   <p className="mt-1 text-[13px] tabular-nums text-muted-foreground">
                     {tl("orPrepaid", {
-                      quarter: inr(plan.monthlyInr * TERM_MONTHS.quarterly),
-                      year: inr(plan.monthlyInr * TERM_MONTHS.yearly),
+                      quarter: inr(termPriceInr(plan.monthlyInr, "quarterly")),
+                      year: inr(termPriceInr(plan.monthlyInr, "yearly")),
                     })}
                   </p>
                 </>
