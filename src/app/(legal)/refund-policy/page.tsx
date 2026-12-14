@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { ContactLine, LegalDoc } from "@/components/legal/legal-doc";
 import { BUSINESS, businessName } from "@/lib/legal/business";
 
-export const metadata: Metadata = { title: "Refund and Cancellation Policy" };
+export const metadata: Metadata = { title: "Refund and Cancellation Policy", alternates: { canonical: "/refund-policy" } };
 
 export default function RefundPolicyPage() {
   return (

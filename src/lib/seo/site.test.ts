@@ -23,9 +23,18 @@ describe("SEO helpers", () => {
     expect(jsonLd({ a: "</script>" })).not.toContain("</script>");
   });
 
-  it("lists only public marketing pages in the sitemap", () => {
-    const urls = sitemap().map((e) => new URL(e.url).pathname);
-    expect(urls).toEqual(["/", "/features", "/pricing", "/contact"]);
+  it("lists every public page, with a last-modified date, in the sitemap", () => {
+    const entries = sitemap();
+    expect(entries.map((e) => new URL(e.url).pathname)).toEqual([
+      "/",
+      "/features",
+      "/pricing",
+      "/contact",
+      "/terms",
+      "/privacy",
+      "/refund-policy",
+    ]);
+    for (const e of entries) expect(e.lastModified).toBeInstanceOf(Date);
   });
 
   it("points robots.txt at the sitemap and keeps app pages crawlable for noindex", () => {
