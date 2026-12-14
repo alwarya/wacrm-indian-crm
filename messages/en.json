@@ -2253,7 +2253,55 @@
       "metaErrorDetailsHint": "Quote these details when contacting Meta support.",
       "phoneNumberIdNotNumeric": "Phone Number ID must contain only digits. Copy the numeric id from Meta → WhatsApp → API Setup, not the phone number itself.",
       "wabaIdNotNumeric": "WhatsApp Business Account ID must contain only digits. Copy it from Meta → WhatsApp → API Setup.",
-      "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it."
+      "wabaNotSubscribed": "The WhatsApp Business Account is not subscribed to this app, so Meta will not deliver inbound webhooks. Re-enter the access token and save again to subscribe it.",
+      "embedded": {
+        "title": "Connect with Facebook",
+        "description": "The quickest way to connect. Sign in with Facebook, pick or create your WhatsApp Business account and number, and FolloUp sets up the rest.",
+        "button": "Connect with Facebook",
+        "hint": "Opens Meta's secure signup. You come back here when it's done.",
+        "result": {
+          "connected": {
+            "title": "WhatsApp connected",
+            "body": "Your number is connected and ready to send and receive messages."
+          },
+          "connected_unregistered": {
+            "title": "Connected, one step left",
+            "body": "We saved your number but Meta did not register it. If the number already has a two-step PIN, enter it below and save."
+          },
+          "cancelled": {
+            "title": "Signup cancelled",
+            "body": "The Facebook window was closed before it finished. Nothing was changed. Try again when you're ready."
+          },
+          "expired": {
+            "title": "Signup expired",
+            "body": "That signup link was too old or was started from another account. Please start again from this page."
+          },
+          "not_configured": {
+            "title": "Not set up yet",
+            "body": "Connect with Facebook is not set up on this site yet. Use the manual settings below for now."
+          },
+          "no_waba": {
+            "title": "No WhatsApp account shared",
+            "body": "Meta did not share a WhatsApp Business account with FolloUp. Start again and allow access to your account."
+          },
+          "no_number": {
+            "title": "No phone number found",
+            "body": "Your WhatsApp Business account has no phone number yet. Start again and add a number in the Facebook window."
+          },
+          "number_taken": {
+            "title": "Number already in use",
+            "body": "This number is already connected to another FolloUp account. Contact support if this is your number."
+          },
+          "failed": {
+            "title": "Couldn't finish connecting",
+            "body": "Something went wrong while finishing with Meta. Nothing was saved. Please try again, or contact support."
+          },
+          "demo": {
+            "title": "Demo mode",
+            "body": "Connect with Facebook is turned off in demo mode. No real account was connected."
+          }
+        }
+      }
     },
     "sections": {
       "overview": "Overview",

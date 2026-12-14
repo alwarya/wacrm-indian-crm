@@ -2253,7 +2253,55 @@
       "metaErrorDetailsHint": "Cite estes detalhes ao contatar o suporte da Meta.",
       "phoneNumberIdNotNumeric": "O Phone Number ID deve conter apenas dígitos. Copie o id numérico em Meta → WhatsApp → Configuração da API, não o número de telefone em si.",
       "wabaIdNotNumeric": "O ID da conta do WhatsApp Business deve conter apenas dígitos. Copie-o em Meta → WhatsApp → Configuração da API.",
-      "wabaNotSubscribed": "A conta do WhatsApp Business não está inscrita neste app, então a Meta não entregará webhooks de entrada. Informe novamente o token de acesso e salve de novo para inscrevê-la."
+      "wabaNotSubscribed": "A conta do WhatsApp Business não está inscrita neste app, então a Meta não entregará webhooks de entrada. Informe novamente o token de acesso e salve de novo para inscrevê-la.",
+      "embedded": {
+        "title": "Conectar com o Facebook",
+        "description": "A forma mais rápida de conectar. Entre com o Facebook, escolha ou crie sua conta e número do WhatsApp Business, e o FolloUp configura o resto.",
+        "button": "Conectar com o Facebook",
+        "hint": "Abre o cadastro seguro da Meta. Você volta aqui ao terminar.",
+        "result": {
+          "connected": {
+            "title": "WhatsApp conectado",
+            "body": "Seu número está conectado e pronto para enviar e receber mensagens."
+          },
+          "connected_unregistered": {
+            "title": "Conectado, falta um passo",
+            "body": "Salvamos seu número, mas a Meta não o registrou. Se o número já tem um PIN de duas etapas, digite-o abaixo e salve."
+          },
+          "cancelled": {
+            "title": "Cadastro cancelado",
+            "body": "A janela do Facebook foi fechada antes de terminar. Nada mudou. Tente de novo quando quiser."
+          },
+          "expired": {
+            "title": "Cadastro expirado",
+            "body": "Esse cadastro era antigo demais ou foi iniciado por outra conta. Comece de novo por esta página."
+          },
+          "not_configured": {
+            "title": "Ainda não configurado",
+            "body": "Conectar com o Facebook ainda não está configurado neste site. Use as configurações manuais abaixo por enquanto."
+          },
+          "no_waba": {
+            "title": "Nenhuma conta compartilhada",
+            "body": "A Meta não compartilhou nenhuma conta do WhatsApp Business com o FolloUp. Comece de novo e permita o acesso à sua conta."
+          },
+          "no_number": {
+            "title": "Nenhum número encontrado",
+            "body": "Sua conta do WhatsApp Business ainda não tem número. Comece de novo e adicione um número na janela do Facebook."
+          },
+          "number_taken": {
+            "title": "Número já em uso",
+            "body": "Este número já está conectado a outra conta do FolloUp. Fale com o suporte se o número for seu."
+          },
+          "failed": {
+            "title": "Não foi possível concluir",
+            "body": "Algo deu errado ao concluir com a Meta. Nada foi salvo. Tente de novo ou fale com o suporte."
+          },
+          "demo": {
+            "title": "Modo demo",
+            "body": "Conectar com o Facebook fica desligado no modo demo. Nenhuma conta real foi conectada."
+          }
+        }
+      }
     },
     "sections": {
       "overview": "Visão geral",

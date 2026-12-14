@@ -1,0 +1,235 @@
+/**
+ * Meta Embedded Signup (redirect flow).
+ *
+ * A FolloUp admin clicks "Connect with Facebook" in Settings. The start
+ * route sends them to Meta's OAuth dialog with our Embedded Signup
+ * configuration (META_ES_CONFIG_ID) and a one-time `state`. Meta walks
+ * them through picking or creating a WhatsApp Business Account and
+ * number, then redirects to /api/whatsapp/embedded-signup/callback with
+ * `?code=…&state=…`. The callback:
+ *
+ *   1. checks `state` against the httpOnly cookie set by the start route,
+ *   2. exchanges `code` for a business integration token (server side,
+ *      with META_APP_SECRET; the token never reaches the browser),
+ *   3. reads which WABA the customer shared (debug_token granular scopes),
+ *   4. picks the number, subscribes our app to the WABA, registers the
+ *      number, and saves the row the same way the manual Settings form
+ *      does (token encrypted with ENCRYPTION_KEY).
+ *
+ * The helpers here are pure or take explicit args so they can be tested
+ * with a mocked fetch.
+ */
+
+import { createHash, randomBytes, randomInt, timingSafeEqual } from 'crypto'
+import { MetaApiError } from './meta-api'
+
+export const ES_GRAPH_VERSION = 'v21.0'
+const GRAPH = `https://graph.facebook.com/${ES_GRAPH_VERSION}`
+
+/** Cookie that carries the one-time state between start and callback. */
+export const ES_STATE_COOKIE = 'folloup_es_state'
+/** How long a started signup stays valid. Meta's flow takes a few minutes. */
+export const ES_STATE_MAX_AGE_SECONDS = 30 * 60
+
+export const ES_CALLBACK_PATH = '/api/whatsapp/embedded-signup/callback'
+
+export interface EmbeddedSignupEnv {
+  appId: string
+  appSecret: string
+  configId: string
+}
+
+/** The env the flow needs, or null when any piece is missing. */
+export function embeddedSignupEnv(
+  env: Record<string, string | undefined> = process.env,
+): EmbeddedSignupEnv | null {
+  const appId = env.META_APP_ID?.trim()
+  const appSecret = env.META_APP_SECRET?.trim()
+  const configId = env.META_ES_CONFIG_ID?.trim()
+  if (!appId || !appSecret || !configId) return null
+  return { appId, appSecret, configId }
+}
+
+/**
+ * Redirect URI registered in Meta. Built from NEXT_PUBLIC_SITE_URL when
+ * set so start and callback always agree (Meta rejects the code exchange
+ * when they differ by even a trailing slash), else from the request.
+ */
+export function embeddedSignupRedirectUri(requestOrigin: string, siteUrl?: string): string {
+  const base = (siteUrl?.trim() || requestOrigin).replace(/\/+$/, '')
+  return `${base}${ES_CALLBACK_PATH}`
+}
+
+/** Random, URL-safe state. The account id is bound in the cookie, not here. */
+export function newSignupState(): string {
+  return randomBytes(24).toString('base64url')
+}
+
+/** Cookie value: `<state>.<accountId>`. */
+export function stateCookieValue(state: string, accountId: string): string {
+  return `${state}.${accountId}`
+}
+
+/**
+ * True when the `state` Meta echoed back matches the cookie AND the
+ * cookie was minted for the account that is finishing the signup.
+ */
+export function checkSignupState(args: {
+  cookie: string | undefined
+  state: string | null
+  accountId: string
+}): boolean {
+  const { cookie, state, accountId } = args
+  if (!cookie || !state) return false
+  const dot = cookie.indexOf('.')
+  if (dot <= 0) return false
+  const cookieState = cookie.slice(0, dot)
+  const cookieAccount = cookie.slice(dot + 1)
+  if (cookieAccount !== accountId) return false
+  const a = createHash('sha256').update(cookieState).digest()
+  const b = createHash('sha256').update(state).digest()
+  return timingSafeEqual(a, b)
+}
+
+/** Meta's OAuth dialog URL for our Embedded Signup configuration. */
+export function buildSignupDialogUrl(args: {
+  appId: string
+  configId: string
+  redirectUri: string
+  state: string
+}): string {
+  const url = new URL(`https://www.facebook.com/${ES_GRAPH_VERSION}/dialog/oauth`)
+  url.searchParams.set('client_id', args.appId)
+  url.searchParams.set('config_id', args.configId)
+  url.searchParams.set('redirect_uri', args.redirectUri)
+  url.searchParams.set('state', args.state)
+  url.searchParams.set('response_type', 'code')
+  url.searchParams.set('override_default_response_type', 'true')
+  url.searchParams.set(
+    'extras',
+    JSON.stringify({ setup: {}, featureType: '', sessionInfoVersion: '3' }),
+  )
+  return url.toString()
+}
+
+async function graphError(response: Response, fallback: string): Promise<MetaApiError> {
+  let message = fallback
+  let env: {
+    message?: string
+    code?: number
+    error_subcode?: number
+    type?: string
+    fbtrace_id?: string
+  } = {}
+  try {
+    const data = (await response.json()) as { error?: typeof env }
+    env = data.error ?? {}
+    if (env.message) message = env.message
+  } catch {
+    // not JSON
+  }
+  return new MetaApiError(message, {
+    code: typeof env.code === 'number' ? env.code : null,
+    subcode: typeof env.error_subcode === 'number' ? env.error_subcode : null,
+    type: env.type ?? null,
+    fbtraceId: env.fbtrace_id ?? null,
+    httpStatus: response.status,
+    details: null,
+  })
+}
+
+/** Swap the one-time `code` for the business integration token. */
+export async function exchangeSignupCode(args: {
+  code: string
+  appId: string
+  appSecret: string
+  redirectUri: string
+}): Promise<string> {
+  const url = new URL(`${GRAPH}/oauth/access_token`)
+  url.searchParams.set('client_id', args.appId)
+  url.searchParams.set('client_secret', args.appSecret)
+  url.searchParams.set('redirect_uri', args.redirectUri)
+  url.searchParams.set('code', args.code)
+  const response = await fetch(url, { method: 'GET', cache: 'no-store' })
+  if (!response.ok) throw await graphError(response, 'Code exchange failed')
+  const data = (await response.json()) as { access_token?: string }
+  if (!data.access_token) throw new Error('Code exchange returned no access_token')
+  return data.access_token
+}
+
+/**
+ * The WABA ids the customer shared with our app, read from the token's
+ * granular scopes. Order follows Meta's answer; the first is the one
+ * just set up in the flow in practice.
+ */
+export async function sharedWabaIds(args: {
+  token: string
+  appId: string
+  appSecret: string
+}): Promise<string[]> {
+  const url = new URL(`${GRAPH}/debug_token`)
+  url.searchParams.set('input_token', args.token)
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${args.appId}|${args.appSecret}` },
+    cache: 'no-store',
+  })
+  if (!response.ok) throw await graphError(response, 'debug_token failed')
+  const data = (await response.json()) as {
+    data?: { granular_scopes?: { scope?: string; target_ids?: string[] }[] }
+  }
+  return wabaIdsFromScopes(data.data?.granular_scopes ?? [])
+}
+
+export function wabaIdsFromScopes(
+  scopes: { scope?: string; target_ids?: string[] }[],
+): string[] {
+  const ids: string[] = []
+  for (const name of ['whatsapp_business_management', 'whatsapp_business_messaging']) {
+    for (const s of scopes) {
+      if (s.scope !== name) continue
+      for (const id of s.target_ids ?? []) {
+        if (/^\d+$/.test(id) && !ids.includes(id)) ids.push(id)
+      }
+    }
+  }
+  return ids
+}
+
+/**
+ * PIN used to register a number that came in through Embedded Signup.
+ * New numbers have no two-step PIN yet, and /register sets it. The
+ * owner can change it later in WhatsApp Manager.
+ */
+export function newRegistrationPin(): string {
+  return String(randomInt(0, 1_000_000)).padStart(6, '0')
+}
+
+/** Result codes passed back to Settings as `?es=`. */
+export type SignupOutcome =
+  | 'connected'
+  | 'connected_unregistered'
+  | 'cancelled'
+  | 'expired'
+  | 'not_configured'
+  | 'no_waba'
+  | 'no_number'
+  | 'number_taken'
+  | 'failed'
+  | 'demo'
+
+export const SIGNUP_OUTCOMES: readonly SignupOutcome[] = [
+  'connected',
+  'connected_unregistered',
+  'cancelled',
+  'expired',
+  'not_configured',
+  'no_waba',
+  'no_number',
+  'number_taken',
+  'failed',
+  'demo',
+]
+
+export function isSignupOutcome(v: string | null): v is SignupOutcome {
+  return v !== null && (SIGNUP_OUTCOMES as readonly string[]).includes(v)
+}
