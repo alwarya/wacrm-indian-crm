@@ -19,6 +19,7 @@ import {
 import { supabaseAdmin } from './admin-client'
 import { isDemoClient } from '@/lib/demo/mode'
 import { getT } from '@/lib/i18n/translate'
+import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign'
 
 const t = getT('LibErrors')
 
@@ -184,7 +185,7 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
         const r = await sendTemplateMessage({
           phoneNumberId: config.phone_number_id,
           accessToken,
-          accountId: input.accountId,
+          signMediaLink: chatMediaLinkSigner(input.accountId),
           to: phone,
           templateName: input.templateName,
           language: input.language,

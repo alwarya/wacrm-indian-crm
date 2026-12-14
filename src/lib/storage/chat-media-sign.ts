@@ -96,3 +96,10 @@ export async function signChatMediaLinks<T>(
   };
   return (await walk(payload)) as T;
 }
+
+/** A `MediaLinkSigner` for `@/lib/whatsapp/meta-api` sends from this account. */
+export function chatMediaLinkSigner(
+  accountId: string,
+): (link: string) => Promise<string> {
+  return (link) => signChatMediaUrl(link, accountId);
+}

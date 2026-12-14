@@ -18,6 +18,7 @@ import { assertConversationInAccount } from '@/lib/whatsapp/conversation-scope'
 import { supabaseAdmin } from './admin-client'
 import { isDemoClient } from '@/lib/demo/mode'
 import { getT } from '@/lib/i18n/translate'
+import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign'
 
 const t = getT('LibErrors')
 
@@ -242,7 +243,7 @@ export async function engineSendMedia(
     const r = await sendMediaMessage({
       phoneNumberId,
       accessToken,
-      accountId: args.accountId,
+      signMediaLink: chatMediaLinkSigner(args.accountId),
       to: phone,
       kind: args.kind,
       link: args.link,

@@ -422,14 +422,37 @@ export async function sendTextMessage(
 
 export type MediaKind = 'image' | 'video' | 'document' | 'audio'
 
+/**
+ * Turns a stored media URL into one Meta can fetch. Server callers pass
+ * `chatMediaLinkSigner(accountId)` from `@/lib/storage/chat-media-sign`:
+ * the private `chat-media` bucket needs a signed URL, and only the
+ * sender's own folder may be signed. It is passed in rather than
+ * imported because client components import constants from this module
+ * and the signer needs the service-role client.
+ */
+export type MediaLinkSigner = (link: string) => Promise<string>
+
+/** Apply `sign` to every `link` string in a payload. Returns a copy. */
+async function signMediaLinks<T>(payload: T, sign: MediaLinkSigner): Promise<T> {
+  const walk = async (node: unknown): Promise<unknown> => {
+    if (Array.isArray(node)) return Promise.all(node.map(walk))
+    if (node && typeof node === 'object') {
+      const out: Record<string, unknown> = {}
+      for (const [key, value] of Object.entries(node)) {
+        out[key] = key === 'link' && typeof value === 'string' ? await sign(value) : await walk(value)
+      }
+      return out
+    }
+    return node
+  }
+  return (await walk(payload)) as T
+}
+
 export interface SendMediaMessageArgs {
   phoneNumberId: string
   accessToken: string
-  /**
-   * The sending account. A `chat-media` link is signed for Meta only
-   * when it lives in this account's folder (see chat-media-sign.ts).
-   */
-  accountId: string
+  /** Signs the link before Meta fetches it (see MediaLinkSigner). */
+  signMediaLink: MediaLinkSigner
   to: string
   kind: MediaKind
   /** Media URL. A stored `chat-media` URL is signed before Meta fetches it. */
@@ -456,9 +479,9 @@ export interface SendMediaMessageArgs {
 export async function sendMediaMessage(
   args: SendMediaMessageArgs,
 ): Promise<MetaSendResult> {
-  const { phoneNumberId, accessToken, accountId, to, kind, caption, filename, contextMessageId } = args
+  const { phoneNumberId, accessToken, to, kind, caption, filename, contextMessageId } = args
   if (!args.link) throw new Error('sendMediaMessage requires a link.')
-  const link = await signChatMediaUrl(args.link, accountId)
+  const link = await args.signMediaLink(args.link)
   const url = `${META_API_BASE}/${phoneNumberId}/messages`
 
   // Audio accepts neither caption nor filename per Meta's spec — adding
@@ -492,7 +515,6 @@ export async function sendMediaMessage(
 }
 
 import type { MessageTemplate } from '@/types'
-import { signChatMediaLinks, signChatMediaUrl } from '@/lib/storage/chat-media-sign'
 import {
   buildSendComponents,
   type SendTimeParams,
@@ -501,11 +523,8 @@ import {
 export interface SendTemplateMessageArgs {
   phoneNumberId: string
   accessToken: string
-  /**
-   * The sending account. A `chat-media` header link is signed for Meta
-   * only when it lives in this account's folder (see chat-media-sign.ts).
-   */
-  accountId: string
+  /** Signs media header links before Meta fetches them (see MediaLinkSigner). */
+  signMediaLink: MediaLinkSigner
   to: string
   templateName: string
   language?: string
@@ -558,7 +577,7 @@ export async function sendTemplateMessage(
     template,
     messageParams,
     contextMessageId,
-    accountId,
+    signMediaLink,
   } = args
   const url = `${META_API_BASE}/${phoneNumberId}/messages`
 
@@ -578,8 +597,8 @@ export async function sendTemplateMessage(
       buttonParams: messageParams?.buttonParams,
     })
     if (components.length > 0) {
-      // Media headers carry a `link` Meta fetches; sign chat-media ones.
-      templatePayload.components = await signChatMediaLinks(components, accountId)
+      // Media headers carry a `link` Meta fetches; sign it first.
+      templatePayload.components = await signMediaLinks(components, signMediaLink)
     }
   } else if (params && params.length > 0) {
     // Legacy body-only path — no template row available.
