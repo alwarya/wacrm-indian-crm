@@ -2490,6 +2490,12 @@
       "lastReply": {
         "title": "Last auto-reply",
         "never": "No inbound message has been processed yet.",
+        "chip": {
+          "replied": "AI replied",
+          "skipped": "AI skipped",
+          "failed": "AI failed",
+          "paused": "AI paused"
+        },
         "status": {
           "disabled": "AI or auto-reply is switched off.",
           "automation_active": "Skipped: an active automation answers new messages.",

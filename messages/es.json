@@ -2490,6 +2490,12 @@
       "lastReply": {
         "title": "Última respuesta automática",
         "never": "Aún no se ha procesado ningún mensaje entrante.",
+        "chip": {
+          "replied": "La IA respondió",
+          "skipped": "La IA omitió",
+          "failed": "La IA falló",
+          "paused": "IA en pausa"
+        },
         "status": {
           "disabled": "La IA o la respuesta automática está desactivada.",
           "automation_active": "Omitido: una automatización activa responde los mensajes nuevos.",

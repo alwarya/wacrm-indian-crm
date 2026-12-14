@@ -2490,6 +2490,12 @@
       "lastReply": {
         "title": "마지막 자동 응답",
         "never": "아직 처리된 수신 메시지가 없습니다.",
+        "chip": {
+          "replied": "AI 답장함",
+          "skipped": "AI 건너뜀",
+          "failed": "AI 실패",
+          "paused": "AI 일시 중지"
+        },
         "status": {
           "disabled": "AI 또는 자동 응답이 꺼져 있습니다.",
           "automation_active": "건너뜀: 활성 자동화가 새 메시지에 응답합니다.",
