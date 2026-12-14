@@ -394,7 +394,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
           {businessName.trim().charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0">
-          <h2 className="truncate text-2xl font-bold leading-8 tracking-tight text-foreground">
+          <h2 className="line-clamp-2 text-2xl font-bold leading-8 tracking-tight text-balance break-words text-foreground">
             {greetName ? t('greeting', { name: greetName }) : t('greetingNoName')}
           </h2>
           {ownerFirst && <p className="truncate text-sm text-muted-foreground">{businessName}</p>}
