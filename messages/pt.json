@@ -17,7 +17,7 @@
     "linkInvalid": "Não foi possível entrar com esse link. Se estava confirmando seu e-mail, ele já pode estar verificado — basta entrar abaixo. Para redefinir a senha, peça um novo link e abra-o no mesmo navegador em que o solicitou."
   },
   "Sidebar": {
-    "title": "Modelo de CRM para WhatsApp",
+    "title": "FolloUp — CRM para WhatsApp",
     "primaryNav": "Principal",
     "dashboard": "Painel",
     "inbox": "Caixa de entrada",
@@ -81,8 +81,8 @@
       "notConnected": "Não conectado",
       "checking": "Verificando…",
       "unavailable": "Não foi possível verificar",
-      "conversations": "Aguardando",
-      "conversationsTitle": "{count, plural, one {# conversa aguardando resposta} other {# conversas aguardando resposta}}",
+      "conversations": "Não lidas",
+      "conversationsTitle": "{count, plural, one {# conversa com mensagens não lidas} other {# conversas com mensagens não lidas}}",
       "qualityLabel": "Qualidade",
       "quality": {
         "GREEN": "Alta",
@@ -2646,7 +2646,7 @@
     "titleJoin": "Criar conta e entrar na equipe",
     "title": "Criar conta",
     "descJoin": "Confirme seu e-mail e depois aceite o convite para entrar na sua equipe.",
-    "desc": "Comece a usar o Modelo de CRM para WhatsApp",
+    "desc": "Comece grátis e configure sua caixa de entrada do WhatsApp em minutos",
     "fullNameLabel": "Nome completo",
     "fullNamePlaceholder": "João Silva",
     "emailLabel": "E-mail",
@@ -2838,7 +2838,7 @@
     "lastMessage": " Última mensagem do cliente: “{message}”"
   },
   "Metadata": {
-    "description": "Modelo de CRM para WhatsApp que você pode hospedar por conta própria."
+    "description": "CRM de WhatsApp para pequenas empresas da Índia: caixa de entrada compartilhada, follow-ups, transmissões e links de pagamento UPI."
   },
   "Currency": {
     "USD": "Dólar americano",
@@ -3365,7 +3365,7 @@
     "billing": {
       "notConfigured": "O pagamento online ainda não está configurado.",
       "invalidItem": "Esse plano ou pacote não está disponível.",
-      "orderFailed": "Não foi possível iniciar o pagamento com a Razorpay. Tente novamente.",
+      "orderFailed": "Não foi possível iniciar o pagamento. Tente novamente.",
       "invalidSignature": "Não conseguimos verificar este pagamento.",
       "fulfilFailed": "Pagamento recebido, mas ainda não conseguimos aplicá-lo. Ele será aplicado automaticamente em breve."
     }
@@ -3394,7 +3394,7 @@
     "details": "Mostrar",
     "detailsHide": "Ocultar",
     "reminderToast": "{count} clientes estão esperando você",
-    "reminderToastDesc": "Lembrete diário de acompanhamento às 10h (Asia/Kolkata)"
+    "reminderToastDesc": "Seu lembrete diário de acompanhamento às 10h (IST)"
   },
   "DemoBanner": {
     "text": "DEMO - Seus dados reais ficarão assim",
@@ -3562,7 +3562,7 @@
     "colItem": "Item",
     "colAmount": "Valor",
     "colReference": "ID do pagamento",
-    "receiptNote": "Baixe a fatura de qualquer pagamento. A Razorpay também envia um recibo por e-mail.",
+    "receiptNote": "Baixe a fatura de qualquer pagamento. Você também recebe um recibo por e-mail.",
     "trialUntil": "Teste Pro · termina em {date}",
     "trial": "Teste",
     "invoicePdf": "Fatura PDF"
@@ -3793,6 +3793,7 @@
     "nav": {
       "label": "Políticas",
       "login": "Entrar",
+      "signup": "Comece grátis",
       "pricing": "Preços",
       "terms": "Termos",
       "privacy": "Privacidade",
@@ -3806,8 +3807,16 @@
       "creditsDesc": "Recarregue quando quiser. 1 crédito = {price}. Os créditos entram assim que o pagamento é concluído.",
       "note1": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente.",
       "note2": "A Meta cobra as conversas do WhatsApp diretamente.",
-      "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira pela Razorpay.",
-      "refundLink": "Leia nossa política de reembolso e cancelamento"
+      "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira.",
+      "refundLink": "Leia nossa política de reembolso e cancelamento",
+      "recommended": "Recomendado",
+      "members": "{count, plural, one {# membro da equipe} other {Até # membros da equipe}}",
+      "unlimitedMembers": "Membros da equipe ilimitados",
+      "orPrepaid": "ou {quarter} por 3 meses, {year} por um ano",
+      "ctaFree": "Comece grátis",
+      "ctaTrial": "Teste o Pro grátis por {days} dias",
+      "ctaPlan": "Escolher {plan}",
+      "everyPlan": "Todos os planos incluem"
     },
     "footer": {
       "phone": "Telefone",
@@ -3825,7 +3834,13 @@
       "subtitle": "Uma caixa de entrada do WhatsApp compartilhada para toda a equipe, com cadastro de clientes, transmissões, respostas com IA e faturas com GST. Feito para lojas, clínicas, cursos e serviços na Índia.",
       "cta": "Comece grátis",
       "pricing": "Ver preços",
-      "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business."
+      "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business.",
+      "demoCta": "Ver uma demo do meu negócio",
+      "languages": "Funciona em"
+    },
+    "demo": {
+      "title": "Veja o FolloUp configurado para o seu negócio",
+      "subtitle": "Escolha o tipo de negócio e receba um espaço de exemplo com clientes, conversas e follow-ups em 5 segundos. Sem cadastro."
     },
     "features": {
       "title": "Tudo o que você precisa para vender pelo WhatsApp",

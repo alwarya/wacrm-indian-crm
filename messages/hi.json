@@ -1,6 +1,6 @@
 {
   "Sidebar": {
-    "title": "WhatsApp के लिए CRM",
+    "title": "FolloUp — WhatsApp CRM",
     "primaryNav": "मुख्य मेनू",
     "dashboard": "डैशबोर्ड",
     "inbox": "इनबॉक्स",
@@ -64,8 +64,8 @@
       "notConnected": "जुड़ा नहीं",
       "checking": "जाँच रहे हैं…",
       "unavailable": "जाँच नहीं हो सकी",
-      "conversations": "इंतज़ार में",
-      "conversationsTitle": "{count, plural, one {# बातचीत जवाब का इंतज़ार कर रही है} other {# बातचीत जवाब का इंतज़ार कर रही हैं}}",
+      "conversations": "अनपढ़े",
+      "conversationsTitle": "{count, plural, one {# बातचीत में अनपढ़े मैसेज} other {# बातचीत में अनपढ़े मैसेज}}",
       "qualityLabel": "क्वालिटी",
       "quality": {
         "GREEN": "अच्छी",
@@ -154,7 +154,7 @@
     "details": "दिखाएँ",
     "detailsHide": "छिपाएँ",
     "reminderToast": "{count} ग्राहक आपका इंतज़ार कर रहे हैं",
-    "reminderToastDesc": "रोज़ सुबह 10 बजे (Asia/Kolkata) फ़ॉलो-अप रिमाइंडर"
+    "reminderToastDesc": "रोज़ सुबह 10 बजे (IST) का फ़ॉलो-अप रिमाइंडर"
   },
   "DemoBanner": {
     "text": "डेमो - आपका असली डेटा ऐसा दिखेगा",
@@ -2908,7 +2908,7 @@
     "haveAccount": "मेरा अकाउंट पहले से है"
   },
   "Metadata": {
-    "description": "WhatsApp के लिए सेल्फ़-होस्ट होने वाला CRM टेम्पलेट।"
+    "description": "भारतीय छोटे व्यवसायों के लिए WhatsApp CRM: एक साझा इनबॉक्स, फ़ॉलो-अप, ब्रॉडकास्ट और UPI पेमेंट लिंक।"
   },
   "ResetPasswordPage": {
     "title": "नया पासवर्ड चुनें",
@@ -2939,7 +2939,7 @@
     "titleJoin": "अकाउंट बनाएँ और जुड़ें",
     "title": "अकाउंट बनाएँ",
     "descJoin": "अपना ईमेल वेरिफ़ाई करें, फिर अपनी टीम से जुड़ने का न्योता स्वीकार करें।",
-    "desc": "WhatsApp के लिए CRM टेम्पलेट के साथ शुरू करें",
+    "desc": "मुफ़्त में शुरू करें और कुछ ही मिनटों में अपना WhatsApp इनबॉक्स सेट करें",
     "fullNameLabel": "पूरा नाम",
     "fullNamePlaceholder": "राहुल शर्मा",
     "emailLabel": "ईमेल",
@@ -3169,7 +3169,7 @@
     "billing": {
       "notConfigured": "ऑनलाइन पेमेंट अभी सेट नहीं है।",
       "invalidItem": "यह प्लान या पैक उपलब्ध नहीं है।",
-      "orderFailed": "Razorpay से पेमेंट शुरू नहीं हो सका। कृपया फिर कोशिश करें।",
+      "orderFailed": "पेमेंट शुरू नहीं हो सका। कृपया फिर कोशिश करें।",
       "invalidSignature": "हम इस पेमेंट की पुष्टि नहीं कर सके।",
       "fulfilFailed": "पेमेंट मिल गया, पर अभी लागू नहीं हो सका। यह जल्द अपने-आप लागू हो जाएगा।"
     }
@@ -3562,7 +3562,7 @@
     "colItem": "विवरण",
     "colAmount": "रकम",
     "colReference": "पेमेंट ID",
-    "receiptNote": "किसी भी पेमेंट का इनवॉइस डाउनलोड करें। Razorpay रसीद भी ईमेल करता है।",
+    "receiptNote": "किसी भी पेमेंट का इनवॉइस डाउनलोड करें। रसीद ईमेल पर भी मिलती है।",
     "trialUntil": "Pro ट्रायल · {date} को खत्म",
     "trial": "ट्रायल",
     "invoicePdf": "इनवॉइस PDF"
@@ -3793,6 +3793,7 @@
     "nav": {
       "label": "नीतियाँ",
       "login": "लॉग इन",
+      "signup": "मुफ़्त शुरू करें",
       "pricing": "कीमतें",
       "terms": "नियम व शर्तें",
       "privacy": "गोपनीयता",
@@ -3806,8 +3807,16 @@
       "creditsDesc": "कभी भी रिचार्ज करें। 1 क्रेडिट = {price}. पेमेंट होते ही क्रेडिट जुड़ जाते हैं।",
       "note1": "प्लान 1, 3 या 12 महीने के लिए पहले से भुगतान होते हैं और अपने-आप रिन्यू नहीं होते।",
       "note2": "WhatsApp बातचीत का चार्ज Meta सीधे लेता है।",
-      "note3": "Razorpay से UPI, कार्ड, नेट बैंकिंग या वॉलेट द्वारा सुरक्षित भुगतान करें।",
-      "refundLink": "हमारी रिफ़ंड व कैंसलेशन नीति पढ़ें"
+      "note3": "UPI, कार्ड, नेट बैंकिंग या वॉलेट से सुरक्षित भुगतान करें।",
+      "refundLink": "हमारी रिफ़ंड व कैंसलेशन नीति पढ़ें",
+      "recommended": "सुझाया गया",
+      "members": "{count, plural, one {# टीम सदस्य} other {# तक टीम सदस्य}}",
+      "unlimitedMembers": "असीमित टीम सदस्य",
+      "orPrepaid": "या 3 महीने के लिए {quarter}, एक साल के लिए {year}",
+      "ctaFree": "मुफ़्त शुरू करें",
+      "ctaTrial": "Pro {days} दिन मुफ़्त आज़माएँ",
+      "ctaPlan": "{plan} लें",
+      "everyPlan": "हर प्लान में शामिल"
     },
     "footer": {
       "phone": "फ़ोन",

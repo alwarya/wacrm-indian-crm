@@ -40,7 +40,7 @@ export default function TermsPage() {
         <li>Plan prices are listed on our <a href="/pricing" className="text-primary underline">pricing page</a>. Paid plans are prepaid for the term you choose (1, 3 or 12 months) and do not renew automatically.</li>
         <li>Conversation credits are prepaid platform credits used when you send messages through {BUSINESS.brandName}. Credits have no cash value and cannot be transferred.</li>
         <li>WhatsApp conversation charges are billed to you directly by Meta and are separate from our fees.</li>
-        <li>Payments are processed by Razorpay. We do not see or store your card or bank details.</li>
+        <li>Payments are processed by our payment gateway partner. We do not see or store your card or bank details.</li>
         <li>Prices include applicable taxes unless shown otherwise.</li>
         <li>Refunds and cancellations follow our <a href="/refund-policy" className="text-primary underline">Refund and Cancellation Policy</a>.</li>
       </ul>

@@ -17,7 +17,7 @@
     "linkInvalid": "No se pudo iniciar sesión con ese enlace. Si estabas confirmando tu correo, es posible que ya esté verificado; inicia sesión abajo. Para restablecer la contraseña, pide un enlace nuevo y ábrelo en el mismo navegador desde el que lo solicitaste."
   },
   "Sidebar": {
-    "title": "Plantilla de CRM para WhatsApp",
+    "title": "FolloUp — CRM para WhatsApp",
     "primaryNav": "Principal",
     "dashboard": "Panel",
     "inbox": "Bandeja de entrada",
@@ -81,8 +81,8 @@
       "notConnected": "No conectado",
       "checking": "Comprobando…",
       "unavailable": "No se pudo comprobar",
-      "conversations": "Pendientes",
-      "conversationsTitle": "{count, plural, one {# conversación esperando respuesta} other {# conversaciones esperando respuesta}}",
+      "conversations": "Sin leer",
+      "conversationsTitle": "{count, plural, one {# conversación con mensajes sin leer} other {# conversaciones con mensajes sin leer}}",
       "qualityLabel": "Calidad",
       "quality": {
         "GREEN": "Alta",
@@ -2646,7 +2646,7 @@
     "titleJoin": "Crear cuenta y unirse",
     "title": "Crear cuenta",
     "descJoin": "Verifica tu correo y luego acepta la invitación para unirte a tu equipo.",
-    "desc": "Empieza a usar la Plantilla de CRM para WhatsApp",
+    "desc": "Empieza gratis y configura tu bandeja de WhatsApp en minutos",
     "fullNameLabel": "Nombre completo",
     "fullNamePlaceholder": "Juan Pérez",
     "emailLabel": "Correo electrónico",
@@ -2838,7 +2838,7 @@
     "lastMessage": " Último mensaje del cliente: “{message}”"
   },
   "Metadata": {
-    "description": "Plantilla de CRM para WhatsApp que puedes alojar tú mismo."
+    "description": "CRM de WhatsApp para pequeños negocios de la India: bandeja compartida, seguimientos, difusiones y enlaces de pago UPI."
   },
   "Currency": {
     "USD": "Dólar estadounidense",
@@ -3365,7 +3365,7 @@
     "billing": {
       "notConfigured": "El pago en línea aún no está configurado.",
       "invalidItem": "Ese plan o paquete no está disponible.",
-      "orderFailed": "No se pudo iniciar el pago con Razorpay. Inténtalo de nuevo.",
+      "orderFailed": "No se pudo iniciar el pago. Inténtalo de nuevo.",
       "invalidSignature": "No pudimos verificar este pago.",
       "fulfilFailed": "Pago recibido, pero aún no pudimos aplicarlo. Se aplicará automáticamente en breve."
     }
@@ -3394,7 +3394,7 @@
     "details": "Mostrar",
     "detailsHide": "Ocultar",
     "reminderToast": "{count} clientes te están esperando",
-    "reminderToastDesc": "Recordatorio diario de seguimiento a las 10 AM (Asia/Kolkata)"
+    "reminderToastDesc": "Tu recordatorio diario de seguimiento a las 10 AM (IST)"
   },
   "DemoBanner": {
     "text": "DEMO - Tus datos reales se verán así",
@@ -3562,7 +3562,7 @@
     "colItem": "Concepto",
     "colAmount": "Importe",
     "colReference": "ID de pago",
-    "receiptNote": "Descarga la factura de cualquier pago. Razorpay también envía un recibo por correo.",
+    "receiptNote": "Descarga la factura de cualquier pago. También recibirás un recibo por correo.",
     "trialUntil": "Prueba Pro · termina el {date}",
     "trial": "Prueba",
     "invoicePdf": "Factura PDF"
@@ -3793,6 +3793,7 @@
     "nav": {
       "label": "Políticas",
       "login": "Iniciar sesión",
+      "signup": "Empieza gratis",
       "pricing": "Precios",
       "terms": "Términos",
       "privacy": "Privacidad",
@@ -3806,8 +3807,16 @@
       "creditsDesc": "Recarga cuando quieras. 1 crédito = {price}. Los créditos se suman en cuanto el pago se completa.",
       "note1": "Los planes se pagan por adelantado por 1, 3 o 12 meses y nunca se renuevan automáticamente.",
       "note2": "Meta cobra directamente los cargos de conversaciones de WhatsApp.",
-      "note3": "Paga de forma segura con UPI, tarjeta, banca en línea o billetera a través de Razorpay.",
-      "refundLink": "Lee nuestra política de reembolsos y cancelación"
+      "note3": "Paga de forma segura con UPI, tarjeta, banca en línea o billetera.",
+      "refundLink": "Lee nuestra política de reembolsos y cancelación",
+      "recommended": "Recomendado",
+      "members": "{count, plural, one {# miembro del equipo} other {Hasta # miembros del equipo}}",
+      "unlimitedMembers": "Miembros del equipo ilimitados",
+      "orPrepaid": "o {quarter} por 3 meses, {year} por un año",
+      "ctaFree": "Empieza gratis",
+      "ctaTrial": "Prueba Pro gratis {days} días",
+      "ctaPlan": "Elegir {plan}",
+      "everyPlan": "Todos los planes incluyen"
     },
     "footer": {
       "phone": "Teléfono",
@@ -3825,7 +3834,13 @@
       "subtitle": "Una bandeja de WhatsApp compartida para todo tu equipo, con fichas de clientes, difusiones, respuestas con IA y facturas con GST. Hecho para tiendas, clínicas, academias y negocios de servicios en la India.",
       "cta": "Empieza gratis",
       "pricing": "Ver precios",
-      "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business."
+      "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business.",
+      "demoCta": "Probar una demo de mi negocio",
+      "languages": "Funciona en"
+    },
+    "demo": {
+      "title": "Mira FolloUp configurado para tu negocio",
+      "subtitle": "Elige tu tipo de negocio y obtén un espacio de ejemplo con clientes, chats y seguimientos en 5 segundos. Sin registrarte."
     },
     "features": {
       "title": "Todo lo que necesitas para vender por WhatsApp",

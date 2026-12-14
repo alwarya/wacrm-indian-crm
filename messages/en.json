@@ -17,7 +17,7 @@
     "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
   },
   "Sidebar": {
-    "title": "CRM Template for WhatsApp",
+    "title": "FolloUp — WhatsApp CRM",
     "primaryNav": "Primary",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
@@ -81,8 +81,8 @@
       "notConnected": "Not connected",
       "checking": "Checking…",
       "unavailable": "Can't check",
-      "conversations": "Waiting",
-      "conversationsTitle": "{count, plural, one {# conversation waiting for a reply} other {# conversations waiting for a reply}}",
+      "conversations": "Unread",
+      "conversationsTitle": "{count, plural, one {# conversation with unread messages} other {# conversations with unread messages}}",
       "qualityLabel": "Quality",
       "quality": {
         "GREEN": "High",
@@ -2646,7 +2646,7 @@
     "titleJoin": "Create account & join",
     "title": "Create account",
     "descJoin": "Verify your email, then accept the invitation to join your team.",
-    "desc": "Get started with CRM Template for WhatsApp",
+    "desc": "Start free and set up your WhatsApp inbox in minutes",
     "fullNameLabel": "Full name",
     "fullNamePlaceholder": "John Doe",
     "emailLabel": "Email",
@@ -2838,7 +2838,7 @@
     "lastMessage": " Last customer message: “{message}”"
   },
   "Metadata": {
-    "description": "Self-hostable CRM template for WhatsApp."
+    "description": "WhatsApp CRM for Indian small businesses: one shared inbox, follow-ups, broadcasts and UPI payment links."
   },
   "Currency": {
     "USD": "US Dollar",
@@ -3365,7 +3365,7 @@
     "billing": {
       "notConfigured": "Online payment isn't set up yet.",
       "invalidItem": "That plan or pack isn't available.",
-      "orderFailed": "Couldn't start the payment with Razorpay. Please try again.",
+      "orderFailed": "Couldn't start the payment. Please try again.",
       "invalidSignature": "We couldn't verify this payment.",
       "fulfilFailed": "Payment received, but we couldn't apply it yet. It will be applied automatically shortly."
     }
@@ -3394,7 +3394,7 @@
     "details": "Show",
     "detailsHide": "Hide",
     "reminderToast": "{count} customers are waiting for you",
-    "reminderToastDesc": "10 AM Asia/Kolkata daily follow-up reminder"
+    "reminderToastDesc": "Your daily 10 AM (IST) follow-up reminder"
   },
   "DemoBanner": {
     "text": "DEMO - Your Real Data Will Look Like This",
@@ -3562,7 +3562,7 @@
     "colItem": "Item",
     "colAmount": "Amount",
     "colReference": "Payment ID",
-    "receiptNote": "Download an invoice for any payment. Razorpay also emails a receipt.",
+    "receiptNote": "Download an invoice for any payment. You also get a receipt by email.",
     "trialUntil": "Pro trial · ends {date}",
     "trial": "Trial",
     "invoicePdf": "Invoice PDF"
@@ -3793,6 +3793,7 @@
     "nav": {
       "label": "Policies",
       "login": "Log in",
+      "signup": "Start free",
       "pricing": "Pricing",
       "terms": "Terms",
       "privacy": "Privacy",
@@ -3806,8 +3807,16 @@
       "creditsDesc": "Top up any time. 1 credit = {price}. Credits are added as soon as the payment succeeds.",
       "note1": "Plans are prepaid for 1, 3 or 12 months and never renew automatically.",
       "note2": "WhatsApp conversation charges are billed by Meta directly.",
-      "note3": "Pay securely by UPI, card, net banking or wallet through Razorpay.",
-      "refundLink": "Read our refund and cancellation policy"
+      "note3": "Pay securely by UPI, card, net banking or wallet.",
+      "refundLink": "Read our refund and cancellation policy",
+      "recommended": "Recommended",
+      "members": "{count, plural, one {# team member} other {Up to # team members}}",
+      "unlimitedMembers": "Unlimited team members",
+      "orPrepaid": "or {quarter} for 3 months, {year} for a year",
+      "ctaFree": "Start free",
+      "ctaTrial": "Try Pro free for {days} days",
+      "ctaPlan": "Get {plan}",
+      "everyPlan": "Every plan includes"
     },
     "footer": {
       "phone": "Phone",
@@ -3825,7 +3834,13 @@
       "subtitle": "One shared WhatsApp inbox for your whole team, with customer records, broadcasts, AI replies and GST invoices. Made for Indian shops, clinics, coaching classes and service businesses.",
       "cta": "Start free",
       "pricing": "See pricing",
-      "note": "Free plan available. Works with your own WhatsApp Business number."
+      "note": "Free plan available. Works with your own WhatsApp Business number.",
+      "demoCta": "Try a demo for my business",
+      "languages": "Works in"
+    },
+    "demo": {
+      "title": "See FolloUp set up for your business",
+      "subtitle": "Pick your business type and get a sample workspace with customers, chats and follow-ups in 5 seconds. No sign-up needed."
     },
     "features": {
       "title": "Everything you need to sell on WhatsApp",

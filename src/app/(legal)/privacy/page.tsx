@@ -19,7 +19,7 @@ export default function PrivacyPage() {
         <li><b>Account details</b>: your name, email, phone, business name and the team members you invite.</li>
         <li><b>Business content</b>: the customer contacts, WhatsApp messages, media, notes, products and invoices you bring into the app. For this content you are the data fiduciary and we process it on your behalf.</li>
         <li><b>WhatsApp connection</b>: your WhatsApp Business Account and phone number IDs and the access token Meta issues; tokens are stored encrypted.</li>
-        <li><b>Payments</b>: the plan or credits you bought, amounts and Razorpay payment IDs. Card, UPI and bank details are handled by Razorpay and never reach us.</li>
+        <li><b>Payments</b>: the plan or credits you bought, amounts and payment IDs. Card, UPI and bank details are handled by our payment gateway partner and never reach us.</li>
         <li><b>Usage and device data</b>: log-in times, pages used and technical logs needed to run and secure the service.</li>
       </ul>
 
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
         <li>Vercel (application hosting, served from Mumbai, India);</li>
         <li>Meta Platforms (WhatsApp Cloud API) for message delivery;</li>
         <li>AI providers you enable in AI settings, which receive the conversation text needed to draft a reply;</li>
-        <li>Razorpay for payments.</li>
+        <li>Our payment gateway partner, for payments.</li>
       </ul>
       <p>Each processes data only to provide its part of the service. Some providers may process data outside India.</p>
 

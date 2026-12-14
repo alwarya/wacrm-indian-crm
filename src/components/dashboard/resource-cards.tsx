@@ -33,7 +33,8 @@ export function ResourceCards() {
 
   return (
     <section aria-label={t("heading")} className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-      {CARDS.map(({ key, icon: Icon, href, external }) => {
+      {/* Cards without a link yet stay hidden instead of showing "Coming soon". */}
+      {CARDS.filter(({ href }) => href !== "").map(({ key, icon: Icon, href, external }) => {
         const live = href !== "";
         return (
           <article

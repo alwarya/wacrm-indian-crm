@@ -152,10 +152,17 @@ function DashboardPageInner() {
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       <ConnectWhatsAppModal />
+
+      {/* Today's numbers come first: who is waiting and how the business is doing. */}
+      {!(data && needsSetup(data.setup)) ? (
+        <>
+          <AttentionRow data={data} now={now} onlineCount={onlineCount} />
+          <KpiRow data={data} currency={defaultCurrency} />
+        </>
+      ) : null}
+
       <FreePlanBanner />
       <ConnectWhatsAppCard />
-
-      <ResourceCards />
 
       {data && needsSetup(data.setup) ? (
         <SetupChecklist setup={data.setup} />
@@ -176,8 +183,6 @@ function DashboardPageInner() {
                 onRangeChange={handleRangeChange}
               />
 
-              <AttentionRow data={data} now={now} onlineCount={onlineCount} />
-              <KpiRow data={data} currency={defaultCurrency} />
           <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
             <MessageVolumeCard data={data} />
             <ReplyQueueCard data={data} now={now} />
@@ -197,6 +202,7 @@ function DashboardPageInner() {
         </>
       )}
 
+      <ResourceCards />
     </div>
   )
 }

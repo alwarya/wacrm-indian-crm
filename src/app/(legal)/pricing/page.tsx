@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 import { CREDIT_PACKS, TERM_MONTHS } from "@/lib/billing/catalogue";
-import { CREDIT_PRICE_INR, CYCLES, PLANS } from "@/lib/billing/plans";
+import { CREDIT_PRICE_INR, PLANS, TRIAL_DAYS } from "@/lib/billing/plans";
 
 export const metadata: Metadata = { title: "Pricing" };
 
@@ -23,33 +23,78 @@ export default async function PricingPage() {
       </header>
 
       <div className="grid gap-5 md:grid-cols-3">
-        {PLANS.map((plan) => (
-          <article key={plan.id} className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
-            <h2 className="text-[22px] font-bold text-foreground">{t(`plan.${plan.id}.name`)}</h2>
-            <p className="mt-1 text-[15px] font-semibold text-primary">{t(`plan.${plan.id}.tagline`)}</p>
-            {plan.monthlyInr === 0 ? (
-              <p className="mt-4 text-4xl font-bold text-primary">{t("free")}</p>
-            ) : (
-              <ul className="mt-4 space-y-1 text-[15px] tabular-nums">
-                {CYCLES.map((c) => (
-                  <li key={c} className="flex justify-between gap-3">
-                    <span className="text-muted-foreground">{t(`cycle.${c}`)}</span>
-                    <span className="font-bold text-primary">
-                      {inr(plan.monthlyInr * TERM_MONTHS[c])}
-                      <span className="font-semibold text-foreground">{t(`per.${c}`)}</span>
-                    </span>
+        {PLANS.map((plan) => {
+          const featured = plan.id === "pro";
+          const lines = [
+            plan.maxMembers ? tl("members", { count: plan.maxMembers }) : tl("unlimitedMembers"),
+            plan.freeCredits ? t("freeCreditsPer.yearly", { count: format.number(plan.freeCredits) }) : null,
+            plan.unlimited ? t("unlimited") : null,
+            t("perConversation", { price: perCredit }),
+          ].filter((l): l is string => Boolean(l));
+          return (
+            <article
+              key={plan.id}
+              className={`relative flex flex-col rounded-2xl border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] ${
+                featured ? "border-2 border-primary" : "border-border"
+              }`}
+            >
+              {featured ? (
+                <span className="absolute -top-3 left-6 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-primary-foreground">
+                  {tl("recommended")}
+                </span>
+              ) : null}
+              <h2 className="text-[22px] font-bold text-foreground">{t(`plan.${plan.id}.name`)}</h2>
+              <p className="mt-1 text-[15px] text-muted-foreground">{t(`plan.${plan.id}.tagline`)}</p>
+              {plan.monthlyInr === 0 ? (
+                <p className="mt-4 text-4xl font-bold text-foreground">{t("free")}</p>
+              ) : (
+                <>
+                  <p className="mt-4 tabular-nums">
+                    <span className="text-4xl font-bold text-foreground">{inr(plan.monthlyInr)}</span>
+                    <span className="text-[15px] font-semibold text-muted-foreground">{t("per.monthly")}</span>
+                  </p>
+                  <p className="mt-1 text-[13px] tabular-nums text-muted-foreground">
+                    {tl("orPrepaid", {
+                      quarter: inr(plan.monthlyInr * TERM_MONTHS.quarterly),
+                      year: inr(plan.monthlyInr * TERM_MONTHS.yearly),
+                    })}
+                  </p>
+                </>
+              )}
+              <ul className="mt-5 flex-1 space-y-2 text-[15px] text-foreground">
+                {lines.map((line) => (
+                  <li key={line} className="flex gap-2">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                    {line}
                   </li>
                 ))}
               </ul>
-            )}
-            <div className="mt-4 space-y-1.5 text-sm font-semibold text-primary">
-              <p>{t("perConversation", { price: perCredit })}</p>
-              {plan.freeCredits ? <p>{t("freeCreditsPer.yearly", { count: format.number(plan.freeCredits) })}</p> : null}
-              {plan.unlimited ? <p>{t("unlimited")}</p> : null}
-            </div>
-          </article>
-        ))}
+              <Link
+                href="/signup"
+                className={`mt-6 inline-flex h-11 items-center justify-center rounded-lg px-5 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  featured
+                    ? "bg-primary text-primary-foreground hover:bg-primary-hover"
+                    : "border border-primary bg-card text-primary hover:bg-primary-soft"
+                }`}
+              >
+                {featured ? tl("ctaTrial", { days: TRIAL_DAYS }) : plan.monthlyInr === 0 ? tl("ctaFree") : tl("ctaPlan", { plan: t(`plan.${plan.id}.name`) })}
+              </Link>
+            </article>
+          );
+        })}
       </div>
+
+      <section className="rounded-2xl border border-border bg-card p-6">
+        <h2 className="text-lg font-bold text-foreground">{tl("everyPlan")}</h2>
+        <ul className="mt-3 grid gap-2 text-[15px] text-foreground sm:grid-cols-2">
+          {(["feat1", "feat2", "feat3", "feat4", "feat5"] as const).map((k) => (
+            <li key={k} className="flex gap-2">
+              <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+              {t(k)}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="rounded-2xl border border-border bg-card p-6">
         <h2 className="text-lg font-bold text-foreground">{tl("creditsTitle")}</h2>
