@@ -5,8 +5,22 @@ import {
   isDemoEnvForced,
   isSupabaseConfigured,
 } from '@/lib/demo/mode'
+import {
+  applyLegacyCookieRenames,
+  migrateLegacyCookies,
+} from '@/lib/legacy-names'
 
 export async function middleware(request: NextRequest) {
+  // WACRM → FolloUp rename: move old-name cookies to their new names
+  // before anything reads them. Must run before NextResponse.next().
+  const legacyRenames = migrateLegacyCookies(request)
+  const response = await handle(request)
+  return legacyRenames.length
+    ? applyLegacyCookieRenames(response, legacyRenames, request)
+    : response
+}
+
+async function handle(request: NextRequest): Promise<NextResponse> {
   let supabaseResponse = NextResponse.next({ request })
 
   const demoCookieActive = request.cookies.get(DEMO_COOKIE_NAME)?.value === '1'

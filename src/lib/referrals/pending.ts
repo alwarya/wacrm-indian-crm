@@ -1,4 +1,4 @@
-const KEY = 'wacrm.ref'
+const KEY = 'folloup.ref'
 const CODE_RE = /^WA-[A-Z]{3}-[0-9A-F]{6}$/
 
 /** Remember a referral code from `/signup?ref=CODE` until the account exists. */

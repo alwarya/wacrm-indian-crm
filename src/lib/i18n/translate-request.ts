@@ -11,7 +11,7 @@ import pt from '../../../messages/pt.json';
 
 /**
  * SERVER-ONLY (API routes). Like `getT`, but the language follows the
- * caller's `wacrm_locale` cookie (the header language switcher) instead of
+ * caller's `folloup_locale` cookie (the header language switcher) instead of
  * the build-time default, so a Hindi user sees API errors in Hindi.
  *
  * Do not import this from client components — it bundles every catalogue.

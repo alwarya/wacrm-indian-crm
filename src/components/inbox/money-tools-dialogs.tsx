@@ -236,7 +236,7 @@ export function PaymentLinkDialog({
   const [submitting, setSubmitting] = useState(false);
 
   const numericAmount = Math.max(1, Number(amount) || 0);
-  const businessName = account?.name || 'WACRM Shop';
+  const businessName = account?.name || 'FolloUp Shop';
   // Demo Mode keeps working without setup; live mode requires the business's
   // own UPI ID so payments never go to a placeholder address.
   const configuredUpi = normalizeUpiId(account?.upi_id);

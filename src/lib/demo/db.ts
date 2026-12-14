@@ -25,23 +25,23 @@ export type {
   DemoRealtimeEvent,
 } from './types';
 
-const DEMO_DB_PATH = '/tmp/wacrm-demo-db-v1.json';
+const DEMO_DB_PATH = '/tmp/folloup-demo-db-v1.json';
 
 const g = globalThis as unknown as {
-  __wacrmDemoDb?: DemoDatabaseState;
-  __wacrmDemoEvents?: EventEmitter;
+  __folloupDemoDb?: DemoDatabaseState;
+  __folloupDemoEvents?: EventEmitter;
 };
 
 export function getDemoEvents(): EventEmitter {
-  if (!g.__wacrmDemoEvents) {
-    g.__wacrmDemoEvents = new EventEmitter();
-    g.__wacrmDemoEvents.setMaxListeners(100);
+  if (!g.__folloupDemoEvents) {
+    g.__folloupDemoEvents = new EventEmitter();
+    g.__folloupDemoEvents.setMaxListeners(100);
   }
-  return g.__wacrmDemoEvents;
+  return g.__folloupDemoEvents;
 }
 
 export function getDemoDb(): DemoDatabaseState {
-  if (g.__wacrmDemoDb) return g.__wacrmDemoDb;
+  if (g.__folloupDemoDb) return g.__folloupDemoDb;
   try {
     if (existsSync(DEMO_DB_PATH)) {
       const raw = readFileSync(DEMO_DB_PATH, 'utf8');
@@ -56,39 +56,39 @@ export function getDemoDb(): DemoDatabaseState {
             return true;
           });
         }
-        g.__wacrmDemoDb = parsed;
-        return g.__wacrmDemoDb;
+        g.__folloupDemoDb = parsed;
+        return g.__folloupDemoDb;
       }
     }
   } catch {
     // Ignore corrupt temp file and reseed
   }
-  g.__wacrmDemoDb = createDemoSeed();
+  g.__folloupDemoDb = createDemoSeed();
   persistDemoDb();
-  return g.__wacrmDemoDb;
+  return g.__folloupDemoDb;
 }
 
 export function persistDemoDb(): void {
-  if (!g.__wacrmDemoDb) return;
+  if (!g.__folloupDemoDb) return;
   try {
-    writeFileSync(DEMO_DB_PATH, JSON.stringify(g.__wacrmDemoDb), 'utf8');
+    writeFileSync(DEMO_DB_PATH, JSON.stringify(g.__folloupDemoDb), 'utf8');
   } catch {
     // Read-only FS fallback: in-memory state still works
   }
 }
 
 export function resetDemoDb(): DemoDatabaseState {
-  g.__wacrmDemoDb = createDemoSeed();
+  g.__folloupDemoDb = createDemoSeed();
   persistDemoDb();
   emitDemoChange('conversations', 'UPDATE', {}, {});
-  return g.__wacrmDemoDb;
+  return g.__folloupDemoDb;
 }
 
 export function seedCustomDemoDb(config: CustomDemoBusinessConfig): DemoDatabaseState {
-  g.__wacrmDemoDb = createCustomBusinessDemoSeed(config);
+  g.__folloupDemoDb = createCustomBusinessDemoSeed(config);
   persistDemoDb();
   emitDemoChange('conversations', 'UPDATE', {}, {});
-  return g.__wacrmDemoDb;
+  return g.__folloupDemoDb;
 }
 
 export function ensureCustomDemoHydrated(config: CustomDemoBusinessConfig | null): void {
@@ -97,7 +97,7 @@ export function ensureCustomDemoHydrated(config: CustomDemoBusinessConfig | null
   const currentMeta = (db as Record<string, unknown>).__customBusinessMeta;
   const expectedMeta = JSON.stringify(config);
   if (currentMeta !== expectedMeta) {
-    g.__wacrmDemoDb = createCustomBusinessDemoSeed(config);
+    g.__folloupDemoDb = createCustomBusinessDemoSeed(config);
     persistDemoDb();
   }
 }

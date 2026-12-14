@@ -84,7 +84,7 @@ export async function payWithRazorpay(
       order_id: order.orderId,
       amount: order.amountPaise,
       currency: order.currency,
-      name: 'WACRM',
+      name: 'FolloUp',
       description: opts.description,
       prefill: opts.prefill,
       theme: { color: '#0A5C42' },

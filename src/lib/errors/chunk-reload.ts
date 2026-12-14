@@ -1,4 +1,4 @@
-const KEY = "wacrm.chunk-reload-at";
+const KEY = "folloup.chunk-reload-at";
 
 /** True for the failures a stale tab produces after a redeploy (old JS chunk no longer exists). */
 export function isChunkLoadError(error: unknown): boolean {

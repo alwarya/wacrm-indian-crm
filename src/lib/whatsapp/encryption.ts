@@ -37,6 +37,9 @@ function resolveKey(): Buffer {
   const raw = process.env.ENCRYPTION_KEY
   if (raw && /^[0-9a-fA-F]{64}$/.test(raw)) return Buffer.from(raw, 'hex')
   if (!isSupabaseConfigured() || isDemoEnvForced()) {
+    // Keep the `wacrm-demo:` tag as is after the FolloUp rename:
+    // changing it changes the derived key, and anything already
+    // encrypted with it could no longer be decrypted.
     return crypto
       .createHash('sha256')
       .update(

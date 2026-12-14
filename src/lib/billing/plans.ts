@@ -1,6 +1,6 @@
 /**
  * Plan catalogue shown on the Billing page. These are the prices from the
- * WACRM design spec; payments are not wired up yet, so every paid CTA on
+ * FolloUp design spec; payments are not wired up yet, so every paid CTA on
  * the page is disabled ("Coming soon"). Change prices here only.
  */
 export type PlanId = "starter" | "pro" | "enterprise";

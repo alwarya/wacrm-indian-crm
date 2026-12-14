@@ -1,6 +1,6 @@
 # MCP server
 
-wacrm ships a [Model Context Protocol](https://modelcontextprotocol.io)
+FolloUp ships a [Model Context Protocol](https://modelcontextprotocol.io)
 server so you can drive your CRM from AI assistants — Claude Desktop,
 Claude Code, Cursor, and any other MCP client — in natural language:
 
@@ -24,12 +24,12 @@ other API call.
    ```jsonc
    {
      "mcpServers": {
-       "wacrm": {
+       "folloup": {
          "command": "npx",
          "args": ["-y", "wacrm-mcp"],
          "env": {
-           "WACRM_BASE_URL": "https://crm.example.com",
-           "WACRM_API_KEY": "wacrm_live_xxxxxxxxxxxxxxxxxxxxxxxx"
+           "FOLLOUP_BASE_URL": "https://crm.example.com",
+           "FOLLOUP_API_KEY": "folloup_live_xxxxxxxxxxxxxxxxxxxxxxxx"
          }
        }
      }
@@ -37,8 +37,9 @@ other API call.
    ```
 
 That's **read-only** — the safe default. To let the assistant change
-data or send messages, add `"WACRM_ENABLE_WRITES": "true"` (and
-`"WACRM_ENABLE_BROADCASTS": "true"` for mass sends) to `env`.
+data or send messages, add `"FOLLOUP_ENABLE_WRITES": "true"` (and
+`"FOLLOUP_ENABLE_BROADCASTS": "true"` for mass sends) to `env`.
+Older configs that use the pre-rename `WACRM_*` names keep working.
 
 ## What it exposes
 

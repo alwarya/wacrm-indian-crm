@@ -110,14 +110,20 @@ async function deliverOne(
     return;
   }
 
+  const signature = buildSignatureHeader(payload, secret, tsSeconds);
   try {
     const res = await fetch(row.url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        'X-FolloUp-Event': event,
+        'X-FolloUp-Webhook-Id': row.id,
+        'X-FolloUp-Signature': signature,
+        // Pre-rename header names, still sent so receivers built
+        // before the WACRM → FolloUp rename keep verifying.
         'X-Wacrm-Event': event,
         'X-Wacrm-Webhook-Id': row.id,
-        'X-Wacrm-Signature': buildSignatureHeader(payload, secret, tsSeconds),
+        'X-Wacrm-Signature': signature,
       },
       body: payload,
       // Do NOT follow redirects — a public URL could 3xx-bounce to an

@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     try {
       order = await createRazorpayOrder(keys, {
         amountPaise: priced.amountPaise,
-        receipt: `wacrm_${accountId.slice(0, 8)}_${Date.now()}`,
+        receipt: `folloup_${accountId.slice(0, 8)}_${Date.now()}`,
         notes: {
           account_id: accountId,
           kind: item.kind,

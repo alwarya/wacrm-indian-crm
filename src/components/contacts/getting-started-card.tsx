@@ -5,7 +5,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Rocket, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-const KEY = "wacrm.contacts-getting-started.dismissed";
+const KEY = "folloup.contacts-getting-started.dismissed";
 
 /** Dismissible three-way "where do I start" card for an empty-ish Contacts page. */
 export function ContactsGettingStarted({ onImport, onAdd }: { onImport: () => void; onAdd: () => void }) {

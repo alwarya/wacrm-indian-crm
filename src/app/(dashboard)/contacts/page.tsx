@@ -481,7 +481,7 @@ export default function ContactsPage() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `wacrm-contacts-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `folloup-contacts-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

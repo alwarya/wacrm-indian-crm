@@ -1,4 +1,4 @@
-# WACRM — Real WhatsApp Go-Live Checklist
+# FolloUp — Real WhatsApp Go-Live Checklist
 
 Official **WhatsApp Business Cloud API (Meta)** only. Work top to bottom; every step has a
 check so you know it worked before moving on. Variable **names** only appear here — put the
@@ -14,7 +14,7 @@ Treat step 7 (smoke tests) as the real proof.
 
 | Option | When | Note |
 |---|---|---|
-| **A. Same Vercel project** | Quickest | Demo is a per-browser cookie (`wacrm_demo_mode`), so once Supabase is configured the login page still offers "Try Demo Mode" and visitors who click it stay in the sandbox. Real users sign up normally. |
+| **A. Same Vercel project** | Quickest | Demo is a per-browser cookie (`folloup_demo_mode`), so once Supabase is configured the login page still offers "Try Demo Mode" and visitors who click it stay in the sandbox. Real users sign up normally. |
 | **B. Second Vercel project (recommended for paying customers)** | You want the sales demo link to never depend on live config | Same repo, different env vars. Keep `wacrm-indian-crm.vercel.app` as the demo. |
 
 Either way set `DEMO_MODE=false` and `NEXT_PUBLIC_DEMO_MODE=false` on the live project
@@ -84,7 +84,7 @@ Either way set `DEMO_MODE=false` and `NEXT_PUBLIC_DEMO_MODE=false` on the live p
 6. [ ] Set a **two-step verification PIN** (6 digits) for the number — the app asks for it
        when registering a real number (Meta test numbers don't need it).
 
-## 5. Connect it in WACRM
+## 5. Connect it in FolloUp
 
 - [ ] Log in as the owner → **Settings → Business**: business name, logo, colour, display
       number, hours, **UPI ID** (payment links go to this ID — double-check it).

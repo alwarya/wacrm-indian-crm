@@ -10,7 +10,7 @@ web
 Owners and small teams of price-sensitive Indian small businesses (coaching centres, home bakers, boutiques, clinics, real estate, salons). They run the business from a phone or a laptop, already live in WhatsApp, and have little patience for software. Their job each day: see who is waiting for a reply, follow up, collect payment (UPI), and bring back old customers.
 
 ## Product Purpose
-WACRM is a WhatsApp CRM built on the official WhatsApp Business Cloud API (Meta). It gives a shopkeeper one shared inbox, follow-up tasks, a pipeline, broadcasts, automations, an AI reply helper and India-specific money tools (UPI payment link, festival offers, catalogue). Success: an owner starts selling with it the same day and keeps coming back each morning.
+FolloUp is a WhatsApp CRM built on the official WhatsApp Business Cloud API (Meta). It gives a shopkeeper one shared inbox, follow-up tasks, a pipeline, broadcasts, automations, an AI reply helper and India-specific money tools (UPI payment link, festival offers, catalogue). Success: an owner starts selling with it the same day and keeps coming back each morning.
 
 ## Positioning
 Owner-first, not developer-first: a daily "Start My Day" flow, a 5-second "Demo My Business" in the owner's own business type, Hindi/Marathi/English UI, per-business UPI, lead-source QR tracking, and honest pricing with Meta charges passed through at cost. Competitors checked: ChatMitra, WATI, Interakt, AiSensy, Gupshup (mostly vendor-written claims, unverified).

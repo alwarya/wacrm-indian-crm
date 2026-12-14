@@ -1,11 +1,11 @@
 ---
 name: wacrm-design
-description: Use when building or editing any WACRM UI. Enforces ChatMitra-matched design system for a WhatsApp CRM for Indian SMBs. Always load before writing frontend code, polishing, or auditing UI. Reference: app.chatmitra.com dashboard, contacts, live chat, templates, campaigns, forms, billing, settings, integrations, AI chatbot, referral, role, connect modal.
+description: Use when building or editing any FolloUp UI. Enforces ChatMitra-matched design system for a WhatsApp CRM for Indian SMBs. Always load before writing frontend code, polishing, or auditing UI. Reference: app.chatmitra.com dashboard, contacts, live chat, templates, campaigns, forms, billing, settings, integrations, AI chatbot, referral, role, connect modal.
 ---
 
-# WACRM Design System - ChatMitra Standard v3
+# FolloUp Design System - ChatMitra Standard v3
 
-WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner and more consistent. Do NOT use Linear / Stripe style. Use ChatMitra layout, colors, and patterns below. v3 adds Billing, Settings, Welcome Message, Integrations, AI Chatbot, Referral, Role, and Modal specs from the full screenshot set.
+FolloUp must feel instantly familiar to anyone who has used ChatMitra, but cleaner and more consistent. Do NOT use Linear / Stripe style. Use ChatMitra layout, colors, and patterns below. v3 adds Billing, Settings, Welcome Message, Integrations, AI Chatbot, Referral, Role, and Modal specs from the full screenshot set.
 
 ## 1. Non-negotiables - ChatMitra Identity
 
@@ -150,7 +150,7 @@ WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner
 
 ### Settings - Developer Configuration - NEW in v3
 - Layout: Left sub-nav 280px white, border-right 1px border, full height. Right content app-bg padding 24px.
-- Sub-nav: Header "Developer Configuration" 18px 700 primary, padding 20px. Items: API Key, Webhooks, Auto Reply, Welcome Message, Quick Reply, Tags. Each: icon 20px left, label 16px 500, padding 12px 16px, radius 10px. Active: bg primary-soft, text primary, font 600, left border 3px primary, plus outer blue border 1px #3B82F6 in screenshot - in WACRM use primary border, not blue.
+- Sub-nav: Header "Developer Configuration" 18px 700 primary, padding 20px. Items: API Key, Webhooks, Auto Reply, Welcome Message, Quick Reply, Tags. Each: icon 20px left, label 16px 500, padding 12px 16px, radius 10px. Active: bg primary-soft, text primary, font 600, left border 3px primary, plus outer blue border 1px #3B82F6 in screenshot - in FolloUp use primary border, not blue.
 - Top banner: Light mint card 16px radius, border 1px border, padding 20px 24px. Row: lightning icon primary + "Free Plan" 18px 700 + "Active" pill mint right. Desc 15px muted: "Try our premium features free! Start your free trial...". Button "Start Free Trial" primary 40px with arrow-up icon.
 - Locked feature card: White, 16px radius, left border 4px primary, padding 20px 24px. Row: lock icon in mint square 40px + Title "This feature is not available on your plan" 17px 700 primary + desc "Upgrade to a higher tier to unlock this capability." 14px muted. Button "Get Started ->" primary 44px.
 - Sub-tabs: Pill tabs white bg: "API Keys" active with key icon, "Configure Message" muted. 14px 600.
@@ -194,7 +194,7 @@ WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner
 
 ### Role Management - NEW in v3
 - Breadcrumb bar: Full width dark green bg, 16px radius, padding 14px 20px, white text: Home icon + "Home" 15px + "/" + "Role Management" 15px 700 white.
-- Header row: Desc "Set up your team in 3 steps: create agents, assign roles, and set permissions." 15px muted left + Buttons right: "Create Agent" sage 40px + "Edit Permissions" peach bg #F5C89A, white text? In screenshot peach button with white text and pencil icon - in WACRM use peach bg, text #7A4A00 for contrast.
+- Header row: Desc "Set up your team in 3 steps: create agents, assign roles, and set permissions." 15px muted left + Buttons right: "Create Agent" sage 40px + "Edit Permissions" peach bg #F5C89A, white text? In screenshot peach button with white text and pencil icon - in FolloUp use peach bg, text #7A4A00 for contrast.
 - Stepper card: White 16px radius, padding 32px. Stepper centered: 3 circles 48px, lines 120px grey bg between. Active 1: dark green bg, white "1", ring 4px mint. Inactive 2,3: light grey bg, grey text. Labels below: "Create Agent" primary 600 active, "Assign Permissions" muted, "All Done" muted.
 - Form centered: Max-width 520px. Avatar circle mint bg 64px with person+ icon primary. Title "Create Your First Agent" 22px 700 centered. Desc "Add a team member who will access your projects with specific permissions." 15px muted centered, 2 lines.
 - Inputs: Label 15px 600 "Name *" / "Email *" / "Password *", input 48px, bg input-bg, border 1px transparent, radius 10px, padding 14px 16px. Password has eye icon right grey.
@@ -230,7 +230,7 @@ WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner
 - Phone: +91 98765 43210 format. Always show country code.
 - Money: Rs. with Indian grouping: Rs.1,25,000, Rs.0.20 per credit, Rs.917 /month, Rs.1,999 /month. ChatMitra uses Rs.0.20, keep it.
 - Date: 12 Dec 2026. Time: 4:00 pm lower-case pm in chat, 4:30 PM in tables.
-- Language: UI supports English, Hindi (hi) and Marathi (mr) per the user's selection (cookie `wacrm_locale`, header switcher). Never hardcode UI text: add keys to `messages/*.json` and use `useTranslations` / `getTranslations`; API errors use `getT` from `@/lib/i18n/translate-request`. en/es/pt/ko keep key parity; hi/mr must stay complete. Layouts must survive longer Devanagari strings (no fixed-width labels, allow wrapping, min 12px, line-height 1.5 for Devanagari). Template previews can stay Hinglish / Hindi / Marathi. Numbers stay Indian-grouped (Rs.1,25,000) in every language; dates DD/MM/YYYY style via locale-aware formatting.
+- Language: UI supports English, Hindi (hi) and Marathi (mr) per the user's selection (cookie `folloup_locale`, header switcher). Never hardcode UI text: add keys to `messages/*.json` and use `useTranslations` / `getTranslations`; API errors use `getT` from `@/lib/i18n/translate-request`. en/es/pt/ko keep key parity; hi/mr must stay complete. Layouts must survive longer Devanagari strings (no fixed-width labels, allow wrapping, min 12px, line-height 1.5 for Devanagari). Template previews can stay Hinglish / Hindi / Marathi. Numbers stay Indian-grouped (Rs.1,25,000) in every language; dates DD/MM/YYYY style via locale-aware formatting.
 - Examples: Priya Sharma, Example Customer 1-5, Sharma Coaching, Bakehouse by Priya, Meera Boutique, City Dental Clinic. No John Doe / Acme Corp.
 - WhatsApp status: "Connected - +91 98765 43210" with green dot. If not connected, show Connect card, not modal, except first-time onboarding modal.
 - Referral code format: CM-XXX-XXXXX uppercase, e.g. CM-ASH-GJ0X9I.
@@ -238,14 +238,14 @@ WACRM must feel instantly familiar to anyone who has used ChatMitra, but cleaner
 ## 8. Premium Fixes - Where to Beat ChatMitra
 
 Keep ChatMitra familiarity, but fix these 4 inconsistencies:
-1. Radius: ChatMitra mixes 8px, 16px, 20px. In WACRM use 16px for cards, 10px for inputs, 8px for table buttons ONLY. Modal 20px exception.
-2. Button heights: ChatMitra mixes 36px to 48px. In WACRM use 44px page CTA, 40px table, 36px small, 48px in Role / Welcome forms ONLY.
-3. Typography: ChatMitra uses 3-4 weights randomly. In WACRM use 400 body, 600 buttons, 700 headings ONLY.
+1. Radius: ChatMitra mixes 8px, 16px, 20px. In FolloUp use 16px for cards, 10px for inputs, 8px for table buttons ONLY. Modal 20px exception.
+2. Button heights: ChatMitra mixes 36px to 48px. In FolloUp use 44px page CTA, 40px table, 36px small, 48px in Role / Welcome forms ONLY.
+3. Typography: ChatMitra uses 3-4 weights randomly. In FolloUp use 400 body, 600 buttons, 700 headings ONLY.
 4. Spacing: Use 8 / 16 / 24 only. No 13px / 17px gaps. Form inputs use 48px height in Role / Welcome, 44px elsewhere - do not mix in same screen.
 
 ## 9. Workflow with Impeccable
 
-1. First: `/impeccable init` - record WACRM as ChatMitra-standard WhatsApp CRM for Indian SMBs.
+1. First: `/impeccable init` - record FolloUp as ChatMitra-standard WhatsApp CRM for Indian SMBs.
 2. Build: One screen at a time using this skill + DESIGN.md + screenshot reference.
 3. Polish: `/impeccable polish <screen> - tighten to ChatMitra tokens, fix radius and button heights`
 4. Critique: `/impeccable critique <screen>`
@@ -254,4 +254,4 @@ Keep ChatMitra familiarity, but fix these 4 inconsistencies:
 
 ## 10. What to refuse
 
-If asked to make it more premium by adding gradients, glass, neon, 3D, big shadows, or animated backgrounds - refuse and use this system. Premium for WACRM = ChatMitra familiarity + consistency, clarity, fast scan.
+If asked to make it more premium by adding gradients, glass, neon, 3D, big shadows, or animated backgrounds - refuse and use this system. Premium for FolloUp = ChatMitra familiarity + consistency, clarity, fast scan.

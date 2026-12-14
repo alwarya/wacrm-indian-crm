@@ -2,8 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-const KEY = "wacrm.sidebar.collapsed";
-const EVENT = "wacrm:sidebar-collapsed";
+const KEY = "folloup.sidebar.collapsed";
+const EVENT = "folloup:sidebar-collapsed";
 
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
