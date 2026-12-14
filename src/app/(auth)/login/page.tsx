@@ -99,7 +99,7 @@ function LoginPageInner() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "enable", userId }),
     }).catch(() => {});
-    window.location.href = "/dashboard";
+    window.location.assign("/dashboard");
   };
 
   return (
