@@ -1,5 +1,5 @@
 # WA CRM - Indian CRM for WhatsApp
-- **Live Demo:** https://wacrm-indian-crm.vercel.app
+- **Live Demo:** https://folloup.in
 - **Batch A (Module 3: WON Confetti, Streaks & Staff Leaderboard + Module 4: Inbox AI Takeover UX):** DONE
 - **Batch B (Module 5: Broadcast Receipts, Catalogue, UPI Payment Link, Appointment, Missed Leads + Module 6: Festive Templates + 10-Minute Hinglish Demo Script):** DONE
 - **Typecheck & Tests:** 0 errors, 1734 tests passed

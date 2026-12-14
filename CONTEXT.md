@@ -8,6 +8,6 @@ Fixed bugs - DO NOT REGRESS:
 4. Inbox Money Tools ([Catalogue], [Payment Link], [Appointment]) and Missed Leads ([Send Sorry + Offer]) must use optimistic instant UI in Demo Mode and { conversation_id, contact_id, message_type: 'text', content_text } in Live Mode.
 
 Deployment & Services:
-- Live URL: https://wacrm-indian-crm.vercel.app
+- Live URL: https://folloup.in
 - Stack: Next.js App Router + TypeScript + Tailwind + shadcn/ui + Supabase (Postgres/Auth/Realtime/Storage) + Official Meta WhatsApp Business Cloud API.
 - Key docs: `docs/10-MIN-HINGLISH-DEMO-SCRIPT.md`

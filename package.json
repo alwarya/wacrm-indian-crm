@@ -5,7 +5,7 @@
   "description": "Self-hostable CRM template for WhatsApp built on Next.js and Supabase — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations.",
   "license": "MIT",
   "author": "Arnas Donauskas",
-  "homepage": "https://folloup-freemium.vercel.app",
+  "homepage": "https://folloup.in",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alwarya/wacrm-indian-crm.git"

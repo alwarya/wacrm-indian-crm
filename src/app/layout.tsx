@@ -34,7 +34,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+// Absolute base for canonical, Open Graph and icon URLs. Follows
+// NEXT_PUBLIC_SITE_URL so a preview or the old vercel.app host still
+// resolves its own links; production points at folloup.in.
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
+  "https://folloup.in";
+
 const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "FolloUp",
     template: "%s — FolloUp",
