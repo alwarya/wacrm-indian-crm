@@ -4143,6 +4143,46 @@
       "errorInvalid": "Enter a 10-digit Indian mobile number, for example 98765 43210.",
       "errorConsent": "Please agree to be contacted to continue.",
       "errorGeneric": "Something went wrong. Please try again."
+    },
+    "trust": {
+      "title": "Why Indian shops can trust FolloUp",
+      "official": {
+        "title": "Official WhatsApp Business Platform",
+        "desc": "Built on Meta's official WhatsApp Cloud API, on your own business number. No unofficial apps or QR hacks that get numbers blocked."
+      },
+      "india": {
+        "title": "Your data stays in India",
+        "desc": "Customer chats and records are stored on servers in Mumbai. Only your team can see them."
+      },
+      "local": {
+        "title": "A local team in Nagpur",
+        "desc": "Real people you can call or WhatsApp on {phone}, in Hindi, Marathi or English."
+      },
+      "honest": {
+        "title": "Honest pricing",
+        "desc": "Meta bills its message charges to you directly, at cost. We add nothing on top."
+      }
+    },
+    "showcase": {
+      "title": "This is the real FolloUp inbox",
+      "subtitle": "Screenshots from the live demo, not mockups. Try it yourself in one tap.",
+      "altDesktop": "FolloUp inbox on a laptop: chat list, a cake order conversation and the customer's details",
+      "altPhone": "FolloUp chat on a phone with an AI reply and a 24-hour window timer",
+      "points": {
+        "team": {
+          "title": "Every chat has an owner",
+          "desc": "Assign chats to staff and tag them, so no customer waits."
+        },
+        "customer": {
+          "title": "The customer's story at a glance",
+          "desc": "Past orders, money spent and where the lead came from, next to the chat."
+        },
+        "window": {
+          "title": "Never miss WhatsApp's 24-hour window",
+          "desc": "A timer shows how long you can still reply for free."
+        }
+      },
+      "cta": "Try the demo"
     }
   },
   "LowCredits": {

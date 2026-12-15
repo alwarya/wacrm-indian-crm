@@ -4143,6 +4143,46 @@
       "errorInvalid": "Escribe un móvil indio de 10 dígitos, por ejemplo 98765 43210.",
       "errorConsent": "Acepta que te contactemos para continuar.",
       "errorGeneric": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "trust": {
+      "title": "Por qué los negocios indios pueden confiar en FolloUp",
+      "official": {
+        "title": "Plataforma oficial de WhatsApp Business",
+        "desc": "Funciona con la API oficial de WhatsApp Cloud de Meta, en tu propio número de empresa. Sin apps no oficiales ni trucos con QR que bloquean números."
+      },
+      "india": {
+        "title": "Tus datos se quedan en la India",
+        "desc": "Los chats y fichas de clientes se guardan en servidores de Mumbai. Solo tu equipo puede verlos."
+      },
+      "local": {
+        "title": "Un equipo local en Nagpur",
+        "desc": "Personas reales a las que puedes llamar o escribir por WhatsApp al {phone}, en hindi, maratí o inglés."
+      },
+      "honest": {
+        "title": "Precios honestos",
+        "desc": "Meta te cobra sus cargos por mensaje directamente, a precio de coste. No añadimos nada."
+      }
+    },
+    "showcase": {
+      "title": "Esta es la bandeja real de FolloUp",
+      "subtitle": "Capturas de la demo en vivo, no maquetas. Pruébala tú mismo con un toque.",
+      "altDesktop": "Bandeja de FolloUp en un portátil: lista de chats, una conversación de pedido de pastel y los datos del cliente",
+      "altPhone": "Chat de FolloUp en un móvil con una respuesta de IA y el temporizador de la ventana de 24 horas",
+      "points": {
+        "team": {
+          "title": "Cada chat tiene un responsable",
+          "desc": "Asigna chats al personal y etiquétalos para que ningún cliente espere."
+        },
+        "customer": {
+          "title": "La historia del cliente de un vistazo",
+          "desc": "Pedidos anteriores, gasto total y de dónde vino el contacto, junto al chat."
+        },
+        "window": {
+          "title": "No pierdas la ventana de 24 horas de WhatsApp",
+          "desc": "Un temporizador muestra cuánto tiempo puedes responder gratis."
+        }
+      },
+      "cta": "Probar la demo"
     }
   },
   "LowCredits": {

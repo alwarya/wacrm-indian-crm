@@ -1,26 +1,34 @@
 import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   ArrowRight,
+  BadgeIndianRupee,
   Bot,
   CheckCheck,
   ChevronDown,
   FileText,
   GraduationCap,
+  History,
   IndianRupee,
   Megaphone,
   MessageCircle,
+  PhoneCall,
+  Server,
+  ShieldCheck,
   Stethoscope,
   Store,
+  Timer,
+  UserCheck,
   Users,
   Workflow,
   Wrench,
 } from "lucide-react";
-import { getFormatter, getTranslations } from "next-intl/server";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
 import { LanguageChips } from "@/components/landing/language-chips";
@@ -56,6 +64,22 @@ const AUDIENCES = [
 
 const FAQ_KEYS = ["what", "official", "free", "languages", "nagpur", "payments"] as const;
 
+const TRUST = [
+  { key: "official", icon: ShieldCheck },
+  { key: "india", icon: Server },
+  { key: "local", icon: PhoneCall },
+  { key: "honest", icon: BadgeIndianRupee },
+] as const;
+
+const SHOWCASE_POINTS = [
+  { key: "team", icon: UserCheck },
+  { key: "customer", icon: History },
+  { key: "window", icon: Timer },
+] as const;
+
+/** Locales that have their own app screenshots in public/landing/. */
+const SCREENSHOT_LOCALES = ["en", "hi", "mr", "es", "pt", "ko"] as const;
+
 const FEATURES = [
   { key: "inbox", icon: MessageCircle },
   { key: "contacts", icon: Users },
@@ -85,6 +109,8 @@ export default async function HomePage() {
   const tSeo = await getTranslations("Seo");
   const tBilling = await getTranslations("Billing");
   const format = await getFormatter();
+  const locale = await getLocale();
+  const shotLocale = (SCREENSHOT_LOCALES as readonly string[]).includes(locale) ? locale : "en";
   const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const phone = BUSINESS.supportPhone;
   const faqParams = { days: TRIAL_DAYS, phone };
@@ -193,6 +219,75 @@ export default async function HomePage() {
             <LanguageChips label={t("hero.languages")} />
           </div>
           <ChatPreview t={t} />
+        </section>
+
+        <section aria-labelledby="trust-title" className="bg-[#023d39] text-white">
+          <h2 id="trust-title" className="sr-only">{t("trust.title")}</h2>
+          <ul className="mx-auto grid max-w-5xl gap-x-8 gap-y-7 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-12">
+            {TRUST.map(({ key, icon: Icon }) => (
+              <li key={key} className="flex gap-3.5 lg:flex-col lg:gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
+                  <Icon className="size-5 text-[#7fe0b8]" strokeWidth={1.75} aria-hidden />
+                </span>
+                <div>
+                  <h3 className="text-[15px] font-bold leading-snug">{t(`trust.${key}.title`)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-white/75">{t(`trust.${key}.desc`, { phone })}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="showcase-title" className="overflow-hidden py-16 lg:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 id="showcase-title" className="text-2xl font-bold text-foreground sm:text-[28px]">{t("showcase.title")}</h2>
+              <p className="mt-2 text-[15px] text-muted-foreground">{t("showcase.subtitle")}</p>
+            </div>
+            <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-12">
+              <div className="relative">
+                <figure className="hidden overflow-hidden rounded-xl border border-border bg-card shadow-[0_2px_6px_rgba(3,62,46,0.06),0_24px_60px_rgba(3,62,46,0.14)] sm:block lg:mr-12">
+                  <Image
+                    src={`/landing/inbox-desktop-${shotLocale}.webp`}
+                    alt={t("showcase.altDesktop")}
+                    width={1600}
+                    height={1000}
+                    sizes="(min-width: 1024px) 680px, 90vw"
+                    className="h-auto w-full"
+                  />
+                </figure>
+                <figure className="mx-auto w-[240px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#0d1f1c] bg-card shadow-[0_12px_40px_rgba(3,62,46,0.25)] sm:hidden lg:absolute lg:-bottom-10 lg:right-0 lg:block lg:w-[150px] lg:rounded-[1.4rem] lg:border-[5px]">
+                  <Image
+                    src={`/landing/chat-phone-${shotLocale}.webp`}
+                    alt={t("showcase.altPhone")}
+                    width={585}
+                    height={1266}
+                    sizes="240px"
+                    className="h-auto w-full"
+                  />
+                </figure>
+              </div>
+              <div>
+                <ul className="space-y-6">
+                  {SHOWCASE_POINTS.map(({ key, icon: Icon }) => (
+                    <li key={key} className="flex gap-3.5">
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft">
+                        <Icon className="size-5 text-primary" strokeWidth={1.75} aria-hidden />
+                      </span>
+                      <div>
+                        <h3 className="text-base font-bold text-foreground">{t(`showcase.points.${key}.title`)}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`showcase.points.${key}.desc`)}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <a href="#demo" className={`${CTA} mt-8 w-full gap-2 border border-primary bg-card text-primary hover:bg-primary-soft sm:w-auto`}>
+                  {t("showcase.cta")}
+                  <ArrowRight className="size-4" aria-hidden />
+                </a>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section id="demo" className="scroll-mt-6 bg-primary-soft py-14">
@@ -311,10 +406,8 @@ export default async function HomePage() {
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
             <h2 className="text-2xl font-bold text-foreground">{t("cta.title")}</h2>
             <p className="mt-2 text-[15px] text-muted-foreground">{t("cta.subtitle")}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              <Link href="/signup" className={`${CTA} bg-primary text-primary-foreground hover:bg-primary-hover`}>
-                {t("hero.cta")}
-              </Link>
+            <LeadCapture className="mx-auto mt-6 max-w-xl" />
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
               <a
                 href={whatsappUrl()}
                 target="_blank"
