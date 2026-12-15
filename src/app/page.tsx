@@ -203,7 +203,7 @@ export default async function HomePage() {
 
       <main>
         <section className="mx-auto grid max-w-5xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-20">
-          <div className="text-center lg:text-left">
+          <div className="min-w-0 text-center lg:text-left">
             <h1 className="text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[44px]">
               {t("hero.title")}
             </h1>
@@ -326,10 +326,22 @@ export default async function HomePage() {
             <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("who.subtitle")}</p>
             <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {AUDIENCES.map(({ key, icon: Icon }) => (
-                <li key={key} className="rounded-2xl border border-border p-6">
-                  <Icon className="size-6 text-primary" strokeWidth={1.5} aria-hidden />
-                  <h3 className="mt-4 text-base font-bold text-foreground">{t(`who.${key}.title`)}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`who.${key}.desc`)}</p>
+                <li key={key} className="overflow-hidden rounded-2xl border border-border bg-card">
+                  <Image
+                    src={`/landing/who-${key}.webp`}
+                    alt=""
+                    width={960}
+                    height={640}
+                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 45vw, 92vw"
+                    className="aspect-[16/9] h-auto w-full object-cover sm:aspect-[3/2]"
+                  />
+                  <div className="p-5">
+                    <h3 className="flex items-center gap-2 text-base font-bold text-foreground">
+                      <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
+                      {t(`who.${key}.title`)}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(`who.${key}.desc`)}</p>
+                  </div>
                 </li>
               ))}
             </ul>
