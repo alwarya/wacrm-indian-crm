@@ -14,7 +14,10 @@ export interface PaidPayment {
   credits: number
   amountPaise: number
   paidAt: string
+  /** The gateway's payment/transaction id (column name is historical). */
   razorpayPaymentId: string | null
+  /** Which gateway took it; older payments are Razorpay. */
+  gateway?: 'phonepe' | 'razorpay'
 }
 
 export interface PaymentBuyer {
@@ -77,6 +80,6 @@ export function buildPaymentInvoice(p: PaidPayment, buyer: PaymentBuyer): Invoic
     totals,
     notes:
       (BUSINESS.gstin ? '' : `${businessName()} is not registered under GST, so no GST is charged. `) +
-      `Paid online via Razorpay${p.razorpayPaymentId ? ` (payment ID ${p.razorpayPaymentId})` : ''}.`,
+      `Paid online via ${p.gateway === 'phonepe' ? 'PhonePe' : 'Razorpay'}${p.razorpayPaymentId ? ` (payment ID ${p.razorpayPaymentId})` : ''}.`,
   }
 }

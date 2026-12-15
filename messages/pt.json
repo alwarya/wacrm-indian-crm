@@ -3738,6 +3738,8 @@
     "paid": "Pagamento recebido. Obrigado!",
     "confirming": "Pagamento recebido. Estamos confirmando; atualize em um minuto.",
     "payFailed": "Não foi possível iniciar o pagamento. Tente novamente.",
+    "payNotCompleted": "O pagamento não foi concluído e nada foi cobrado. Tente novamente.",
+    "payUnchecked": "Ainda não conseguimos verificar este pagamento. Se foi cobrado, aparecerá aqui em alguns minutos.",
     "rechargeTitle": "Recarregar créditos",
     "rechargeDesc": "Os créditos entram assim que o pagamento é concluído. 1 crédito = {price}.",
     "itemPlan": "Plano {plan} · {months, plural, one {# mês} other {# meses}}",

@@ -2,8 +2,11 @@
 
 import type { PurchasableItem } from './catalogue'
 
-// Opens Razorpay Standard Checkout for one item and settles once the
-// customer pays, closes the window, or something fails.
+// Starts a payment for one item. With PhonePe the browser goes to
+// PhonePe's checkout page and comes back to /billing?phonepe_order=…,
+// where confirmPhonePeReturn() settles it. With Razorpay its Checkout
+// popup opens here and settles once the customer pays, closes it, or
+// something fails.
 
 const SCRIPT_SRC = 'https://checkout.razorpay.com/v1/checkout.js'
 
@@ -42,7 +45,7 @@ function loadScript(): Promise<void> {
   return scriptPromise
 }
 
-export type CheckoutOutcome = 'paid' | 'dismissed' | 'confirming'
+export type CheckoutOutcome = 'paid' | 'dismissed' | 'confirming' | 'redirecting'
 
 export class CheckoutError extends Error {}
 
@@ -51,9 +54,10 @@ export class CheckoutError extends Error {}
  * - 'confirming': captured, but our confirmation call failed; the webhook
  *   will deliver it shortly
  * - 'dismissed': the customer closed Checkout without paying
+ * - 'redirecting': the browser is on its way to PhonePe's checkout page
  * Throws CheckoutError with a server message when the order can't start.
  */
-export async function payWithRazorpay(
+export async function startCheckout(
   item: PurchasableItem,
   opts: { description: string; prefill?: { name?: string; email?: string } },
 ): Promise<CheckoutOutcome> {
@@ -63,9 +67,23 @@ export async function payWithRazorpay(
     body: JSON.stringify(item),
   })
   const order = (await res.json().catch(() => null)) as
-    | { keyId: string; orderId: string; amountPaise: number; currency: string; error?: string }
+    | {
+        gateway?: 'phonepe' | 'razorpay'
+        redirectUrl?: string
+        keyId: string
+        orderId: string
+        amountPaise: number
+        currency: string
+        error?: string
+      }
     | null
   if (!res.ok || !order?.orderId) throw new CheckoutError(order?.error ?? '')
+
+  if (order.gateway === 'phonepe') {
+    if (!order.redirectUrl || !/^https:\/\//.test(order.redirectUrl)) throw new CheckoutError('')
+    window.location.assign(order.redirectUrl)
+    return 'redirecting'
+  }
 
   await loadScript()
   const Razorpay = window.Razorpay
@@ -106,4 +124,22 @@ export async function payWithRazorpay(
     // closing it then resolves as 'dismissed'.
     rzp.open()
   })
+}
+
+export type ReturnOutcome = 'paid' | 'pending' | 'failed' | 'error'
+
+/** After PhonePe sends the customer back: asks our server to check the order. */
+export async function confirmPhonePeReturn(orderId: string): Promise<ReturnOutcome> {
+  try {
+    const res = await fetch('/api/billing/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phonepe_order: orderId }),
+    })
+    const body = (await res.json().catch(() => null)) as { paid?: boolean; pending?: boolean; failed?: boolean } | null
+    if (!res.ok || !body) return 'error'
+    return body.paid ? 'paid' : body.failed ? 'failed' : 'pending'
+  } catch {
+    return 'error'
+  }
 }
