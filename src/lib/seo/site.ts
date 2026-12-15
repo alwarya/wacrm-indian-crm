@@ -14,7 +14,7 @@ export const SITE_URL =
  * language is a cookie, not part of the URL, so each page has one URL.
  */
 export const MARKETING_PATHS = ["/", "/features", "/pricing", "/contact"] as const;
-export const POLICY_PATHS = ["/terms", "/privacy", "/refund-policy"] as const;
+export const POLICY_PATHS = ["/terms", "/privacy", "/refund-policy", "/data-deletion"] as const;
 export const INDEXABLE_PATHS = [...MARKETING_PATHS, ...POLICY_PATHS] as const;
 
 /** Digits only, with country code: "+91 96996 26418" -> "919699626418". */

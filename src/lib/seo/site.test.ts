@@ -33,6 +33,7 @@ describe("SEO helpers", () => {
       "/terms",
       "/privacy",
       "/refund-policy",
+      "/data-deletion",
     ]);
     for (const e of entries) expect(e.lastModified).toBeInstanceOf(Date);
   });

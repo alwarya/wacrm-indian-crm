@@ -51,7 +51,7 @@ export default function PrivacyPage() {
       <h2>5. Your rights</h2>
       <p>
         You can access, correct or delete your personal data, withdraw consent and nominate someone to act for you, by
-        writing to us at the contact below. Your customers can reach us too; we will help you respond to their requests.
+        writing to us at the contact below. See <a href="/data-deletion">how to delete your data</a>. Your customers can reach us too; we will help you respond to their requests.
       </p>
 
       <h2>6. Security</h2>
