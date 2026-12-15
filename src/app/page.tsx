@@ -31,8 +31,11 @@ import {
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
+import { FadeIn } from "@/components/landing/fade-in";
 import { LanguageChips } from "@/components/landing/language-chips";
+import { LanguageToggle } from "@/components/landing/language-toggle";
 import { LeadCapture } from "@/components/landing/lead-capture";
+import { StickyWhatsAppCta } from "@/components/landing/sticky-whatsapp-cta";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
@@ -188,13 +191,14 @@ export default async function HomePage() {
             <BrandLogo className="h-9" alt={BUSINESS.brandName} />
           </Link>
           <nav className="flex items-center gap-2 sm:gap-4">
+            <LanguageToggle label={t("nav.language")} />
             <Link href="/features" className="hidden text-[15px] font-semibold text-muted-foreground hover:text-primary sm:inline">
               {t("nav.features")}
             </Link>
-            <Link href="/pricing" className="text-[15px] font-semibold text-muted-foreground hover:text-primary">
+            <Link href="/pricing" className="hidden text-[15px] font-semibold text-muted-foreground hover:text-primary min-[420px]:inline">
               {t("nav.pricing")}
             </Link>
-            <Link href="/login" className={`${CTA} border border-primary bg-card text-primary hover:bg-primary-soft`}>
+            <Link href="/login" className={`${CTA.replace("px-5", "")} whitespace-nowrap border border-primary bg-card px-3.5 text-primary hover:bg-primary-soft sm:px-5`}>
               {t("nav.login")}
             </Link>
           </nav>
@@ -202,7 +206,7 @@ export default async function HomePage() {
       </header>
 
       <main>
-        <section className="mx-auto grid max-w-5xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-20">
+        <section id="hero" className="mx-auto grid max-w-5xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-20">
           <div className="min-w-0 text-center lg:text-left">
             <h1 className="text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[44px]">
               {t("hero.title")}
@@ -302,14 +306,19 @@ export default async function HomePage() {
           <h2 className="text-center text-2xl font-bold text-foreground">{t("features.title")}</h2>
           <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("features.subtitle")}</p>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ key, icon: Icon }) => (
-              <li key={key} className="rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
+            {FEATURES.map(({ key, icon: Icon }, i) => (
+              <FadeIn
+                as="li"
+                key={key}
+                delay={(i % 3) * 80}
+                className="rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_2px_6px_rgba(3,62,46,0.08),0_12px_28px_rgba(3,62,46,0.10)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft">
                   <Icon className="size-6 text-primary" strokeWidth={1.5} aria-hidden />
                 </span>
                 <h3 className="mt-4 text-base font-bold text-foreground">{t(`features.${key}.title`)}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`features.${key}.desc`)}</p>
-              </li>
+              </FadeIn>
             ))}
           </ul>
           <p className="mt-8 text-center">
@@ -414,7 +423,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="bg-primary-soft py-16">
+        <section id="get-started" className="bg-primary-soft py-16">
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
             <h2 className="text-2xl font-bold text-foreground">{t("cta.title")}</h2>
             <p className="mt-2 text-[15px] text-muted-foreground">{t("cta.subtitle")}</p>
@@ -436,6 +445,9 @@ export default async function HomePage() {
       </main>
 
       <BusinessFooter />
+      {/* Room under the footer so the phone-only sticky WhatsApp button never covers it. */}
+      <div aria-hidden className="h-[calc(4.75rem+env(safe-area-inset-bottom))] sm:hidden" />
+      <StickyWhatsAppCta href={whatsappUrl()} label={t("cta.whatsapp")} heroId="hero" endId="get-started" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
     </div>
   );
