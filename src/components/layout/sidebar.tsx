@@ -72,7 +72,7 @@ import { useTranslations } from "next-intl";
 // Hover-to-peek timings. The open delay stops a pointer that is only
 // crossing the rail (on its way to the page) from flashing the menu open;
 // the close delay forgives a pointer that slips off the edge for a moment.
-const PEEK_OPEN_MS = 120;
+const PEEK_OPEN_MS = 180;
 const PEEK_CLOSE_MS = 220;
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
@@ -80,8 +80,9 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
   const t = useTranslations("Sidebar");
   const [collapsed, toggleCollapsed] = useSidebarCollapsed();
   // While the desktop rail is collapsed, hovering it with a mouse (or
-  // tabbing into it) "peeks" the full menu over the page without moving
-  // the layout. Touch never peeks: it keeps tap-to-navigate as before.
+  // tabbing into it) "peeks" the full menu. The page makes room for it
+  // (it never slides over the page), and slides back when the pointer
+  // leaves. Touch never peeks: it keeps tap-to-navigate as before.
   const [peek, setPeek] = useState(false);
   const peekTimer = useRef<number | null>(null);
   // Set after the pin button is clicked, so the menu does not stay peeked
@@ -158,14 +159,14 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
       />
 
       {/* Desktop: this wrapper holds the rail's place in the page row at
-          its pinned width, so a peeked (hover-expanded) menu floats over
-          the page instead of pushing it sideways. Mobile: `contents`, so
-          the drawer below stays a plain fixed element. */}
+          its current width, peek included, so the page always sits beside
+          the menu and is never covered by it. Mobile: `contents`, so the
+          drawer below stays a plain fixed element. */}
       <div
         className={cn(
           "contents lg:relative lg:block lg:h-full lg:shrink-0",
           "lg:transition-[width] lg:duration-200 lg:ease-out motion-reduce:lg:transition-none",
-          collapsed ? "lg:w-[84px]" : "lg:w-[140px]",
+          expanded ? "lg:w-[140px]" : "lg:w-[84px]",
         )}
       >
       <aside
@@ -194,11 +195,9 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
           "fixed inset-y-0 left-0 z-40 flex h-full w-64 flex-col bg-sidebar text-sidebar-foreground",
           "transition-transform duration-200 ease-out will-change-transform",
           open ? "translate-x-0" : "-translate-x-full",
-          // Desktop: rail pinned to the wrapper's left edge; it widens over
-          // the page when peeked.
-          "lg:absolute lg:z-40 lg:translate-x-0 lg:transition-[width,box-shadow] motion-reduce:lg:transition-none",
+          // Desktop: rail fills the wrapper, which widens with it.
+          "lg:absolute lg:z-40 lg:translate-x-0 lg:transition-[width] lg:duration-200 lg:ease-out motion-reduce:lg:transition-none",
           expanded ? "lg:w-[140px]" : "lg:w-[84px]",
-          peek && "lg:shadow-[6px_0_24px_-4px_rgba(3,62,46,0.28)]",
         )}
         aria-label={t("primaryNav")}
       >
