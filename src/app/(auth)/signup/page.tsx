@@ -7,6 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { rememberReferral } from "@/lib/referrals/pending";
+import { parseIndianMobile } from "@/lib/leads/indian-mobile";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -43,6 +44,9 @@ function SignupPageInner() {
   const inviteToken = searchParams.get("invite");
   const t = useTranslations("SignupPage");
   const referralCode = searchParams.get("ref");
+  // From the home-page lead box: a 10-digit Indian mobile, already saved
+  // as a lead. Kept on the new user's metadata so the two can be matched.
+  const leadPhone = parseIndianMobile(searchParams.get("phone") ?? "");
   useEffect(() => {
     rememberReferral(referralCode);
   }, [referralCode]);
@@ -93,6 +97,7 @@ function SignupPageInner() {
       options: {
         data: {
           full_name: fullName,
+          ...(leadPhone ? { whatsapp_phone: `+91${leadPhone}` } : {}),
         },
         emailRedirectTo,
       },
@@ -171,6 +176,11 @@ function SignupPageInner() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSignup} className="flex flex-col gap-4">
+            {leadPhone && !inviteToken ? (
+              <p className="rounded-lg bg-primary/10 px-4 py-3 text-sm font-medium text-primary">
+                {t("phoneNote", { phone: `+91 ${leadPhone.slice(0, 5)} ${leadPhone.slice(5)}` })}
+              </p>
+            ) : null}
             {error && (
               <div className="rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-700">
                 {error}

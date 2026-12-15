@@ -2829,7 +2829,8 @@
     "creating": "계정 만드는 중...",
     "submit": "계정 만들기",
     "haveAccount": "이미 계정이 있으신가요?",
-    "signIn": "로그인"
+    "signIn": "로그인",
+    "phoneNote": "WhatsApp {phone} 번호로도 연락드릴게요."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "이메일을 확인하세요",
@@ -4132,6 +4133,16 @@
       "payMeta": "UPI · Priya's Cakes",
       "paid": "결제했어요 ✅ 감사합니다!",
       "receipt": "₹500 입금 완료 · 태그: 케이크 주문"
+    },
+    "lead": {
+      "label": "WhatsApp 번호",
+      "placeholder": "98765 43210",
+      "submit": "무료로 시작",
+      "consent": "시작 버튼을 누르면 FolloUp이 계정 설정을 위해 WhatsApp 또는 전화로 연락하는 데 동의하게 됩니다. 스팸은 보내지 않으며 언제든지 중단을 요청할 수 있습니다.",
+      "privacy": "개인정보 처리방침",
+      "errorInvalid": "10자리 인도 휴대폰 번호를 입력하세요. 예: 98765 43210",
+      "errorConsent": "계속하려면 연락 수신에 동의해 주세요.",
+      "errorGeneric": "문제가 발생했습니다. 다시 시도해 주세요."
     }
   },
   "LowCredits": {
