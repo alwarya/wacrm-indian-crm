@@ -4160,7 +4160,7 @@
       },
       "honest": {
         "title": "Preço honesto",
-        "desc": "A Meta cobra as tarifas de mensagens diretamente de você, a preço de custo. Não acrescentamos nada."
+        "desc": "A Meta cobra as tarifas de mensagens diretamente de você. Não acrescentamos nenhuma margem."
       }
     },
     "showcase": {

@@ -4160,7 +4160,7 @@
       },
       "honest": {
         "title": "Precios honestos",
-        "desc": "Meta te cobra sus cargos por mensaje directamente, a precio de coste. No añadimos nada."
+        "desc": "Meta te cobra sus cargos por mensaje directamente. No añadimos ningún margen."
       }
     },
     "showcase": {

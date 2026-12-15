@@ -4160,7 +4160,7 @@
       },
       "honest": {
         "title": "Honest pricing",
-        "desc": "Meta bills its message charges to you directly, at cost. We add nothing on top."
+        "desc": "Meta bills its message charges to you directly. We add no markup."
       }
     },
     "showcase": {
