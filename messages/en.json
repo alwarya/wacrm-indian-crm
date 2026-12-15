@@ -2386,6 +2386,17 @@
             "title": "Demo mode",
             "body": "Connect with Facebook is turned off in demo mode. No real account was connected."
           }
+        },
+        "expiry": {
+          "expiring": {
+            "title": "Reconnect WhatsApp soon",
+            "body": "Meta's access for this number ends on {date}. Reconnect with Facebook before then so messages keep flowing."
+          },
+          "expired": {
+            "title": "WhatsApp access has expired",
+            "body": "Meta's access for this number ended on {date}, so messages can't be sent or received. Reconnect with Facebook to fix it."
+          },
+          "reconnect": "Reconnect with Facebook"
         }
       }
     },

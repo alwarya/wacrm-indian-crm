@@ -439,7 +439,9 @@ export async function POST(request: Request) {
     // rather than null it out.
     const { data: existing } = await supabase
       .from('whatsapp_config')
-      .select('id, registered_at, phone_number_id, verify_token')
+      // '*' rather than a column list so this works with or without
+      // migration 083 (access_token_expires_at).
+      .select('*')
       .eq('account_id', accountId)
       .maybeSingle()
 
@@ -602,6 +604,16 @@ export async function POST(request: Request) {
         .update({ verify_token_hash: newTokenHash })
         .eq('account_id', accountId)
       if (hashErr) console.warn('[whatsapp/config] verify_token_hash not saved:', hashErr.message)
+    }
+
+    // A manually pasted token has no known expiry; clear one left by a
+    // Connect with Facebook signup so the reconnect warning goes away.
+    if (existing?.access_token_expires_at) {
+      const { error: expiryErr } = await supabase
+        .from('whatsapp_config')
+        .update({ access_token_expires_at: null })
+        .eq('account_id', accountId)
+      if (expiryErr) console.warn('[whatsapp/config] token expiry not cleared:', expiryErr.message)
     }
 
     if (registrationError) {

@@ -2386,6 +2386,17 @@
             "title": "데모 모드",
             "body": "데모 모드에서는 Facebook 연결이 꺼져 있습니다. 실제 계정은 연결되지 않았습니다."
           }
+        },
+        "expiry": {
+          "expiring": {
+            "title": "곧 WhatsApp을 다시 연결하세요",
+            "body": "이 번호에 대한 Meta 접근 권한이 {date}에 끝납니다. 메시지가 계속 오가도록 그 전에 Facebook으로 다시 연결하세요."
+          },
+          "expired": {
+            "title": "WhatsApp 접근 권한이 만료됨",
+            "body": "이 번호에 대한 Meta 접근 권한이 {date}에 끝나 메시지를 보내거나 받을 수 없습니다. Facebook으로 다시 연결해 해결하세요."
+          },
+          "reconnect": "Facebook으로 다시 연결"
         }
       }
     },

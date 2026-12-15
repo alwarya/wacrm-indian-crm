@@ -591,6 +591,7 @@ export function WhatsAppConfig() {
         <EmbeddedSignupCard
           canEdit={canEditSettings}
           onConnected={handleEmbeddedConnected}
+          tokenExpiresAt={config?.access_token_expires_at ?? null}
         />
 
         {/* Last save failed — why, which field, and what to quote to Meta */}

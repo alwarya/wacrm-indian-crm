@@ -2386,6 +2386,17 @@
             "title": "Modo demo",
             "body": "Conectar con Facebook está desactivado en modo demo. No se conectó ninguna cuenta real."
           }
+        },
+        "expiry": {
+          "expiring": {
+            "title": "Vuelve a conectar WhatsApp pronto",
+            "body": "El acceso de Meta para este número termina el {date}. Vuelve a conectar con Facebook antes para que los mensajes sigan funcionando."
+          },
+          "expired": {
+            "title": "El acceso a WhatsApp caducó",
+            "body": "El acceso de Meta para este número terminó el {date}, así que no se pueden enviar ni recibir mensajes. Vuelve a conectar con Facebook para arreglarlo."
+          },
+          "reconnect": "Volver a conectar con Facebook"
         }
       }
     },
