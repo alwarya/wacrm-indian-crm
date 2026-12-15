@@ -1,5 +1,6 @@
 'use client';
 
+import { withoutSampleTemplates } from '@/lib/whatsapp/send-error-explain';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { MessageTemplate } from '@/types';
@@ -40,7 +41,8 @@ export function Step1ChooseTemplate({ selectedTemplate, onSelect, onNext, onBack
           .order('created_at', { ascending: false });
 
         if (fetchError) throw fetchError;
-        setTemplates(data ?? []);
+        // Meta's sample templates (hello_world…) fail from real numbers.
+        setTemplates(withoutSampleTemplates(data ?? []));
       } catch (err) {
         setError(err instanceof Error ? err.message : t('chooseTemplate.errorLoad'));
       } finally {

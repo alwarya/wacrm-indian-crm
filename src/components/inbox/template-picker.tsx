@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useApprovedTemplates } from "@/hooks/use-approved-templates";
 import type { MessageTemplate } from "@/types";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -18,14 +20,27 @@ import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
   ChevronRight,
+  ExternalLink,
+  Info,
   LayoutTemplate,
   Loader2,
+  Plus,
 } from "lucide-react";
 import {
   extractTemplateVariables,
   extractVariableIndices,
 } from "@/lib/whatsapp/template-validators";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import {
+  FOLLOW_UP_TEMPLATE_NAME,
+  TEMPLATE_LIBRARY,
+  libraryLanguageForLocale,
+  templateIn,
+} from "@/lib/templates/library";
+
+/** Meta's template list in WhatsApp Manager. */
+const WHATSAPP_MANAGER_TEMPLATES_URL =
+  "https://business.facebook.com/wa/manage/message-templates/";
 
 export interface TemplateSendValues {
   body: string[];
@@ -87,56 +102,12 @@ export function TemplatePicker({
 }: TemplatePickerProps) {
   const t = useTranslations("Inbox.templatePicker");
 
-  const [templates, setTemplates] = useState<MessageTemplate[]>([]);
-  const [loading, setLoading] = useState(true);
+  const locale = useLocale();
+  const { templates, hiddenSamples, loading } = useApprovedTemplates(open);
   const [selected, setSelected] = useState<MessageTemplate | null>(null);
   const [params, setParams] = useState<string[]>([]);
   const [headerText, setHeaderText] = useState<string>("");
   const [buttonParams, setButtonParams] = useState<Record<number, string>>({});
-
-  useEffect(() => {
-    if (!open) return;
-
-    let cancelled = false;
-    (async () => {
-      setLoading(true);
-      const supabase = createClient();
-      const {
-        data: { user },
-      } = await supabase.auth.getUser();
-
-      if (!user) {
-        if (!cancelled) {
-          setTemplates([]);
-          setLoading(false);
-        }
-        return;
-      }
-
-      // Scope by RLS (message_templates_select → is_account_member), NOT by
-      // user_id. Templates are account-owned, so filtering on the caller's
-      // user_id hid templates that a teammate created — leaving them unable
-      // to send approved templates in a shared account.
-      const { data, error } = await supabase
-        .from("message_templates")
-        .select("*")
-        .eq("status", "APPROVED")
-        .order("created_at", { ascending: false });
-
-      if (cancelled) return;
-      if (error) {
-        console.error("Failed to fetch templates:", error);
-        setTemplates([]);
-      } else {
-        setTemplates((data as MessageTemplate[]) ?? []);
-      }
-      setLoading(false);
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [open]);
 
   function resetSelection() {
     setSelected(null);
@@ -209,20 +180,26 @@ export function TemplatePicker({
         </DialogHeader>
 
         {!selected ? (
-          <div className="max-h-[60vh] space-y-2 overflow-y-auto">
+          <div className="max-h-[60vh] space-y-2 overflow-y-auto pb-1">
             {loading ? (
               <div className="flex items-center justify-center py-8">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
               </div>
             ) : templates.length === 0 ? (
-              <div className="rounded-md border border-border bg-background/50 p-6 text-center">
-                <p className="text-sm text-popover-foreground">{t("noApprovedTemplates")}</p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t("noApprovedTemplatesHint")}
-                </p>
-              </div>
+              <NoTemplatesState
+                locale={locale}
+                hiddenSamples={hiddenSamples}
+                onNavigate={() => handleOpenChange(false)}
+              />
             ) : (
-              templates.map((t) => (
+              <>
+              {hiddenSamples > 0 && (
+                <p className="flex items-start gap-1.5 px-1 text-xs text-muted-foreground">
+                  <Info className="mt-0.5 h-3 w-3 flex-shrink-0" aria-hidden />
+                  {t("samplesHidden")}
+                </p>
+              )}
+              {templates.map((t) => (
                 <button
                   key={t.id}
                   type="button"
@@ -251,7 +228,8 @@ export function TemplatePicker({
                     <ChevronRight className="h-4 w-4 flex-shrink-0 text-muted-foreground" />
                   </div>
                 </button>
-              ))
+              ))}
+              </>
             )}
           </div>
         ) : (
@@ -350,5 +328,70 @@ export function TemplatePicker({
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * Shown when the account has no approved templates it can really send.
+ * After 24 hours WhatsApp only takes a template, so this is the moment to
+ * explain that and hand over a ready-made follow-up to create.
+ */
+function NoTemplatesState({
+  locale,
+  hiddenSamples,
+  onNavigate,
+}: {
+  locale: string;
+  hiddenSamples: number;
+  onNavigate: () => void;
+}) {
+  const t = useTranslations("Inbox.templatePicker");
+  const followUp = TEMPLATE_LIBRARY.find((x) => x.name === FOLLOW_UP_TEMPLATE_NAME);
+  const suggestion = followUp
+    ? templateIn(followUp, libraryLanguageForLocale(locale)).body
+    : null;
+  return (
+    <div className="space-y-3 rounded-2xl border border-border bg-background/50 p-4">
+      <div>
+        <p className="text-sm font-semibold text-popover-foreground">{t("emptyTitle")}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{t("emptyBody")}</p>
+      </div>
+      {suggestion && (
+        <div className="rounded-xl bg-[#efe9e1] p-3 dark:bg-muted">
+          <p className="mb-1.5 text-xs font-semibold text-muted-foreground">{t("suggestLabel")}</p>
+          <p className="max-w-[90%] whitespace-pre-wrap rounded-xl rounded-br-md bg-[#d9fdd3] px-3 py-2 text-sm text-[#111b21]">
+            {suggestion}
+          </p>
+        </div>
+      )}
+      {hiddenSamples > 0 && (
+        <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+          <Info className="mt-0.5 h-3 w-3 flex-shrink-0" aria-hidden />
+          {t("samplesHidden")}
+        </p>
+      )}
+      <div className="flex flex-col gap-2 sm:flex-row">
+        <Link
+          href={`/templates?use=${FOLLOW_UP_TEMPLATE_NAME}`}
+          onClick={onNavigate}
+          className={cn(buttonVariants(), "h-10 w-full sm:w-auto sm:flex-1")}
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+          {t("createFollowUp")}
+        </Link>
+        <a
+          href={WHATSAPP_MANAGER_TEMPLATES_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(
+            buttonVariants({ variant: "outline" }),
+            "h-10 w-full border-primary text-primary hover:bg-primary/5 sm:w-auto sm:flex-1",
+          )}
+        >
+          <ExternalLink className="h-4 w-4" aria-hidden />
+          {t("openManager")}
+        </a>
+      </div>
+    </div>
   );
 }

@@ -583,7 +583,9 @@
       "notePlaceholder": "Note for your team…",
       "switchToNote": "Write an internal note",
       "switchToReply": "Back to WhatsApp reply",
-      "saveNote": "Save note"
+      "saveNote": "Save note",
+      "sessionExpiredNoTemplates": "24-hour window closed. You need an approved template to message them again.",
+      "createTemplate": "Create template"
     },
     "bubble": {
       "photo": "Photo",
@@ -655,7 +657,13 @@
       "send": "Send template",
       "headerVarLabel": "Header {var}",
       "bodyVarLabel": "Body {var}",
-      "urlButtonVarLabel": "URL button \"{text}\" — value for {var}"
+      "urlButtonVarLabel": "URL button \"{text}\" — value for {var}",
+      "emptyTitle": "No templates of your own yet",
+      "emptyBody": "After 24 hours, WhatsApp only allows approved templates. Create one here. Meta usually approves it within minutes to a few hours.",
+      "suggestLabel": "A good first template",
+      "createFollowUp": "Create follow-up template",
+      "openManager": "Open WhatsApp Manager",
+      "samplesHidden": "Meta's sample templates like hello_world are hidden. They only work from test numbers."
     },
     "sidebar": {
       "contactInfo": "Contact info",
@@ -687,6 +695,79 @@
       "resumed": "AI resumed.",
       "updateError": "Couldn’t update the AI assistant.",
       "networkError": "Couldn’t reach the server."
+    },
+    "sendError": {
+      "sample_template": {
+        "title": "Sample template can't be sent",
+        "hint": "Meta's hello_world sample only works from test numbers. Pick one of your own approved templates."
+      },
+      "window_closed": {
+        "title": "24-hour window closed",
+        "hint": "This customer last messaged over 24 hours ago. Send an approved template to start again."
+      },
+      "template_missing": {
+        "title": "Template not found",
+        "hint": "Meta has no approved template with this name and language. Check it on the Templates page."
+      },
+      "template_params": {
+        "title": "Template values don't match",
+        "hint": "A placeholder is empty or in the wrong format. Pick the template again and fill every value."
+      },
+      "template_paused": {
+        "title": "Template paused by Meta",
+        "hint": "Customers reported this template, so Meta paused it. Edit it or use another one."
+      },
+      "undeliverable": {
+        "title": "Couldn't reach this number",
+        "hint": "The number may not be on WhatsApp, or their app is out of date. Check the number or call them."
+      },
+      "opted_out": {
+        "title": "Customer stopped marketing messages",
+        "hint": "They chose not to get marketing messages. Send a utility template, or wait for them to message you."
+      },
+      "meta_limited": {
+        "title": "Meta held this message back",
+        "hint": "Meta limits how many marketing messages one person gets. Try tomorrow, or wait for them to reply."
+      },
+      "pair_rate_limit": {
+        "title": "Too many messages to this customer",
+        "hint": "Meta limits how fast you can message one number. Wait a minute, then retry."
+      },
+      "rate_limit": {
+        "title": "Sending too fast",
+        "hint": "Meta is slowing down sends from your number. Wait a few minutes, then retry."
+      },
+      "payment": {
+        "title": "Meta billing problem",
+        "hint": "Add or fix the payment method in Meta Business Settings, Billing. Then retry."
+      },
+      "not_allowed": {
+        "title": "Number not on the test list",
+        "hint": "A test number can only message numbers added in Meta's API Setup. Add it there, or connect your real number."
+      },
+      "not_connected": {
+        "title": "WhatsApp isn't connected",
+        "hint": "Reconnect WhatsApp in Settings, then retry."
+      },
+      "temporary": {
+        "title": "Meta had a hiccup",
+        "hint": "This is on Meta's side. Retry in a minute."
+      },
+      "network": {
+        "title": "No internet connection",
+        "hint": "Check your connection, then retry."
+      },
+      "unknown": {
+        "title": "Message not sent",
+        "hint": "Retry. If it keeps failing, share the details below with support."
+      },
+      "actions": {
+        "retry": "Retry",
+        "pick_template": "Choose a template",
+        "open_templates": "Open templates",
+        "open_settings": "Open settings"
+      },
+      "details": "Details: {text}"
     }
   },
   "Contacts": {

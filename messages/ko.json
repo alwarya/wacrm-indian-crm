@@ -583,7 +583,9 @@
       "notePlaceholder": "팀 메모…",
       "switchToNote": "내부 메모 작성",
       "switchToReply": "WhatsApp 답장으로 돌아가기",
-      "saveNote": "메모 저장"
+      "saveNote": "메모 저장",
+      "sessionExpiredNoTemplates": "24시간 창이 닫혔습니다. 다시 메시지를 보내려면 승인된 템플릿이 필요합니다.",
+      "createTemplate": "템플릿 만들기"
     },
     "bubble": {
       "photo": "사진",
@@ -655,7 +657,13 @@
       "send": "템플릿 보내기",
       "headerVarLabel": "헤더 {var}",
       "bodyVarLabel": "본문 {var}",
-      "urlButtonVarLabel": "URL 버튼 \"{text}\" — {var} 값"
+      "urlButtonVarLabel": "URL 버튼 \"{text}\" — {var} 값",
+      "emptyTitle": "아직 내 템플릿이 없습니다",
+      "emptyBody": "24시간이 지나면 WhatsApp은 승인된 템플릿만 허용합니다. 여기서 만들어 보세요. Meta는 보통 몇 분에서 몇 시간 안에 승인합니다.",
+      "suggestLabel": "첫 템플릿으로 좋은 예",
+      "createFollowUp": "후속 템플릿 만들기",
+      "openManager": "WhatsApp Manager 열기",
+      "samplesHidden": "hello_world 같은 Meta 샘플 템플릿은 숨겨져 있습니다. 테스트 번호에서만 작동합니다."
     },
     "sidebar": {
       "contactInfo": "연락처 정보",
@@ -687,6 +695,79 @@
       "resumed": "AI가 재개되었습니다.",
       "updateError": "AI 어시스턴트를 업데이트하지 못했습니다.",
       "networkError": "서버에 연결할 수 없습니다."
+    },
+    "sendError": {
+      "sample_template": {
+        "title": "샘플 템플릿은 보낼 수 없습니다",
+        "hint": "Meta의 hello_world 샘플은 테스트 번호에서만 작동합니다. 승인된 내 템플릿을 선택하세요."
+      },
+      "window_closed": {
+        "title": "24시간 창이 닫혔습니다",
+        "hint": "고객의 마지막 메시지가 24시간이 지났습니다. 승인된 템플릿을 보내 대화를 다시 시작하세요."
+      },
+      "template_missing": {
+        "title": "템플릿을 찾을 수 없습니다",
+        "hint": "이 이름과 언어로 승인된 템플릿이 Meta에 없습니다. 템플릿 페이지에서 확인하세요."
+      },
+      "template_params": {
+        "title": "템플릿 값이 맞지 않습니다",
+        "hint": "자리표시자가 비어 있거나 형식이 잘못되었습니다. 템플릿을 다시 선택하고 모든 값을 채우세요."
+      },
+      "template_paused": {
+        "title": "Meta가 템플릿을 일시 중지했습니다",
+        "hint": "고객 신고로 Meta가 일시 중지했습니다. 수정하거나 다른 템플릿을 사용하세요."
+      },
+      "undeliverable": {
+        "title": "이 번호에 연결할 수 없습니다",
+        "hint": "WhatsApp을 쓰지 않는 번호이거나 앱이 오래되었을 수 있습니다. 번호를 확인하거나 전화하세요."
+      },
+      "opted_out": {
+        "title": "고객이 마케팅 메시지를 거부했습니다",
+        "hint": "마케팅 메시지를 받지 않기로 했습니다. 유틸리티 템플릿을 보내거나 고객의 메시지를 기다리세요."
+      },
+      "meta_limited": {
+        "title": "Meta가 이 메시지를 보류했습니다",
+        "hint": "Meta는 한 사람이 받는 마케팅 메시지 수를 제한합니다. 내일 다시 시도하거나 답장을 기다리세요."
+      },
+      "pair_rate_limit": {
+        "title": "이 고객에게 메시지가 너무 많습니다",
+        "hint": "Meta는 한 번호로 보내는 속도를 제한합니다. 1분 후 다시 시도하세요."
+      },
+      "rate_limit": {
+        "title": "너무 빠르게 보내고 있습니다",
+        "hint": "Meta가 내 번호의 전송 속도를 줄이고 있습니다. 몇 분 후 다시 시도하세요."
+      },
+      "payment": {
+        "title": "Meta 결제 문제",
+        "hint": "Meta Business Settings의 결제에서 결제 수단을 추가하거나 수정한 후 다시 시도하세요."
+      },
+      "not_allowed": {
+        "title": "테스트 목록에 없는 번호",
+        "hint": "테스트 번호는 Meta API Setup에 추가된 번호에만 보낼 수 있습니다. 추가하거나 실제 번호를 연결하세요."
+      },
+      "not_connected": {
+        "title": "WhatsApp이 연결되지 않았습니다",
+        "hint": "설정에서 WhatsApp을 다시 연결한 후 다시 시도하세요."
+      },
+      "temporary": {
+        "title": "Meta 일시 오류",
+        "hint": "Meta 측 문제입니다. 1분 후 다시 시도하세요."
+      },
+      "network": {
+        "title": "인터넷 연결 없음",
+        "hint": "연결을 확인한 후 다시 시도하세요."
+      },
+      "unknown": {
+        "title": "메시지를 보내지 못했습니다",
+        "hint": "다시 시도하세요. 계속 실패하면 아래 세부 정보를 지원팀에 보내세요."
+      },
+      "actions": {
+        "retry": "다시 시도",
+        "pick_template": "템플릿 선택",
+        "open_templates": "템플릿 열기",
+        "open_settings": "설정 열기"
+      },
+      "details": "세부 정보: {text}"
     }
   },
   "Contacts": {

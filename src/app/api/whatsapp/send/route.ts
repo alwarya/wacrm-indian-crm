@@ -180,7 +180,7 @@ export async function POST(request: Request) {
     } catch (err) {
       if (err instanceof SendMessageError) {
         return NextResponse.json(
-          { error: err.message, code: err.code },
+          { error: err.message, code: err.code, meta_code: err.metaCode },
           { status: err.status }
         )
       }

@@ -82,6 +82,9 @@ const STOP: Record<LibraryLanguage, string> = {en: "Reply STOP to opt out", hi: 
 const quickReplies = (...texts: string[]): TemplateButton[] =>
   texts.map((text) => ({ type: 'QUICK_REPLY', text }));
 
+/** Meta name of the library template Live Chat suggests after 24 hours. */
+export const FOLLOW_UP_TEMPLATE_NAME = 'follow_up_enquiry';
+
 export const TEMPLATE_LIBRARY: LibraryTemplate[] = [
   {
     id: 'g-welcome',
@@ -113,6 +116,37 @@ export const TEMPLATE_LIBRARY: LibraryTemplate[] = [
         body: "Namaste {{1}} ji! Humein message karne ke liye shukriya 🙏 Aap kis cheez ke baare mein jaanna chahte hain?",
         samples: ["Aarav"],
         footer: STOP.hinglish,
+      },
+    },
+  },
+  {
+    // Re-opens a chat after the 24-hour window. Live Chat suggests it when
+    // an account has no approved templates of its own.
+    id: 'g-followup',
+    industry: 'general',
+    name: 'follow_up_enquiry',
+    category: 'Utility',
+    popular: true,
+    content: {
+      en: {
+        title: "Follow up on an enquiry",
+        body: "Hi {{1}}, following up on your enquiry with us. Reply to this message and we'll help you right away 🙏",
+        samples: ["Aarav"],
+      },
+      hi: {
+        title: "पूछताछ पर फ़ॉलो-अप",
+        body: "नमस्ते {{1}} जी, आपकी पूछताछ के बारे में फ़ॉलो-अप कर रहे हैं। इस मैसेज का जवाब दें, हम तुरंत आपकी मदद करेंगे 🙏",
+        samples: ["आरव"],
+      },
+      mr: {
+        title: "चौकशीचा फॉलो-अप",
+        body: "नमस्कार {{1}}, तुमच्या चौकशीबद्दल फॉलो-अप करत आहोत. या मेसेजला उत्तर द्या, आम्ही लगेच मदत करू 🙏",
+        samples: ["आरव"],
+      },
+      hinglish: {
+        title: "Follow up on an enquiry",
+        body: "Namaste {{1}} ji, aapki enquiry ke baare mein follow-up kar rahe hain. Is message ka reply karein, hum turant madad karenge 🙏",
+        samples: ["Aarav"],
       },
     },
   },

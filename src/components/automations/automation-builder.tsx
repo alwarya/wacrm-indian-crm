@@ -1,5 +1,6 @@
 "use client"
 
+import { withoutSampleTemplates } from "@/lib/whatsapp/send-error-explain"
 import {
   createContext,
   useContext,
@@ -328,7 +329,7 @@ function ResourcesProvider({ children }: { children: ReactNode }) {
         ])
       if (cancelled) return
       setTags((tagsRes.data as TagRecord[] | null) ?? [])
-      setTemplates((templatesRes.data as MessageTemplate[] | null) ?? [])
+      setTemplates(withoutSampleTemplates((templatesRes.data as MessageTemplate[] | null) ?? []))
       setCustomFields((customFieldsRes.data as CustomField[] | null) ?? [])
       setPipelines((pipelinesRes.data as PipelineOption[] | null) ?? [])
       setStages((stagesRes.data as PipelineStageOption[] | null) ?? [])
