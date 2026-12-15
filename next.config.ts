@@ -47,7 +47,7 @@ const SECURITY_HEADERS = [
       // Nonce-based CSP is a later project.
       // checkout.razorpay.com: Razorpay Checkout on the Billing page.
       // vercel.live: the Vercel toolbar on preview deployments.
-      // googletagmanager.com: Google Tag Manager (GTM-NLDRHZDJ) on the
+      // googletagmanager.com: Google Tag Manager (GTM-NLDRHZDJ, GTM-KJPJGBS6) on the
       // public pages, plus the GA4 / Google Ads tags it loads.
       // *.clarity.ms: Microsoft Clarity (www.clarity.ms tag loader,
       // scripts.clarity.ms) on the public pages only.
