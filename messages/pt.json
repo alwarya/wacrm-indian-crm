@@ -2829,7 +2829,8 @@
     "creating": "Criando conta...",
     "submit": "Criar conta",
     "haveAccount": "Já tem uma conta?",
-    "signIn": "Entrar"
+    "signIn": "Entrar",
+    "phoneNote": "Também falaremos com você no WhatsApp pelo {phone}."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Verifique seu e-mail",
@@ -4132,6 +4133,16 @@
       "payMeta": "UPI · Priya's Cakes",
       "paid": "Pago ✅ Obrigada!",
       "receipt": "₹500 recebidos · etiqueta Pedido de bolo"
+    },
+    "lead": {
+      "label": "Seu número de WhatsApp",
+      "placeholder": "98765 43210",
+      "submit": "Comece grátis",
+      "consent": "Ao tocar em Comece, você concorda que a FolloUp entre em contato por WhatsApp ou telefone para configurar sua conta. Sem spam, e você pode pedir para pararmos a qualquer momento.",
+      "privacy": "Política de privacidade",
+      "errorInvalid": "Digite um celular indiano de 10 dígitos, por exemplo 98765 43210.",
+      "errorConsent": "Concorde com o contato para continuar.",
+      "errorGeneric": "Algo deu errado. Tente de novo."
     }
   },
   "LowCredits": {

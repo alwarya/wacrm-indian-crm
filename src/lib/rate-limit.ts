@@ -249,6 +249,10 @@ export const RATE_LIMITS = {
    *  capping a stampede; excess inbounds simply don't get an auto-reply
    *  (they still land in the inbox for a human). */
   aiAutoReplyAccount: { limit: 30, windowMs: 60_000 },
+  /** Home-page phone-number lead box (public, per-IP). A real visitor
+   *  submits once or twice; 5 per 10 minutes bounds a script filling the
+   *  leads table. */
+  leadCapture: { limit: 5, windowMs: 600_000 },
   whatsappAdmin: { limit: 30, windowMs: 60_000 },
   whatsappHealth: { limit: 30, windowMs: 60_000 },
   whatsappMedia: { limit: 240, windowMs: 60_000 },

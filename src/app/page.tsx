@@ -24,6 +24,7 @@ import { getFormatter, getTranslations } from "next-intl/server";
 
 import { DemoMyBusinessCard } from "@/components/demo/demo-my-business-card";
 import { LanguageChips } from "@/components/landing/language-chips";
+import { LeadCapture } from "@/components/landing/lead-capture";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
@@ -182,15 +183,13 @@ export default async function HomePage() {
             </h1>
             <p className="mt-4 text-xl font-semibold leading-snug text-primary">{t("hero.tagline")}</p>
             <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{t("hero.subtitle")}</p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <Link href="/signup" className={`${CTA} bg-primary text-primary-foreground hover:bg-primary-hover`}>
-                {t("hero.cta")}
-              </Link>
+            <LeadCapture className="mx-auto mt-8 max-w-xl lg:mx-0" />
+            <p className="mt-3 text-[13px] text-muted-foreground">{t("hero.note")}</p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3 lg:justify-start">
               <a href="#demo" className={`${CTA} border border-primary bg-card text-primary hover:bg-primary-soft`}>
                 {t("hero.demoCta")}
               </a>
             </div>
-            <p className="mt-3 text-[13px] text-muted-foreground">{t("hero.note")}</p>
             <LanguageChips label={t("hero.languages")} />
           </div>
           <ChatPreview t={t} />

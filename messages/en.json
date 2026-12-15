@@ -2829,7 +2829,8 @@
     "creating": "Creating account...",
     "submit": "Create account",
     "haveAccount": "Already have an account?",
-    "signIn": "Sign in"
+    "signIn": "Sign in",
+    "phoneNote": "We'll also reach you on WhatsApp at {phone}."
   },
   "ForgotPasswordPage": {
     "checkEmailTitle": "Check your email",
@@ -4132,6 +4133,16 @@
       "payMeta": "UPI · Priya's Cakes",
       "paid": "Paid ✅ Thank you!",
       "receipt": "₹500 received · tagged Cake order"
+    },
+    "lead": {
+      "label": "Your WhatsApp number",
+      "placeholder": "98765 43210",
+      "submit": "Get started free",
+      "consent": "By tapping Get started, you agree that FolloUp may contact you on WhatsApp or by phone about setting up your account. No spam, and you can ask us to stop at any time.",
+      "privacy": "Privacy policy",
+      "errorInvalid": "Enter a 10-digit Indian mobile number, for example 98765 43210.",
+      "errorConsent": "Please agree to be contacted to continue.",
+      "errorGeneric": "Something went wrong. Please try again."
     }
   },
   "LowCredits": {
