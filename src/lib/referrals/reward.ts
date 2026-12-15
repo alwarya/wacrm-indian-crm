@@ -1,16 +1,17 @@
 import { CREDIT_PRICE_INR } from '@/lib/billing/plans'
 
-/** Conversation credits a business earns for each business that signs up
- *  with its referral code and connects WhatsApp. The database grants it
- *  (referral_reward_credits() in migration 074); keep the two equal. */
-export const REFERRAL_REWARD_CREDITS = 2000
+/** Share of a referred business's FIRST payment that its referrer gets
+ *  back as credits. The database grants it (referral_cashback_percent()
+ *  in migration 081); keep the two equal. */
+export const REFERRAL_CASHBACK_PERCENT = 20
 
 /** Rupee value of a number of credits (1 credit = CREDIT_PRICE_INR). */
 export const creditsToInr = (credits: number): number =>
   Math.round(credits * CREDIT_PRICE_INR * 100) / 100
 
-/** Credits earned for `signups` referral sign-ups. */
-export const referralCredits = (signups: number): number => signups * REFERRAL_REWARD_CREDITS
+/** Credits a referrer earns when the referred business first pays `amountInr`. */
+export const referralCashbackCredits = (amountInr: number): number =>
+  Math.floor(Math.round(amountInr * 100) * REFERRAL_CASHBACK_PERCENT / 100 / Math.round(CREDIT_PRICE_INR * 100))
 
 /**
  * Adds the balance after each ledger entry. `rows` are newest first and

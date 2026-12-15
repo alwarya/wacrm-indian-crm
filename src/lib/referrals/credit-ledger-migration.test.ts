@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { REFERRAL_REWARD_CREDITS } from './reward'
+// The flat reward those historical migrations granted (081 replaced it).
+const REFERRAL_REWARD_CREDITS = 2000
 
 const sql = readFileSync(join(process.cwd(), 'supabase', 'migrations', '073_credit_ledger.sql'), 'utf8')
 

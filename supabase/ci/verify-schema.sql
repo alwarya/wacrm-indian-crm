@@ -192,8 +192,11 @@ BEGIN
      OR has_function_privilege('authenticated', 'public.claim_referral(uuid,text)', 'EXECUTE') THEN
     RAISE EXCEPTION 'clients can execute claim_referral — migrations 073/074 grants are wrong';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'whatsapp_config_credit_referral') THEN
-    RAISE EXCEPTION 'referral credit trigger is missing — migration 074 did not apply';
+  IF NOT EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'payments_credit_referral') THEN
+    RAISE EXCEPTION 'referral cashback trigger is missing — migration 081 did not apply';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'whatsapp_config_credit_referral') THEN
+    RAISE EXCEPTION 'WhatsApp-connect referral trigger still exists — migration 081 did not apply';
   END IF;
   IF has_function_privilege('authenticated', 'public.grant_referral_reward(uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'clients can execute grant_referral_reward — migration 074 grants are wrong';

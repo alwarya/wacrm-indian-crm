@@ -3606,7 +3606,7 @@
   "Invite": {
     "title": "Invita y gana",
     "codeTitle": "Tu código de referido",
-    "codeDesc": "Gana {credits} créditos (equivalen a {amount}) por cada negocio que se una con tu código y conecte WhatsApp",
+    "codeDesc": "Recibe un {percent}% en créditos del primer pago de cada negocio que se una con tu código (unos {example} con un mes de Pro)",
     "copyCode": "Copiar código",
     "copyLink": "Copiar enlace",
     "shareWhatsApp": "Compartir en WhatsApp",
@@ -3632,8 +3632,8 @@
     "empty": "Aún no hay referidos. ¡Comparte tu código para empezar!",
     "howTitle": "Cómo funciona",
     "how1": "Comparte tu código o enlace de referido con otros negocios",
-    "how2": "Cuando un negocio se registra con tu enlace y conecta su número de WhatsApp, ganas {credits} créditos (equivalen a {amount})",
-    "how3": "Los créditos se suman a tu saldo en cuanto ese negocio conecta WhatsApp. 1 crédito = {price}.",
+    "how2": "Cuando ese negocio hace su primer pago, recibes el {percent}% en créditos. Un mes de Pro a {price} te da {example}",
+    "how3": "Los créditos se suman a tu saldo en cuanto se completa ese pago. 1 crédito = {price}.",
     "walletProgress": "Parte de referidos que pagaron",
     "credits": "{credits} créditos",
     "worth": "equivalen a {amount}",
@@ -3645,9 +3645,9 @@
     "rewardFrom": "Referido: {name}",
     "rewardGeneric": "Recompensa por referido",
     "adjustment": "Ajuste",
-    "emptyRewards": "Aún no hay recompensas. Ganas {credits} créditos por cada negocio que se registre con tu código y conecte WhatsApp.",
+    "emptyRewards": "Aún no hay recompensas. Recibes el {percent}% del primer pago de cada negocio referido en créditos.",
     "emptyActivity": "Aún no hay movimientos en la billetera.",
-    "awaitingWhatsApp": "Falta conectar WhatsApp"
+    "awaitingPayment": "Falta el primer pago"
   },
   "Billing": {
     "title": "Facturación",

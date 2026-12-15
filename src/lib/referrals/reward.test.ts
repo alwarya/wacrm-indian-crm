@@ -1,15 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { REFERRAL_REWARD_CREDITS, creditsToInr, referralCredits, withRunningBalance } from './reward'
+import { REFERRAL_CASHBACK_PERCENT, creditsToInr, referralCashbackCredits, withRunningBalance } from './reward'
 
-describe('referral reward', () => {
-  it('is 2,000 credits, worth ₹400 at ₹0.20 a credit', () => {
-    expect(REFERRAL_REWARD_CREDITS).toBe(2000)
-    expect(creditsToInr(REFERRAL_REWARD_CREDITS)).toBe(400)
+describe('referral cashback', () => {
+  it('is 20% of the first payment, as credits at ₹0.20 each', () => {
+    expect(REFERRAL_CASHBACK_PERCENT).toBe(20)
+    // ₹949 Pro month -> 949 credits, worth ₹189.80
+    expect(referralCashbackCredits(949)).toBe(949)
+    expect(creditsToInr(referralCashbackCredits(949))).toBe(189.8)
+    expect(referralCashbackCredits(9490)).toBe(9490)
+    expect(referralCashbackCredits(200)).toBe(200)
   })
-  it('adds up per sign-up', () => {
-    expect(referralCredits(0)).toBe(0)
-    expect(referralCredits(3)).toBe(6000)
-    expect(creditsToInr(referralCredits(3))).toBe(1200)
+  it('rounds down and never goes below 0', () => {
+    expect(referralCashbackCredits(0)).toBe(0)
+    expect(referralCashbackCredits(0.99)).toBe(0)
   })
 })
 
