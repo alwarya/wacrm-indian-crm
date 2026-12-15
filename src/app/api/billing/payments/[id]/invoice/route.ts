@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { gatewayOfOrder } from '@/lib/billing/gateway'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
 import { buildPaymentInvoice, paymentInvoiceNumber } from '@/lib/billing/payment-invoice'
 import { renderInvoicePdf } from '@/lib/invoices/pdf'
@@ -12,7 +13,7 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
     const [{ data: pay }, { data: acct }] = await Promise.all([
       supabase
         .from('payments')
-        .select('id, kind, plan_id, term_months, credits, amount_paise, paid_at, razorpay_payment_id, status')
+        .select('id, kind, plan_id, term_months, credits, amount_paise, paid_at, razorpay_order_id, razorpay_payment_id, status')
         .eq('id', id)
         .eq('account_id', accountId)
         .maybeSingle(),
@@ -35,6 +36,7 @@ export async function GET(_request: Request, ctx: { params: Promise<{ id: string
       amountPaise: pay.amount_paise as number,
       paidAt: pay.paid_at as string,
       razorpayPaymentId: (pay.razorpay_payment_id as string | null) ?? null,
+      gateway: gatewayOfOrder(pay.razorpay_order_id as string | null),
     }
     const doc = buildPaymentInvoice(payment, {
       name: (acct?.invoice_legal_name as string | null) || (acct?.name as string | null) || 'Customer',

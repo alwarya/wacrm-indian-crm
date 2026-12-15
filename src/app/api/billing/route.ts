@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { getCurrentAccount, toErrorResponse } from '@/lib/auth/account'
 import { effectivePlan } from '@/lib/billing/catalogue'
 import type { PlanId } from '@/lib/billing/plans'
-import { razorpayKeys } from '@/lib/billing/razorpay'
+import { activeGateway } from '@/lib/billing/gateway'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
 
 export interface PaymentRow {
@@ -27,7 +27,7 @@ export interface BillingSummary {
   creditBalance: number
   /** False in Demo Mode (no billing data): hide balance warnings. */
   metered: boolean
-  /** Whether Razorpay keys are configured, i.e. buttons can take payment. */
+  /** Whether a payment gateway (PhonePe or Razorpay) is configured, i.e. buttons can take payment. */
   paymentsEnabled: boolean
   payments: PaymentRow[]
 }
@@ -70,7 +70,7 @@ export async function GET() {
       trialEndsAt: onTrial ? ((acct.data?.trial_ends_at as string | null) ?? null) : null,
       creditBalance: balance.error ? 0 : Number(balance.data ?? 0),
       metered: !balance.error,
-      paymentsEnabled: razorpayKeys() !== null,
+      paymentsEnabled: activeGateway() !== null,
       payments: (payments.error ? [] : (payments.data ?? [])).map((p) => ({
         id: p.id as string,
         kind: p.kind as PaymentRow['kind'],

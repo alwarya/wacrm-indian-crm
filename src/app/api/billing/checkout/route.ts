@@ -3,6 +3,7 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { parseItem, priceItem } from '@/lib/billing/catalogue'
 import { createRazorpayOrder, razorpayKeys } from '@/lib/billing/razorpay'
+import { createPhonePePayment, newMerchantOrderId, phonepeConfig } from '@/lib/billing/phonepe'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
 import { isDemoModeServer } from '@/lib/demo/server-mode'
 import { getRequestT } from '@/lib/i18n/translate-request'
@@ -10,8 +11,9 @@ import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 /**
  * Starts a payment: prices the requested plan or credit pack on the
- * server, creates the Razorpay order and records it as `created`.
- * Returns what Razorpay Checkout needs to open. Admins and owners only.
+ * server, creates the gateway order and records it as `created`.
+ * PhonePe (when configured) returns a checkout URL to send the browser
+ * to; Razorpay returns what its Checkout popup needs. Admins and owners only.
  */
 export async function POST(request: Request) {
   const t = getRequestT('Api.billing')
@@ -19,15 +21,61 @@ export async function POST(request: Request) {
     const { accountId, userId, account } = await requireRole('admin')
     const limited = await enforceRateLimit(`billing:${accountId}`, RATE_LIMITS.billing)
     if (limited) return limited
-    const keys = razorpayKeys()
-    // Demo visitors (cookie or env) must never create real Razorpay orders.
-    if (!keys || !isSupabaseConfigured() || (await isDemoModeServer())) {
+    const phonepe = phonepeConfig()
+    const keys = phonepe ? null : razorpayKeys()
+    // Demo visitors (cookie or env) must never create real gateway orders.
+    if ((!phonepe && !keys) || !isSupabaseConfigured() || (await isDemoModeServer())) {
       return NextResponse.json({ error: t('notConfigured') }, { status: 503 })
     }
 
     const item = parseItem(await request.json().catch(() => null))
     const priced = item ? priceItem(item) : null
     if (!item || !priced) return NextResponse.json({ error: t('invalidItem') }, { status: 400 })
+
+    const row = {
+      account_id: accountId,
+      user_id: userId,
+      kind: item.kind,
+      plan_id: priced.planId,
+      term_months: priced.termMonths,
+      credits: priced.credits,
+      amount_paise: priced.amountPaise,
+      status: 'created',
+    }
+
+    if (phonepe) {
+      const merchantOrderId = newMerchantOrderId(accountId)
+      // Record the order before PhonePe knows it, so a fast webhook
+      // always finds the row. An abandoned row stays 'created' forever.
+      const { error } = await (await adminClientForRequest())
+        .from('payments')
+        .insert({ ...row, razorpay_order_id: merchantOrderId })
+      if (error) {
+        console.error('[billing] payment row insert failed:', error.message)
+        return NextResponse.json({ error: t('orderFailed') }, { status: 500 })
+      }
+      // Back to the same deployment the customer started on (previews too).
+      const back = new URL('/billing', request.url)
+      back.searchParams.set('phonepe_order', merchantOrderId)
+      try {
+        const pay = await createPhonePePayment(phonepe, {
+          merchantOrderId,
+          amountPaise: priced.amountPaise,
+          redirectUrl: back.toString(),
+          message: item.kind === 'plan' ? `FolloUp ${priced.planId} plan` : `FolloUp ${priced.credits} credits`,
+          metaInfo: {
+            udf1: accountId,
+            udf2: item.kind,
+            udf3: priced.planId ? `${priced.planId}:${priced.termMonths}` : String(priced.credits),
+          },
+        })
+        return NextResponse.json({ gateway: 'phonepe', redirectUrl: pay.redirectUrl, orderId: merchantOrderId })
+      } catch (err) {
+        console.error('[billing] PhonePe pay failed:', err instanceof Error ? err.message : err)
+        return NextResponse.json({ error: t('orderFailed') }, { status: 502 })
+      }
+    }
+    if (!keys) return NextResponse.json({ error: t('notConfigured') }, { status: 503 })
 
     let order
     try {
@@ -46,23 +94,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: t('orderFailed') }, { status: 502 })
     }
 
-    const { error } = await (await adminClientForRequest()).from('payments').insert({
-      account_id: accountId,
-      user_id: userId,
-      kind: item.kind,
-      plan_id: priced.planId,
-      term_months: priced.termMonths,
-      credits: priced.credits,
-      amount_paise: priced.amountPaise,
-      razorpay_order_id: order.id,
-      status: 'created',
-    })
+    const { error } = await (await adminClientForRequest())
+      .from('payments')
+      .insert({ ...row, razorpay_order_id: order.id })
     if (error) {
       console.error('[billing] payment row insert failed:', error.message)
       return NextResponse.json({ error: t('orderFailed') }, { status: 500 })
     }
 
     return NextResponse.json({
+      gateway: 'razorpay',
       keyId: keys.keyId,
       orderId: order.id,
       amountPaise: priced.amountPaise,

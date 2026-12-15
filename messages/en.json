@@ -3738,6 +3738,8 @@
     "paid": "Payment received. Thank you!",
     "confirming": "Payment received. We're confirming it; refresh in a minute.",
     "payFailed": "Couldn't start the payment. Please try again.",
+    "payNotCompleted": "Payment didn't go through, and no money was taken. Please try again.",
+    "payUnchecked": "We couldn't check this payment yet. If money was taken, it will show here in a few minutes.",
     "rechargeTitle": "Recharge credits",
     "rechargeDesc": "Credits are added as soon as the payment succeeds. 1 credit = {price}.",
     "itemPlan": "{plan} plan · {months, plural, one {# month} other {# months}}",

@@ -9,7 +9,7 @@ import { toast } from "sonner";
 import type { BillingSummary, PaymentRow } from "@/app/api/billing/route";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { CREDIT_PACKS, TERM_MONTHS, priceItem, termPriceInr, type PurchasableItem } from "@/lib/billing/catalogue";
-import { CheckoutError, payWithRazorpay } from "@/lib/billing/checkout-client";
+import { CheckoutError, confirmPhonePeReturn, startCheckout } from "@/lib/billing/checkout-client";
 import { CREDIT_PRICE_INR, CYCLES, PLANS, type BillingCycle, type Plan, type PlanId } from "@/lib/billing/plans";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -67,10 +67,40 @@ export default function BillingPage() {
   const currentPlan: PlanId = summary?.plan ?? "starter";
   const features = ["feat1", "feat2", "feat3", "feat4", "feat5"] as const;
 
+  // Back from PhonePe's checkout page: /billing?phonepe_order=…
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    const orderId = url.searchParams.get("phonepe_order");
+    if (!orderId) return;
+    url.searchParams.delete("phonepe_order");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+    // Runs once per page load (the URL no longer has the order after this).
+    void (async () => {
+      // UPI can take a few seconds to settle; check a few times before
+      // leaving it to the webhook.
+      let outcome = await confirmPhonePeReturn(orderId);
+      for (let i = 0; i < 4 && outcome === "pending"; i++) {
+        await new Promise((r) => setTimeout(r, 3000));
+        outcome = await confirmPhonePeReturn(orderId);
+      }
+      if (outcome === "paid") toast.success(t("paid"));
+      else if (outcome === "failed") toast.error(t("payNotCompleted"));
+      else if (outcome === "pending") toast.message(t("confirming"));
+      else toast.message(t("payUnchecked"));
+      await loadSummary();
+    })();
+  }, [loadSummary, t]);
+
   async function buy(item: PurchasableItem, key: string, description: string) {
     setBusy(key);
+    let leaving = false;
     try {
-      const outcome = await payWithRazorpay(item, { description });
+      const outcome = await startCheckout(item, { description });
+      // Leaving for PhonePe: keep the button spinning until the page unloads.
+      if (outcome === "redirecting") {
+        leaving = true;
+        return;
+      }
       if (outcome === "paid") {
         toast.success(t("paid"));
         setRechargeOpen(false);
@@ -82,7 +112,7 @@ export default function BillingPage() {
     } catch (err) {
       toast.error(err instanceof CheckoutError && err.message ? err.message : t("payFailed"));
     } finally {
-      setBusy(null);
+      if (!leaving) setBusy(null);
     }
   }
 
