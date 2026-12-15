@@ -4121,6 +4121,17 @@
         "q": "Como funcionam os pagamentos?",
         "a": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente. Você pode pagar com UPI, cartão, internet banking ou carteira digital."
       }
+    },
+    "chat": {
+      "initial": "P",
+      "name": "Priya Deshmukh",
+      "status": "Pedido de bolo · Retorno hoje",
+      "ask": "Consigo um bolo de chocolate de 2 kg para sábado às 17h?",
+      "reply": "Claro! ₹1.400 no total. Enviando o link UPI do sinal de ₹500 👇",
+      "payTitle": "Pagar sinal de ₹500",
+      "payMeta": "UPI · Priya's Cakes",
+      "paid": "Pago ✅ Obrigada!",
+      "receipt": "₹500 recebidos · etiqueta Pedido de bolo"
     }
   },
   "LowCredits": {
