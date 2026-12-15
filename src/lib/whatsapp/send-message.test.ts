@@ -586,3 +586,35 @@ describe('sendMessageToConversation — 24h service window', () => {
     expect(captured.message).toBeDefined();
   });
 });
+
+// Meta quality rating: a customer who replied STOP must not get marketing.
+describe('sendMessageToConversation — opted-out customers', () => {
+  const optedOut = { id: 'ct-1', phone: '+15551234567', opted_in: false };
+  const marketingRow = { ...TEMPLATE_ROW, name: 'diwali_offer', category: 'MARKETING' };
+
+  it('refuses a marketing template with a clear code', async () => {
+    sendTemplateMessage.mockClear();
+    await expect(
+      sendMessageToConversation(sendPathDb([marketingRow], {}, optedOut), 'acct-1', {
+        conversationId: 'cv-1',
+        messageType: 'template',
+        templateName: 'diwali_offer',
+      })
+    ).rejects.toMatchObject({ code: 'contact_opted_out', status: 422 });
+    expect(sendTemplateMessage).not.toHaveBeenCalled();
+  });
+
+  it('still sends a utility template', async () => {
+    const result = await sendMessageToConversation(
+      sendPathDb([TEMPLATE_ROW], {}, optedOut),
+      'acct-1',
+      {
+        conversationId: 'cv-1',
+        messageType: 'template',
+        templateName: 'order_update',
+        templateParams: ['A123', 'Friday'],
+      }
+    );
+    expect(result.whatsappMessageId).toBe('wamid.1');
+  });
+});

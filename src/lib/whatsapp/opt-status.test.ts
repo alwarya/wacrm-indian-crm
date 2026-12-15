@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { applyOptChanges, extractOptChanges } from './opt-status'
+import { applyOptChanges, blocksTemplateForOptOut, extractOptChanges } from './opt-status'
 
 function payload(phoneNumberId: string | undefined, msgs: Array<Record<string, unknown>>) {
   return {
@@ -92,5 +92,22 @@ describe('applyOptChanges', () => {
     const { admin, updates } = fakeAdmin([{ account_id: 'acc-A' }])
     await applyOptChanges(admin, [{ phoneNumberId: 'pn-1', phone: '919871122334', optedOut: false }])
     expect(updates[0].patch).toEqual({ opted_in: true, opted_out_at: null })
+  })
+})
+
+describe('blocksTemplateForOptOut', () => {
+  it('lets every template through for opted-in or unknown contacts', () => {
+    expect(blocksTemplateForOptOut({ opted_in: true }, 'MARKETING')).toBe(false)
+    expect(blocksTemplateForOptOut({}, 'MARKETING')).toBe(false)
+    expect(blocksTemplateForOptOut(null, null)).toBe(false)
+  })
+  it('blocks marketing (or unknown) templates for opted-out contacts', () => {
+    expect(blocksTemplateForOptOut({ opted_in: false }, 'MARKETING')).toBe(true)
+    expect(blocksTemplateForOptOut({ opted_in: false }, 'Marketing')).toBe(true)
+    expect(blocksTemplateForOptOut({ opted_in: false }, null)).toBe(true)
+  })
+  it('still allows utility and authentication templates', () => {
+    expect(blocksTemplateForOptOut({ opted_in: false }, 'UTILITY')).toBe(false)
+    expect(blocksTemplateForOptOut({ opted_in: false }, 'Authentication')).toBe(false)
   })
 })

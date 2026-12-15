@@ -1327,7 +1327,9 @@
         "audienceSummary": "Audience Summary",
         "calculating": "Calculating…",
         "estimatedRecipients": "estimated recipients",
-        "selectTypeForEstimate": "Select an audience type to see the estimate."
+        "selectTypeForEstimate": "Select an audience type to see the estimate.",
+        "qualityProtection": "Quality protection is on: people who replied STOP, and people who got a broadcast in the last 24 hours, are skipped.",
+        "qualityProtectionSkipped": "Skipped now: {optedOut} said STOP, {recent} got a broadcast today."
       },
       "personalize": {
         "title": "Personalize Variables",
@@ -2216,7 +2218,10 @@
       "filtersTitle": "Filters",
       "filterStatus": "Status",
       "filterCategory": "Industry / category",
-      "yourTemplates": "Your templates"
+      "yourTemplates": "Your templates",
+      "optOutLine": "Reply STOP to unsubscribe",
+      "optOutHint": "Tell customers how to stop marketing messages. It keeps your WhatsApp number's rating healthy.",
+      "optOutAdd": "Add STOP line"
     },
     "roles": {
       "admin": "Admin",
@@ -3152,7 +3157,8 @@
       "notConfigured": "WhatsApp not configured for this account",
       "dbInsertFailed": "sent to Meta but DB insert failed: {message}",
       "conversationLookupFailed": "conversation lookup failed: {message}",
-      "conversationNotFound": "conversation not found for this account"
+      "conversationNotFound": "conversation not found for this account",
+      "optedOut": "This customer opted out of marketing messages. Send a utility template, or wait for them to message you."
     },
     "engine": {
       "needsContact": "{step} needs a contact",
@@ -4201,5 +4207,14 @@
       "title": "Try FolloUp free",
       "subtitle": "Start on the free plan, or message us on WhatsApp and we'll help you set up."
     }
+  },
+  "WhatsAppQuality": {
+    "titleMedium": "Your WhatsApp number's quality is medium",
+    "titleLow": "Your WhatsApp number's quality is low",
+    "why": "Customers are blocking or reporting your messages. If it doesn't improve, Meta can lower how many people you can message each day.",
+    "tipOptIn": "Send offers only to customers who agreed to hear from you.",
+    "tipFewer": "Send fewer broadcasts. Space them out over days, not hours.",
+    "tipTemplates": "Check templates you added in the last 7 days, and add a \"Reply STOP\" line to offers.",
+    "checkTemplates": "Check templates"
   }
 }

@@ -58,6 +58,7 @@ import {
   templateHeaderMediaUrl,
 } from '@/lib/whatsapp/template-body';
 import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign';
+import { blocksTemplateForOptOut, OPTED_OUT_CODE } from '@/lib/whatsapp/opt-status';
 
 export const MEDIA_KINDS = ['image', 'video', 'document', 'audio'] as const;
 export const VALID_MESSAGE_TYPES = [
@@ -370,6 +371,15 @@ export async function sendMessageToConversation(
     }
     templateRow = resolved.row;
     sendLanguage = resolved.language;
+    // Customer replied STOP: marketing templates hurt the number's quality
+    // rating, so refuse them. Utility/authentication still go through.
+    if (blocksTemplateForOptOut(contact, templateRow?.category)) {
+      throw new SendMessageError(
+        OPTED_OUT_CODE,
+        'This customer opted out of marketing messages. Send a utility template, or wait for them to message you.',
+        422
+      );
+    }
   }
 
   const attempt = async (phone: string): Promise<string> => {

@@ -26,7 +26,14 @@ export interface AudienceConfig {
   csvContacts?: CsvAudienceRow[];
   excludeTagIds?: string[];
   optedInOnly?: boolean;
+  /** Skip contacts that already got a broadcast in the last
+   *  {@link RECENT_BROADCAST_HOURS} hours (Meta quality guidance: don't
+   *  send many messages in a short time). */
+  skipRecentlyMessaged?: boolean;
 }
+
+/** One broadcast per customer per day at most. */
+export const RECENT_BROADCAST_HOURS = 24;
 
 async function withContext<T>(label: string, run: () => Promise<T>): Promise<T> {
   try {
@@ -118,14 +125,43 @@ export function fetchAllContacts(db: SupabaseClient): Promise<Contact[]> {
   );
 }
 
+/**
+ * Contacts that were sent a broadcast (not a failed one) in the last
+ * {@link RECENT_BROADCAST_HOURS} hours. RLS scopes the rows to the account.
+ */
+export function fetchRecentlyBroadcastContactIds(
+  db: SupabaseClient,
+  now: Date = new Date(),
+): Promise<Set<string>> {
+  const since = new Date(now.getTime() - RECENT_BROADCAST_HOURS * 3600_000).toISOString();
+  return withContext('recent broadcast recipients', async () => {
+    const rows = await fetchAllPages<{ contact_id: string | null }>((from, to) =>
+      db
+        .from('broadcast_recipients')
+        .select('contact_id')
+        .gte('created_at', since)
+        .neq('status', 'failed')
+        .order('id')
+        .range(from, to),
+    );
+    const ids = new Set<string>();
+    for (const row of rows) if (row.contact_id) ids.add(row.contact_id);
+    return ids;
+  });
+}
+
 async function fetchExcludedIds(
   db: SupabaseClient,
   audience: AudienceConfig,
 ): Promise<Set<string>> {
-  if (!audience.excludeTagIds || audience.excludeTagIds.length === 0) {
-    return new Set();
+  const excluded =
+    audience.excludeTagIds && audience.excludeTagIds.length > 0
+      ? await fetchTaggedContactIds(db, audience.excludeTagIds)
+      : new Set<string>();
+  if (audience.skipRecentlyMessaged) {
+    for (const id of await fetchRecentlyBroadcastContactIds(db)) excluded.add(id);
   }
-  return fetchTaggedContactIds(db, audience.excludeTagIds);
+  return excluded;
 }
 
 function hasCustomFieldFilter(

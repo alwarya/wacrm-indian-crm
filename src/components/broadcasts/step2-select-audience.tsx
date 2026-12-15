@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import {
   countAudience,
+  fetchRecentlyBroadcastContactIds,
   countOptedOutContacts,
   type AudienceConfig,
   type AudienceType,
@@ -95,6 +96,7 @@ export function Step2SelectAudience({
   const [loadingFields, setLoadingFields] = useState(false);
   const [estimatedCount, setEstimatedCount] = useState<number | null>(null);
   const [optedOutCount, setOptedOutCount] = useState<number>(0);
+  const [recentCount, setRecentCount] = useState<number>(0);
   const [loadingCount, setLoadingCount] = useState(false);
   // The picked file's name, shown back to the user. The parsed rows
   // themselves live on `audience.csvContacts` (owned by the wizard) so
@@ -167,9 +169,10 @@ export function Step2SelectAudience({
     setLoadingCount(true);
     let count: number | null;
     let optOuts = 0;
+    let recent = 0;
     try {
       const supabase = createClient();
-      const [c, o] = await Promise.all([
+      const [c, o, r] = await Promise.all([
         countAudience(supabase, {
           type: audience.type,
           tagIds: audience.tagIds,
@@ -178,17 +181,21 @@ export function Step2SelectAudience({
           csvContacts: audience.csvContacts,
           excludeTagIds: audience.excludeTagIds,
           optedInOnly: true,
+          skipRecentlyMessaged: true,
         }),
         countOptedOutContacts(supabase),
+        fetchRecentlyBroadcastContactIds(supabase).then((ids) => ids.size).catch(() => 0),
       ]);
       count = c;
       optOuts = o;
+      recent = r;
     } catch {
       count = null;
     }
     if (seq !== estimateSeq.current) return;
     setEstimatedCount(count);
     setOptedOutCount(optOuts);
+    setRecentCount(recent);
     setLoadingCount(false);
   }, [
     audience.type,
@@ -557,7 +564,7 @@ export function Step2SelectAudience({
               {estimatedCount.toLocaleString()}
             </span>
             <span className="text-xs text-muted-foreground">
-              opted-in {t('selectAudience.estimatedRecipients')}
+              {t('selectAudience.estimatedRecipients')}
             </span>
           </div>
         ) : (
@@ -568,8 +575,10 @@ export function Step2SelectAudience({
         <div className="flex items-center gap-2 rounded-lg bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700">
           <ShieldCheck className="h-4 w-4 shrink-0" />
           <span>
-            WhatsApp Opt-In Protection active: only opted-in contacts receive broadcasts
-            {optedOutCount > 0 ? ` (${optedOutCount} opted-out automatically excluded)` : ''}.
+            {t('selectAudience.qualityProtection')}
+            {optedOutCount > 0 || recentCount > 0
+              ? ` ${t('selectAudience.qualityProtectionSkipped', { optedOut: optedOutCount, recent: recentCount })}`
+              : ''}
           </span>
         </div>
       </div>

@@ -85,3 +85,23 @@ export async function applyOptChanges(admin: AdminLike, changes: OptChange[]): P
       .in('account_id', accountIds)
   }
 }
+
+/** Machine code for a marketing template refused because the customer opted out. */
+export const OPTED_OUT_CODE = 'contact_opted_out'
+
+/**
+ * True when a business-initiated template must NOT go to this contact:
+ * the customer opted out (replied STOP or was switched off by hand) and
+ * the template is not a utility or authentication message. Opt-out covers
+ * marketing, so order updates, invoices and OTPs still go through. A
+ * template we can't find locally counts as marketing, to stay on the safe
+ * side of Meta's quality rating.
+ */
+export function blocksTemplateForOptOut(
+  contact: { opted_in?: boolean | null } | null | undefined,
+  templateCategory: string | null | undefined,
+): boolean {
+  if (contact?.opted_in !== false) return false
+  const category = (templateCategory ?? '').toUpperCase()
+  return category !== 'UTILITY' && category !== 'AUTHENTICATION'
+}

@@ -26,6 +26,7 @@ import {
 import { useAuth } from '@/hooks/use-auth';
 import { fetchAccountTemplates } from '@/lib/settings/account-catalog';
 import { canEditTemplateCategory } from '@/lib/whatsapp/template-category-edit';
+import { needsOptOutLine, withOptOutLine } from '@/lib/whatsapp/opt-out-line';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -1160,6 +1161,29 @@ export function TemplateManager() {
                 maxLength={TEMPLATE_LIMITS.footerMaxLength}
                 className="bg-muted border-border text-foreground placeholder:text-muted-foreground"
               />
+              {needsOptOutLine(form.category, form.footer_text) && (
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-md bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
+                  <span className="min-w-0 flex-1">{t('optOutHint')}</span>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="h-7 shrink-0 text-xs"
+                    onClick={() =>
+                      setForm({
+                        ...form,
+                        footer_text: withOptOutLine(
+                          form.footer_text,
+                          t('optOutLine'),
+                          TEMPLATE_LIMITS.footerMaxLength,
+                        ),
+                      })
+                    }
+                  >
+                    {t('optOutAdd')}
+                  </Button>
+                </div>
+              )}
             </div>
 
             <div className="space-y-2">

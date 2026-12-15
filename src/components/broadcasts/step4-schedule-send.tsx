@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { WhatsAppQualityWarning } from '@/components/whatsapp/quality-warning';
 import { countAudience, type AudienceConfig } from '@/lib/broadcast-audience';
 import { createClient } from '@/lib/supabase/client';
 import { MessageTemplate } from '@/types';
@@ -51,7 +52,7 @@ export function Step4ScheduleSend({
       setLoadingReach(true);
       try {
         const [c, o] = await Promise.all([
-        countAudience(createClient(), { ...audience, optedInOnly: true }),
+        countAudience(createClient(), { ...audience, optedInOnly: true, skipRecentlyMessaged: true }),
         Promise.resolve(0),
       ]);
       void o;
@@ -85,6 +86,8 @@ export function Step4ScheduleSend({
           {t('scheduleSend.subtitle')}
         </p>
       </div>
+
+      <WhatsAppQualityWarning />
 
       {/* Broadcast Name */}
       <div>
