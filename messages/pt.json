@@ -4143,6 +4143,46 @@
       "errorInvalid": "Digite um celular indiano de 10 dígitos, por exemplo 98765 43210.",
       "errorConsent": "Concorde com o contato para continuar.",
       "errorGeneric": "Algo deu errado. Tente de novo."
+    },
+    "trust": {
+      "title": "Por que negócios indianos podem confiar na FolloUp",
+      "official": {
+        "title": "Plataforma oficial do WhatsApp Business",
+        "desc": "Usa a API oficial do WhatsApp Cloud da Meta, no seu próprio número comercial. Sem apps não oficiais ou truques com QR que bloqueiam números."
+      },
+      "india": {
+        "title": "Seus dados ficam na Índia",
+        "desc": "Conversas e cadastros de clientes ficam em servidores em Mumbai. Só a sua equipe pode vê-los."
+      },
+      "local": {
+        "title": "Uma equipe local em Nagpur",
+        "desc": "Pessoas reais com quem você pode falar por ligação ou WhatsApp no {phone}, em hindi, marati ou inglês."
+      },
+      "honest": {
+        "title": "Preço honesto",
+        "desc": "A Meta cobra as tarifas de mensagens diretamente de você. Não acrescentamos nenhuma margem."
+      }
+    },
+    "showcase": {
+      "title": "Esta é a caixa de entrada real da FolloUp",
+      "subtitle": "Capturas da demo ao vivo, não maquetes. Experimente você mesmo com um toque.",
+      "altDesktop": "Caixa de entrada da FolloUp num notebook: lista de conversas, um pedido de bolo e os dados do cliente",
+      "altPhone": "Conversa da FolloUp no celular com resposta de IA e o cronômetro da janela de 24 horas",
+      "points": {
+        "team": {
+          "title": "Toda conversa tem um responsável",
+          "desc": "Atribua conversas à equipe e use etiquetas, para nenhum cliente ficar esperando."
+        },
+        "customer": {
+          "title": "A história do cliente num relance",
+          "desc": "Pedidos anteriores, total gasto e de onde veio o contato, ao lado da conversa."
+        },
+        "window": {
+          "title": "Nunca perca a janela de 24 horas do WhatsApp",
+          "desc": "Um cronômetro mostra por quanto tempo você ainda pode responder de graça."
+        }
+      },
+      "cta": "Testar a demo"
     }
   },
   "LowCredits": {
