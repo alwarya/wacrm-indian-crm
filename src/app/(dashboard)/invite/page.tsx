@@ -8,7 +8,10 @@ import { useFormatter } from "next-intl";
 
 import { useAuth } from "@/hooks/use-auth";
 import type { ReferralSummary } from "@/app/api/referrals/route";
-import { REFERRAL_REWARD_CREDITS, creditsToInr, withRunningBalance } from "@/lib/referrals/reward";
+import { PLANS } from "@/lib/billing/plans";
+import { REFERRAL_CASHBACK_PERCENT, creditsToInr, referralCashbackCredits, withRunningBalance } from "@/lib/referrals/reward";
+
+const PRO_MONTHLY_INR = PLANS.find((p) => p.id === "pro")?.monthlyInr ?? 0;
 import { cn } from "@/lib/utils";
 
 const HEAD = "grid grid-cols-4 gap-3 bg-[#0b5d4f] px-5 py-3 text-[13px] font-semibold text-white";
@@ -48,8 +51,11 @@ export default function InvitePage() {
   const referrals = server?.referrals ?? [];
   const link = typeof window === "undefined" ? "" : `${window.location.origin}/signup?ref=${code}`;
   const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-  const rewardCredits = format.number(REFERRAL_REWARD_CREDITS);
-  const rewardInr = inr(creditsToInr(REFERRAL_REWARD_CREDITS));
+  const percent = format.number(REFERRAL_CASHBACK_PERCENT);
+  const proPrice = inr(PRO_MONTHLY_INR);
+  const exampleInr = inr(creditsToInr(referralCashbackCredits(PRO_MONTHLY_INR)));
+  const paidCount = referrals.filter((r) => r.credits > 0).length;
+  const paidShare = referrals.length > 0 ? Math.round((paidCount / referrals.length) * 100) : 0;
   const balance = server?.balance ?? 0;
   const transactions = server?.transactions ?? [];
   const rewards = transactions.filter((tx) => tx.kind === "referral_reward");
@@ -82,8 +88,8 @@ export default function InvitePage() {
 
   const stats = [
     { icon: UserPlus, label: t("statReferred"), tone: "text-primary", chip: "bg-[#eaf4f1]", value: String(referrals.length) },
-    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", chip: "bg-[#e3f6ec]", value: "0" },
-    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6366f1]", chip: "bg-[#eceefe]", value: "0%" },
+    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", chip: "bg-[#e3f6ec]", value: String(paidCount) },
+    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6366f1]", chip: "bg-[#eceefe]", value: `${paidShare}%` },
     { icon: Wallet, label: t("statEarned"), tone: "text-[#f5a623]", chip: "bg-[#fef3dc]", value: earnedInr },
   ];
   const tabs = ["referrals", "rewards", "activity"] as const;
@@ -99,7 +105,7 @@ export default function InvitePage() {
         <section className={cn(CARD, "overflow-hidden")}>
           <header className="bg-[#023d39] px-5 py-4 text-white">
             <h2 className="text-lg font-bold">{t("codeTitle")}</h2>
-            <p className="text-[13px] text-white/80">{t("codeDesc", { credits: rewardCredits, amount: rewardInr })}</p>
+            <p className="text-[13px] text-white/80">{t("codeDesc", { percent, example: exampleInr })}</p>
           </header>
           <div className="space-y-4 p-5">
             <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-[#eaf4f1] px-4 py-3">
@@ -144,8 +150,8 @@ export default function InvitePage() {
             </p>
             <p className="text-[15px] font-semibold text-muted-foreground tabular-nums">{t("worth", { amount: inr(creditsToInr(balance)) })}</p>
             <div>
-              <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec]" role="progressbar" aria-valuenow={0} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
-                <div className="h-full w-0 rounded-full bg-primary" />
+              <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec]" role="progressbar" aria-valuenow={paidShare} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
+                <div className="h-full rounded-full bg-primary" style={{ width: `${paidShare}%` }} />
               </div>
               <p className="mt-1.5 text-[13px] text-muted-foreground">{t("walletProgress")}</p>
             </div>
@@ -210,7 +216,7 @@ export default function InvitePage() {
                           r.credits > 0 ? "bg-primary-soft text-primary" : "bg-[#fef3dc] text-[#7a4a00]",
                         )}
                       >
-                        {r.credits > 0 ? t("credited") : t("awaitingWhatsApp")}
+                        {r.credits > 0 ? t("credited") : t("awaitingPayment")}
                       </span>
                     </span>
                     <span className="text-right tabular-nums text-foreground">
@@ -236,7 +242,7 @@ export default function InvitePage() {
               <span className="text-right">{t("colCredits")}</span>
             </div>
             {rewards.length === 0 ? (
-              <p className={EMPTY}>{t("emptyRewards", { credits: rewardCredits })}</p>
+              <p className={EMPTY}>{t("emptyRewards", { percent })}</p>
             ) : (
               <ul>
                 {rewards.map((tx) => (
@@ -284,7 +290,7 @@ export default function InvitePage() {
         <h2 className="text-lg font-bold text-foreground">{t("howTitle")}</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-5 text-[15px] text-muted-foreground marker:font-semibold marker:text-primary">
           <li>{t("how1")}</li>
-          <li>{t("how2", { credits: rewardCredits, amount: rewardInr })}</li>
+          <li>{t("how2", { percent, price: proPrice, example: exampleInr })}</li>
           <li>{t("how3", { price: format.number(creditsToInr(1), { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}</li>
         </ol>
       </section>
