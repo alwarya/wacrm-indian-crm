@@ -139,6 +139,7 @@ export function explainSendError(input: SendErrorInput): SendErrorInfo {
   if (input.appCode === WINDOW_CLOSED_CODE) {
     return { kind: 'window_closed', action: 'pick_template', code, raw }
   }
+  if (input.appCode === 'contact_opted_out') return { kind: 'opted_out', action: 'none', code, raw }
   if (input.appCode === 'whatsapp_not_configured' || (raw && /whatsapp not configured/i.test(raw))) {
     return { kind: 'not_connected', action: 'open_settings', code, raw }
   }

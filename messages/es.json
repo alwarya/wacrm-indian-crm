@@ -2216,7 +2216,10 @@
       "filtersTitle": "Filtros",
       "filterStatus": "Estado",
       "filterCategory": "Industria / categoría",
-      "yourTemplates": "Tus plantillas"
+      "yourTemplates": "Tus plantillas",
+      "optOutLine": "Responde STOP para darte de baja",
+      "optOutHint": "Indica a tus clientes cómo dejar de recibir marketing. Así mantienes buena la calificación de tu número de WhatsApp.",
+      "optOutAdd": "Añadir línea STOP"
     },
     "roles": {
       "admin": "Administrador",
@@ -3152,7 +3155,8 @@
       "notConfigured": "WhatsApp no está configurado para esta cuenta",
       "dbInsertFailed": "enviado a Meta, pero falló el guardado en la base de datos: {message}",
       "conversationLookupFailed": "falló la búsqueda de la conversación: {message}",
-      "conversationNotFound": "conversación no encontrada en esta cuenta"
+      "conversationNotFound": "conversación no encontrada en esta cuenta",
+      "optedOut": "Este cliente se dio de baja de los mensajes de marketing. Envía una plantilla de utilidad o espera a que te escriba."
     },
     "engine": {
       "needsContact": "{step} necesita un contacto",

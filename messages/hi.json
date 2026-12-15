@@ -791,7 +791,10 @@
       "filtersTitle": "फ़िल्टर",
       "filterStatus": "स्थिति",
       "filterCategory": "इंडस्ट्री / कैटेगरी",
-      "yourTemplates": "आपके टेम्पलेट"
+      "yourTemplates": "आपके टेम्पलेट",
+      "optOutLine": "मैसेज बंद करने के लिए STOP लिखें",
+      "optOutHint": "ग्राहकों को बताएं कि मार्केटिंग मैसेज कैसे बंद करें। इससे आपके WhatsApp नंबर की रेटिंग अच्छी रहती है।",
+      "optOutAdd": "STOP लाइन जोड़ें"
     },
     "roles": {
       "admin": "एडमिन",
@@ -3397,7 +3400,8 @@
       "notConfigured": "इस अकाउंट के लिए WhatsApp सेट नहीं है",
       "dbInsertFailed": "Meta को भेज दिया गया, पर डेटाबेस में जोड़ना विफल रहा: {message}",
       "conversationLookupFailed": "बातचीत खोजना विफल: {message}",
-      "conversationNotFound": "इस अकाउंट के लिए बातचीत नहीं मिली"
+      "conversationNotFound": "इस अकाउंट के लिए बातचीत नहीं मिली",
+      "optedOut": "इस ग्राहक ने मार्केटिंग मैसेज बंद करवाए हैं। यूटिलिटी टेम्पलेट भेजें, या उनके मैसेज का इंतज़ार करें।"
     },
     "engine": {
       "needsContact": "{step} के लिए संपर्क चाहिए",

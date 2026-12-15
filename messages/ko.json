@@ -2216,7 +2216,10 @@
       "filtersTitle": "필터",
       "filterStatus": "상태",
       "filterCategory": "업종 / 카테고리",
-      "yourTemplates": "내 템플릿"
+      "yourTemplates": "내 템플릿",
+      "optOutLine": "수신 거부는 STOP 회신",
+      "optOutHint": "마케팅 메시지를 끄는 방법을 고객에게 알려 주세요. WhatsApp 번호 품질 등급을 지키는 데 도움이 됩니다.",
+      "optOutAdd": "STOP 문구 추가"
     },
     "roles": {
       "admin": "관리자",
@@ -3152,7 +3155,8 @@
       "notConfigured": "이 계정에 WhatsApp이 설정되어 있지 않습니다",
       "dbInsertFailed": "Meta로 전송되었지만 DB 저장에 실패했습니다: {message}",
       "conversationLookupFailed": "대화 조회에 실패했습니다: {message}",
-      "conversationNotFound": "이 계정에서 대화를 찾을 수 없습니다"
+      "conversationNotFound": "이 계정에서 대화를 찾을 수 없습니다",
+      "optedOut": "이 고객은 마케팅 메시지 수신을 거부했습니다. 유틸리티 템플릿을 보내거나 고객의 메시지를 기다리세요."
     },
     "engine": {
       "needsContact": "{step}에는 연락처가 필요합니다",

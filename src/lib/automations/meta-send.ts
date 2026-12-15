@@ -17,6 +17,7 @@ import {
   templateHeaderMediaUrl,
 } from '@/lib/whatsapp/template-body'
 import { supabaseAdmin } from './admin-client'
+import { blocksTemplateForOptOut } from '@/lib/whatsapp/opt-status'
 import { isDemoClient } from '@/lib/demo/mode'
 import { getT } from '@/lib/i18n/translate'
 import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign'
@@ -128,7 +129,7 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
   // new tenancy column.
   const { data: contact, error: contactErr } = await db
     .from('contacts')
-    .select('id, phone, wa_user_id')
+    .select('id, phone, wa_user_id, opted_in')
     .eq('id', input.contactId)
     .eq('account_id', input.accountId)
     .maybeSingle()
@@ -163,6 +164,10 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
           )
         ).row
       : null
+
+  if (input.kind === 'template' && blocksTemplateForOptOut(contact, templateRow?.category)) {
+    throw new Error(t('send.optedOut'))
+  }
 
   let waMessageId = ''
 
