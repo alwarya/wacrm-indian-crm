@@ -193,7 +193,7 @@ export default async function HomePage() {
             <p className="mt-3 text-[13px] text-muted-foreground">{t("hero.note")}</p>
             <LanguageChips label={t("hero.languages")} />
           </div>
-          <ChatPreview />
+          <ChatPreview t={t} />
         </section>
 
         <section id="demo" className="scroll-mt-6 bg-primary-soft py-14">
@@ -338,42 +338,40 @@ export default async function HomePage() {
 }
 
 /**
- * Static WhatsApp-style chat showing the everyday job FolloUp does: a
- * Hinglish order, a UPI advance link and a paid receipt. Decorative only.
+ * Static WhatsApp-style chat showing the everyday job FolloUp does: an
+ * order, a UPI advance link and a paid receipt. Written in the page's
+ * language (Landing.chat), so the language chips switch it too.
+ * Decorative only.
  */
-function ChatPreview() {
+function ChatPreview({ t }: { t: (key: string) => string }) {
   return (
     <div aria-hidden className="mx-auto w-full max-w-[340px] rounded-[2rem] border border-border bg-card p-2 shadow-[0_8px_40px_rgba(3,62,46,0.14)]">
       <div className="overflow-hidden rounded-[1.6rem] bg-[#efeae2]">
         <div className="flex items-center gap-3 bg-[#023d39] px-4 py-3 text-white">
-          <span className="flex size-9 items-center justify-center rounded-full bg-white/15 text-sm font-bold">P</span>
+          <span className="flex size-9 items-center justify-center rounded-full bg-white/15 text-sm font-bold">{t("chat.initial")}</span>
           <div className="leading-tight">
-            <p className="text-sm font-semibold">Priya Deshmukh</p>
-            <p className="text-xs text-white/70">Cake order · Follow-up today</p>
+            <p className="text-sm font-semibold">{t("chat.name")}</p>
+            <p className="text-xs text-white/70">{t("chat.status")}</p>
           </div>
         </div>
         <div className="space-y-2 px-3 py-4 text-[13.5px] leading-snug text-[#111b21]">
-          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">
-            2 kg chocolate cake Saturday 5 baje tak mil jayega?
-          </p>
-          <p className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 shadow-sm">
-            Haan ji! ₹1,400 total. ₹500 advance ka UPI link bhej rahe hain 👇
-          </p>
+          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">{t("chat.ask")}</p>
+          <p className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 shadow-sm">{t("chat.reply")}</p>
           <div className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] p-1.5 shadow-sm">
             <div className="flex items-center gap-2 rounded-md bg-white px-3 py-2">
               <span className="flex size-8 items-center justify-center rounded-full bg-[#e6f2ed] text-[#0b5c4a]">
                 <IndianRupee className="size-4" />
               </span>
               <div className="leading-tight">
-                <p className="text-[13px] font-semibold">Pay ₹500 advance</p>
-                <p className="text-[11px] text-[#667781]">UPI · Priya&apos;s Cakes</p>
+                <p className="text-[13px] font-semibold">{t("chat.payTitle")}</p>
+                <p className="text-[11px] text-[#667781]">{t("chat.payMeta")}</p>
               </div>
             </div>
           </div>
-          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">Paid ✅ Thank you!</p>
+          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">{t("chat.paid")}</p>
           <p className="mx-auto flex w-fit items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11.5px] font-semibold text-[#0b5c4a]">
             <CheckCheck className="size-3.5" />
-            ₹500 received · tagged Cake-Order
+            {t("chat.receipt")}
           </p>
         </div>
       </div>
