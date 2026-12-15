@@ -328,6 +328,7 @@ export function useBroadcastSending(): UseBroadcastSendingReturn {
       const contacts = await resolveAudience({
         ...payload.audience,
         optedInOnly: true,
+        skipRecentlyMessaged: true,
       });
 
       if (contacts.length === 0) {

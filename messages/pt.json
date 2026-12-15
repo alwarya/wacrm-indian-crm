@@ -1327,7 +1327,9 @@
         "audienceSummary": "Resumo do público",
         "calculating": "Calculando…",
         "estimatedRecipients": "destinatários estimados",
-        "selectTypeForEstimate": "Selecione um tipo de público para ver a estimativa."
+        "selectTypeForEstimate": "Selecione um tipo de público para ver a estimativa.",
+        "qualityProtection": "A proteção de qualidade está ativa: quem respondeu STOP e quem recebeu uma transmissão nas últimas 24 horas fica de fora.",
+        "qualityProtectionSkipped": "Fora agora: {optedOut} disseram STOP, {recent} receberam uma transmissão hoje."
       },
       "personalize": {
         "title": "Personalizar variáveis",
@@ -4205,5 +4207,14 @@
       "title": "Experimente o FolloUp grátis",
       "subtitle": "Comece no plano grátis ou fale conosco no WhatsApp e ajudamos na configuração."
     }
+  },
+  "WhatsAppQuality": {
+    "titleMedium": "A qualidade do seu número de WhatsApp está média",
+    "titleLow": "A qualidade do seu número de WhatsApp está baixa",
+    "why": "Clientes estão bloqueando ou denunciando suas mensagens. Se não melhorar, a Meta pode reduzir quantas pessoas você pode contatar por dia.",
+    "tipOptIn": "Envie ofertas só para clientes que aceitaram recebê-las.",
+    "tipFewer": "Envie menos transmissões. Espaçe por dias, não por horas.",
+    "tipTemplates": "Confira os modelos adicionados nos últimos 7 dias e coloque uma linha \"Responda STOP\" nas ofertas.",
+    "checkTemplates": "Ver modelos"
   }
 }

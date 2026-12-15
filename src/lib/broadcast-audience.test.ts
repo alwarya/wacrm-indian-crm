@@ -46,6 +46,10 @@ function cappedPostgrest(tables: Record<string, Row[]>) {
           filters.push((row) => row[col] !== value);
           return builder;
         },
+        gte(col: string, value: string) {
+          filters.push((row) => String(row[col] ?? '') >= value);
+          return builder;
+        },
         ilike(col: string, pattern: string) {
           const needle = pattern.replace(/%/g, '').toLowerCase();
           filters.push((row) =>
@@ -378,5 +382,32 @@ describe('countAudience', () => {
       }),
     ).toBeNull();
     expect(await countAudience(db, { type: 'csv' })).toBeNull();
+  });
+});
+
+describe('skipRecentlyMessaged (Meta quality guidance)', () => {
+  const now = Date.now();
+  const hoursAgo = (h: number) => new Date(now - h * 3600_000).toISOString();
+  const all = contacts(4);
+  const recipients: Row[] = [
+    { id: 'r1', contact_id: all[0].id, status: 'delivered', created_at: hoursAgo(2) },
+    { id: 'r2', contact_id: all[1].id, status: 'failed', created_at: hoursAgo(2) },
+    { id: 'r3', contact_id: all[2].id, status: 'read', created_at: hoursAgo(30) },
+  ];
+
+  it('skips only contacts that got a non-failed broadcast in the last 24h', async () => {
+    const { db } = cappedPostgrest({ contacts: all, broadcast_recipients: recipients });
+    const result = await resolveAudienceContacts(
+      db,
+      { type: 'all', skipRecentlyMessaged: true },
+      noCsv,
+    );
+    expect(result.map((c) => c.id).sort()).toEqual([all[1].id, all[2].id, all[3].id].sort());
+  });
+
+  it('leaves the audience alone when the guard is off', async () => {
+    const { db } = cappedPostgrest({ contacts: all, broadcast_recipients: recipients });
+    const result = await resolveAudienceContacts(db, { type: 'all' }, noCsv);
+    expect(result).toHaveLength(4);
   });
 });

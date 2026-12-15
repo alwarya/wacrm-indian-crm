@@ -1327,7 +1327,9 @@
         "audienceSummary": "Resumen de la audiencia",
         "calculating": "Calculando…",
         "estimatedRecipients": "destinatarios estimados",
-        "selectTypeForEstimate": "Selecciona un tipo de audiencia para ver la estimación."
+        "selectTypeForEstimate": "Selecciona un tipo de audiencia para ver la estimación.",
+        "qualityProtection": "La protección de calidad está activa: se omiten quienes respondieron STOP y quienes recibieron una difusión en las últimas 24 horas.",
+        "qualityProtectionSkipped": "Omitidos ahora: {optedOut} dijeron STOP, {recent} recibieron una difusión hoy."
       },
       "personalize": {
         "title": "Personalizar variables",
@@ -4205,5 +4207,14 @@
       "title": "Prueba FolloUp gratis",
       "subtitle": "Empieza con el plan gratis o escríbenos por WhatsApp y te ayudamos a configurarlo."
     }
+  },
+  "WhatsAppQuality": {
+    "titleMedium": "La calidad de tu número de WhatsApp es media",
+    "titleLow": "La calidad de tu número de WhatsApp es baja",
+    "why": "Los clientes están bloqueando o denunciando tus mensajes. Si no mejora, Meta puede reducir a cuántas personas puedes escribir al día.",
+    "tipOptIn": "Envía ofertas solo a clientes que aceptaron recibirlas.",
+    "tipFewer": "Envía menos difusiones. Sepáralas por días, no por horas.",
+    "tipTemplates": "Revisa las plantillas añadidas en los últimos 7 días y agrega una línea \"Responde STOP\" a las ofertas.",
+    "checkTemplates": "Revisar plantillas"
   }
 }

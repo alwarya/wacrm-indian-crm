@@ -30,6 +30,7 @@ import { ConnectWhatsAppModal } from '@/components/dashboard/connect-whatsapp-mo
 import { ConnectWhatsAppCard } from '@/components/dashboard/connect-whatsapp-card'
 import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
+import { WhatsAppQualityWarning } from '@/components/whatsapp/quality-warning'
 import { ResourceCards } from '@/components/dashboard/resource-cards'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
@@ -152,6 +153,8 @@ function DashboardPageInner() {
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       <ConnectWhatsAppModal />
+
+      <WhatsAppQualityWarning />
 
       {/* Today's numbers come first: who is waiting and how the business is doing. */}
       {!(data && needsSetup(data.setup)) ? (
