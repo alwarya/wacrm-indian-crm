@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 
 import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
+import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { BUSINESS } from "@/lib/legal/business";
@@ -14,6 +15,7 @@ export default async function LegalLayout({ children }: { children: ReactNode })
   return (
     <div className="min-h-screen bg-background">
       <GoogleTagManager />
+      <MicrosoftClarity />
       <header className="border-b border-border bg-card">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link href="/" aria-label={BUSINESS.brandName} className="rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
