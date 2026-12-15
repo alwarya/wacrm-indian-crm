@@ -157,16 +157,23 @@ export async function exchangeSignupCode(args: {
   return data.access_token
 }
 
+export interface SignupTokenInfo {
+  /** WABA ids the customer shared with our app (granular scopes). */
+  wabaIds: string[]
+  /** When the token expires (ISO), or null when it never does. */
+  expiresAt: string | null
+}
+
 /**
- * The WABA ids the customer shared with our app, read from the token's
- * granular scopes. Order follows Meta's answer; the first is the one
- * just set up in the flow in practice.
+ * Read the token's shared WABA ids and expiry from debug_token. Order
+ * follows Meta's answer; the first WABA is the one just set up in the
+ * flow in practice.
  */
-export async function sharedWabaIds(args: {
+export async function inspectSignupToken(args: {
   token: string
   appId: string
   appSecret: string
-}): Promise<string[]> {
+}): Promise<SignupTokenInfo> {
   const url = new URL(`${GRAPH}/debug_token`)
   url.searchParams.set('input_token', args.token)
   const response = await fetch(url, {
@@ -175,9 +182,37 @@ export async function sharedWabaIds(args: {
   })
   if (!response.ok) throw await graphError(response, 'debug_token failed')
   const data = (await response.json()) as {
-    data?: { granular_scopes?: { scope?: string; target_ids?: string[] }[] }
+    data?: {
+      expires_at?: number
+      granular_scopes?: { scope?: string; target_ids?: string[] }[]
+    }
   }
-  return wabaIdsFromScopes(data.data?.granular_scopes ?? [])
+  return {
+    wabaIds: wabaIdsFromScopes(data.data?.granular_scopes ?? []),
+    expiresAt: tokenExpiryIso(data.data?.expires_at),
+  }
+}
+
+/** Meta's `expires_at` (unix seconds, 0 = never) as ISO, or null. */
+export function tokenExpiryIso(expiresAt: number | undefined): string | null {
+  if (typeof expiresAt !== 'number' || !Number.isFinite(expiresAt) || expiresAt <= 0) return null
+  return new Date(expiresAt * 1000).toISOString()
+}
+
+/** Days before expiry when Settings starts asking to reconnect. */
+export const TOKEN_WARN_DAYS = 10
+
+/** 'expired', 'expiring' (within TOKEN_WARN_DAYS) or null. */
+export function tokenExpiryState(
+  expiresAt: string | null | undefined,
+  now: number = Date.now(),
+): 'expired' | 'expiring' | null {
+  if (!expiresAt) return null
+  const t = new Date(expiresAt).getTime()
+  if (!Number.isFinite(t)) return null
+  if (t <= now) return 'expired'
+  if (t - now <= TOKEN_WARN_DAYS * 86_400_000) return 'expiring'
+  return null
 }
 
 export function wabaIdsFromScopes(

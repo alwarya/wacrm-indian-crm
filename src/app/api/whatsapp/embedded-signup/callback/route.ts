@@ -17,7 +17,7 @@ import {
   embeddedSignupRedirectUri,
   exchangeSignupCode,
   newRegistrationPin,
-  sharedWabaIds,
+  inspectSignupToken,
   type SignupOutcome,
 } from '@/lib/whatsapp/embedded-signup'
 
@@ -104,8 +104,13 @@ export async function GET(request: NextRequest) {
     }
 
     let wabaIds: string[]
+    let tokenExpiresAt: string | null
     try {
-      wabaIds = await sharedWabaIds({ token, appId: env.appId, appSecret: env.appSecret })
+      ;({ wabaIds, expiresAt: tokenExpiresAt } = await inspectSignupToken({
+        token,
+        appId: env.appId,
+        appSecret: env.appSecret,
+      }))
     } catch (err) {
       logMeta('debug_token', err)
       return done('failed')
@@ -200,6 +205,14 @@ export async function GET(request: NextRequest) {
       console.error('[embedded-signup] save failed:', saveError.message)
       return done('failed')
     }
+
+    // Separate write so a database without migration 083 still saves
+    // the connection itself.
+    const { error: expiryErr } = await supabase
+      .from('whatsapp_config')
+      .update({ access_token_expires_at: tokenExpiresAt })
+      .eq('account_id', accountId)
+    if (expiryErr) console.warn('[embedded-signup] token expiry not saved:', expiryErr.message)
 
     return done(registrationError ? 'connected_unregistered' : 'connected')
   } catch (error) {

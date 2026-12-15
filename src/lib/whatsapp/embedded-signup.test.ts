@@ -8,7 +8,9 @@ import {
   isSignupOutcome,
   newRegistrationPin,
   newSignupState,
-  sharedWabaIds,
+  inspectSignupToken,
+  tokenExpiryIso,
+  tokenExpiryState,
   stateCookieValue,
   wabaIdsFromScopes,
 } from './embedded-signup';
@@ -92,6 +94,7 @@ describe('graph calls', () => {
       vi.fn().mockResolvedValue(
         json(200, {
           data: {
+            expires_at: 1800000000,
             granular_scopes: [
               { scope: 'business_management', target_ids: ['111'] },
               { scope: 'whatsapp_business_messaging', target_ids: ['222', '333'] },
@@ -101,10 +104,24 @@ describe('graph calls', () => {
         }),
       ),
     );
-    await expect(sharedWabaIds({ token: 't', appId: 'a', appSecret: 's' })).resolves.toEqual([
-      '222',
-      '333',
-    ]);
+    await expect(inspectSignupToken({ token: 't', appId: 'a', appSecret: 's' })).resolves.toEqual({
+      wabaIds: ['222', '333'],
+      expiresAt: new Date(1800000000 * 1000).toISOString(),
+    });
+  });
+});
+
+describe('token expiry', () => {
+  it('treats 0 or missing as never', () => {
+    expect(tokenExpiryIso(0)).toBeNull();
+    expect(tokenExpiryIso(undefined)).toBeNull();
+  });
+  it('warns within 10 days and after expiry', () => {
+    const now = Date.parse('2027-01-01T00:00:00Z');
+    expect(tokenExpiryState(null, now)).toBeNull();
+    expect(tokenExpiryState('2027-02-01T00:00:00Z', now)).toBeNull();
+    expect(tokenExpiryState('2027-01-08T00:00:00Z', now)).toBe('expiring');
+    expect(tokenExpiryState('2026-12-31T00:00:00Z', now)).toBe('expired');
   });
 });
 

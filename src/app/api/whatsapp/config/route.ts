@@ -604,6 +604,14 @@ export async function POST(request: Request) {
       if (hashErr) console.warn('[whatsapp/config] verify_token_hash not saved:', hashErr.message)
     }
 
+    // A manually pasted token has no known expiry; clear any left from a
+    // Connect with Facebook signup. Separate write (migration 083).
+    const { error: expiryErr } = await supabase
+      .from('whatsapp_config')
+      .update({ access_token_expires_at: null })
+      .eq('account_id', accountId)
+    if (expiryErr) console.warn('[whatsapp/config] token expiry not cleared:', expiryErr.message)
+
     if (registrationError) {
       // Save succeeded but the number isn't actually live. Return
       // 200 with a structured error so the UI can show the specific

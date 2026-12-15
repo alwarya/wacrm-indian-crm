@@ -350,6 +350,8 @@ export interface WhatsAppConfig {
   registered_at?: string;
   /** Set when POST /{waba_id}/subscribed_apps last succeeded. */
   subscribed_apps_at?: string;
+  /** When access_token expires (Embedded Signup tokens: 60 days). Null = never / unknown. */
+  access_token_expires_at?: string | null;
   /** Last error from /register; cleared on success. */
   last_registration_error?: string;
   /**

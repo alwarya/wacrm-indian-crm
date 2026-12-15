@@ -7,7 +7,11 @@ import { CheckCircle2, AlertTriangle, ExternalLink } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { isSignupOutcome, type SignupOutcome } from '@/lib/whatsapp/embedded-signup';
+import {
+  isSignupOutcome,
+  tokenExpiryState,
+  type SignupOutcome,
+} from '@/lib/whatsapp/embedded-signup';
 
 const START_URL = '/api/whatsapp/embedded-signup/start';
 
@@ -19,9 +23,12 @@ const START_URL = '/api/whatsapp/embedded-signup/start';
 export function EmbeddedSignupCard({
   canEdit,
   onConnected,
+  tokenExpiresAt,
 }: {
   canEdit: boolean;
   onConnected?: () => void;
+  /** whatsapp_config.access_token_expires_at, for the reconnect warning. */
+  tokenExpiresAt?: string | null;
 }) {
   const t = useTranslations('Settings.whatsapp.embedded');
   const router = useRouter();
@@ -54,6 +61,10 @@ export function EmbeddedSignupCard({
   }, [searchParams, router, onConnected, outcome]);
 
   const good = outcome === 'connected' || outcome === 'demo';
+  const expiry = tokenExpiryState(tokenExpiresAt);
+  const expiryDate = tokenExpiresAt
+    ? new Date(tokenExpiresAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+    : '';
 
   return (
     <>
@@ -75,6 +86,33 @@ export function EmbeddedSignupCard({
               <AlertDescription className="text-muted-foreground text-sm">
                 {t(`result.${outcome}.body`)}
               </AlertDescription>
+            </div>
+          </div>
+        </Alert>
+      )}
+
+      {expiry && (
+        <Alert
+          role="alert"
+          className={`rounded-xl bg-card ${expiry === 'expired' ? 'border-status-critical/40' : 'border-status-warning/40'}`}
+        >
+          <div className="flex items-start gap-3">
+            <AlertTriangle
+              className={`size-5 mt-0.5 shrink-0 ${expiry === 'expired' ? 'text-status-critical' : 'text-status-warning'}`}
+              aria-hidden
+            />
+            <div className="flex-1 min-w-0">
+              <AlertTitle className="text-foreground font-semibold mb-1">
+                {t(`expiry.${expiry}.title`)}
+              </AlertTitle>
+              <AlertDescription className="text-muted-foreground text-sm">
+                {t(`expiry.${expiry}.body`, { date: expiryDate })}
+              </AlertDescription>
+              {enabled && canEdit && (
+                <a href={START_URL} className={`${buttonVariants({ size: 'sm' })} mt-3`}>
+                  {t('expiry.reconnect')}
+                </a>
+              )}
             </div>
           </div>
         </Alert>
