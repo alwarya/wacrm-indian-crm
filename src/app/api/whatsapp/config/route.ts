@@ -655,7 +655,7 @@ export async function POST(request: Request) {
  * DELETE /api/whatsapp/config
  *
  * Removes the authenticated user's WhatsApp configuration row.
- * Used by the "Reset Configuration" button to recover from a corrupted
+ * Used by "Disconnect" in Settings, and by "Reset Configuration" to recover from a corrupted
  * encrypted token (mismatched ENCRYPTION_KEY across environments).
  */
 export async function DELETE() {

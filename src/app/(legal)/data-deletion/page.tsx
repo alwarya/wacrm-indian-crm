@@ -46,7 +46,7 @@ export default function DataDeletionPage() {
           conversations are removed with them.
         </li>
         <li>
-          <b>WhatsApp connection:</b> open Settings &rarr; WhatsApp number and choose Reset Configuration. This deletes
+          <b>WhatsApp connection:</b> open Settings &rarr; WhatsApp number and choose Disconnect. This deletes
           the saved WhatsApp access token and number details.
         </li>
         <li>
