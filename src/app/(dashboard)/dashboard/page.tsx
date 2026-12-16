@@ -28,6 +28,7 @@ import { MessageVolumeCard } from '@/components/dashboard/message-volume-card'
 import { FreePlanBanner } from '@/components/billing/free-plan-banner'
 import { ConnectWhatsAppModal } from '@/components/dashboard/connect-whatsapp-modal'
 import { ConnectWhatsAppCard } from '@/components/dashboard/connect-whatsapp-card'
+import { DailyTipCard } from '@/components/dashboard/daily-tip-card'
 import { MorningCockpit } from '@/components/dashboard/morning-cockpit'
 import { OverviewHeader } from '@/components/dashboard/overview-header'
 import { WhatsAppQualityWarning } from '@/components/whatsapp/quality-warning'
@@ -161,6 +162,7 @@ function DashboardPageInner() {
         <>
           <AttentionRow data={data} now={now} onlineCount={onlineCount} />
           <KpiRow data={data} currency={defaultCurrency} />
+          <DailyTipCard />
         </>
       ) : null}
 

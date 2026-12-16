@@ -3578,7 +3578,48 @@
     "details": "Show",
     "detailsHide": "Hide",
     "reminderToast": "{count} customers are waiting for you",
-    "reminderToastDesc": "Your daily 10 AM (IST) follow-up reminder"
+    "reminderToastDesc": "Your daily 10 AM (IST) follow-up reminder",
+    "dayPart": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "festivalSoon": "{festival} in {days, plural, one {{count} day} other {{count} days}}",
+    "festivalTomorrow": "{festival} is tomorrow",
+    "festivalToday": "Happy {festival}!",
+    "festivalCta": "Plan a festive offer",
+    "tipTitle": "Today's tip",
+    "festival": {
+      "christmas": "Christmas",
+      "newYear": "New Year",
+      "sankranti": "Makar Sankranti",
+      "republicDay": "Republic Day",
+      "shivaratri": "Maha Shivaratri",
+      "eid": "Eid",
+      "holi": "Holi",
+      "gudiPadwa": "Gudi Padwa",
+      "ramNavami": "Ram Navami",
+      "akshayaTritiya": "Akshaya Tritiya",
+      "bakrid": "Bakrid",
+      "independenceDay": "Independence Day",
+      "rakhi": "Raksha Bandhan",
+      "janmashtami": "Janmashtami",
+      "ganesh": "Ganesh Chaturthi",
+      "navratri": "Navratri",
+      "dussehra": "Dussehra",
+      "dhanteras": "Dhanteras",
+      "diwali": "Diwali"
+    },
+    "tips": {
+      "t0": "Reply in the first few minutes. A quick answer often wins the order before the customer asks another shop.",
+      "t1": "Keep your price list, shop timings and Google Maps link ready, so common questions take one tap to answer.",
+      "t2": "Send a short voice note when a customer seems unsure. Hearing you builds trust faster than text.",
+      "t3": "Ask happy customers for a Google review while the chat is still fresh.",
+      "t4": "Plan festival offers a week early. Customers start asking before the festival, not on the day.",
+      "t5": "If a customer goes quiet, send one polite follow-up after two days. Many come back.",
+      "t6": "Message only customers who agreed to hear from you. It keeps your WhatsApp number in good standing.",
+      "t7": "Share your UPI details right after an order is confirmed, so the customer can pay at once."
+    }
   },
   "DemoBanner": {
     "text": "DEMO - Your Real Data Will Look Like This",
