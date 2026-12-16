@@ -82,7 +82,7 @@ export default function RolePage() {
             <span
               className={cn(
                 "flex size-9 items-center justify-center rounded-full text-sm font-bold",
-                i <= step ? "bg-primary text-primary-foreground" : "bg-[#e4ecec] text-muted-foreground",
+                i <= step ? "bg-primary text-primary-foreground" : "bg-[#e4ecec] dark:bg-muted text-muted-foreground",
               )}
               aria-current={i === step ? "step" : undefined}
             >
@@ -134,7 +134,7 @@ export default function RolePage() {
                 </button>
               </div>
             </label>
-            <p id="role-pw-note" className="rounded-lg border border-dashed border-primary/40 bg-[#eaf4f1] px-4 py-3 text-sm text-muted-foreground">
+            <p id="role-pw-note" className="rounded-lg border border-dashed border-primary/40 bg-[#eaf4f1] dark:bg-primary-soft px-4 py-3 text-sm text-muted-foreground">
               {t("passwordNote")}
             </p>
             <div className="flex justify-end">
@@ -161,7 +161,7 @@ export default function RolePage() {
                   onClick={() => setRole(r)}
                   className={cn(
                     "cursor-pointer rounded-xl border-2 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    role === r ? "border-primary bg-[#eaf4f1]" : "border-border hover:border-primary/40",
+                    role === r ? "border-primary bg-[#eaf4f1] dark:bg-primary-soft" : "border-border hover:border-primary/40",
                   )}
                 >
                   <span className="block text-base font-semibold text-foreground">{t(`roles.${r}.name`)}</span>
@@ -189,7 +189,7 @@ export default function RolePage() {
               <h2 className="text-2xl font-bold text-foreground">{t("step3.heading")}</h2>
               <p className="mt-1 text-[15px] text-muted-foreground">{t("step3.hint", { name: name.trim() })}</p>
             </div>
-            <div className="flex items-center gap-2 rounded-lg border border-dashed border-primary/40 bg-[#eaf4f1] p-3">
+            <div className="flex items-center gap-2 rounded-lg border border-dashed border-primary/40 bg-[#eaf4f1] dark:bg-primary-soft p-3">
               <code className="min-w-0 flex-1 truncate text-left text-sm text-foreground">{url}</code>
               <Button variant="outline" onClick={copy}>
                 <Copy className="size-4" aria-hidden /> {t("copy")}

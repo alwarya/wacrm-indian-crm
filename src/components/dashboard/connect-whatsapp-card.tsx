@@ -33,7 +33,7 @@ export function ConnectWhatsAppCard() {
         </div>
       </header>
       <div className="space-y-4 p-6">
-        <div className="rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] px-5 py-4">
+        <div className="rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] dark:bg-primary-soft px-5 py-4">
           <p className="mb-2 flex items-center gap-2 text-[15px] font-bold text-foreground">
             <Info className="size-4 text-primary" aria-hidden />
             {t("stepsTitle")}

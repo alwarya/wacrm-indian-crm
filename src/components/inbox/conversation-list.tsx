@@ -567,7 +567,7 @@ function ConversationItem({
     conversation.status === "closed"
       ? { label: t("statusClosed"), className: "bg-muted text-muted-foreground" }
       : conversation.status === "pending"
-        ? { label: t("statusPending"), className: "bg-[#fef3c7] text-[#92400e]" }
+        ? { label: t("statusPending"), className: "bg-[#fef3c7] dark:bg-amber-500/15 text-[#92400e] dark:text-amber-200" }
         : isAwaitingReply(conversation)
           ? { label: t("needsReply"), className: "bg-primary-soft text-primary" }
           : null;

@@ -91,7 +91,7 @@ export function ConnectWhatsAppModal() {
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-5 sm:px-7 sm:pb-7 sm:pt-6">
           <h3 className="text-lg font-bold text-foreground sm:text-xl">{t("setupHeading")}</h3>
-          <div className="mt-4 rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] px-5 py-4">
+          <div className="mt-4 rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] dark:bg-primary-soft px-5 py-4">
             <p className="mb-2 flex items-center gap-2 text-[15px] font-bold text-foreground">
               <Info className="size-4 text-primary" aria-hidden />
               {t("stepsTitle")}

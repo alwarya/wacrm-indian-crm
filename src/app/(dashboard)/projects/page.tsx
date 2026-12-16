@@ -49,7 +49,7 @@ export default function ProjectsPage() {
             </div>
           </div>
           <div className="mt-4 flex items-center justify-between">
-            <span className="rounded-full bg-[#eaf4f1] px-3 py-1 text-xs font-semibold text-primary">{t("current")}</span>
+            <span className="rounded-full bg-[#eaf4f1] dark:bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">{t("current")}</span>
             {accountRole ? <span className="text-sm capitalize text-muted-foreground">{accountRole}</span> : null}
           </div>
           <Link

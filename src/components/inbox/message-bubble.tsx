@@ -268,7 +268,7 @@ function MessageContent({
             className={cn(
               "mb-1 inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium",
               isAgent
-                ? "bg-black/10 text-[#111b21]"
+                ? "bg-black/10 text-[#111b21] dark:bg-white/10 dark:text-[#e9edef]"
                 : "bg-primary/20 text-primary",
             )}
           >
@@ -293,7 +293,7 @@ function MessageContent({
             <p
               className={cn(
                 "mt-1 break-words text-xs",
-                isAgent ? "text-[#111b21]/60" : "text-muted-foreground",
+                isAgent ? "text-[#111b21]/60 dark:text-[#e9edef]/60" : "text-muted-foreground",
               )}
             >
               {view.footer}
@@ -314,7 +314,7 @@ function MessageContent({
                     className={cn(
                       "flex items-center justify-center gap-1.5 border-t py-1.5 text-sm font-medium first:border-t-0",
                       isAgent
-                        ? "border-black/15 text-[#111b21]"
+                        ? "border-black/15 text-[#111b21] dark:border-white/15 dark:text-[#e9edef]"
                         : "border-border text-primary",
                     )}
                   >
@@ -449,7 +449,7 @@ export function MessageBubble({
           // never push the bubble wider than the row on a phone.
           "relative max-w-full rounded-2xl px-3 py-2",
           isAgent
-            ? "rounded-br-md bg-[#d9fdd3] text-[#111b21]"
+            ? "rounded-br-md bg-[#d9fdd3] text-[#111b21] dark:bg-[#005c4b] dark:text-[#e9edef]"
             : "rounded-bl-md bg-card text-foreground shadow-[0_1px_0.5px_rgb(0_0_0/0.1)]",
         )}
       >
@@ -479,7 +479,7 @@ export function MessageBubble({
               glance. */}
           {message.ai_generated && (
             <span
-              className="inline-flex items-center gap-0.5 rounded-full bg-black/10 px-1.5 py-px text-xs font-semibold uppercase leading-none tracking-wide text-[#111b21]"
+              className="inline-flex items-center gap-0.5 rounded-full bg-black/10 dark:bg-white/10 dark:text-[#e9edef] px-1.5 py-px text-xs font-semibold uppercase leading-none tracking-wide text-[#111b21]"
               title={t("aiBadgeTitle")}
             >
               <Sparkles className="h-2.5 w-2.5" />
@@ -493,7 +493,7 @@ export function MessageBubble({
               // timestamp must read against that (not the neutral
               // foreground) — otherwise it goes low-contrast in light
               // mode. Inbound bubbles use the muted surface.
-              isAgent ? "text-[#111b21]/60" : "text-muted-foreground",
+              isAgent ? "text-[#111b21]/60 dark:text-[#e9edef]/60" : "text-muted-foreground",
             )}
           >
             {time}

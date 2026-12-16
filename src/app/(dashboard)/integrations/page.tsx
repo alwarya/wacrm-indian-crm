@@ -68,7 +68,7 @@ export default function IntegrationsPage() {
                   className={
                     connected
                       ? "rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary"
-                      : "rounded-full bg-[#fef3c7] px-2.5 py-0.5 text-xs font-semibold text-[#7a4a00]"
+                      : "rounded-full bg-[#fef3c7] dark:bg-amber-500/15 px-2.5 py-0.5 text-xs font-semibold text-[#7a4a00] dark:text-amber-200"
                   }
                 >
                   {connected ? t("connected") : t("notConnected")}

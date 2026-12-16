@@ -52,7 +52,7 @@ export function LowCreditBanner() {
       className={
         empty
           ? "mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[#f3c1bc] md:hidden bg-[#feeceb] px-4 py-3 text-sm text-[#8a1c12]"
-          : "mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[#f5dfa8] md:hidden bg-[#fef3c7] px-4 py-3 text-sm text-[#7a4a00]"
+          : "mt-6 flex flex-wrap items-center gap-3 rounded-xl border border-[#f5dfa8] dark:border-amber-500/30 md:hidden bg-[#fef3c7] dark:bg-amber-500/15 px-4 py-3 text-sm text-[#7a4a00] dark:text-amber-200"
       }
     >
       <AlertTriangle className="size-4 shrink-0" aria-hidden />

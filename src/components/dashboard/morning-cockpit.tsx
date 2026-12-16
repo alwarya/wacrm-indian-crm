@@ -405,7 +405,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
             {businessName.trim().charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0">
-            <p className="min-h-4 truncate text-xs font-medium text-[#9A6412]">
+            <p className="min-h-4 truncate text-xs font-medium text-[#9A6412] dark:text-amber-300">
               {now !== null ? `${t(`dayPart.${dayPart(now)}`)} · ${formatToday(now, locale)}` : null}
             </p>
             <h2 className="line-clamp-2 text-2xl font-bold leading-8 tracking-tight text-balance break-words text-foreground">

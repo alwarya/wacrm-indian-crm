@@ -830,7 +830,7 @@ export function DealForm({
                           <div
                             className={`max-w-[85%] rounded-xl px-3 py-2 text-xs ${
                               msg.is_internal
-                                ? "border border-amber-400/50 bg-amber-50 text-amber-950"
+                                ? "border border-amber-400/50 bg-amber-50 text-amber-950 dark:bg-amber-500/15 dark:text-amber-100"
                                 : outbound
                                   ? "bg-primary text-primary-foreground"
                                   : "border border-border bg-card text-foreground"
