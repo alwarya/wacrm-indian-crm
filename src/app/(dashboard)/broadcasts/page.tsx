@@ -340,7 +340,7 @@ export default function BroadcastsPage() {
               canAct={canCreate}
               gateReason={tGate('reasons.createBroadcasts')}
               variant="outline"
-onClick={() => router.push('/broadcasts/new')}
+              onClick={() => router.push('/broadcasts/new')}
             >
               <Plus className="h-4 w-4" />
               {t('newBroadcast')}

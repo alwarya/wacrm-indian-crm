@@ -916,7 +916,7 @@ export default function ContactsPage() {
                           canAct={canEdit}
                           gateReason={tGate('reasons.addOrImportContacts')}
                           variant="outline"
-onClick={openAddForm}
+                          onClick={openAddForm}
                         >
                           <UserPlus className="size-4" aria-hidden />
                           {t('addContactBtn')}
