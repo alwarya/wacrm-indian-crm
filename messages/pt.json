@@ -4081,66 +4081,114 @@
       "pricing": "Preços",
       "login": "Entrar",
       "features": "Recursos",
-      "language": "Idioma"
+      "language": "Idioma",
+      "who": "Para quem",
+      "faq": "Perguntas",
+      "demo": "Teste a demo grátis",
+      "menu": "Menu",
+      "close": "Fechar menu"
     },
     "hero": {
       "title": "CRM de WhatsApp para empresas indianas",
       "cta": "Comece grátis",
       "pricing": "Ver preços",
-      "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business.",
-      "languages": "Funciona em",
-      "tagline": "Venda mais pelo WhatsApp sem perder nenhum cliente"
+      "tagline": "Venda mais pelo WhatsApp sem perder nenhum cliente",
+      "subline": "Uma caixa de entrada do WhatsApp para toda a equipe, com acompanhamentos, disparos e notas GST dentro do chat.",
+      "demo": "Ver demo ao vivo",
+      "chips": {
+        "official": "API oficial do WhatsApp",
+        "number": "Seu próprio número",
+        "renew": "Sem renovação automática"
+      }
     },
     "demo": {
       "title": "Veja o FolloUp configurado para o seu negócio"
     },
     "features": {
-      "title": "O que o FolloUp faz",
+      "title": "O que você precisa resolver?",
       "inbox": {
-        "title": "Caixa de entrada compartilhada"
-      },
-      "contacts": {
-        "title": "Clientes e follow-ups"
+        "title": "Caixa de entrada da equipe",
+        "desc": "Todos os chats num só lugar, cada um com um responsável.",
+        "detail": "Atribuído a Priya"
       },
       "broadcasts": {
-        "title": "Transmissões"
+        "title": "Disparos",
+        "desc": "Ofertas para os clientes certos, com modelos aprovados pela Meta.",
+        "detail": "Oferta Diwali · 248 enviados"
       },
       "ai": {
-        "title": "Respostas com IA"
+        "title": "Respostas com IA",
+        "desc": "Respostas na hora em inglês, hindi ou marata.",
+        "detail": "हाँ जी, उपलब्ध है ✓"
       },
       "invoices": {
-        "title": "Faturas com GST no chat"
+        "title": "Notas GST no chat",
+        "desc": "Envie uma nota ou orçamento com GST em PDF.",
+        "detail": "INV-0142.pdf"
       },
       "automations": {
-        "title": "Automações"
+        "title": "Automações",
+        "desc": "Boas-vindas, respostas automáticas e formulários do WhatsApp.",
+        "detail": "Boas-vindas: ativada"
       },
-      "more": "Ver todos os recursos"
+      "more": "Ver todos os recursos",
+      "followups": {
+        "title": "Acompanhamentos",
+        "desc": "Lembretes para nenhum contato esfriar.",
+        "detail": "4 acompanhamentos hoje"
+      },
+      "history": {
+        "title": "Histórico do cliente",
+        "desc": "Pedidos e gastos ao lado de cada chat.",
+        "detail": "3 pedidos · ₹8.400"
+      },
+      "window": {
+        "title": "Contador de 24 horas",
+        "desc": "Veja quanto tempo ainda dá para responder de graça.",
+        "detail": "Faltam 18h 20m"
+      }
     },
     "cta": {
       "title": "Pronto para crescer no WhatsApp?",
       "whatsapp": "Conversar no WhatsApp",
-      "whatsappNote": "Dúvidas? Fale conosco no WhatsApp: {phone}"
+      "whatsappNote": "Dúvidas? Fale conosco no WhatsApp: {phone}",
+      "team": "Uma equipe local em Nagpur, em hindi, marata ou inglês.",
+      "demo": "Teste a demo grátis",
+      "whatsappOn": "Fale no WhatsApp: {phone}",
+      "callback": "Ou deixe seu número e ajudamos você a começar"
     },
     "who": {
-      "title": "Para quem é o FolloUp",
+      "title": "Uma FolloUp, muitos negócios.",
       "shops": {
-        "title": "Lojas e varejo"
+        "title": "Lojas e varejo",
+        "ask": "Essa kurti tem no tamanho M?",
+        "reply": "Tem! ₹1.299. Separo uma para você?",
+        "outcome": "Pedido feito"
       },
       "clinics": {
-        "title": "Clínicas e salões"
+        "title": "Clínicas e salões",
+        "ask": "Posso ir cortar o cabelo hoje às 18h?",
+        "reply": "Feito, te esperamos às 18h! Avisamos uma hora antes.",
+        "outcome": "Horário confirmado"
       },
       "coaching": {
-        "title": "Cursos e aulas"
+        "title": "Cursos e aulas",
+        "ask": "Qual o prazo para pagar a mensalidade da turma?",
+        "reply": "15 de janeiro. Aqui está o link UPI de ₹12.000.",
+        "outcome": "Cobrança agendada"
       },
       "services": {
-        "title": "Prestadores de serviço"
+        "title": "Prestadores de serviço",
+        "ask": "Quanto custa a manutenção de 2 ar-condicionados em casa?",
+        "reply": "₹1.198 os dois, amanhã às 10h. Orçamento em anexo.",
+        "outcome": "Orçamento enviado"
       }
     },
     "pricing": {
       "title": "Preços simples em rúpias",
-      "subtitle": "Comece grátis. Faça upgrade quando a equipe precisar de mais.",
       "trial": "{days} dias de teste grátis do Pro",
-      "cta": "Ver todos os preços"
+      "cta": "Ver todos os preços",
+      "note": "Os planos são pré-pagos e nunca renovam sozinhos. A Meta cobra as mensagens do WhatsApp diretamente de você, sem nenhum acréscimo nosso."
     },
     "faq": {
       "title": "Perguntas frequentes",
@@ -4169,19 +4217,6 @@
         "a": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente. Você pode pagar com UPI, cartão, internet banking ou carteira digital."
       }
     },
-    "chat": {
-      "initial": "R",
-      "name": "Rohit Kulkarni",
-      "status": "Consulta de imóvel · 2 quartos",
-      "typing": "digitando…",
-      "ask": "Olá! O apartamento de 2 quartos na Wardha Road ainda está disponível?",
-      "reply": "Sim! Enviando os detalhes 👇",
-      "cardTitle": "Apto. 2 quartos, Wardha Road",
-      "cardMeta": "₹48 lakh · 1.050 pés² · 6 fotos",
-      "ask2": "Gostei. Posso visitar no domingo?",
-      "reply2": "Claro! Domingo às 11h reservado para você 🏠",
-      "booked": "Visita marcada · dom, 11h"
-    },
     "lead": {
       "label": "Seu número de WhatsApp",
       "placeholder": "98765 43210",
@@ -4192,24 +4227,8 @@
       "errorConsent": "Concorde com o contato para continuar.",
       "errorGeneric": "Algo deu errado. Tente de novo."
     },
-    "trust": {
-      "title": "Por que negócios indianos podem confiar na FolloUp",
-      "official": {
-        "title": "Plataforma oficial do WhatsApp Business"
-      },
-      "india": {
-        "title": "Seus dados ficam na Índia"
-      },
-      "local": {
-        "title": "Uma equipe local em Nagpur"
-      },
-      "honest": {
-        "title": "Sem margem sobre as taxas da Meta"
-      }
-    },
     "showcase": {
-      "title": "Esta é a caixa de entrada real da FolloUp",
-      "altDesktop": "Caixa de entrada da FolloUp num notebook: lista de conversas, um pedido de bolo e os dados do cliente",
+      "title": "Do “você pode…?” ao feito.",
       "altPhone": "Conversa da FolloUp no celular com resposta de IA e o cronômetro da janela de 24 horas",
       "points": {
         "team": {
@@ -4221,6 +4240,95 @@
         "window": {
           "title": "Nunca perca a janela de 24 horas do WhatsApp"
         }
+      },
+      "subtitle": "A caixa de entrada real da FolloUp, direto da demo ao vivo."
+    },
+    "chat": {
+      "initial": "R",
+      "name": "Rohit Kulkarni",
+      "status": "Consulta de imóvel",
+      "timer": "23h 52m",
+      "typing": "digitando…",
+      "ask": "Olá, o apartamento de 2 quartos na Wardha Road está disponível? Qual o preço?",
+      "aiLabel": "Resposta IA",
+      "ai": "Sim, está disponível! ₹48 lakh por 1.050 pés². Quer agendar uma visita?",
+      "assigned": "Atribuído a Rahul · Vendas",
+      "staff": "Aqui é o Rahul 👋 Visita marcada no domingo às 11h. Enviando a nota da reserva.",
+      "pdfTitle": "Nota INV-0142.pdf",
+      "pdfMeta": "₹11.000 de reserva · GST incluído",
+      "thanks": "Pago ✅ Até domingo!"
+    },
+    "steps": {
+      "eyebrow": "No WhatsApp",
+      "title": "O dia a dia do negócio, a um chat de distância.",
+      "one": {
+        "title": "Você conversa normalmente",
+        "desc": "Responda aos clientes como já faz hoje."
+      },
+      "two": {
+        "title": "A FolloUp faz o trabalho",
+        "desc": "Caixa de entrada, ficha do cliente e acompanhamento sempre em dia."
+      },
+      "three": {
+        "title": "Você aprova",
+        "desc": "Disparos e notas esperam sua aprovação antes de sair."
+      }
+    },
+    "mock": {
+      "title": "Caixa de entrada",
+      "all": "Todos",
+      "mine": "Meus",
+      "unassigned": "Sem responsável",
+      "r1": {
+        "initial": "R",
+        "name": "Rohit Kulkarni",
+        "msg": "Pago ✅ Até domingo!",
+        "tag": "Imóvel",
+        "stage": "Visita",
+        "owner": "Rahul",
+        "timer": "23h 52m"
+      },
+      "r2": {
+        "initial": "S",
+        "name": "Sneha Joshi",
+        "msg": "A kurti tem no tamanho M?",
+        "tag": "Novo contato",
+        "stage": "Consulta",
+        "owner": "Priya",
+        "timer": "21h 05m"
+      },
+      "r3": {
+        "initial": "A",
+        "name": "Amit Wankhede",
+        "msg": "Mande o orçamento dos 2 ares",
+        "tag": "Ar-condicionado",
+        "stage": "Orçamento enviado",
+        "owner": "Sameer",
+        "timer": "9h 40m"
+      },
+      "r4": {
+        "initial": "M",
+        "name": "Meera Patil",
+        "msg": "Obrigada, mensalidade paga 🙏",
+        "tag": "Turma JEE",
+        "stage": "Fechado",
+        "owner": "Neha",
+        "timer": "4h 12m"
+      }
+    },
+    "safety": {
+      "title": "Rápido, mas sempre sob controle.",
+      "approvals": {
+        "title": "Aprovação antes do envio",
+        "desc": "Disparos e notas só saem quando você toca em Enviar."
+      },
+      "templates": {
+        "title": "Só modelos aprovados pela Meta",
+        "desc": "Os disparos usam modelos aprovados pela Meta, para proteger seu número."
+      },
+      "yours": {
+        "title": "Seu número e seus dados são seus",
+        "desc": "Na API oficial do WhatsApp Cloud da Meta, com seu próprio número. Sem apps não oficiais nem truques de QR. Seus dados ficam na Índia."
       }
     }
   },
