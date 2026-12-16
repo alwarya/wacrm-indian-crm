@@ -4057,11 +4057,16 @@
       "recommended": "Recommended",
       "members": "{count, plural, one {# team member} other {Up to # team members}}",
       "unlimitedMembers": "Unlimited team members",
-      "orPrepaid": "or {quarter} for 3 months, {year} for a year (2 months free)",
       "ctaFree": "Start free",
       "ctaTrial": "Try Pro free for {days} days",
       "ctaPlan": "Get {plan}",
-      "everyPlan": "Every plan includes"
+      "everyPlan": "Every plan includes",
+      "freeForever": "Free for up to {count} team members. No card needed.",
+      "payOnce": "Pay {total} once for {months, plural, one {# month} other {# months}}.",
+      "youSave": "You save {amount}",
+      "glanceTitle": "All prices at a glance",
+      "glancePlan": "Plan",
+      "months": "{count, plural, one {# month} other {# months}}"
     },
     "footer": {
       "phone": "Phone",
