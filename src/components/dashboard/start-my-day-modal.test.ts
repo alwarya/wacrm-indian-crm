@@ -8,8 +8,8 @@ import type { DemoBusinessType } from '@/lib/demo/mode';
 describe('Custom Business Demo Seed & Start My Day Follow-up Targets', () => {
   const allTypes = Object.keys(BUSINESS_BLUEPRINTS) as DemoBusinessType[];
 
-  it('generates valid contacts, conversations, deals, and follow-up tasks for all 10 business types', () => {
-    expect(allTypes).toHaveLength(10);
+  it('generates valid contacts, conversations, deals, and follow-up tasks for all 12 business types', () => {
+    expect(allTypes).toHaveLength(12);
 
     for (const businessType of allTypes) {
       const seed = createCustomBusinessDemoSeed({
