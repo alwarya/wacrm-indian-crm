@@ -50,6 +50,8 @@ function detectBusinessTypeFromBrowser(accountName?: string | null): DemoBusines
   if (lower.includes('hotel') || lower.includes('restaur') || lower.includes('biryani')) return 'restaurant';
   if (lower.includes('mobile') || lower.includes('phone')) return 'mobile_shop';
   if (lower.includes('estate') || lower.includes('property')) return 'real_estate';
+  if (lower.includes('agro') || lower.includes('krishi') || lower.includes('seed') || lower.includes('fertili')) return 'agro';
+  if (lower.includes('print') || lower.includes('flex') || lower.includes('graphics')) return 'printing';
   return 'boutique';
 }
 

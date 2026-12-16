@@ -4029,7 +4029,9 @@
       "gym": "Gimnasio",
       "restaurant": "Restaurante y catering",
       "mobile_shop": "Tienda de móviles y electrónica",
-      "real_estate": "Inmobiliaria"
+      "real_estate": "Inmobiliaria",
+      "agro": "Agro e insumos agrícolas",
+      "printing": "Imprenta y personalización"
     }
   },
   "Legal": {
@@ -4057,11 +4059,16 @@
       "recommended": "Recomendado",
       "members": "{count, plural, one {# miembro del equipo} other {Hasta # miembros del equipo}}",
       "unlimitedMembers": "Miembros del equipo ilimitados",
-      "orPrepaid": "o {quarter} por 3 meses, {year} por un año (2 meses gratis)",
       "ctaFree": "Empieza gratis",
       "ctaTrial": "Prueba Pro gratis {days} días",
       "ctaPlan": "Elegir {plan}",
-      "everyPlan": "Todos los planes incluyen"
+      "everyPlan": "Todos los planes incluyen",
+      "freeForever": "Gratis hasta {count} miembros del equipo. Sin tarjeta.",
+      "payOnce": "Paga {total} una vez por {months, plural, one {# mes} other {# meses}}.",
+      "youSave": "Ahorras {amount}",
+      "glanceTitle": "Todos los precios de un vistazo",
+      "glancePlan": "Plan",
+      "months": "{count, plural, one {# mes} other {# meses}}"
     },
     "footer": {
       "phone": "Teléfono",

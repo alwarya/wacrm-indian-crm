@@ -4029,7 +4029,9 @@
       "gym": "फिटनेस और जिम",
       "restaurant": "रेस्टोरेंट और कैटरिंग",
       "mobile_shop": "मोबाइल और इलेक्ट्रॉनिक्स शॉप",
-      "real_estate": "रियल एस्टेट और प्रॉपर्टी"
+      "real_estate": "रियल एस्टेट और प्रॉपर्टी",
+      "agro": "कृषि और खेती सामग्री",
+      "printing": "प्रिंटिंग और कस्टमाइज़ेशन"
     }
   },
   "Legal": {
@@ -4057,11 +4059,16 @@
       "recommended": "सुझाया गया",
       "members": "{count, plural, one {# टीम सदस्य} other {# तक टीम सदस्य}}",
       "unlimitedMembers": "असीमित टीम सदस्य",
-      "orPrepaid": "या 3 महीने के लिए {quarter}, एक साल के लिए {year} (2 महीने मुफ़्त)",
       "ctaFree": "मुफ़्त शुरू करें",
       "ctaTrial": "Pro {days} दिन मुफ़्त आज़माएँ",
       "ctaPlan": "{plan} लें",
-      "everyPlan": "हर प्लान में शामिल"
+      "everyPlan": "हर प्लान में शामिल",
+      "freeForever": "{count} टीम सदस्यों तक मुफ़्त। कार्ड की ज़रूरत नहीं।",
+      "payOnce": "{months} महीने के लिए एक बार {total} दें।",
+      "youSave": "आपकी बचत {amount}",
+      "glanceTitle": "सभी कीमतें एक नज़र में",
+      "glancePlan": "प्लान",
+      "months": "{count, plural, one {# महीना} other {# महीने}}"
     },
     "footer": {
       "phone": "फ़ोन",
