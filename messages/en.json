@@ -4081,97 +4081,114 @@
       "pricing": "Pricing",
       "login": "Log in",
       "features": "Features",
-      "language": "Language"
+      "language": "Language",
+      "who": "Who it's for",
+      "faq": "FAQ",
+      "demo": "Try free demo",
+      "menu": "Menu",
+      "close": "Close menu"
     },
     "hero": {
       "title": "WhatsApp CRM for Indian Businesses",
-      "subtitle": "One shared WhatsApp inbox for your whole team, with customer records, broadcasts, AI replies and GST invoices. Made for Indian shops, clinics, coaching classes and service businesses.",
       "cta": "Start free",
       "pricing": "See pricing",
-      "note": "Free plan available. Works with your own WhatsApp Business number.",
-      "demoCta": "Try a demo for my business",
-      "languages": "Works in",
-      "tagline": "Sell more on WhatsApp, without losing a single customer"
+      "tagline": "Sell more on WhatsApp, without losing a single customer",
+      "subline": "One shared WhatsApp inbox for your team, with follow-ups, broadcasts and GST invoices right in the chat.",
+      "demo": "Try live demo",
+      "chips": {
+        "official": "Official WhatsApp API",
+        "number": "Your own number",
+        "renew": "No auto-renew"
+      }
     },
     "demo": {
-      "title": "See FolloUp set up for your business",
-      "subtitle": "Pick your business type and get a sample workspace with customers, chats and follow-ups in 5 seconds. No sign-up needed."
+      "title": "See FolloUp set up for your business"
     },
     "features": {
-      "title": "What FolloUp does",
+      "title": "What's on your mind?",
       "inbox": {
         "title": "Shared team inbox",
-        "desc": "Every chat in one place. Assign customers to staff and never miss a reply."
-      },
-      "contacts": {
-        "title": "Customers and follow-ups",
-        "desc": "Tags, notes, deal stages and reminders so every lead gets a follow-up."
+        "desc": "Every chat in one place, each with an owner.",
+        "detail": "Assigned to Priya"
       },
       "broadcasts": {
         "title": "Broadcasts",
-        "desc": "Send offers and reminders to the right customers with Meta-approved templates."
+        "desc": "Offers to the right customers, with Meta-approved templates.",
+        "detail": "Diwali offer · 248 sent"
       },
       "ai": {
         "title": "AI replies",
-        "desc": "Answer product and price questions instantly in English, Hindi or Marathi, even at night."
+        "desc": "Instant answers in English, Hindi or Marathi.",
+        "detail": "हाँ जी, उपलब्ध है ✓"
       },
       "invoices": {
         "title": "GST invoices in chat",
-        "desc": "Create a GST-ready invoice or quotation and send the PDF in the same chat."
+        "desc": "Send a GST-ready invoice or quote as a PDF.",
+        "detail": "INV-0142.pdf"
       },
       "automations": {
         "title": "Automations",
-        "desc": "Welcome messages, auto-replies and WhatsApp forms that work while you're busy."
+        "desc": "Welcome messages, auto-replies and WhatsApp forms.",
+        "detail": "Welcome message: On"
       },
-      "subtitle": "Everything you need to sell on WhatsApp, built on Meta's official WhatsApp Business Cloud API.",
-      "more": "See all features"
-    },
-    "steps": {
-      "title": "Get started in three steps",
-      "one": {
-        "title": "Create your account",
-        "desc": "Sign up free and add your business details and products."
+      "more": "See all features",
+      "followups": {
+        "title": "Follow-ups",
+        "desc": "Reminders so no lead goes cold.",
+        "detail": "4 follow-ups today"
       },
-      "two": {
-        "title": "Connect WhatsApp",
-        "desc": "Link your WhatsApp Business number through Meta's official Cloud API."
+      "history": {
+        "title": "Customer history",
+        "desc": "Past orders and spend next to every chat.",
+        "detail": "3 orders · ₹8,400"
       },
-      "three": {
-        "title": "Start selling",
-        "desc": "Reply from one inbox, send broadcasts and turn chats into orders."
+      "window": {
+        "title": "24-hour window timer",
+        "desc": "See how long you can still reply for free.",
+        "detail": "18h 20m left"
       }
     },
     "cta": {
       "title": "Ready to grow on WhatsApp?",
-      "subtitle": "Start on the free plan and upgrade when your team needs more.",
       "whatsapp": "Chat on WhatsApp",
-      "whatsappNote": "Questions? WhatsApp us at {phone}"
+      "whatsappNote": "Questions? WhatsApp us at {phone}",
+      "team": "A local team in Nagpur, in Hindi, Marathi or English.",
+      "demo": "Try free demo",
+      "whatsappOn": "WhatsApp us on {phone}",
+      "callback": "Or leave your number and we'll help you set up"
     },
     "who": {
-      "title": "Who FolloUp is for",
-      "subtitle": "Small businesses in Nagpur and across India that talk to their customers on WhatsApp.",
+      "title": "One FolloUp, many shops.",
       "shops": {
         "title": "Shops and retail",
-        "desc": "Share products, take orders and send UPI payment details in the chat."
+        "ask": "Is this kurti available in M size?",
+        "reply": "Yes! ₹1,299. Shall I keep one for you?",
+        "outcome": "Order placed"
       },
       "clinics": {
         "title": "Clinics and salons",
-        "desc": "Confirm appointments and send reminders so fewer customers miss their slot."
+        "ask": "Can I come for a haircut at 6 pm today?",
+        "reply": "Done, see you at 6! We'll remind you an hour before.",
+        "outcome": "Appointment confirmed"
       },
       "coaching": {
         "title": "Coaching classes",
-        "desc": "Follow up on every enquiry and send batch updates to students and parents."
+        "ask": "When is the last date for the batch fee?",
+        "reply": "15 January. Here's the UPI link for ₹12,000.",
+        "outcome": "Fee follow-up set"
       },
       "services": {
         "title": "Service businesses",
-        "desc": "Send quotes, collect advances and keep every customer's history in one place."
+        "ask": "How much to service 2 ACs at home?",
+        "reply": "₹1,198 for both, tomorrow at 10 am. Quote attached.",
+        "outcome": "Quote sent"
       }
     },
     "pricing": {
       "title": "Simple pricing in rupees",
-      "subtitle": "Start free. Upgrade when your team needs more.",
       "trial": "{days}-day free trial of Pro",
-      "cta": "See full pricing"
+      "cta": "See full pricing",
+      "note": "Plans are prepaid and never renew automatically. Meta bills its WhatsApp message charges to you directly, and we add no markup."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -4201,15 +4218,19 @@
       }
     },
     "chat": {
-      "initial": "P",
-      "name": "Priya Deshmukh",
-      "status": "Cake order · Follow-up today",
-      "ask": "Can I get a 2 kg chocolate cake by 5 pm on Saturday?",
-      "reply": "Yes! ₹1,400 in total. Sending the UPI link for the ₹500 advance 👇",
-      "payTitle": "Pay ₹500 advance",
-      "payMeta": "UPI · Priya's Cakes",
-      "paid": "Paid ✅ Thank you!",
-      "receipt": "₹500 received · tagged Cake order"
+      "initial": "R",
+      "name": "Rohit Kulkarni",
+      "status": "Property enquiry",
+      "typing": "typing…",
+      "ask": "Hi, is the 2 BHK on Wardha Road available? What's the price?",
+      "timer": "23h 52m",
+      "aiLabel": "AI reply",
+      "ai": "Yes, it's available! ₹48 lakh for 1,050 sq ft. Would you like a site visit?",
+      "assigned": "Assigned to Rahul · Sales",
+      "staff": "Rahul here 👋 Sunday 11 am is booked. Sending the booking invoice.",
+      "pdfTitle": "Invoice INV-0142.pdf",
+      "pdfMeta": "₹11,000 booking amount · GST included",
+      "thanks": "Paid ✅ See you on Sunday!"
     },
     "lead": {
       "label": "Your WhatsApp number",
@@ -4221,45 +4242,94 @@
       "errorConsent": "Please agree to be contacted to continue.",
       "errorGeneric": "Something went wrong. Please try again."
     },
-    "trust": {
-      "title": "Why Indian shops can trust FolloUp",
-      "official": {
-        "title": "Official WhatsApp Business Platform",
-        "desc": "Built on Meta's official WhatsApp Cloud API, on your own business number. No unofficial apps or QR hacks that get numbers blocked."
-      },
-      "india": {
-        "title": "Your data stays in India",
-        "desc": "Customer chats and records are stored on servers in Mumbai. Only your team can see them."
-      },
-      "local": {
-        "title": "A local team in Nagpur",
-        "desc": "Real people you can call or WhatsApp on {phone}, in Hindi, Marathi or English."
-      },
-      "honest": {
-        "title": "Honest pricing",
-        "desc": "Meta bills its message charges to you directly. We add no markup."
-      }
-    },
     "showcase": {
-      "title": "This is the real FolloUp inbox",
-      "subtitle": "Screenshots from the live demo, not mockups. Try it yourself in one tap.",
-      "altDesktop": "FolloUp inbox on a laptop: chat list, a cake order conversation and the customer's details",
+      "title": "From “can you…?” to done.",
       "altPhone": "FolloUp chat on a phone with an AI reply and a 24-hour window timer",
       "points": {
         "team": {
-          "title": "Every chat has an owner",
-          "desc": "Assign chats to staff and tag them, so no customer waits."
+          "title": "Every chat has an owner"
         },
         "customer": {
-          "title": "The customer's story at a glance",
-          "desc": "Past orders, money spent and where the lead came from, next to the chat."
+          "title": "The customer's story at a glance"
         },
         "window": {
-          "title": "Never miss WhatsApp's 24-hour window",
-          "desc": "A timer shows how long you can still reply for free."
+          "title": "Never miss WhatsApp's 24-hour window"
         }
       },
-      "cta": "Try the demo"
+      "subtitle": "The real FolloUp inbox, straight from the live demo."
+    },
+    "steps": {
+      "eyebrow": "On WhatsApp",
+      "title": "Daily business, one chat away.",
+      "one": {
+        "title": "You chat in plain language",
+        "desc": "Reply to customers the way you already do."
+      },
+      "two": {
+        "title": "FolloUp does the work",
+        "desc": "Inbox, customer record and follow-up stay up to date."
+      },
+      "three": {
+        "title": "You tap approve",
+        "desc": "Broadcasts and invoices wait for you before they go out."
+      }
+    },
+    "mock": {
+      "title": "Inbox",
+      "all": "All",
+      "mine": "Mine",
+      "unassigned": "Unassigned",
+      "r1": {
+        "initial": "R",
+        "name": "Rohit Kulkarni",
+        "msg": "Paid ✅ See you on Sunday!",
+        "tag": "Property",
+        "stage": "Site visit",
+        "owner": "Rahul",
+        "timer": "23h 52m"
+      },
+      "r2": {
+        "initial": "S",
+        "name": "Sneha Joshi",
+        "msg": "Is the kurti available in M?",
+        "tag": "New lead",
+        "stage": "Enquiry",
+        "owner": "Priya",
+        "timer": "21h 05m"
+      },
+      "r3": {
+        "initial": "A",
+        "name": "Amit Wankhede",
+        "msg": "Please send the quote for 2 ACs",
+        "tag": "AC service",
+        "stage": "Quote sent",
+        "owner": "Sameer",
+        "timer": "9h 40m"
+      },
+      "r4": {
+        "initial": "M",
+        "name": "Meera Patil",
+        "msg": "Thank you, fee paid 🙏",
+        "tag": "JEE batch",
+        "stage": "Won",
+        "owner": "Neha",
+        "timer": "4h 12m"
+      }
+    },
+    "safety": {
+      "title": "Fast, but never out of control.",
+      "approvals": {
+        "title": "Approvals before sends",
+        "desc": "Broadcasts and invoices go out only when you tap Send."
+      },
+      "templates": {
+        "title": "Meta-approved templates only",
+        "desc": "Broadcasts use templates Meta has approved, so your number stays in good standing."
+      },
+      "yours": {
+        "title": "Your number and data stay yours",
+        "desc": "Built on Meta's official WhatsApp Cloud API, on your own number. No unofficial apps or QR hacks. Your data stays in India."
+      }
     }
   },
   "LowCredits": {
