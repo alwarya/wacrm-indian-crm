@@ -605,7 +605,8 @@
       "downloadFailed": "Não foi possível baixar o anexo",
       "viewImage": "Ver imagem",
       "expandVideo": "Expandir vídeo",
-      "imageAlt": "Imagem compartilhada"
+      "imageAlt": "Imagem compartilhada",
+      "internalNote": "Nota interna · O cliente não vê"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",

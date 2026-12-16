@@ -77,7 +77,9 @@ function DashboardShellInner({ children }: { children: React.ReactNode }) {
       <div className="flex flex-1 flex-col overflow-hidden">
         {/* In Live Chat, .kb-hide steps aside on phones while the keyboard
             is open, so the chat and its composer keep the room that is left. */}
-        <div className={fullBleed ? "kb-hide contents" : "contents"}>
+        {/* .chat-hide: an open chat on a phone takes the whole screen,
+            WhatsApp style; its own header has the back button. */}
+        <div className={fullBleed ? "kb-hide chat-hide contents" : "contents"}>
           <DemoBanner />
           <Header onOpenSidebar={() => setSidebarOpen(true)} />
         </div>

@@ -402,7 +402,7 @@ export function MessageBubble({
 
   const isAgent = message.sender_type === "agent" || message.sender_type === "bot";
   const isInternal = Boolean(message.is_internal);
-  const time = format(new Date(message.created_at), "HH:mm");
+  const time = format(new Date(message.created_at), "h:mm aaa");
   const failure = isAgent && !isInternal ? failureReason(message) : null;
   const failedSend =
     isAgent && !isInternal && message.status === "failed"
@@ -419,7 +419,7 @@ export function MessageBubble({
         <div className="max-w-md rounded-xl border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-foreground">
           <div className="mb-1 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
             <Lock className="h-3 w-3" />
-            Internal Note · Not visible to customer
+            {t("internalNote")}
           </div>
           <p className="whitespace-pre-wrap break-words text-sm">
             {message.content_text ?? ""}

@@ -259,3 +259,19 @@ describe('contactHandle', () => {
     expect(contactHandle({ phone: null, wa_username: null, wa_user_id: null })).toBe('')
   })
 })
+
+import { formatPhoneDisplay } from './wa-identity'
+
+describe('formatPhoneDisplay', () => {
+  it('spaces Indian numbers the usual way', () => {
+    expect(formatPhoneDisplay('+919823456789')).toBe('+91 98234 56789')
+    expect(formatPhoneDisplay('919823456789')).toBe('+91 98234 56789')
+    expect(formatPhoneDisplay('9823456789')).toBe('+91 98234 56789')
+  })
+  it('keeps other numbers and text readable', () => {
+    expect(formatPhoneDisplay('+14155550123')).toBe('+14155550123')
+    expect(formatPhoneDisplay('@priya')).toBe('@priya')
+    expect(formatPhoneDisplay('')).toBe('')
+    expect(formatPhoneDisplay(null)).toBe('')
+  })
+})

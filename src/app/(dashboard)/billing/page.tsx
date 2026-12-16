@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, CreditCard, Download, ExternalLink, Loader2, Plus, Receipt } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import type { BillingSummary, PaymentRow } from "@/app/api/billing/route";
@@ -24,6 +24,9 @@ const DISABLED_CTA = "h-12 w-full cursor-not-allowed rounded-lg border border-bo
 export default function BillingPage() {
   const t = useTranslations("Billing");
   const format = useFormatter();
+  const locale = useLocale();
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const [tabsFade, setTabsFade] = useState(false);
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const [tab, setTab] = useState<(typeof TABS)[number]>("choose");
   const [sent, setSent] = useState<number | null>(null);
@@ -62,7 +65,29 @@ export default function BillingPage() {
   }, []);
 
   const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-  const date = (iso: string) => format.dateTime(new Date(iso), { dateStyle: "medium" });
+  // "29 Dec 2026": English in India is day-first; keep 0-9 digits in Marathi.
+  const date = (iso: string) =>
+    new Intl.DateTimeFormat(locale === "en" ? "en-IN" : locale, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      numberingSystem: "latn",
+    }).format(new Date(iso));
+
+  // Phones: the four tabs don't fit, so the row scrolls. Fade the cut edge
+  // while more tabs sit off-screen, and bring a tapped tab fully into view.
+  useEffect(() => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const update = () => setTabsFade(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const enabled = summary?.paymentsEnabled ?? false;
   const currentPlan: PlanId = summary?.plan ?? "starter";
   const features = ["feat1", "feat2", "feat3", "feat4", "feat5"] as const;
@@ -139,7 +164,7 @@ export default function BillingPage() {
             href="https://business.facebook.com/billing_hub/payment_activity"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary bg-card px-3 py-2 text-center text-sm font-semibold leading-tight text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-[15px]"
+            className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border border-primary bg-card px-2 py-2 text-center text-sm font-semibold leading-tight text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-[15px]"
           >
             {t("checkMeta")} <ExternalLink className="size-4 shrink-0" aria-hidden />
           </Link>
@@ -200,14 +225,24 @@ export default function BillingPage() {
         </div>
       </section>
 
-      <div role="tablist" className="flex gap-6 overflow-x-auto border-b border-border">
+      <div
+        ref={tabsRef}
+        role="tablist"
+        className={cn(
+          "flex gap-6 overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          tabsFade && "[mask-image:linear-gradient(to_right,black_80%,transparent)]",
+        )}
+      >
         {TABS.map((k) => (
           <button
             key={k}
             type="button"
             role="tab"
             aria-selected={tab === k}
-            onClick={() => setTab(k)}
+            onClick={(e) => {
+              setTab(k);
+              e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+            }}
             className={cn(
               "-mb-px cursor-pointer whitespace-nowrap border-b-2 px-1 pb-3 text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
               tab === k ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground",
@@ -264,7 +299,7 @@ export default function BillingPage() {
               return (
                 <article
                   key={plan.id}
-                  className={cn(CARD, "flex flex-col p-7", current && "border-2 border-primary")}
+                  className={cn(CARD, "flex flex-col p-5 sm:p-7", current && "border-2 border-primary")}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h2 className="text-[22px] font-bold text-foreground">{name}</h2>
@@ -273,7 +308,7 @@ export default function BillingPage() {
                     ) : null}
                   </div>
                   <p className="mt-1 text-[15px] font-semibold text-primary">{t(`plan.${plan.id}.tagline`)}</p>
-                  <p className="mt-4 text-5xl font-bold leading-[3.25rem] tracking-tight text-primary tabular-nums">
+                  <p className="mt-3 text-4xl font-bold leading-[2.75rem] tracking-tight text-primary tabular-nums sm:mt-4 sm:text-5xl sm:leading-[3.25rem]">
                     {free ? t("free") : price}
                     {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t(`per.${cycle}`)}</span>}
                   </p>
@@ -296,7 +331,7 @@ export default function BillingPage() {
                       </p>
                     ) : null}
                   </div>
-                  <div className="mt-auto pt-6">
+                  <div className="mt-auto pt-5 sm:pt-6">
                     {free ? (
                       <button type="button" disabled className={DISABLED_CTA}>
                         {current ? t("currentPlan") : t("includedInPlan")}
@@ -347,7 +382,7 @@ export default function BillingPage() {
       )}
 
       <Dialog open={rechargeOpen} onOpenChange={(open) => busy === null && setRechargeOpen(open)}>
-        <DialogContent className="sm:max-w-lg">
+        <DialogContent className="sm:max-w-lg max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:p-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
           <DialogHeader>
             <DialogTitle>{t("rechargeTitle")}</DialogTitle>
             <DialogDescription>

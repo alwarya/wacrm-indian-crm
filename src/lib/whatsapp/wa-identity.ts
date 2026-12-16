@@ -197,3 +197,32 @@ export function resolveContactSendTarget(contact: {
 
   return null
 }
+
+/**
+ * A phone number as people write it in India: "+919823456789" →
+ * "+91 98234 56789". Other countries get a "+" and their digits; text that
+ * isn't a number comes back as it was.
+ */
+export function formatPhoneDisplay(raw: string | null | undefined): string {
+  const value = raw?.trim() ?? ''
+  if (!value) return ''
+  if (/[^\d+\s()-]/.test(value)) return value
+  const digits = value.replace(/\D/g, '')
+  if (digits.length === 12 && digits.startsWith('91')) {
+    return `+91 ${digits.slice(2, 7)} ${digits.slice(7)}`
+  }
+  if (digits.length === 10 && /^[6-9]/.test(digits)) {
+    return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`
+  }
+  return digits.length >= 8 ? `+${digits}` : value
+}
+
+/** contactHandle for showing on screen: the phone spaced the Indian way. */
+export function contactHandleDisplay(contact: {
+  phone?: string | null
+  wa_username?: string | null
+  wa_user_id?: string | null
+}): string {
+  if (contact.phone?.trim()) return formatPhoneDisplay(contact.phone)
+  return contactHandle(contact)
+}

@@ -605,7 +605,8 @@
       "downloadFailed": "첨부파일을 다운로드할 수 없습니다",
       "viewImage": "이미지 보기",
       "expandVideo": "동영상 확대",
-      "imageAlt": "공유된 이미지"
+      "imageAlt": "공유된 이미지",
+      "internalNote": "내부 메모 · 고객에게 보이지 않음"
     },
     "mediaViewer": {
       "counter": "{total}개 중 {index}번째",

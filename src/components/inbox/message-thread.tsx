@@ -97,7 +97,7 @@ import {
   matchMessageTemplate,
   templateNamesInMessages,
 } from "@/lib/whatsapp/template-message-view";
-import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { contactHandle, contactHandleDisplay } from "@/lib/whatsapp/wa-identity";
 import { resolveAssignmentResult } from "@/lib/inbox/assignment";
 import {
   businessReactionOn,
@@ -1361,7 +1361,7 @@ export function MessageThread({
       {/* Header — solid card surface sits on top of the doodle so the
           name/avatar/dropdowns stay legible. */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-card px-3 py-2.5 sm:px-4">
-        <div className="flex min-w-0 flex-1 basis-[180px] items-center gap-2 sm:gap-2.5">
+        <div className="flex min-w-0 flex-1 basis-[240px] items-center gap-2 sm:gap-2.5">
           {/* Back-to-list button — mobile only. Hidden on lg+ where the
               conversation list is always visible next to the thread. */}
           {onBack && (
@@ -1383,14 +1383,14 @@ export function MessageThread({
           <div className="min-w-0 flex-1">
             <h2 className="truncate text-sm font-semibold text-foreground">{displayName}</h2>
             <p className="truncate text-xs text-muted-foreground">
-              {contactHandle(contact)}
+              {contactHandleDisplay(contact)}
             </p>
           </div>
           {/* Session timer badge — hidden when narrow 3-pane desktop width crowds controls. */}
           <Badge
             variant="outline"
             className={cn(
-              "ml-1 hidden shrink-0 whitespace-nowrap gap-1 border-border text-xs xl:inline-flex",
+              "ml-1 hidden shrink-0 whitespace-nowrap gap-1 border-border text-xs 2xl:inline-flex",
               sessionInfo.expired ? "text-red-400" : "text-primary"
             )}
           >
@@ -1440,7 +1440,7 @@ export function MessageThread({
               aria-label={t("refreshConversation")}
               title={t("refresh")}
               className={cn(
-                "inline-flex h-7 w-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60",
+                "inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-60 lg:h-7 lg:w-7",
               )}
             >
               <RefreshCw
@@ -1467,7 +1467,7 @@ export function MessageThread({
               aria-label={t("aiMenu")}
               disabled={aiToggleBusy}
               className={cn(
-                "inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors hover:bg-muted disabled:opacity-50",
+                "inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors hover:bg-muted disabled:opacity-50 lg:h-7 lg:px-2.5",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 !aiPaused ? "border-primary/30 bg-primary-soft text-primary" : "border-border bg-card text-muted-foreground",
               )}
@@ -1521,8 +1521,9 @@ export function MessageThread({
                 ? t("reopenTitle")
                 : t("resolveTitle")
             }
+            aria-label={conversation.status === "closed" ? t("reopen") : t("resolve")}
             className={cn(
-              "inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium transition-colors",
+              "inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-md px-2 text-xs font-medium transition-colors lg:h-7 lg:min-w-0",
               conversation.status === "closed"
                 ? "bg-muted text-foreground hover:bg-muted/80"
                 : "bg-emerald-500/15 text-emerald-700 hover:bg-emerald-500/25 dark:text-emerald-300",
@@ -1544,7 +1545,7 @@ export function MessageThread({
           {/* Status dropdown */}
           <DropdownMenu>
             <DropdownMenuTrigger className={cn(
-                  "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                  "inline-flex h-9 items-center justify-center gap-1 rounded-md px-2 text-xs hover:bg-muted lg:h-7",
                   currentStatus?.color ?? "text-muted-foreground"
                 )}>
                 {currentStatus ? t(`status${currentStatus.label}`) : t("status")}
@@ -1570,7 +1571,7 @@ export function MessageThread({
           <DropdownMenu>
             <DropdownMenuTrigger
               className={cn(
-                "inline-flex items-center justify-center h-7 gap-1 px-2 text-xs rounded-md hover:bg-muted",
+                "inline-flex h-9 items-center justify-center gap-1 rounded-md px-2 text-xs hover:bg-muted lg:h-7",
                 assignedAgentId ? "text-primary" : "text-muted-foreground"
               )}
             >

@@ -38,7 +38,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { format } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
 import { getDateLocale } from "@/i18n/date-locale";
-import { contactHandle } from "@/lib/whatsapp/wa-identity";
+import { contactHandle, contactHandleDisplay } from "@/lib/whatsapp/wa-identity";
 import { addContactTag, deleteContactTag } from "@/lib/contacts/tag-api";
 import { computeContactCrmMetrics } from "@/lib/contacts/crm-metrics";
 
@@ -272,7 +272,7 @@ export function ContactSidebar({ contact }: ContactSidebarProps) {
             >
               <Phone className="h-4 w-4 text-muted-foreground" />
               <span className="flex-1 text-left">
-                {contactHandle(contact)}
+                {contactHandleDisplay(contact)}
               </span>
               {copied ? (
                 <Check className="h-3 w-3 text-primary" />

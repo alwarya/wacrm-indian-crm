@@ -301,6 +301,14 @@ html[lang="mr"] body {
   }
 }
 
+/* Phones and tablets: an open chat in Live Chat fills the screen (the app's
+   top bar steps aside; the chat header has a back button). */
+@media (max-width: 1023px) {
+  html[data-chat-open] .chat-hide {
+    display: none !important;
+  }
+}
+
 /* Phones and tablets: iOS Safari zooms the whole page in when a text field
    under 16px gets focus, which breaks the chat layout around the keyboard.
    Unlayered on purpose, so it wins over Tailwind's text-sm on inputs. */
