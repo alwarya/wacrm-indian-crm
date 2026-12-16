@@ -4057,11 +4057,16 @@
       "recommended": "추천",
       "members": "{count, plural, other {최대 #명의 팀원}}",
       "unlimitedMembers": "팀원 무제한",
-      "orPrepaid": "또는 3개월 {quarter}, 1년 {year} (2개월 무료)",
       "ctaFree": "무료로 시작",
       "ctaTrial": "Pro {days}일 무료 체험",
       "ctaPlan": "{plan} 선택",
-      "everyPlan": "모든 요금제 포함 사항"
+      "everyPlan": "모든 요금제 포함 사항",
+      "freeForever": "팀원 {count}명까지 무료. 카드 필요 없음.",
+      "payOnce": "{months}개월 요금 {total}을 한 번에 결제합니다.",
+      "youSave": "{amount} 절약",
+      "glanceTitle": "모든 요금 한눈에 보기",
+      "glancePlan": "플랜",
+      "months": "{count}개월"
     },
     "footer": {
       "phone": "전화",

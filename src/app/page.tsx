@@ -36,6 +36,7 @@ import { LanguageChips } from "@/components/landing/language-chips";
 import { LanguageToggle } from "@/components/landing/language-toggle";
 import { LeadCapture } from "@/components/landing/lead-capture";
 import { StickyWhatsAppCta } from "@/components/landing/sticky-whatsapp-cta";
+import { PlanPicker } from "@/components/pricing/plan-picker";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { BusinessFooter } from "@/components/legal/business-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
@@ -110,11 +111,9 @@ export default async function HomePage() {
 
   const t = await getTranslations("Landing");
   const tSeo = await getTranslations("Seo");
-  const tBilling = await getTranslations("Billing");
   const format = await getFormatter();
   const locale = await getLocale();
   const shotLocale = (SCREENSHOT_LOCALES as readonly string[]).includes(locale) ? locale : "en";
-  const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const phone = BUSINESS.supportPhone;
   const faqParams = { days: TRIAL_DAYS, phone };
   const faqs = FAQ_KEYS.map((k) => ({ key: k, q: t(`faq.${k}.q`), a: t(`faq.${k}.a`, faqParams) }));
@@ -376,29 +375,9 @@ export default async function HomePage() {
           <div className="mx-auto max-w-5xl px-4 sm:px-6">
             <h2 className="text-center text-2xl font-bold text-foreground">{t("pricing.title")}</h2>
             <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("pricing.subtitle")}</p>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-3">
-              {PLANS.map((plan) => (
-                <li
-                  key={plan.id}
-                  className={`rounded-2xl bg-card p-6 ${plan.id === "pro" ? "border-2 border-primary" : "border border-border"}`}
-                >
-                  <h3 className="text-base font-bold text-foreground">{tBilling(`plan.${plan.id}.name`)}</h3>
-                  <p className="mt-2 tabular-nums">
-                    {plan.monthlyInr === 0 ? (
-                      <span className="text-3xl font-bold text-foreground">{tBilling("free")}</span>
-                    ) : (
-                      <>
-                        <span className="text-3xl font-bold text-foreground">{inr(plan.monthlyInr)}</span>
-                        <span className="text-sm font-semibold text-muted-foreground">{tBilling("per.monthly")}</span>
-                      </>
-                    )}
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {plan.id === "pro" ? t("pricing.trial", { days: TRIAL_DAYS }) : tBilling(`plan.${plan.id}.tagline`)}
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-8">
+              <PlanPicker variant="compact" />
+            </div>
             <p className="mt-8 text-center">
               <Link href="/pricing" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {t("pricing.cta")}
