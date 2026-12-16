@@ -268,8 +268,8 @@ export function BusinessSettings() {
   return (
     <section className="max-w-3xl space-y-6 animate-in fade-in-50 duration-200">
       <SettingsPanelHead
-        title="Business Profile & Whitelabel"
-        description="Customize your business logo, brand colour, WhatsApp display number, and IST business hours across the entire workspace."
+        title="Your shop"
+        description="Your shop name, logo, WhatsApp number, UPI ID and business hours, used across the whole app."
       />
 
       <form onSubmit={handleSave} className="space-y-6">
@@ -277,7 +277,7 @@ export function BusinessSettings() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Building2 className="size-4 text-primary" />
-              Identity & Whitelabel Branding
+              Shop name & logo
             </CardTitle>
             <CardDescription>
               Appears in the sidebar, login screen, and customer workspace headers.

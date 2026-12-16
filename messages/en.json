@@ -1990,7 +1990,7 @@
       "tagsAndFields": "Tags and custom fields",
       "tagsCount": "{count} {count, plural, =1 {tag} other {tags}}",
       "fieldsCount": "{count} custom {count, plural, =1 {field} other {fields}}",
-      "appearance": "{mode} mode · {theme} accent",
+      "appearance": "{mode} mode",
       "yourAccount": "Your account",
       "loading": "Loading…"
     },
@@ -2496,7 +2496,7 @@
     },
     "appearance": {
       "title": "Appearance",
-      "description": "Set the mode and accent colour used across the app. Saved to this device — try it, it changes live.",
+      "description": "Choose light, dark, or System to match your phone. Saved on this device and changes right away.",
       "mode": "Mode",
       "colorMode": "Color mode",
       "useMode": "Use {mode} mode",
@@ -2505,6 +2505,7 @@
       "useTheme": "Use {name} theme",
       "themeId": "Theme id: {id}",
       "modes": {
+        "system": "system",
         "light": "light",
         "dark": "dark"
       },
@@ -2533,7 +2534,8 @@
           "name": "Rose",
           "tagline": "Bold and modern — D2C, creator-economy, lifestyle."
         }
-      }
+      },
+      "systemNow": "Now {mode}"
     },
     "security": {
       "title": "Login & security",
@@ -2565,7 +2567,7 @@
     },
     "apiKeys": {
       "title": "API keys",
-      "description": "Keys authenticate the public REST API (<apiCode>/api/v1</apiCode>) so you can build your own automations. Send them as <headerCode>Authorization: Bearer &lt;key&gt;</headerCode>.",
+      "description": "Keys authenticate the public REST API (<apiCode>/api/v1</apiCode>) so you can build your own automations. Send them as <headerCode>Authorization: Bearer '<key>'</headerCode>.",
       "newApiKey": "New API key",
       "noApiKeys": "No API keys yet.",
       "createOneHint": "Click <bold>New API key</bold> to create one.",

@@ -11,19 +11,23 @@ import {
 
 import {
   DEFAULT_MODE,
+  DEFAULT_MODE_PREF,
   DEFAULT_THEME,
   MODE_STORAGE_KEY,
   STORAGE_KEY,
   isMode,
+  isModePref,
   isThemeId,
   type Mode,
+  type ModePref,
   type ThemeId,
 } from "@/lib/themes";
 
 /**
  * ThemeProvider — wraps the whole app, owns the two theming axes:
  *   • `theme` — the accent color (`data-theme` on <html>)
- *   • `mode`  — light / dark (`data-mode` on <html>)
+ *   • `mode`  — light / dark (`data-mode` on <html>), resolved from
+ *     `modePref` (system / light / dark; system follows the device)
  * The two are independent, so any accent renders in either mode.
  *
  * The boot script in `src/app/layout.tsx` has already applied both
@@ -40,9 +44,24 @@ import {
 interface ThemeContextValue {
   theme: ThemeId;
   setTheme: (next: ThemeId) => void;
+  /** Resolved mode actually painted on <html> (light or dark). */
   mode: Mode;
+  /** What the user picked: system, light or dark. */
+  modePref: ModePref;
+  setModePref: (next: ModePref) => void;
   setMode: (next: Mode) => void;
   toggleMode: () => void;
+}
+
+const DARK_QUERY = "(prefers-color-scheme: dark)";
+
+function systemMode(): Mode {
+  if (typeof window === "undefined" || !window.matchMedia) return DEFAULT_MODE;
+  return window.matchMedia(DARK_QUERY).matches ? "dark" : "light";
+}
+
+function resolveMode(pref: ModePref): Mode {
+  return pref === "system" ? systemMode() : pref;
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
@@ -53,22 +72,28 @@ function readInitialTheme(): ThemeId {
   return DEFAULT_THEME;
 }
 
+function readInitialPref(): ModePref {
+  if (typeof window === "undefined") return DEFAULT_MODE_PREF;
+  try {
+    const stored = localStorage.getItem(MODE_STORAGE_KEY);
+    if (isModePref(stored)) return stored;
+  } catch {
+    // localStorage can throw in private-browsing / sandboxed contexts.
+  }
+  return DEFAULT_MODE_PREF;
+}
+
 function readInitialMode(): Mode {
   if (typeof window === "undefined") return DEFAULT_MODE;
   const fromAttr = document.documentElement.dataset.mode;
   if (isMode(fromAttr)) return fromAttr;
-  try {
-    const stored = localStorage.getItem(MODE_STORAGE_KEY);
-    if (isMode(stored)) return stored;
-  } catch {
-    // localStorage can throw in private-browsing / sandboxed contexts.
-  }
-  return DEFAULT_MODE;
+  return resolveMode(readInitialPref());
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>(readInitialTheme);
   const [mode, setModeState] = useState<Mode>(readInitialMode);
+  const [modePref, setModePrefState] = useState<ModePref>(readInitialPref);
 
   const setTheme = useCallback((next: ThemeId) => {
     setThemeState(next);
@@ -83,21 +108,45 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const setMode = useCallback((next: Mode) => {
+  const applyMode = useCallback((next: Mode) => {
     setModeState(next);
     if (typeof document !== "undefined") {
       document.documentElement.dataset.mode = next;
     }
-    try {
-      localStorage.setItem(MODE_STORAGE_KEY, next);
-    } catch {
-      // Same private-browsing edge case as above.
-    }
   }, []);
 
+  const setModePref = useCallback(
+    (next: ModePref) => {
+      setModePrefState(next);
+      applyMode(resolveMode(next));
+      try {
+        localStorage.setItem(MODE_STORAGE_KEY, next);
+      } catch {
+        // Same private-browsing edge case as above.
+      }
+    },
+    [applyMode],
+  );
+
+  const setMode = useCallback(
+    (next: Mode) => setModePref(next),
+    [setModePref],
+  );
+
   const toggleMode = useCallback(() => {
-    setMode(mode === "dark" ? "light" : "dark");
-  }, [mode, setMode]);
+    setModePref(mode === "dark" ? "light" : "dark");
+  }, [mode, setModePref]);
+
+  // While on "system", follow the device when it flips light/dark
+  // (e.g. iOS automatic appearance at sunset).
+  useEffect(() => {
+    if (modePref !== "system" || !window.matchMedia) return;
+    const mq = window.matchMedia(DARK_QUERY);
+    const onChange = () => applyMode(mq.matches ? "dark" : "light");
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, [modePref, applyMode]);
 
   // Sync from other tabs — change theme or mode in tab A, tab B
   // catches up without a refresh.
@@ -111,18 +160,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         return;
       }
       if (e.key === MODE_STORAGE_KEY) {
-        if (isMode(e.newValue) && e.newValue !== mode) {
-          setModeState(e.newValue);
-          document.documentElement.dataset.mode = e.newValue;
+        const next = isModePref(e.newValue) ? e.newValue : DEFAULT_MODE_PREF;
+        if (next !== modePref) {
+          setModePrefState(next);
+          applyMode(resolveMode(next));
         }
       }
     }
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [theme, mode]);
+  }, [theme, modePref, applyMode]);
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, mode, setMode, toggleMode }}>
+    <ThemeContext.Provider value={{ theme, setTheme, mode, modePref, setModePref, setMode, toggleMode }}>
       {children}
     </ThemeContext.Provider>
   );
@@ -138,6 +188,8 @@ export function useTheme(): ThemeContextValue {
       theme: DEFAULT_THEME,
       setTheme: () => {},
       mode: DEFAULT_MODE,
+      modePref: DEFAULT_MODE_PREF,
+      setModePref: () => {},
       setMode: () => {},
       toggleMode: () => {},
     };

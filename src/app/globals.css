@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:is([data-mode="dark"] *));
 
 @theme inline {
   --color-background: var(--background);
@@ -174,6 +174,17 @@ html[data-theme="mint"] {
   --sidebar-primary: #25d366;
   --sidebar-primary-foreground: #023d39;
   --sidebar-ring: #25d366;
+}
+
+/* Mint, dark mode: lift the green so headings and links read on the
+ * near-black page, and keep the "soft" tints dark (a pale mint chip on
+ * a black page glared). */
+html[data-theme="mint"][data-mode="dark"] {
+  --primary: #138a70;
+  --primary-hover: #17a084;
+  --primary-soft: #10302a;
+  --primary-soft-2: #174238;
+  --ring: #25d366;
 }
 
 /* Mint, light mode: pale mint page, white mint-bordered cards, green-tinted

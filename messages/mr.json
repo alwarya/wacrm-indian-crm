@@ -604,7 +604,7 @@
       "tagsAndFields": "टॅग आणि कस्टम फील्ड",
       "tagsCount": "{count} {count, plural, =1 {टॅग} other {टॅग}}",
       "fieldsCount": "{count} कस्टम {count, plural, =1 {फील्ड} other {फील्ड}}",
-      "appearance": "{mode} मोड · {theme} अॅक्सेंट",
+      "appearance": "{mode} मोड",
       "yourAccount": "तुमचे खाते",
       "loading": "लोड होत आहे…"
     },
@@ -1082,7 +1082,7 @@
     },
     "appearance": {
       "title": "दिसणे",
-      "description": "संपूर्ण अॅपमध्ये वापरला जाणारा मोड आणि अॅक्सेंट रंग निवडा. या डिव्हाइसवर सेव्ह होते — करून पहा, लगेच बदलते.",
+      "description": "लाईट, डार्क किंवा सिस्टम निवडा (सिस्टम तुमच्या फोनच्या सेटिंगप्रमाणे राहील). याच डिव्हाइसवर सेव्ह होते आणि लगेच बदलते.",
       "mode": "मोड",
       "colorMode": "कलर मोड",
       "useMode": "{mode} मोड वापरा",
@@ -1091,6 +1091,7 @@
       "useTheme": "{name} थीम वापरा",
       "themeId": "थीम ID: {id}",
       "modes": {
+        "system": "सिस्टम",
         "light": "लाईट",
         "dark": "डार्क"
       },
@@ -1119,7 +1120,8 @@
           "name": "गुलाबी",
           "tagline": "ठळक आणि आधुनिक — D2C, क्रिएटर, लाइफस्टाइलसाठी."
         }
-      }
+      },
+      "systemNow": "आत्ता {mode}"
     },
     "security": {
       "title": "लॉगिन आणि सुरक्षा",
@@ -1151,7 +1153,7 @@
     },
     "apiKeys": {
       "title": "API की",
-      "description": "की पब्लिक REST API (<apiCode>/api/v1</apiCode>) प्रमाणित करतात म्हणजे तुम्ही स्वतःचे ऑटोमेशन बनवू शकता. त्या <headerCode>Authorization: Bearer &lt;key&gt;</headerCode> म्हणून पाठवा.",
+      "description": "की पब्लिक REST API (<apiCode>/api/v1</apiCode>) प्रमाणित करतात म्हणजे तुम्ही स्वतःचे ऑटोमेशन बनवू शकता. त्या <headerCode>Authorization: Bearer '<key>'</headerCode> म्हणून पाठवा.",
       "newApiKey": "नवीन API की",
       "noApiKeys": "अजून API की नाहीत.",
       "createOneHint": "तयार करण्यासाठी <bold>नवीन API की</bold> वर क्लिक करा.",

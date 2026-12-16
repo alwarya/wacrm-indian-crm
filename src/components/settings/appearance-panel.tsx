@@ -1,38 +1,33 @@
 "use client";
 
-import { Check, Moon, SunMoon, Sun } from "lucide-react";
+import { Check, MonitorSmartphone, Moon, SunMoon, Sun } from "lucide-react";
 
 import { useTheme } from "@/hooks/use-theme";
-import { MODES, type Mode } from "@/lib/themes";
+import { MODE_PREFS, type ModePref } from "@/lib/themes";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 import { SettingsPanelHead } from "./settings-panel-head";
 
 /**
- * Appearance panel — light/dark mode only.
+ * Appearance panel — System / Light / Dark.
  *
- * The brand palette is fixed (one WhatsApp-green identity for every
- * account), so the only per-device choice is light or dark. It applies
- * and persists immediately. No save button:
- * each change is a single attribute swap on <html>, there's nothing
- * to roll back.
+ * The brand palette is fixed (one green identity for every account),
+ * so the only per-device choice is the mode. "System" (the default)
+ * follows the phone or laptop's own light/dark setting. It applies
+ * and persists immediately; no save button.
  *
  * Persistence: localStorage only (device-scoped). The boot script in
- * layout.tsx replays both choices before first paint on subsequent
- * loads.
+ * layout.tsx replays the choice before first paint.
  */
 export function AppearancePanel() {
-  const { mode, setMode } = useTheme();
+  const { mode, modePref, setModePref } = useTheme();
   const t = useTranslations("Settings.appearance");
 
   return (
     <section className="max-w-3xl animate-in fade-in-50 duration-200">
-      <SettingsPanelHead
-        title={t("title")}
-        description={t("description")}
-      />
+      <SettingsPanelHead title={t("title")} description={t("description")} />
 
-      <div className="space-y-4">
+      <div className="space-y-3">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <SunMoon className="size-4 text-muted-foreground" />
           {t("mode")}
@@ -41,62 +36,83 @@ export function AppearancePanel() {
         <div
           role="radiogroup"
           aria-label={t("colorMode")}
-          className="grid max-w-md grid-cols-2 gap-3"
+          className="grid max-w-lg grid-cols-3 gap-2 sm:gap-3"
         >
-          {MODES.map((m) => (
+          {MODE_PREFS.map((m) => (
             <ModeCard
               key={m}
-              mode={m}
-              isActive={m === mode}
-              onPick={() => setMode(m)}
+              pref={m}
+              isActive={m === modePref}
+              onPick={() => setModePref(m)}
+              hint={
+                m === "system"
+                  ? t("systemNow", { mode: t(`modes.${mode}`) })
+                  : undefined
+              }
             />
           ))}
         </div>
       </div>
-
     </section>
   );
 }
 
+const ICONS: Record<ModePref, typeof Sun> = {
+  system: MonitorSmartphone,
+  light: Sun,
+  dark: Moon,
+};
+
 function ModeCard({
-  mode,
+  pref,
   isActive,
   onPick,
+  hint,
 }: {
-  mode: Mode;
+  pref: ModePref;
   isActive: boolean;
   onPick: () => void;
+  hint?: string;
 }) {
   const t = useTranslations("Settings.appearance");
-  const isLight = mode === "light";
-  const Icon = isLight ? Sun : Moon;
+  const Icon = ICONS[pref];
   return (
     <button
       type="button"
       role="radio"
       onClick={onPick}
       aria-checked={isActive}
-      aria-label={t("useMode", { mode: t(`modes.${mode}`) })}
+      aria-label={t("useMode", { mode: t(`modes.${pref}`) })}
       className={cn(
-        "flex items-center gap-3 rounded-lg border bg-card p-4 text-left transition-colors",
+        "relative flex min-h-[104px] min-w-0 flex-col items-center justify-center gap-2 rounded-xl border bg-card px-2 py-4 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive
-          ? "border-primary/60 ring-2 ring-primary/40"
-          : "border-border hover:border-border hover:bg-muted/40",
+          ? "border-primary bg-primary/5 ring-1 ring-primary"
+          : "border-border hover:bg-muted/40",
       )}
     >
+      {isActive && (
+        <span
+          aria-hidden
+          className="absolute right-2 top-2 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground"
+        >
+          <Check className="size-3" strokeWidth={3} />
+        </span>
+      )}
       <span
         aria-hidden
-        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-foreground"
+        className={cn(
+          "flex size-10 shrink-0 items-center justify-center rounded-full",
+          isActive ? "bg-primary/15 text-primary" : "bg-muted text-foreground",
+        )}
       >
-        <Icon className="h-4 w-4" />
+        <Icon className="size-5" />
       </span>
-      <span className="flex-1 text-sm font-semibold capitalize text-foreground">
-        {t(`modes.${mode}`)}
+      <span className="w-full truncate text-sm font-semibold capitalize text-foreground">
+        {t(`modes.${pref}`)}
       </span>
-      {isActive && (
-        <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">
-          <Check className="h-3 w-3" />
-          {t("active")}
+      {hint && (
+        <span className="-mt-1.5 w-full truncate text-xs text-muted-foreground">
+          {hint}
         </span>
       )}
     </button>
