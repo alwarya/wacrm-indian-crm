@@ -16,7 +16,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { CURRENCIES } from '@/lib/currency';
 import { isValidUpiId, normalizeUpiId } from '@/lib/upi';
-import { uploadAccountMedia } from '@/lib/storage/upload-media';
+import { uploadBrandLogo } from '@/lib/storage/brand-logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -93,21 +93,17 @@ export function BusinessSettings() {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!file.type.startsWith('image/')) {
-      toast.error('Please pick a PNG, JPEG, or WebP image');
-      return;
-    }
-    if (file.size > 2 * 1024 * 1024) {
-      toast.error('Logo must be under 2 MB');
+    if (file.type && !file.type.startsWith('image/')) {
+      toast.error('Please pick an image (PNG, JPG or a phone photo)');
       return;
     }
     setUploadingLogo(true);
     try {
-      const { publicUrl } = await uploadAccountMedia('avatars', file);
+      const publicUrl = await uploadBrandLogo(file);
       setLogoUrl(publicUrl);
-      toast.success('Logo ready — click Save Business Profile to apply everywhere');
+      toast.success('Logo ready. Tap Save Business Profile to apply it everywhere');
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Logo upload failed');
+      toast.error(err instanceof Error ? err.message : 'Logo upload failed. Please try again.');
     } finally {
       setUploadingLogo(false);
     }
@@ -146,7 +142,12 @@ export function BusinessSettings() {
       .eq('id', accountId);
 
     if (error) {
-      toast.error(error.message || 'Could not save business profile');
+      console.error('[business-settings] save failed', error);
+      toast.error(
+        /row-level security|permission denied/i.test(error.message ?? '')
+          ? 'Only the account owner or an admin can change these settings'
+          : 'Could not save business profile. Please try again.',
+      );
       setSaving(false);
       return;
     }
@@ -305,7 +306,7 @@ export function BusinessSettings() {
                 <input
                   ref={fileRef}
                   type="file"
-                  accept="image/png,image/jpeg,image/webp"
+                  accept="image/*"
                   className="hidden"
                   onChange={handleLogoUpload}
                 />
@@ -338,7 +339,7 @@ export function BusinessSettings() {
                   )}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  PNG/JPG/WebP up to 2 MB, or paste a logo URL below.
+                  PNG, JPG or a phone photo. We resize it for you, or paste a logo URL below.
                 </p>
               </div>
             </div>
