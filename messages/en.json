@@ -458,7 +458,14 @@
       "filterMine": "Mine",
       "filterMissedLeads": "Missed leads",
       "filterArchived": "Archived",
-      "filterReplied": "Replied"
+      "filterReplied": "Replied",
+      "loading": "Loading chats",
+      "emptyTitle": "No chats yet",
+      "emptyHint": "When a customer messages your WhatsApp number, the chat shows up here.",
+      "emptyAction": "Add a contact",
+      "noMatchTitle": "No chats match",
+      "noMatchHint": "Try a different word or filter.",
+      "showAllChats": "Show all chats"
     },
     "messageThread": {
       "backToConversations": "Back to conversations",
@@ -515,7 +522,9 @@
         "tookOver": "You took over · AI paused",
         "paused": "AI paused",
         "resumed": "AI resumed"
-      }
+      },
+      "loadingMessages": "Loading messages",
+      "sendTemplate": "Send a template"
     },
     "sessionTimer": {
       "expired": "Expired",

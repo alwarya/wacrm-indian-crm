@@ -451,6 +451,10 @@ export function MessageBubble({
           isAgent
             ? "rounded-br-md bg-[#d9fdd3] text-[#111b21] dark:bg-[#005c4b] dark:text-[#e9edef]"
             : "rounded-bl-md bg-card text-foreground shadow-[0_1px_0.5px_rgb(0_0_0/0.1)]",
+          // Optimistic send: the bubble shows at once, a touch faded with a
+          // clock, and settles to full strength when the server confirms.
+          isAgent && "transition-opacity duration-200",
+          isAgent && message.status === "sending" && "opacity-70",
         )}
       >
         {reply && (
@@ -534,7 +538,7 @@ function SendFailureNote({
   const t = useTranslations("Inbox.sendError");
   const details = sendErrorDetails(info);
   const actionClass =
-    "inline-flex min-h-9 items-center gap-1 rounded-lg border border-primary/40 bg-white px-3 text-xs font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-transparent";
+    "inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/40 bg-white px-3.5 text-sm lg:min-h-9 lg:text-xs font-semibold text-primary transition-colors hover:bg-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:bg-transparent";
 
   let action: ReactNode = null;
   if (info.action === "retry" && onRetry) {

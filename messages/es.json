@@ -458,7 +458,14 @@
       "filterMine": "Mías",
       "filterMissedLeads": "Leads perdidos",
       "filterArchived": "Archivadas",
-      "filterReplied": "Respondidas"
+      "filterReplied": "Respondidas",
+      "loading": "Cargando chats",
+      "emptyTitle": "Aún no hay chats",
+      "emptyHint": "Cuando un cliente escriba a tu número de WhatsApp, el chat aparecerá aquí.",
+      "emptyAction": "Añadir contacto",
+      "noMatchTitle": "Ningún chat coincide",
+      "noMatchHint": "Prueba otra palabra o filtro.",
+      "showAllChats": "Ver todos los chats"
     },
     "messageThread": {
       "backToConversations": "Volver a las conversaciones",
@@ -515,7 +522,9 @@
         "tookOver": "Tomaste el control · IA en pausa",
         "paused": "IA en pausa",
         "resumed": "IA reanudada"
-      }
+      },
+      "loadingMessages": "Cargando mensajes",
+      "sendTemplate": "Enviar plantilla"
     },
     "sessionTimer": {
       "expired": "Expirada",

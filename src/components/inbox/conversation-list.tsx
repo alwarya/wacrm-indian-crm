@@ -11,7 +11,20 @@ import { applyInboxFilter, isAwaitingReply, type InboxFilter } from "@/lib/inbox
 import { avatarColor } from "@/lib/avatar-color";
 import { cn } from "@/lib/utils";
 import type { Conversation, Tag } from "@/types";
-import { Search, ChevronDown, X, Check, SlidersHorizontal } from "lucide-react";
+import {
+  Search,
+  ChevronDown,
+  X,
+  Check,
+  SlidersHorizontal,
+  MessageCircle,
+  SearchX,
+  UserPlus,
+} from "lucide-react";
+import Link from "next/link";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Skeleton, SkeletonGroup } from "@/components/ui/skeleton";
 import { toast } from "sonner";
 import { isDemoModeBrowser } from "@/lib/demo/mode";
 import { useAuth } from "@/hooks/use-auth";
@@ -421,14 +434,38 @@ export function ConversationList({
           space — the list then overflows and gets clipped by the
           parent's overflow-hidden with no scrollbar (issue #229). */}
       <ScrollArea className="min-h-0 flex-1">
-        {loading ? (
-          <div className="flex items-center justify-center py-12">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          </div>
+        {loading && conversations.length === 0 ? (
+          <ConversationListSkeleton label={t("loading")} />
+        ) : conversations.length === 0 ? (
+          <EmptyState
+            icon={MessageCircle}
+            title={t("emptyTitle")}
+            hint={t("emptyHint")}
+            action={
+              <Link href="/contacts" className={buttonVariants()}>
+                <UserPlus aria-hidden />
+                {t("emptyAction")}
+              </Link>
+            }
+          />
         ) : filtered.length === 0 ? (
-          <div className="px-4 py-12 text-center">
-            <p className="text-sm text-muted-foreground">{t("noConversations")}</p>
-          </div>
+          <EmptyState
+            icon={SearchX}
+            title={t("noMatchTitle")}
+            hint={t("noMatchHint")}
+            action={
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setSearch("");
+                  setFilter("all");
+                  clearContactFilters();
+                }}
+              >
+                {t("showAllChats")}
+              </Button>
+            }
+          />
         ) : (
           <div className="flex flex-col">
             {filtered.map((conv) => (
@@ -460,6 +497,31 @@ export function ConversationList({
         )}
       </ScrollArea>
     </div>
+  );
+}
+
+/** Placeholder rows shaped like ConversationItem, so nothing jumps on load. */
+function ConversationListSkeleton({ label }: { label: string }) {
+  const nameWidths = ["w-28", "w-36", "w-24", "w-32", "w-40", "w-28", "w-32", "w-24"];
+  const lineWidths = ["w-48", "w-40", "w-52", "w-36", "w-44", "w-52", "w-40", "w-48"];
+  return (
+    <SkeletonGroup label={label} className="flex flex-col">
+      {nameWidths.map((w, i) => (
+        <div
+          key={i}
+          className="flex items-start gap-3 border-b border-border px-4 py-3"
+        >
+          <Skeleton className="size-11 shrink-0 rounded-full" />
+          <div className="min-w-0 flex-1 pt-0.5">
+            <div className="flex items-center justify-between gap-2">
+              <Skeleton className={cn("h-4 max-w-[60%]", w)} />
+              <Skeleton className="h-3 w-10" />
+            </div>
+            <Skeleton className={cn("mt-2 h-3 max-w-[85%]", lineWidths[i])} />
+          </div>
+        </div>
+      ))}
+    </SkeletonGroup>
   );
 }
 

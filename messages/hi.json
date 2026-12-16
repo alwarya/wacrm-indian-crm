@@ -247,7 +247,14 @@
       "filterMine": "मेरी",
       "filterMissedLeads": "छूटे हुए लीड",
       "filterArchived": "संग्रहीत",
-      "filterReplied": "जवाब दिया"
+      "filterReplied": "जवाब दिया",
+      "loading": "चैट लोड हो रही हैं",
+      "emptyTitle": "अभी कोई चैट नहीं",
+      "emptyHint": "जब कोई ग्राहक आपके WhatsApp नंबर पर मैसेज करेगा, चैट यहाँ दिखेगी।",
+      "emptyAction": "संपर्क जोड़ें",
+      "noMatchTitle": "कोई चैट नहीं मिली",
+      "noMatchHint": "कोई दूसरा शब्द या फ़िल्टर आज़माएँ।",
+      "showAllChats": "सभी चैट दिखाएँ"
     },
     "messageThread": {
       "backToConversations": "बातचीतों पर वापस",
@@ -304,7 +311,9 @@
         "tookOver": "आपने संभाला · AI रुका",
         "paused": "AI रुका",
         "resumed": "AI फिर चालू"
-      }
+      },
+      "loadingMessages": "मैसेज लोड हो रहे हैं",
+      "sendTemplate": "टेम्पलेट भेजें"
     },
     "sessionTimer": {
       "expired": "समाप्त",

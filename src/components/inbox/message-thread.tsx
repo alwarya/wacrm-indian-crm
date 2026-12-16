@@ -41,7 +41,11 @@ import {
   FlaskConical,
   UserRound,
   AlertTriangle,
+  LayoutTemplate,
+  Send,
 } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Skeleton, SkeletonGroup } from "@/components/ui/skeleton";
 import {
   Dialog,
   DialogContent,
@@ -167,6 +171,39 @@ interface MessageThreadProps {
 }
 
 /** Read POST /api/whatsapp/send's error body into explainSendError input. */
+/** Bubble-shaped placeholders: customer left, you right, like a real chat. */
+function MessageThreadSkeleton({ label }: { label: string }) {
+  const rows: { mine: boolean; w: string; h: string }[] = [
+    { mine: false, w: "w-48", h: "h-10" },
+    { mine: false, w: "w-64", h: "h-14" },
+    { mine: true, w: "w-56", h: "h-10" },
+    { mine: false, w: "w-40", h: "h-10" },
+    { mine: true, w: "w-72", h: "h-16" },
+    { mine: true, w: "w-36", h: "h-10" },
+  ];
+  return (
+    <SkeletonGroup label={label} className="space-y-2">
+      <div className="mb-4 flex justify-center">
+        <Skeleton className="h-6 w-20 rounded-full" />
+      </div>
+      {rows.map((r, i) => (
+        <div key={i} className={cn("flex", r.mine ? "justify-end" : "justify-start")}>
+          <Skeleton
+            className={cn(
+              "max-w-[75%] rounded-2xl",
+              r.mine
+                ? "rounded-br-md bg-[#d9fdd3]/70 dark:bg-[#005c4b]/50"
+                : "rounded-bl-md bg-card",
+              r.w,
+              r.h,
+            )}
+          />
+        </div>
+      ))}
+    </SkeletonGroup>
+  );
+}
+
 function sendFailure(payload: unknown, reason: string): SendErrorInput {
   const p = (payload ?? {}) as { code?: unknown; meta_code?: unknown };
   return {
@@ -1324,15 +1361,11 @@ export function MessageThread({
   if (!conversation || !contact) {
     return (
       <div className={cn("flex flex-1 flex-col items-center justify-center", CHAT_BG_CLASSES)}>
-        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-muted">
-          <MessageSquare className="h-8 w-8 text-muted-foreground" />
-        </div>
-        <h3 className="mt-4 text-sm font-medium text-muted-foreground">
-          {t("selectConversation")}
-        </h3>
-        <p className="mt-1 text-xs text-muted-foreground">
-          {t("selectConversationHint")}
-        </p>
+        <EmptyState
+          icon={MessageSquare}
+          title={t("selectConversation")}
+          hint={t("selectConversationHint")}
+        />
       </div>
     );
   }
@@ -1636,17 +1669,21 @@ export function MessageThread({
 
       {/* Messages Area */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4">
-        {loading ? (
-          <div className="flex items-center justify-center py-12">
-            <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          </div>
+        {loading && messages.length === 0 ? (
+          <MessageThreadSkeleton label={t("loadingMessages")} />
         ) : messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-12">
-            <p className="text-sm text-muted-foreground">{t("noMessagesYet")}</p>
-            <p className="text-xs text-muted-foreground">
-              {t("sendTemplateHint")}
-            </p>
-          </div>
+          <EmptyState
+            icon={LayoutTemplate}
+            title={t("noMessagesYet")}
+            hint={t("sendTemplateHint")}
+            className="py-16"
+            action={
+              <Button onClick={handleOpenTemplates}>
+                <Send aria-hidden />
+                {t("sendTemplate")}
+              </Button>
+            }
+          />
         ) : (
           <div className="space-y-4">
             {hasOlderMessages && onOlderMessagesLoaded && (
