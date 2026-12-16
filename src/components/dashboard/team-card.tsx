@@ -37,7 +37,7 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
   const target = data?.replyTargetMinutes ?? 5
 
   return (
-    <Card className="h-full">
+    <Card className="h-full min-w-0">
       <CardHeader>
         <CardTitle>{t('title')}</CardTitle>
         <CardDescription>{t('description')}</CardDescription>
@@ -80,7 +80,7 @@ export function TeamCard({ data, now }: { data: DashboardOverview | null; now: n
                     <TableCell className="text-right tabular-nums">
                       <span className="inline-flex items-center gap-2">
                         {format.number(m.open)}
-                        <span className="hidden h-1.5 w-10 overflow-hidden rounded-full bg-muted sm:inline-block">
+                        <span className="hidden h-1.5 w-10 overflow-hidden rounded-full bg-muted xl:inline-block">
                           <span
                             className="block h-full rounded-full bg-foreground/60"
                             style={{ width: `${(m.open / maxOpen) * 100}%` }}

@@ -61,10 +61,10 @@ export function KpiTile({
   return (
     <Card
       size="sm"
-      className="gap-2 px-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-5 lg:py-4 lg:shadow-none"
+      className="gap-2 px-4 lg:rounded-none lg:border-0 lg:bg-transparent lg:px-4 lg:py-4 lg:shadow-none"
     >
       <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-        <span className="truncate">{title}</span>
+        <span className="leading-snug">{title}</span>
         <Tooltip>
           <TooltipTrigger
             className="inline-flex shrink-0 rounded-full text-muted-foreground/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
