@@ -55,6 +55,7 @@ import {
   Download,
   Tag as TagIcon,
   UserPlus,
+  SearchX,
   Radio,
 } from 'lucide-react';
 import { ContactsGettingStarted } from '@/components/contacts/getting-started-card';
@@ -64,6 +65,8 @@ import { ImportModal } from '@/components/contacts/import-modal';
 import { CustomFieldsManager } from '@/components/contacts/custom-fields-manager';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Skeleton } from '@/components/ui/skeleton';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   contactSearchFilter,
@@ -570,7 +573,8 @@ export default function ContactsPage() {
         </div>
       </div>
 
-      {canEdit && totalCount < 3 && !hasActiveFilters && (
+      {/* With no contacts at all, the empty state below is the one next step. */}
+      {canEdit && totalCount > 0 && totalCount < 3 && !hasActiveFilters && (
         <ContactsGettingStarted onImport={() => setImportOpen(true)} onAdd={openAddForm} />
       )}
 
@@ -856,52 +860,70 @@ export default function ContactsPage() {
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow className="border-border">
-                <TableCell colSpan={10} className="text-center py-12">
-                  <div className="flex flex-col items-center gap-2">
-                    <Loader2 className="size-6 animate-spin text-primary" />
-                    <p className="text-sm text-muted-foreground">{t('loading')}</p>
-                  </div>
-                </TableCell>
-              </TableRow>
+              [0, 1, 2, 3, 4, 5].map((i) => (
+                <TableRow key={i} className="border-border hover:bg-transparent" aria-hidden>
+                  <TableCell><Skeleton className="size-4 rounded" /></TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="size-9 shrink-0 rounded-full" />
+                      <div className="space-y-1.5">
+                        <Skeleton className="h-4 w-28" />
+                        <Skeleton className="h-3 w-20 sm:hidden" />
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden sm:table-cell"><Skeleton className="h-4 w-28" /></TableCell>
+                  <TableCell className="hidden 2xl:table-cell"><Skeleton className="h-4 w-32" /></TableCell>
+                  <TableCell className="hidden 2xl:table-cell"><Skeleton className="h-4 w-24" /></TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-20" /></TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-5 w-16 rounded-full" /></TableCell>
+                  <TableCell className="hidden xl:table-cell"><Skeleton className="h-4 w-16" /></TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-5 w-12 rounded-full" /></TableCell>
+                  <TableCell className="hidden lg:table-cell"><Skeleton className="h-4 w-20" /></TableCell>
+                  <TableCell />
+                </TableRow>
+              ))
             ) : contacts.length === 0 ? (
               <TableRow className="border-border hover:bg-transparent">
-                <TableCell colSpan={10} className="py-12 text-center">
-                  <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-4">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-[#eaf4f1] dark:bg-primary-soft text-[#0b5d4f] dark:text-primary">
-                      <Users className="size-7" aria-hidden />
-                    </span>
-                    <p className="text-base font-semibold text-foreground">
-                      {hasActiveFilters ? t('noContactsMatch') : t('emptyTitle')}
-                    </p>
-                    {!hasActiveFilters && (
-                      <>
-                        <p className="text-sm text-muted-foreground">
-                          {t('emptyDesc')}
-                        </p>
-                        <div className="mt-2 grid w-full gap-3 sm:grid-cols-2">
-                          <button
-                            type="button"
-                            disabled={!canEdit}
-                            onClick={() => setImportOpen(true)}
-                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#0b5d4f]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50 disabled:cursor-not-allowed disabled:opacity-60"
-                          >
-                            <span className="block text-sm font-semibold text-foreground">{t('importCardTitle')}</span>
-                            <span className="mt-1 block text-xs text-muted-foreground">{t('importCardDesc')}</span>
-                          </button>
-                          <button
-                            type="button"
-                            disabled={!canEdit}
-                            onClick={openAddForm}
-                            className="cursor-pointer rounded-2xl border border-border/60 bg-card p-4 text-left shadow-[0_1px_2px_rgba(11,20,26,0.06)] transition-colors hover:border-[#0b5d4f]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]/50 disabled:cursor-not-allowed disabled:opacity-60"
-                          >
-                            <span className="block text-sm font-semibold text-foreground">{t('addOneTitle')}</span>
-                            <span className="mt-1 block text-xs text-muted-foreground">{t('addOneDesc')}</span>
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
+                <TableCell colSpan={10} className="whitespace-normal p-0">
+                  {hasActiveFilters ? (
+                    <EmptyState
+                      icon={SearchX}
+                      title={t('noContactsMatch')}
+                      action={
+                        <Button
+                          variant="outline"
+                          onClick={() => {
+                            setSearch('');
+                            setSelectedTagIds([]);
+                            setStageFilter('all');
+                            setLanguageFilter('all');
+                            setOptInFilter('all');
+                            setPage(0);
+                          }}
+                        >
+                          {t('clearFilters')}
+                        </Button>
+                      }
+                    />
+                  ) : (
+                    <EmptyState
+                      icon={Users}
+                      title={t('emptyTitle')}
+                      hint={t('emptyDesc')}
+                      action={
+                        <GatedButton
+                          canAct={canEdit}
+                          gateReason={tGate('reasons.addOrImportContacts')}
+                          variant="outline"
+                          onClick={openAddForm}
+                        >
+                          <UserPlus className="size-4" aria-hidden />
+                          {t('addContactBtn')}
+                        </GatedButton>
+                      }
+                    />
+                  )}
                 </TableCell>
               </TableRow>
             ) : (

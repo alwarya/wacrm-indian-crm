@@ -458,7 +458,14 @@
       "filterMine": "Minhas",
       "filterMissedLeads": "Leads perdidos",
       "filterArchived": "Arquivadas",
-      "filterReplied": "Respondidas"
+      "filterReplied": "Respondidas",
+      "loading": "Carregando conversas",
+      "emptyTitle": "Nenhuma conversa ainda",
+      "emptyHint": "Quando um cliente mandar mensagem para o seu WhatsApp, a conversa aparece aqui.",
+      "emptyAction": "Adicionar contato",
+      "noMatchTitle": "Nenhuma conversa encontrada",
+      "noMatchHint": "Tente outra palavra ou filtro.",
+      "showAllChats": "Ver todas as conversas"
     },
     "messageThread": {
       "backToConversations": "Voltar às conversas",
@@ -515,7 +522,9 @@
         "tookOver": "Você assumiu · IA pausada",
         "paused": "IA pausada",
         "resumed": "IA retomada"
-      }
+      },
+      "loadingMessages": "Carregando mensagens",
+      "sendTemplate": "Enviar modelo"
     },
     "sessionTimer": {
       "expired": "Expirada",
@@ -851,7 +860,8 @@
       "colEmail": "E-mail",
       "rowsPerPage": "Linhas por página",
       "broadcast": "Disparo",
-      "colNotes": "Notas"
+      "colNotes": "Notas",
+      "clearFilters": "Limpar filtros"
     },
     "form": {
       "addTitle": "Adicionar contato",
@@ -1407,7 +1417,8 @@
       "apiRequestFailed": "Falha na requisição à API de disparo",
       "noPhoneOnContact": "O contato não tem número de telefone",
       "unknownError": "Erro desconhecido"
-    }
+    },
+    "loading": "Carregando"
   },
   "Automations": {
     "list": {
@@ -2222,7 +2233,8 @@
       "yourTemplates": "Seus modelos",
       "optOutLine": "Responda STOP para cancelar",
       "optOutHint": "Diga aos clientes como parar as mensagens de marketing. Isso mantém boa a classificação do seu número de WhatsApp.",
-      "optOutAdd": "Adicionar linha STOP"
+      "optOutAdd": "Adicionar linha STOP",
+      "loading": "Carregando modelos"
     },
     "roles": {
       "admin": "Administrador",
@@ -3808,7 +3820,8 @@
     "receiptNote": "Baixe a fatura de qualquer pagamento. Você também recebe um recibo por e-mail.",
     "trialUntil": "Teste Pro · termina em {date}",
     "trial": "Teste",
-    "invoicePdf": "Fatura PDF"
+    "invoicePdf": "Fatura PDF",
+    "loading": "Carregando"
   },
   "Role": {
     "title": "Função",

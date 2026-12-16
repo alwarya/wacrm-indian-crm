@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, CreditCard, Download, ExternalLink, Loader2, Plus, Receipt } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/ui/button";
+import { Check, CreditCard, Download, ExternalLink, Loader2, Plus, ReceiptIndianRupee } from "lucide-react";
+import { EmptyState } from "@/components/ui/empty-state";
+import { Skeleton, SkeletonGroup } from "@/components/ui/skeleton";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -31,6 +34,10 @@ export default function BillingPage() {
   const [tab, setTab] = useState<(typeof TABS)[number]>("choose");
   const [sent, setSent] = useState<number | null>(null);
   const [summary, setSummary] = useState<BillingSummary | null>(null);
+  // True once the first /api/billing call has finished, ok or not, so the
+  // skeletons never spin forever when the call fails.
+  const [summaryDone, setSummaryDone] = useState(false);
+  const loadingSummary = !summary && !summaryDone;
   const [busy, setBusy] = useState<string | null>(null);
   const [rechargeOpen, setRechargeOpen] = useState(false);
 
@@ -58,7 +65,10 @@ export default function BillingPage() {
       .then((body) => {
         if (!cancelled && body) setSummary(body);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setSummaryDone(true);
+      });
     return () => {
       cancelled = true;
     };
@@ -188,6 +198,13 @@ export default function BillingPage() {
       <section className={cn(CARD, "grid grid-cols-2 md:grid-cols-3")}>
         <div className="border-r border-border p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("currentPlan")}</p>
+          {loadingSummary ? (
+            <SkeletonGroup label={t("loading")} className="mt-2 space-y-2">
+              <Skeleton className="h-7 w-24" />
+              <Skeleton className="h-4 w-32" />
+            </SkeletonGroup>
+          ) : (
+          <>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-bold text-foreground">
             {t(`plan.${currentPlan}.name`)}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
@@ -200,12 +217,18 @@ export default function BillingPage() {
           ) : summary?.trialEndsAt ? (
             <p className="mt-1 text-[13px] text-muted-foreground">{t("trialUntil", { date: date(summary.trialEndsAt) })}</p>
           ) : null}
+          </>
+          )}
         </div>
         <div className="p-4 sm:p-6 md:border-r md:border-border">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("creditBalance")}</p>
-          <p className="mt-1 text-[28px] font-bold leading-9 text-primary tabular-nums sm:text-[32px] sm:leading-10">
-            {summary ? format.number(summary.creditBalance) : "—"}
-          </p>
+          {loadingSummary ? (
+            <Skeleton className="mt-1.5 h-8 w-20 sm:h-9" />
+          ) : (
+            <p className="mt-1 text-[28px] font-bold leading-9 text-primary tabular-nums sm:text-[32px] sm:leading-10">
+              {summary ? format.number(summary.creditBalance) : "—"}
+            </p>
+          )}
           <p className="text-[13px] text-muted-foreground">
             {sent === null ? t("creditsAvailable") : t("sentThisMonth", { count: format.number(sent) })}
           </p>
@@ -256,6 +279,20 @@ export default function BillingPage() {
       {tab !== "choose" ? (
         <PaymentsTable
           rows={paymentsFor(tab)}
+          loading={loadingSummary}
+          loadingLabel={t("loading")}
+          emptyAction={
+            enabled ? (
+              <Button variant="outline" onClick={() => setRechargeOpen(true)}>
+                <Plus aria-hidden />
+                {t("recharge")}
+              </Button>
+            ) : (
+              <Button variant="outline" onClick={() => setTab("choose")}>
+                {t("tab.choose")}
+              </Button>
+            )
+          }
           note={tab === "invoices" ? t("receiptNote") : null}
           invoiceLabel={tab === "invoices" ? t("invoicePdf") : null}
           labels={{ date: t("colDate"), item: t("colItem"), amount: t("colAmount"), reference: tab === "invoices" ? t("invoicePdf") : t("colReference"), empty: t("nothingYet") }}
@@ -289,7 +326,7 @@ export default function BillingPage() {
           <div className="grid gap-5 lg:grid-cols-3">
             {PLANS.map((plan: Plan) => {
               // During the trial Pro shows as current, but buying it starts the paid plan.
-              const current = plan.id === currentPlan;
+              const current = !loadingSummary && plan.id === currentPlan;
               const onTrial = Boolean(summary?.trialEndsAt);
               const free = plan.monthlyInr === 0;
               const lower = PLAN_RANK[plan.id] < PLAN_RANK[currentPlan];
@@ -427,8 +464,15 @@ function PaymentsTable({
   describe,
   date,
   amount,
+  loading,
+  loadingLabel,
+  emptyAction,
 }: {
   rows: PaymentRow[];
+  loading: boolean;
+  loadingLabel: string;
+  /** The one next step when there is nothing to list yet. */
+  emptyAction: ReactNode;
   note: string | null;
   /** When set, the last column links to each payment's invoice PDF. */
   invoiceLabel: string | null;
@@ -467,13 +511,20 @@ function PaymentsTable({
         <span className="text-right">{labels.amount}</span>
         <span className="text-right">{labels.reference}</span>
       </div>
-      {rows.length === 0 ? (
-        <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
-          <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary">
-            <Receipt className="size-6" strokeWidth={1.5} aria-hidden />
-          </span>
-          <p className="text-[15px] text-muted-foreground">{labels.empty}</p>
-        </div>
+      {loading ? (
+        <SkeletonGroup label={loadingLabel} className="divide-y divide-border">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="flex items-center justify-between gap-4 px-5 py-4 md:py-3.5">
+              <div className="space-y-2 md:flex md:flex-1 md:gap-8 md:space-y-0">
+                <Skeleton className="h-4 w-40 md:w-24" />
+                <Skeleton className="h-3 w-24 md:h-4 md:w-48" />
+              </div>
+              <Skeleton className="h-4 w-16" />
+            </div>
+          ))}
+        </SkeletonGroup>
+      ) : rows.length === 0 ? (
+        <EmptyState icon={ReceiptIndianRupee} title={labels.empty} action={emptyAction} className="py-14" />
       ) : (
         <ul className="divide-y divide-border">
           {rows.map((p) => (

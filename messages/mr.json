@@ -247,7 +247,14 @@
       "filterMine": "माझी",
       "filterMissedLeads": "चुकलेले लीड",
       "filterArchived": "संग्रहित",
-      "filterReplied": "उत्तर दिले"
+      "filterReplied": "उत्तर दिले",
+      "loading": "चॅट लोड होत आहेत",
+      "emptyTitle": "अजून एकही चॅट नाही",
+      "emptyHint": "ग्राहकाने तुमच्या WhatsApp नंबरवर मेसेज केला की चॅट इथे दिसेल.",
+      "emptyAction": "संपर्क जोडा",
+      "noMatchTitle": "एकही चॅट जुळली नाही",
+      "noMatchHint": "दुसरा शब्द किंवा फिल्टर वापरून पहा.",
+      "showAllChats": "सर्व चॅट दाखवा"
     },
     "messageThread": {
       "backToConversations": "संभाषणांकडे परत",
@@ -304,7 +311,9 @@
         "tookOver": "तुम्ही हाती घेतले · AI थांबले",
         "paused": "AI थांबले",
         "resumed": "AI पुन्हा सुरू"
-      }
+      },
+      "loadingMessages": "मेसेज लोड होत आहेत",
+      "sendTemplate": "टेम्पलेट पाठवा"
     },
     "sessionTimer": {
       "expired": "संपले",
@@ -836,7 +845,8 @@
       "yourTemplates": "तुमचे टेम्पलेट",
       "optOutLine": "मेसेज बंद करण्यासाठी STOP पाठवा",
       "optOutHint": "ग्राहकांना मार्केटिंग मेसेज कसे बंद करायचे ते सांगा. यामुळे तुमच्या WhatsApp नंबरचे रेटिंग चांगले राहते.",
-      "optOutAdd": "STOP ओळ जोडा"
+      "optOutAdd": "STOP ओळ जोडा",
+      "loading": "टेम्पलेट लोड होत आहेत"
     },
     "roles": {
       "admin": "अॅडमिन",
@@ -1500,7 +1510,8 @@
       "colEmail": "ईमेल",
       "rowsPerPage": "प्रति पान ओळी",
       "broadcast": "ब्रॉडकास्ट",
-      "colNotes": "नोट्स"
+      "colNotes": "नोट्स",
+      "clearFilters": "फिल्टर काढा"
     },
     "form": {
       "addTitle": "संपर्क जोडा",
@@ -2056,7 +2067,8 @@
       "apiRequestFailed": "ब्रॉडकास्ट API विनंती अयशस्वी झाली",
       "noPhoneOnContact": "संपर्कात फोन नंबर नाही",
       "unknownError": "अज्ञात त्रुटी"
-    }
+    },
+    "loading": "लोड होत आहे"
   },
   "Agents": {
     "title": "AI चॅटबॉट",
@@ -3808,7 +3820,8 @@
     "receiptNote": "कोणत्याही पेमेंटचे इनव्हॉइस डाउनलोड करा. पावती ईमेलवरही मिळते.",
     "trialUntil": "Pro ट्रायल · {date} रोजी संपेल",
     "trial": "ट्रायल",
-    "invoicePdf": "इनव्हॉइस PDF"
+    "invoicePdf": "इनव्हॉइस PDF",
+    "loading": "लोड होत आहे"
   },
   "Role": {
     "title": "भूमिका",

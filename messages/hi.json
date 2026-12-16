@@ -247,7 +247,14 @@
       "filterMine": "मेरी",
       "filterMissedLeads": "छूटे हुए लीड",
       "filterArchived": "संग्रहीत",
-      "filterReplied": "जवाब दिया"
+      "filterReplied": "जवाब दिया",
+      "loading": "चैट लोड हो रही हैं",
+      "emptyTitle": "अभी कोई चैट नहीं",
+      "emptyHint": "जब कोई ग्राहक आपके WhatsApp नंबर पर मैसेज करेगा, चैट यहाँ दिखेगी।",
+      "emptyAction": "संपर्क जोड़ें",
+      "noMatchTitle": "कोई चैट नहीं मिली",
+      "noMatchHint": "कोई दूसरा शब्द या फ़िल्टर आज़माएँ।",
+      "showAllChats": "सभी चैट दिखाएँ"
     },
     "messageThread": {
       "backToConversations": "बातचीतों पर वापस",
@@ -304,7 +311,9 @@
         "tookOver": "आपने संभाला · AI रुका",
         "paused": "AI रुका",
         "resumed": "AI फिर चालू"
-      }
+      },
+      "loadingMessages": "मैसेज लोड हो रहे हैं",
+      "sendTemplate": "टेम्पलेट भेजें"
     },
     "sessionTimer": {
       "expired": "समाप्त",
@@ -836,7 +845,8 @@
       "yourTemplates": "आपके टेम्पलेट",
       "optOutLine": "मैसेज बंद करने के लिए STOP लिखें",
       "optOutHint": "ग्राहकों को बताएं कि मार्केटिंग मैसेज कैसे बंद करें। इससे आपके WhatsApp नंबर की रेटिंग अच्छी रहती है।",
-      "optOutAdd": "STOP लाइन जोड़ें"
+      "optOutAdd": "STOP लाइन जोड़ें",
+      "loading": "टेम्पलेट लोड हो रहे हैं"
     },
     "roles": {
       "admin": "एडमिन",
@@ -1500,7 +1510,8 @@
       "colEmail": "ईमेल",
       "rowsPerPage": "प्रति पेज पंक्तियाँ",
       "broadcast": "ब्रॉडकास्ट",
-      "colNotes": "नोट्स"
+      "colNotes": "नोट्स",
+      "clearFilters": "फ़िल्टर हटाएँ"
     },
     "form": {
       "addTitle": "संपर्क जोड़ें",
@@ -2056,7 +2067,8 @@
       "apiRequestFailed": "ब्रॉडकास्ट API अनुरोध असफल रहा",
       "noPhoneOnContact": "संपर्क में फ़ोन नंबर नहीं है",
       "unknownError": "अज्ञात त्रुटि"
-    }
+    },
+    "loading": "लोड हो रहा है"
   },
   "Agents": {
     "title": "AI चैटबॉट",
@@ -3808,7 +3820,8 @@
     "receiptNote": "किसी भी पेमेंट का इनवॉइस डाउनलोड करें। रसीद ईमेल पर भी मिलती है।",
     "trialUntil": "Pro ट्रायल · {date} को खत्म",
     "trial": "ट्रायल",
-    "invoicePdf": "इनवॉइस PDF"
+    "invoicePdf": "इनवॉइस PDF",
+    "loading": "लोड हो रहा है"
   },
   "Role": {
     "title": "रोल",
