@@ -258,7 +258,7 @@ export const RATE_LIMITS = {
   whatsappMedia: { limit: 240, windowMs: 60_000 },
   automationTrigger: { limit: 30, windowMs: 60_000 },
   /** Billing checkout/verify and referral claims, per account. Real use
-   *  is a handful of clicks; this bounds a script against Razorpay and
+   *  is a handful of clicks; this bounds a script against the payment gateway and
    *  the credit ledger. */
   billing: { limit: 20, windowMs: 60_000 },
   /** Create/edit/delete of quick replies, flows and automations, per

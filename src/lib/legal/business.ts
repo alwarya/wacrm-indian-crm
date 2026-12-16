@@ -1,9 +1,9 @@
 /**
  * The business behind FolloUp, as printed on the public policy pages
- * (/terms, /privacy, /refund-policy, /contact). Razorpay and Meta both
+ * (/terms, /privacy, /refund-policy, /contact). PhonePe and Meta both
  * check these pages, so the details must match the KYC documents.
  *
- * Fill these in before applying for live Razorpay keys. Empty fields
+ * Keep these in step with the PhonePe merchant KYC. Empty fields
  * are hidden on the pages rather than shown blank.
  */
 export const BUSINESS = {
