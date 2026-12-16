@@ -394,7 +394,8 @@
       "downloadFailed": "अटैचमेंट डाउनलोड नहीं हो सका",
       "viewImage": "छवि देखें",
       "expandVideo": "वीडियो बड़ा करें",
-      "imageAlt": "साझा की गई छवि"
+      "imageAlt": "साझा की गई छवि",
+      "internalNote": "अंदरूनी नोट · ग्राहक को नहीं दिखेगा"
     },
     "actions": {
       "reply": "जवाब दें",

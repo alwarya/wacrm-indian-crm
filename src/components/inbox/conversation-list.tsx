@@ -15,9 +15,8 @@ import { Search, ChevronDown, X, Check, SlidersHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { isDemoModeBrowser } from "@/lib/demo/mode";
 import { useAuth } from "@/hooks/use-auth";
-import { formatDistanceToNow } from "date-fns";
 import { useLocale, useTranslations } from "next-intl";
-import { getDateLocale } from "@/i18n/date-locale";
+import { chatListTime } from "@/lib/inbox/list-time";
 import {
   getServiceWindow,
   WINDOW_CLOSED_CODE,
@@ -271,7 +270,7 @@ export function ConversationList({
         {/* Four everyday views as chips; every other view, tags and
             company live in one "More" menu so the list starts higher. */}
         <div className="flex items-center gap-1">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">
+          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 lg:gap-1">
             {QUICK_TABS.map((tab) => (
               <button
                 key={tab.value}
@@ -279,7 +278,7 @@ export function ConversationList({
                 onClick={() => setFilter(tab.value)}
                 aria-pressed={filter === tab.value}
                 className={cn(
-                  "whitespace-nowrap rounded-full px-2 py-1 text-xs font-medium transition-colors",
+                  "h-8 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-colors lg:h-auto lg:px-2 lg:py-1 lg:text-xs",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   filter === tab.value
                     ? "bg-primary text-primary-foreground"
@@ -296,7 +295,7 @@ export function ConversationList({
               aria-label={t("moreFilters")}
               title={t("moreFilters")}
               className={cn(
-                "inline-flex h-7 shrink-0 items-center gap-1 rounded-full px-2 text-xs font-medium transition-colors",
+                "inline-flex h-8 min-w-8 shrink-0 items-center justify-center gap-1 rounded-full px-2 text-xs font-medium transition-colors lg:h-7",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 moreActive
                   ? "bg-primary-soft text-primary"
@@ -485,7 +484,7 @@ function ConversationItem({
   t,
 }: ConversationItemProps) {
   const [sendingOffer, setSendingOffer] = useState(false);
-  const dateLocale = getDateLocale(useLocale());
+  const locale = useLocale();
   const contact = conversation.contact;
   const displayName = contact?.name || contact?.phone || t("unknown");
   const initials = displayName.charAt(0).toUpperCase();
@@ -494,12 +493,7 @@ function ConversationItem({
     onSelect(conversation);
   }, [onSelect, conversation]);
 
-  const timeAgo = conversation.last_message_at
-    ? formatDistanceToNow(new Date(conversation.last_message_at), {
-        locale: dateLocale,
-        addSuffix: false,
-      })
-    : "";
+  const timeAgo = chatListTime(conversation.last_message_at, locale);
 
   const handleSendSorryOffer = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -613,18 +607,25 @@ function ConversationItem({
       {/* Content */}
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="truncate text-sm font-semibold text-foreground">
+          <span className="truncate text-[15px] font-semibold text-foreground lg:text-sm">
             {displayName}
           </span>
-          <span className="shrink-0 text-xs text-muted-foreground">{timeAgo}</span>
+          <span
+            className={cn(
+              "shrink-0 text-xs tabular-nums",
+              conversation.unread_count > 0 ? "font-semibold text-primary" : "text-muted-foreground",
+            )}
+          >
+            {timeAgo}
+          </span>
         </div>
         <div className="mt-0.5 flex items-center justify-between gap-2">
-          <p className="truncate text-xs text-muted-foreground">
+          <p className="truncate text-[13px] text-muted-foreground lg:text-xs">
             {conversation.last_message_text || t("noMessagesYet")}
           </p>
           <div className="flex shrink-0 items-center gap-1.5">
             {conversation.unread_count > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-bold tabular-nums text-primary-foreground">
                 {conversation.unread_count}
               </span>
             )}

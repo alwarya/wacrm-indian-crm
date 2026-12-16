@@ -590,6 +590,14 @@ function InboxPageInner() {
   // before, unchanged.
   const hasActiveConv = !!activeConversation;
 
+  // Phones: an open chat takes the whole screen (see .chat-hide in globals.css).
+  useEffect(() => {
+    if (!hasActiveConv) return;
+    const root = document.documentElement;
+    root.setAttribute("data-chat-open", "");
+    return () => root.removeAttribute("data-chat-open");
+  }, [hasActiveConv]);
+
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       {/* WhatsApp connection banner — in the flex column, not absolute,

@@ -88,14 +88,14 @@ export function Header({ onOpenSidebar }: HeaderProps) {
           className="flex items-center gap-2 rounded-md px-1 py-1 transition-colors hover:bg-muted/70 focus:bg-muted/70 focus:outline-none data-popup-open:bg-muted/70 sm:gap-3 sm:pl-1 sm:pr-3"
           aria-label={t("openAccountMenu")}
         >
-          <Avatar className="size-11">
+          <Avatar className="size-9 lg:size-11">
             {profile?.avatar_url ? (
               <AvatarImage
                 src={profile.avatar_url}
                 alt={profile.full_name ?? t("defaultAvatar")}
               />
             ) : null}
-            <AvatarFallback className="bg-[#023d39] text-base font-semibold text-white">
+            <AvatarFallback className="bg-[#023d39] text-sm font-semibold text-white lg:text-base">
               {initial}
             </AvatarFallback>
           </Avatar>

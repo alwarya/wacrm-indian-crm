@@ -71,6 +71,7 @@ import {
 } from '@/lib/contacts/search-filter';
 import { pageAfterRangeError, pageAfterShrink } from '@/lib/contacts/page-bounds';
 import { csvCell } from '@/lib/csv/cell';
+import { formatPhoneDisplay } from '@/lib/whatsapp/wa-identity';
 
 const PAGE_SIZE_OPTIONS = [10, 25, 50, 100] as const;
 
@@ -926,9 +927,9 @@ export default function ContactsPage() {
                       )}
                     </div>
                   </TableCell>
-                  <TableCell className="text-muted-foreground font-mono text-xs">
+                  <TableCell className="text-muted-foreground text-[13px] tabular-nums">
                     <div className="flex flex-col gap-0.5">
-                      <span>{contact.phone}</span>
+                      <span className="whitespace-nowrap">{formatPhoneDisplay(contact.phone)}</span>
                       <span
                         className={
                           contact.opted_in === false
