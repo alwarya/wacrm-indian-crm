@@ -14,7 +14,9 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { Radio, Plus, Loader2, FileText, Sparkles, Image as ImageIcon, Send, CheckCheck, Eye, MessageCircle, Mail, ShoppingBag } from 'lucide-react';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
+import { Radio, Plus, FileText, Sparkles, Image as ImageIcon, Send, CheckCheck, Eye, MessageCircle, Mail, ShoppingBag } from 'lucide-react';
 import { FESTIVE_TEMPLATES } from '@/lib/festive-templates';
 import { useCan } from '@/hooks/use-can';
 import { GatedButton } from '@/components/ui/gated-button';
@@ -137,9 +139,38 @@ export default function BroadcastsPage() {
 
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
-      </div>
+      <SkeletonGroup label={t('loading')} className="space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-2">
+            <Skeleton className="h-8 w-40" />
+            <Skeleton className="h-4 w-64 max-w-full" />
+          </div>
+          <Skeleton className="h-11 w-36" />
+        </div>
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+              <Skeleton className="size-10 rounded-xl sm:size-12" />
+              <div className="space-y-2">
+                <Skeleton className="h-3 w-20" />
+                <Skeleton className="h-6 w-12" />
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="h-11 bg-[#0b5d4f]/80" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <div key={i} className="flex items-center justify-between gap-4 border-t border-border px-4 py-4">
+              <div className="space-y-2">
+                <Skeleton className="h-4 w-44" />
+                <Skeleton className="h-3 w-24" />
+              </div>
+              <Skeleton className="h-6 w-16 rounded-full" />
+            </div>
+          ))}
+        </div>
+      </SkeletonGroup>
     );
   }
 
@@ -299,22 +330,22 @@ export default function BroadcastsPage() {
           </Link>
         </div>
       ) : broadcasts.length === 0 ? (
-        <div className="flex h-64 flex-col items-center justify-center rounded-xl border border-border bg-card">
-          <Mail className="mb-3 h-12 w-12 text-muted-foreground/60" strokeWidth={1.5} />
-          <p className="text-sm font-medium text-foreground">{t('noBroadcastsYet')}</p>
-          <p className="mt-1 text-xs text-muted-foreground">
-            {t('createFirst')}
-          </p>
-          <GatedButton
-            canAct={canCreate}
-            gateReason={tGate('reasons.createBroadcasts')}
-            onClick={() => router.push('/broadcasts/new')}
-            className="mt-4 bg-primary text-primary-foreground hover:bg-primary/90"
-          >
-            <Plus className="h-4 w-4" />
-            {t('newBroadcast')}
-          </GatedButton>
-        </div>
+        <EmptyState
+          icon={Mail}
+          title={t('noBroadcastsYet')}
+          hint={t('createFirst')}
+          className="rounded-2xl border border-border bg-card"
+          action={
+            <GatedButton
+              canAct={canCreate}
+              gateReason={tGate('reasons.createBroadcasts')}
+              onClick={() => router.push('/broadcasts/new')}
+            >
+              <Plus className="h-4 w-4" />
+              {t('newBroadcast')}
+            </GatedButton>
+          }
+        />
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border/60 bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]">
           <Table>

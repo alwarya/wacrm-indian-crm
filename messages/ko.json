@@ -860,7 +860,8 @@
       "colEmail": "이메일",
       "rowsPerPage": "페이지당 행",
       "broadcast": "브로드캐스트",
-      "colNotes": "메모"
+      "colNotes": "메모",
+      "clearFilters": "필터 지우기"
     },
     "form": {
       "addTitle": "연락처 추가",
@@ -1416,7 +1417,8 @@
       "apiRequestFailed": "브로드캐스트 API 요청 실패",
       "noPhoneOnContact": "연락처에 전화번호가 없습니다",
       "unknownError": "알 수 없는 오류"
-    }
+    },
+    "loading": "불러오는 중"
   },
   "Automations": {
     "list": {
@@ -2231,7 +2233,8 @@
       "yourTemplates": "내 템플릿",
       "optOutLine": "수신 거부는 STOP 회신",
       "optOutHint": "마케팅 메시지를 끄는 방법을 고객에게 알려 주세요. WhatsApp 번호 품질 등급을 지키는 데 도움이 됩니다.",
-      "optOutAdd": "STOP 문구 추가"
+      "optOutAdd": "STOP 문구 추가",
+      "loading": "템플릿 불러오는 중"
     },
     "roles": {
       "admin": "관리자",
@@ -3817,7 +3820,8 @@
     "receiptNote": "모든 결제의 인보이스를 내려받을 수 있습니다. 영수증도 이메일로 받습니다.",
     "trialUntil": "Pro 체험 · {date} 종료",
     "trial": "체험",
-    "invoicePdf": "인보이스 PDF"
+    "invoicePdf": "인보이스 PDF",
+    "loading": "불러오는 중"
   },
   "Role": {
     "title": "역할",

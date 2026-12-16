@@ -860,7 +860,8 @@
       "colEmail": "Correo",
       "rowsPerPage": "Filas por página",
       "broadcast": "Difusión",
-      "colNotes": "Notas"
+      "colNotes": "Notas",
+      "clearFilters": "Quitar filtros"
     },
     "form": {
       "addTitle": "Agregar contacto",
@@ -1416,7 +1417,8 @@
       "apiRequestFailed": "Falló la solicitud a la API de difusión",
       "noPhoneOnContact": "El contacto no tiene número de teléfono",
       "unknownError": "Error desconocido"
-    }
+    },
+    "loading": "Cargando"
   },
   "Automations": {
     "list": {
@@ -2231,7 +2233,8 @@
       "yourTemplates": "Tus plantillas",
       "optOutLine": "Responde STOP para darte de baja",
       "optOutHint": "Indica a tus clientes cómo dejar de recibir marketing. Así mantienes buena la calificación de tu número de WhatsApp.",
-      "optOutAdd": "Añadir línea STOP"
+      "optOutAdd": "Añadir línea STOP",
+      "loading": "Cargando plantillas"
     },
     "roles": {
       "admin": "Administrador",
@@ -3817,7 +3820,8 @@
     "receiptNote": "Descarga la factura de cualquier pago. También recibirás un recibo por correo.",
     "trialUntil": "Prueba Pro · termina el {date}",
     "trial": "Prueba",
-    "invoicePdf": "Factura PDF"
+    "invoicePdf": "Factura PDF",
+    "loading": "Cargando"
   },
   "Role": {
     "title": "Rol",

@@ -860,7 +860,8 @@
       "colEmail": "Email",
       "rowsPerPage": "Rows per page",
       "broadcast": "Broadcast",
-      "colNotes": "Notes"
+      "colNotes": "Notes",
+      "clearFilters": "Clear filters"
     },
     "form": {
       "addTitle": "Add Contact",
@@ -1416,7 +1417,8 @@
       "apiRequestFailed": "Broadcast API request failed",
       "noPhoneOnContact": "No phone number on contact",
       "unknownError": "Unknown error"
-    }
+    },
+    "loading": "Loading"
   },
   "Automations": {
     "list": {
@@ -2231,7 +2233,8 @@
       "yourTemplates": "Your templates",
       "optOutLine": "Reply STOP to unsubscribe",
       "optOutHint": "Tell customers how to stop marketing messages. It keeps your WhatsApp number's rating healthy.",
-      "optOutAdd": "Add STOP line"
+      "optOutAdd": "Add STOP line",
+      "loading": "Loading templates"
     },
     "roles": {
       "admin": "Admin",
@@ -3817,7 +3820,8 @@
     "receiptNote": "Download an invoice for any payment. You also get a receipt by email.",
     "trialUntil": "Pro trial · ends {date}",
     "trial": "Trial",
-    "invoicePdf": "Invoice PDF"
+    "invoicePdf": "Invoice PDF",
+    "loading": "Loading"
   },
   "Role": {
     "title": "Role",

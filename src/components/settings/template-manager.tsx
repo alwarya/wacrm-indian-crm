@@ -6,6 +6,7 @@ import {
   Plus,
   Trash2,
   Loader2,
+  FileText,
   RefreshCw,
   AlertCircle,
   X,
@@ -34,6 +35,8 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { useLocale, useTranslations } from 'next-intl';
 import { Card, CardContent } from '@/components/ui/card';
+import { EmptyState } from '@/components/ui/empty-state';
+import { Skeleton, SkeletonGroup } from '@/components/ui/skeleton';
 import { SettingsPanelHead } from './settings-panel-head';
 import { TemplateGallery } from './template-gallery';
 import {
@@ -541,9 +544,30 @@ export function TemplateManager() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-12">
-        <Loader2 className="size-6 animate-spin text-primary" />
-      </div>
+      <SkeletonGroup label={t('loading')} className="space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="space-y-2">
+            <Skeleton className="h-6 w-40" />
+            <Skeleton className="h-4 w-72 max-w-full" />
+          </div>
+          <div className="flex gap-2">
+            <Skeleton className="h-11 w-32" />
+            <Skeleton className="h-11 w-32" />
+          </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="space-y-3 rounded-2xl border border-border bg-card p-4">
+              <div className="flex items-center justify-between gap-2">
+                <Skeleton className="h-4 w-36" />
+                <Skeleton className="h-5 w-16 rounded-full" />
+              </div>
+              <Skeleton className="h-20 w-full rounded-xl" />
+              <Skeleton className="h-3 w-24" />
+            </div>
+          ))}
+        </div>
+      </SkeletonGroup>
     );
   }
 
@@ -635,14 +659,18 @@ export function TemplateManager() {
       <h2 className="pt-2 text-base font-bold text-foreground">{t('yourTemplates')}</h2>
 
       {templates.length === 0 ? (
-        <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12 text-center">
-            <p className="text-muted-foreground text-sm">{t('noTemplates')}</p>
-            <p className="text-muted-foreground text-xs mt-1">
-              {t('createFirst')}
-            </p>
-          </CardContent>
-        </Card>
+        <EmptyState
+          icon={FileText}
+          title={t('noTemplates')}
+          hint={t('createFirst')}
+          className="rounded-2xl border border-border bg-card"
+          action={
+            <Button variant="outline" onClick={openCreate}>
+              <Plus className="size-4" />
+              {t('newTemplate')}
+            </Button>
+          }
+        />
       ) : (
         <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start">
         <aside className="space-y-4 rounded-2xl bg-card p-4 lg:space-y-5 lg:p-5 shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]" aria-label={t('filterLabel')}>
