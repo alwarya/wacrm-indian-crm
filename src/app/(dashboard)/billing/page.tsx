@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Check, CreditCard, ExternalLink, Loader2, Plus } from "lucide-react";
+import { Check, CreditCard, Download, ExternalLink, Loader2, Plus, Receipt } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
@@ -126,29 +126,30 @@ export default function BillingPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h1 className="flex items-center gap-3 text-[28px] font-semibold tracking-tight text-primary">
           <span className="flex size-10 items-center justify-center rounded-lg bg-[#023d39] text-white">
             <CreditCard className="size-5" strokeWidth={1.5} aria-hidden />
           </span>
           {t("title")}
         </h1>
-        <div className="flex flex-wrap gap-3">
+        {/* Side by side on every width; on phones they share the row equally. */}
+        <div className={cn("grid gap-3 sm:flex", enabled ? "grid-cols-2" : "grid-cols-1")}>
           <Link
             href="https://business.facebook.com/billing_hub/payment_activity"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-primary bg-card px-4 text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-primary bg-card px-3 py-2 text-center text-sm font-semibold leading-tight text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-[15px]"
           >
-            {t("checkMeta")} <ExternalLink className="size-4" aria-hidden />
+            {t("checkMeta")} <ExternalLink className="size-4 shrink-0" aria-hidden />
           </Link>
           {enabled ? (
             <button
               type="button"
               onClick={() => setRechargeOpen(true)}
-              className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-center text-sm font-semibold leading-tight text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-4 sm:text-[15px]"
             >
-              <Plus className="size-4" aria-hidden /> {t("recharge")}
+              <Plus className="size-4 shrink-0" aria-hidden /> {t("recharge")}
             </button>
           ) : null}
         </div>
@@ -158,10 +159,11 @@ export default function BillingPage() {
         <p className="rounded-lg border border-border bg-[#fef3c7] px-4 py-2.5 text-sm text-[#7a4a00]">{t("previewNote")}</p>
       ) : null}
 
-      <section className={cn(CARD, "grid divide-y divide-border md:grid-cols-3 md:divide-x md:divide-y-0")}>
-        <div className="p-6">
+      {/* Phones: plan and balance share a row so the history tabs come into view sooner. */}
+      <section className={cn(CARD, "grid grid-cols-2 md:grid-cols-3")}>
+        <div className="border-r border-border p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("currentPlan")}</p>
-          <p className="mt-2 flex items-center gap-3 text-xl font-bold text-foreground">
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-bold text-foreground">
             {t(`plan.${currentPlan}.name`)}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
               <span className="size-1.5 rounded-full bg-status-good" aria-hidden />
@@ -174,16 +176,16 @@ export default function BillingPage() {
             <p className="mt-1 text-[13px] text-muted-foreground">{t("trialUntil", { date: date(summary.trialEndsAt) })}</p>
           ) : null}
         </div>
-        <div className="p-6">
+        <div className="p-4 sm:p-6 md:border-r md:border-border">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("creditBalance")}</p>
-          <p className="mt-1 text-[32px] font-bold leading-10 text-primary tabular-nums">
+          <p className="mt-1 text-[28px] font-bold leading-9 text-primary tabular-nums sm:text-[32px] sm:leading-10">
             {summary ? format.number(summary.creditBalance) : "—"}
           </p>
           <p className="text-[13px] text-muted-foreground">
             {sent === null ? t("creditsAvailable") : t("sentThisMonth", { count: format.number(sent) })}
           </p>
         </div>
-        <div className="p-6">
+        <div className="col-span-2 border-t border-border p-4 sm:p-6 md:col-span-1 md:border-t-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("pricing")}</p>
           <ul className="mt-2 space-y-1.5 text-sm text-foreground">
             <li className="flex items-center gap-2">
@@ -400,36 +402,59 @@ function PaymentsTable({
   date: (iso: string) => string;
   amount: (paise: number) => string;
 }) {
+  const reference = (p: PaymentRow, className?: string) =>
+    invoiceLabel ? (
+      <a
+        href={`/api/billing/payments/${p.id}/invoice`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          className,
+        )}
+      >
+        <Download className="size-4 shrink-0" aria-hidden />
+        {invoiceLabel}
+      </a>
+    ) : (
+      <span className={cn("break-all font-mono text-xs text-muted-foreground", className)} title={p.razorpayPaymentId ?? undefined}>
+        {p.razorpayPaymentId ?? "—"}
+      </span>
+    );
+
   return (
     <div className={cn(CARD, "overflow-hidden")}>
       {note ? <p className="border-b border-border bg-muted px-5 py-3 text-[13px] text-muted-foreground">{note}</p> : null}
-      <div className="grid grid-cols-4 gap-3 bg-[#023d39] px-5 py-3 text-[13px] font-semibold uppercase tracking-wide text-white">
+      {/* Desktop and tablet: a table with the house dark green header. */}
+      <div className="hidden grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.4fr)] gap-4 bg-[#023d39] px-5 py-3 text-[13px] font-semibold uppercase tracking-wide text-white md:grid">
         <span>{labels.date}</span>
         <span>{labels.item}</span>
         <span className="text-right">{labels.amount}</span>
         <span className="text-right">{labels.reference}</span>
       </div>
       {rows.length === 0 ? (
-        <p className="px-6 py-14 text-center text-[15px] text-muted-foreground">{labels.empty}</p>
+        <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
+          <span className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-primary">
+            <Receipt className="size-6" strokeWidth={1.5} aria-hidden />
+          </span>
+          <p className="text-[15px] text-muted-foreground">{labels.empty}</p>
+        </div>
       ) : (
-        <ul>
+        <ul className="divide-y divide-border">
           {rows.map((p) => (
-            <li key={p.id} className="grid grid-cols-4 items-center gap-3 border-b border-border px-5 py-3.5 text-sm last:border-0">
-              <span className="text-muted-foreground">{date(p.paidAt ?? p.createdAt)}</span>
-              <span className="truncate font-medium text-foreground">{describe(p)}</span>
-              <span className="text-right tabular-nums text-foreground">{amount(p.amountPaise)}</span>
-              {invoiceLabel ? (
-                <a
-                  href={`/api/billing/payments/${p.id}/invoice`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-right text-sm font-semibold text-primary hover:underline"
-                >
-                  {invoiceLabel}
-                </a>
-              ) : (
-                <span className="truncate text-right font-mono text-xs text-muted-foreground">{p.razorpayPaymentId ?? "—"}</span>
-              )}
+            <li key={p.id} className="px-5 py-4 text-sm md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)_minmax(0,0.9fr)_minmax(0,1.4fr)] md:items-center md:gap-4 md:py-3.5">
+              {/* Phone: what was bought and the amount lead; date and reference sit below. */}
+              <div className="flex items-baseline justify-between gap-3 md:contents">
+                <span className="order-2 font-semibold text-foreground md:order-none md:col-start-2 md:row-start-1 md:font-medium">{describe(p)}</span>
+                <span className="order-1 hidden text-muted-foreground md:col-start-1 md:row-start-1 md:block">{date(p.paidAt ?? p.createdAt)}</span>
+                <span className="order-3 shrink-0 text-right text-base font-semibold tabular-nums text-foreground md:col-start-3 md:row-start-1 md:text-sm md:font-normal">
+                  {amount(p.amountPaise)}
+                </span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 md:contents">
+                <span className="text-[13px] text-muted-foreground md:hidden">{date(p.paidAt ?? p.createdAt)}</span>
+                {reference(p, "md:col-start-4 md:row-start-1 md:justify-self-end md:text-right")}
+              </div>
             </li>
           ))}
         </ul>
