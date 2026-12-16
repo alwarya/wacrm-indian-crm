@@ -2298,9 +2298,7 @@
       "fullyWired": "번호가 완전히 연결되었습니다 — Meta가 이벤트를 전달하고 있습니다.",
       "notFullyRegistered": "번호가 완전히 등록되지 않았습니다. 어느 단계가 실패했는지 아래 점검 항목을 확인하세요.",
       "verifyEndpointUnreachable": "확인 엔드포인트에 연결할 수 없습니다.",
-      "resetConfirm": "현재 WhatsApp 설정을 삭제하고 다시 입력할 수 있게 합니다. 계속할까요?",
       "resetFailed": "설정을 초기화하지 못했습니다",
-      "resetDone": "설정이 초기화되었습니다. 이제 자격 증명을 다시 입력할 수 있습니다.",
       "webhookCopied": "웹훅 URL이 클립보드에 복사되었습니다",
       "phoneNumberIdPlaceholder": "예: 100234567890123",
       "wabaIdPlaceholder": "예: 100234567890456",
@@ -2398,7 +2396,21 @@
           },
           "reconnect": "Facebook으로 다시 연결"
         }
-      }
+      },
+      "disconnect": {
+        "button": "연결 해제",
+        "title": "WhatsApp 연결을 해제할까요?",
+        "body": "FolloUp이 이 번호로 WhatsApp 메시지를 보내고 받는 것을 멈춥니다. 채팅과 연락처는 그대로 남습니다. 언제든 다시 연결할 수 있습니다.",
+        "cancel": "연결 유지",
+        "confirm": "연결 해제",
+        "working": "연결 해제 중…",
+        "done": "WhatsApp 연결이 해제되었습니다. 준비되면 다시 연결하세요."
+      },
+      "details": {
+        "title": "연결 세부 정보",
+        "desc": "전화번호 ID, 액세스 토큰, 웹훅. 번호를 바꾸거나 문제를 해결할 때만 여세요."
+      },
+      "descriptionConnected": "WhatsApp 번호가 연결되어 있습니다. 여기에서 상태를 확인하고 관리하세요."
     },
     "sections": {
       "overview": "개요",

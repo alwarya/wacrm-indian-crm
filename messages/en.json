@@ -2298,9 +2298,7 @@
       "fullyWired": "Number is fully wired — Meta is delivering events.",
       "notFullyRegistered": "Number is not fully registered. See the checks below for which step failed.",
       "verifyEndpointUnreachable": "Could not reach the verification endpoint.",
-      "resetConfirm": "This will delete the current WhatsApp config so you can re-enter it. Continue?",
       "resetFailed": "Failed to reset configuration",
-      "resetDone": "Configuration cleared. You can now re-enter your credentials.",
       "webhookCopied": "Webhook URL copied to clipboard",
       "phoneNumberIdPlaceholder": "e.g. 100234567890123",
       "wabaIdPlaceholder": "e.g. 100234567890456",
@@ -2398,7 +2396,21 @@
           },
           "reconnect": "Reconnect with Facebook"
         }
-      }
+      },
+      "disconnect": {
+        "button": "Disconnect",
+        "title": "Disconnect WhatsApp?",
+        "body": "FolloUp will stop sending and receiving WhatsApp messages on this number. Your chats and contacts stay. You can connect again any time.",
+        "cancel": "Keep connected",
+        "confirm": "Disconnect",
+        "working": "Disconnecting…",
+        "done": "WhatsApp disconnected. Connect again whenever you're ready."
+      },
+      "details": {
+        "title": "Connection details",
+        "desc": "Phone number ID, access token and webhook. Open only to change the number or fix a problem."
+      },
+      "descriptionConnected": "Your WhatsApp number is connected. Check its status and manage it here."
     },
     "sections": {
       "overview": "Overview",

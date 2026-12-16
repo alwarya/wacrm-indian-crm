@@ -19,13 +19,18 @@ const START_URL = '/api/whatsapp/embedded-signup/start';
  * "Connect with Facebook" (Meta Embedded Signup). Shown only when the
  * server has the Meta app + configuration ids. After Meta's redirect the
  * callback lands back here with `?es=<outcome>`, shown once as a banner.
+ * Once a number is saved the connect prompt hides; Settings shows
+ * Disconnect instead.
  */
 export function EmbeddedSignupCard({
   canEdit,
   onConnected,
   tokenExpiresAt,
+  connected = false,
 }: {
   canEdit: boolean;
+  /** A number is already saved: no "Connect" prompt, only the reconnect warning. */
+  connected?: boolean;
   onConnected?: () => void;
   /** whatsapp_config.access_token_expires_at, for the reconnect warning. */
   tokenExpiresAt?: string | null;
@@ -118,7 +123,7 @@ export function EmbeddedSignupCard({
         </Alert>
       )}
 
-      {enabled && canEdit && (
+      {enabled && canEdit && !connected && (
         <Card className="rounded-xl">
           <CardHeader>
             <CardTitle className="text-foreground">{t('title')}</CardTitle>
