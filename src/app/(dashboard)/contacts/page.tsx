@@ -661,7 +661,7 @@ export default function ContactsPage() {
               setStageFilter(e.target.value);
               setPage(0);
             }}
-            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllStages')}</option>
             <option value="lead">{t('stageLead')}</option>
@@ -678,7 +678,7 @@ export default function ContactsPage() {
               setLanguageFilter(e.target.value);
               setPage(0);
             }}
-            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllLanguages')}</option>
             <option value="English">English</option>
@@ -693,7 +693,7 @@ export default function ContactsPage() {
               setOptInFilter(e.target.value);
               setPage(0);
             }}
-            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllConsent')}</option>
             <option value="opted_in">{t('consentIn')}</option>
@@ -868,7 +868,7 @@ export default function ContactsPage() {
               <TableRow className="border-border hover:bg-transparent">
                 <TableCell colSpan={10} className="py-12 text-center">
                   <div className="mx-auto flex max-w-xl flex-col items-center gap-3 px-4">
-                    <span className="flex size-14 items-center justify-center rounded-full bg-[#eaf4f1] text-[#0b5d4f]">
+                    <span className="flex size-14 items-center justify-center rounded-full bg-[#eaf4f1] dark:bg-primary-soft text-[#0b5d4f] dark:text-primary">
                       <Users className="size-7" aria-hidden />
                     </span>
                     <p className="text-base font-semibold text-foreground">
@@ -1112,7 +1112,7 @@ export default function ContactsPage() {
                   setPageSize(Number(e.target.value));
                   setPage(0);
                 }}
-                className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-2 text-sm text-foreground outline-none focus:border-primary"
+                className="h-10 rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-2 text-sm text-foreground outline-none focus:border-primary"
               >
                 {PAGE_SIZE_OPTIONS.map((n) => (
                   <option key={n} value={n}>

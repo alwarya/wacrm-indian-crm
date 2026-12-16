@@ -26,7 +26,7 @@ export function ContactsGettingStarted({ onImport, onAdd }: { onImport: () => vo
   const btn =
     "inline-flex h-10 cursor-pointer items-center rounded-lg border-[1.5px] border-primary bg-card px-4 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   return (
-    <section className="relative rounded-2xl border border-dashed border-primary/50 bg-[#eaf4f1] p-5">
+    <section className="relative rounded-2xl border border-dashed border-primary/50 bg-[#eaf4f1] dark:bg-primary-soft p-5">
       <button
         type="button"
         aria-label={t("dismiss")}

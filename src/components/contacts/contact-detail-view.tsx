@@ -574,7 +574,7 @@ export function ContactDetailView({
                       <select
                         value={editLanguage}
                         onChange={(e) => setEditLanguage(e.target.value as ContactLanguage)}
-                        className="h-10 w-full rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground"
+                        className="h-10 w-full rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-sm text-foreground"
                       >
                         <option value="English">English</option>
                         <option value="Hindi">Hindi</option>
@@ -587,7 +587,7 @@ export function ContactDetailView({
                     <select
                       value={editStage}
                       onChange={(e) => setEditStage(e.target.value as ContactLifecycleStage)}
-                      className="h-10 w-full rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground"
+                      className="h-10 w-full rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-sm text-foreground"
                     >
                       <option value="lead">Lead</option>
                       <option value="prospect">Prospect</option>

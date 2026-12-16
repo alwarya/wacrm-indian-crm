@@ -107,11 +107,8 @@ ${LEGACY_STORAGE_MIGRATION_SCRIPT}
     var savedMode = localStorage.getItem(MODE_KEY);
     if (MODES.indexOf(savedMode) !== -1) {
       d.dataset.mode = savedMode;
-    } else if (savedMode !== "system") {
-      // Nothing saved yet: the default preference.
-      d.dataset.mode = MODE_DEFAULT;
     } else {
-      // "system": follow the device setting.
+      // "system", or nothing saved yet: follow the device setting.
       var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       d.dataset.mode = dark ? "dark" : MODE_DEFAULT;
     }

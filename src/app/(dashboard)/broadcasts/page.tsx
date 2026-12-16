@@ -269,7 +269,7 @@ export default function BroadcastsPage() {
         </section>
       )}
 
-      <div role="tablist" aria-label={t('tabsLabel')} className="inline-flex rounded-full bg-[#e4ecec] p-1">
+      <div role="tablist" aria-label={t('tabsLabel')} className="inline-flex rounded-full bg-[#e4ecec] dark:bg-muted p-1">
         {(['all', 'shopify'] as const).map((k) => (
           <button
             key={k}

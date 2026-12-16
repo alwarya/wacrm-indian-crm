@@ -383,7 +383,7 @@ export function ContactForm({
                 id="cf-language"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as ContactLanguage)}
-                className="h-12 w-full rounded-lg border border-border bg-[#f1f5f5] px-3 text-[15px] text-foreground outline-none focus:border-primary"
+                className="h-12 w-full rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-[15px] text-foreground outline-none focus:border-primary"
               >
                 <option value="English">English</option>
                 <option value="Hindi">Hindi</option>
@@ -399,7 +399,7 @@ export function ContactForm({
                 id="cf-stage"
                 value={lifecycleStage}
                 onChange={(e) => setLifecycleStage(e.target.value as ContactLifecycleStage)}
-                className="h-12 w-full rounded-lg border border-border bg-[#f1f5f5] px-3 text-[15px] text-foreground outline-none focus:border-primary"
+                className="h-12 w-full rounded-lg border border-border bg-[#f1f5f5] dark:bg-muted px-3 text-[15px] text-foreground outline-none focus:border-primary"
               >
                 <option value="lead">Lead</option>
                 <option value="prospect">Prospect</option>

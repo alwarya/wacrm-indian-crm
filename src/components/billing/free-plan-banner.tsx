@@ -31,7 +31,7 @@ export function FreePlanBanner() {
   const creditWarningShown = Boolean(credits?.metered && credits.creditBalance <= LOW_CREDIT_THRESHOLD);
   if (dismissed || storedDismissed || creditWarningShown) return null;
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#f5d9a0] bg-[#fff7e6] px-4 py-3 text-sm text-[#7a4b00]">
+    <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#f5d9a0] dark:border-amber-500/30 bg-[#fff7e6] px-4 py-3 text-sm text-[#7a4b00] dark:text-amber-200">
       <Sparkles className="size-4 shrink-0" aria-hidden />
       <p className="min-w-[12rem] flex-1 font-medium">{t("text")}</p>
       <Link

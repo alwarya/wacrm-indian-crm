@@ -6,6 +6,7 @@ import { Bell, Calendar, Check, MessageSquare, X } from "lucide-react";
 import { formatCurrency } from "@/lib/currency";
 import { useAuth } from "@/hooks/use-auth";
 import { useLocale, useTranslations } from "next-intl";
+import { formatPhoneDisplay } from "@/lib/whatsapp/wa-identity";
 
 interface DealCardProps {
   deal: Deal;
@@ -105,7 +106,7 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
         <div className="min-w-0 flex-1">
           <p className="truncate text-xs font-medium text-foreground">{contactLabel}</p>
           {deal.contact?.name && deal.contact?.phone && (
-            <p className="truncate text-xs text-muted-foreground">{deal.contact.phone}</p>
+            <p className="truncate text-xs text-muted-foreground">{formatPhoneDisplay(deal.contact.phone)}</p>
           )}
         </div>
       </div>

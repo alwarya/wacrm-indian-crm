@@ -19,7 +19,7 @@ const TABS = ["choose", "recharge", "invoices", "history"] as const;
 const PLAN_RANK: Record<PlanId, number> = { starter: 0, pro: 1, enterprise: 2 };
 const OUTLINE_CTA =
   "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary bg-card text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
-const DISABLED_CTA = "h-12 w-full cursor-not-allowed rounded-lg border border-border bg-[#e9ecec] text-[15px] font-semibold text-[#9aa5a0]";
+const DISABLED_CTA = "h-12 w-full cursor-not-allowed rounded-lg border border-border bg-[#e9ecec] dark:bg-muted text-[15px] font-semibold text-[#9aa5a0] dark:text-muted-foreground";
 
 export default function BillingPage() {
   const t = useTranslations("Billing");
@@ -181,7 +181,7 @@ export default function BillingPage() {
       </div>
 
       {summary && !enabled ? (
-        <p className="rounded-lg border border-border bg-[#fef3c7] px-4 py-2.5 text-sm text-[#7a4a00]">{t("previewNote")}</p>
+        <p className="rounded-lg border border-border bg-[#fef3c7] dark:bg-amber-500/15 px-4 py-2.5 text-sm text-[#7a4a00] dark:text-amber-200">{t("previewNote")}</p>
       ) : null}
 
       {/* Phones: plan and balance share a row so the history tabs come into view sooner. */}

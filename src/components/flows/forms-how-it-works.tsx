@@ -22,7 +22,7 @@ export function FormsHowItWorks() {
         <h2 className="text-lg font-bold text-foreground">{t("heading")}</h2>
         <ol className="mt-4 grid gap-3 sm:grid-cols-3">
           {STEPS.map(({ key, icon: Icon }, i) => (
-            <li key={key} className="rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] p-4">
+            <li key={key} className="rounded-xl border border-dashed border-primary/50 bg-[#eaf4f1] dark:bg-primary-soft p-4">
               <span className="flex size-10 items-center justify-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                 {i + 1}
               </span>

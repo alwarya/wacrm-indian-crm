@@ -87,10 +87,10 @@ export default function InvitePage() {
   };
 
   const stats = [
-    { icon: UserPlus, label: t("statReferred"), tone: "text-primary", chip: "bg-[#eaf4f1]", value: String(referrals.length) },
-    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", chip: "bg-[#e3f6ec]", value: String(paidCount) },
-    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6366f1]", chip: "bg-[#eceefe]", value: `${paidShare}%` },
-    { icon: Wallet, label: t("statEarned"), tone: "text-[#f5a623]", chip: "bg-[#fef3dc]", value: earnedInr },
+    { icon: UserPlus, label: t("statReferred"), tone: "text-primary", chip: "bg-[#eaf4f1] dark:bg-primary-soft", value: String(referrals.length) },
+    { icon: IndianRupee, label: t("statPaid"), tone: "text-[#00994f]", chip: "bg-[#e3f6ec] dark:bg-emerald-500/15", value: String(paidCount) },
+    { icon: TrendingUp, label: t("statConversion"), tone: "text-[#6366f1]", chip: "bg-[#eceefe] dark:bg-indigo-500/15", value: `${paidShare}%` },
+    { icon: Wallet, label: t("statEarned"), tone: "text-[#f5a623]", chip: "bg-[#fef3dc] dark:bg-amber-500/15", value: earnedInr },
   ];
   const tabs = ["referrals", "rewards", "activity"] as const;
 
@@ -108,7 +108,7 @@ export default function InvitePage() {
             <p className="text-[13px] text-white/80">{t("codeDesc", { percent, example: exampleInr })}</p>
           </header>
           <div className="space-y-4 p-5">
-            <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-[#eaf4f1] px-4 py-3">
+            <div className="flex items-center justify-between gap-3 rounded-lg border-2 border-dashed border-primary/50 bg-[#eaf4f1] dark:bg-primary-soft px-4 py-3">
               <span className="flex-1 text-center text-[22px] font-bold tracking-wide text-primary tabular-nums">{code}</span>
               <button
                 type="button"
@@ -139,7 +139,7 @@ export default function InvitePage() {
         </section>
 
         <section className={cn(CARD, "overflow-hidden")}>
-          <header className="flex items-center gap-2 bg-[#eaf4f1] px-5 py-4 text-primary">
+          <header className="flex items-center gap-2 bg-[#eaf4f1] dark:bg-primary-soft px-5 py-4 text-primary">
             <Wallet className="size-5" strokeWidth={1.5} aria-hidden />
             <h2 className="text-[17px] font-bold">{t("walletTitle")}</h2>
           </header>
@@ -150,7 +150,7 @@ export default function InvitePage() {
             </p>
             <p className="text-[15px] font-semibold text-muted-foreground tabular-nums">{t("worth", { amount: inr(creditsToInr(balance)) })}</p>
             <div>
-              <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec]" role="progressbar" aria-valuenow={paidShare} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
+              <div className="h-2 overflow-hidden rounded-full bg-[#e4ecec] dark:bg-muted" role="progressbar" aria-valuenow={paidShare} aria-valuemin={0} aria-valuemax={100} aria-label={t("walletProgress")}>
                 <div className="h-full rounded-full bg-primary" style={{ width: `${paidShare}%` }} />
               </div>
               <p className="mt-1.5 text-[13px] text-muted-foreground">{t("walletProgress")}</p>
@@ -174,7 +174,7 @@ export default function InvitePage() {
         ))}
       </div>
 
-      <div role="tablist" className="inline-flex rounded-full bg-[#e4ecec] p-1">
+      <div role="tablist" className="inline-flex rounded-full bg-[#e4ecec] dark:bg-muted p-1">
         {tabs.map((k) => (
           <button
             key={k}
@@ -213,7 +213,7 @@ export default function InvitePage() {
                       <span
                         className={cn(
                           "rounded-full px-2.5 py-0.5 text-xs font-semibold",
-                          r.credits > 0 ? "bg-primary-soft text-primary" : "bg-[#fef3dc] text-[#7a4a00]",
+                          r.credits > 0 ? "bg-primary-soft text-primary" : "bg-[#fef3dc] dark:bg-amber-500/15 text-[#7a4a00] dark:text-amber-200",
                         )}
                       >
                         {r.credits > 0 ? t("credited") : t("awaitingPayment")}

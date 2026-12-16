@@ -11,7 +11,7 @@ import { RESOURCE_LINKS } from "@/lib/dashboard/resources";
 const CTA =
   "inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary px-5 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 lg:h-10 lg:w-auto lg:shrink-0 lg:border lg:border-primary lg:bg-card lg:text-sm lg:text-primary lg:hover:bg-primary-soft";
 const CTA_OFF =
-  "inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-lg bg-[#e9ecec] px-5 text-[15px] font-semibold text-[#9aa5a0]";
+  "inline-flex h-11 w-full cursor-not-allowed items-center justify-center rounded-lg bg-[#e9ecec] dark:bg-muted px-5 text-[15px] font-semibold text-[#9aa5a0] dark:text-muted-foreground";
 
 interface CardDef {
   key: "credits" | "tutorials" | "training" | "invite" | "feedback";
@@ -43,7 +43,7 @@ export function ResourceCards() {
           >
             {/* Desktop: a compact row with an outline button, so these
                 extras sit quietly under the day's work. */}
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e6f2ed] text-primary">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#e6f2ed] dark:bg-primary-soft text-primary">
               <Icon className="size-6" strokeWidth={1.5} />
             </span>
             <div className="flex-1 space-y-1">
