@@ -15,7 +15,9 @@ export type DemoBusinessType =
   | 'gym'
   | 'restaurant'
   | 'mobile_shop'
-  | 'real_estate';
+  | 'real_estate'
+  | 'agro'
+  | 'printing';
 
 export interface CustomDemoBusinessConfig {
   businessName: string;

@@ -31,6 +31,8 @@ const BUSINESS_TYPES: ReadonlyArray<DemoBusinessType> = [
   'restaurant',
   'mobile_shop',
   'real_estate',
+  'agro',
+  'printing',
 ];
 
 interface DemoMyBusinessCardProps {
@@ -116,7 +118,7 @@ export function DemoMyBusinessCard({
               value={businessName}
               onChange={(e) => setBusinessName(e.target.value)}
               required
-              className="h-9 text-sm"
+              className="h-11 text-base sm:h-9 sm:text-sm"
             />
           </div>
 
@@ -128,7 +130,7 @@ export function DemoMyBusinessCard({
               id="demo-biz-type"
               value={businessType}
               onChange={(e) => setBusinessType(e.target.value as DemoBusinessType)}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="flex h-11 w-full rounded-md border border-input bg-background px-3 py-1 text-base shadow-sm sm:h-9 sm:text-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
             >
               {BUSINESS_TYPES.map((bt) => (
                 <option key={bt} value={bt}>
@@ -142,7 +144,7 @@ export function DemoMyBusinessCard({
             <Button
               type="submit"
               disabled={submitting}
-              className="h-9 w-full gap-2 bg-primary text-primary-foreground hover:bg-primary/90"
+              className="h-11 w-full gap-2 bg-primary sm:h-9 text-primary-foreground hover:bg-primary/90"
             >
               {submitting ? (
                 <>

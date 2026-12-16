@@ -4029,7 +4029,9 @@
       "gym": "Fitness & gym",
       "restaurant": "Restaurant & catering",
       "mobile_shop": "Mobile & electronics shop",
-      "real_estate": "Real estate & property"
+      "real_estate": "Real estate & property",
+      "agro": "Agro & agriculture inputs",
+      "printing": "Printing & customisation"
     }
   },
   "Legal": {
