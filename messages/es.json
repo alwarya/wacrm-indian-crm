@@ -4078,86 +4078,55 @@
     },
     "hero": {
       "title": "CRM de WhatsApp para negocios indios",
-      "subtitle": "Una bandeja de WhatsApp compartida para todo tu equipo, con fichas de clientes, difusiones, respuestas con IA y facturas con GST. Hecho para tiendas, clínicas, academias y negocios de servicios en la India.",
       "cta": "Empieza gratis",
       "pricing": "Ver precios",
       "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business.",
-      "demoCta": "Probar una demo de mi negocio",
       "languages": "Funciona en",
       "tagline": "Vende más por WhatsApp sin perder a ningún cliente"
     },
     "demo": {
-      "title": "Mira FolloUp configurado para tu negocio",
-      "subtitle": "Elige tu tipo de negocio y obtén un espacio de ejemplo con clientes, chats y seguimientos en 5 segundos. Sin registrarte."
+      "title": "Mira FolloUp configurado para tu negocio"
     },
     "features": {
       "title": "Qué hace FolloUp",
       "inbox": {
-        "title": "Bandeja compartida",
-        "desc": "Todos los chats en un solo lugar. Asigna clientes a tu equipo y no pierdas ninguna respuesta."
+        "title": "Bandeja compartida"
       },
       "contacts": {
-        "title": "Clientes y seguimientos",
-        "desc": "Etiquetas, notas, etapas de venta y recordatorios para que cada contacto tenga seguimiento."
+        "title": "Clientes y seguimientos"
       },
       "broadcasts": {
-        "title": "Difusiones",
-        "desc": "Envía ofertas y recordatorios a los clientes correctos con plantillas aprobadas por Meta."
+        "title": "Difusiones"
       },
       "ai": {
-        "title": "Respuestas con IA",
-        "desc": "Responde al instante sobre productos y precios en inglés, hindi o maratí, incluso de noche."
+        "title": "Respuestas con IA"
       },
       "invoices": {
-        "title": "Facturas con GST en el chat",
-        "desc": "Crea una factura o cotización con GST y envía el PDF en el mismo chat."
+        "title": "Facturas con GST en el chat"
       },
       "automations": {
-        "title": "Automatizaciones",
-        "desc": "Mensajes de bienvenida, respuestas automáticas y formularios de WhatsApp que trabajan por ti."
+        "title": "Automatizaciones"
       },
-      "subtitle": "Todo lo que necesitas para vender por WhatsApp, sobre la API oficial de WhatsApp Business Cloud de Meta.",
       "more": "Ver todas las funciones"
-    },
-    "steps": {
-      "title": "Empieza en tres pasos",
-      "one": {
-        "title": "Crea tu cuenta",
-        "desc": "Regístrate gratis y añade los datos de tu negocio y tus productos."
-      },
-      "two": {
-        "title": "Conecta WhatsApp",
-        "desc": "Vincula tu número de WhatsApp Business mediante la Cloud API oficial de Meta."
-      },
-      "three": {
-        "title": "Empieza a vender",
-        "desc": "Responde desde una sola bandeja, envía difusiones y convierte chats en pedidos."
-      }
     },
     "cta": {
       "title": "¿Listo para crecer en WhatsApp?",
-      "subtitle": "Empieza con el plan gratuito y mejora cuando tu equipo lo necesite.",
       "whatsapp": "Chatear por WhatsApp",
       "whatsappNote": "¿Dudas? Escríbenos por WhatsApp al {phone}"
     },
     "who": {
       "title": "Para quién es FolloUp",
-      "subtitle": "Pequeños negocios en Nagpur y en toda la India que hablan con sus clientes por WhatsApp.",
       "shops": {
-        "title": "Tiendas y comercio",
-        "desc": "Muestra productos, toma pedidos y envía los datos de pago UPI en el mismo chat."
+        "title": "Tiendas y comercio"
       },
       "clinics": {
-        "title": "Clínicas y salones",
-        "desc": "Confirma citas y envía recordatorios para que menos clientes falten."
+        "title": "Clínicas y salones"
       },
       "coaching": {
-        "title": "Academias",
-        "desc": "Haz seguimiento de cada consulta y envía avisos de grupo a alumnos y padres."
+        "title": "Academias"
       },
       "services": {
-        "title": "Negocios de servicios",
-        "desc": "Envía presupuestos, cobra anticipos y guarda el historial de cada cliente en un solo lugar."
+        "title": "Negocios de servicios"
       }
     },
     "pricing": {
@@ -4194,15 +4163,17 @@
       }
     },
     "chat": {
-      "initial": "P",
-      "name": "Priya Deshmukh",
-      "status": "Pedido de pastel · Seguimiento hoy",
-      "ask": "¿Me tienen un pastel de chocolate de 2 kg para el sábado a las 5 pm?",
-      "reply": "¡Claro! ₹1,400 en total. Te envío el enlace UPI para el anticipo de ₹500 👇",
-      "payTitle": "Pagar anticipo de ₹500",
-      "payMeta": "UPI · Priya's Cakes",
-      "paid": "Pagado ✅ ¡Gracias!",
-      "receipt": "₹500 recibidos · etiqueta Pedido de pastel"
+      "initial": "R",
+      "name": "Rohit Kulkarni",
+      "status": "Consulta de inmueble · 2 hab.",
+      "typing": "escribiendo…",
+      "ask": "¡Hola! ¿Sigue disponible el piso de 2 habitaciones en Wardha Road?",
+      "reply": "¡Sí! Te envío los detalles 👇",
+      "cardTitle": "Piso de 2 hab., Wardha Road",
+      "cardMeta": "₹48 lakh · 1.050 pies² · 6 fotos",
+      "ask2": "Me gusta. ¿Puedo verlo el domingo?",
+      "reply2": "¡Claro! Domingo a las 11 reservado para ti 🏠",
+      "booked": "Visita reservada · dom, 11:00"
     },
     "lead": {
       "label": "Tu número de WhatsApp",
@@ -4217,42 +4188,33 @@
     "trust": {
       "title": "Por qué los negocios indios pueden confiar en FolloUp",
       "official": {
-        "title": "Plataforma oficial de WhatsApp Business",
-        "desc": "Funciona con la API oficial de WhatsApp Cloud de Meta, en tu propio número de empresa. Sin apps no oficiales ni trucos con QR que bloquean números."
+        "title": "Plataforma oficial de WhatsApp Business"
       },
       "india": {
-        "title": "Tus datos se quedan en la India",
-        "desc": "Los chats y fichas de clientes se guardan en servidores de Mumbai. Solo tu equipo puede verlos."
+        "title": "Tus datos se quedan en la India"
       },
       "local": {
-        "title": "Un equipo local en Nagpur",
-        "desc": "Personas reales a las que puedes llamar o escribir por WhatsApp al {phone}, en hindi, maratí o inglés."
+        "title": "Un equipo local en Nagpur"
       },
       "honest": {
-        "title": "Precios honestos",
-        "desc": "Meta te cobra sus cargos por mensaje directamente. No añadimos ningún margen."
+        "title": "Sin margen sobre los cargos de Meta"
       }
     },
     "showcase": {
       "title": "Esta es la bandeja real de FolloUp",
-      "subtitle": "Capturas de la demo en vivo, no maquetas. Pruébala tú mismo con un toque.",
       "altDesktop": "Bandeja de FolloUp en un portátil: lista de chats, una conversación de pedido de pastel y los datos del cliente",
       "altPhone": "Chat de FolloUp en un móvil con una respuesta de IA y el temporizador de la ventana de 24 horas",
       "points": {
         "team": {
-          "title": "Cada chat tiene un responsable",
-          "desc": "Asigna chats al personal y etiquétalos para que ningún cliente espere."
+          "title": "Cada chat tiene un responsable"
         },
         "customer": {
-          "title": "La historia del cliente de un vistazo",
-          "desc": "Pedidos anteriores, gasto total y de dónde vino el contacto, junto al chat."
+          "title": "La historia del cliente de un vistazo"
         },
         "window": {
-          "title": "No pierdas la ventana de 24 horas de WhatsApp",
-          "desc": "Un temporizador muestra cuánto tiempo puedes responder gratis."
+          "title": "No pierdas la ventana de 24 horas de WhatsApp"
         }
-      },
-      "cta": "Probar la demo"
+      }
     }
   },
   "LowCredits": {

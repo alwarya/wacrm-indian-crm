@@ -9,12 +9,10 @@ import {
   ArrowRight,
   BadgeIndianRupee,
   Bot,
-  CheckCheck,
   ChevronDown,
   FileText,
   GraduationCap,
   History,
-  IndianRupee,
   Megaphone,
   MessageCircle,
   PhoneCall,
@@ -35,6 +33,7 @@ import { FadeIn } from "@/components/landing/fade-in";
 import { LanguageChips } from "@/components/landing/language-chips";
 import { LanguageToggle } from "@/components/landing/language-toggle";
 import { LeadCapture } from "@/components/landing/lead-capture";
+import { LiveChatDemo } from "@/components/landing/live-chat-demo";
 import { StickyWhatsAppCta } from "@/components/landing/sticky-whatsapp-cta";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { BusinessFooter } from "@/components/legal/business-footer";
@@ -206,49 +205,48 @@ export default async function HomePage() {
       </header>
 
       <main>
-        <section id="hero" className="mx-auto grid max-w-5xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:py-20">
+        <section id="hero" className="mx-auto grid max-w-5xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-12 lg:py-20">
           <div className="min-w-0 text-center lg:text-left">
             <h1 className="text-[32px] font-bold leading-tight tracking-tight text-foreground sm:text-[44px]">
               {t("hero.title")}
             </h1>
-            <p className="mt-4 text-xl font-semibold leading-snug text-primary">{t("hero.tagline")}</p>
-            <p className="mt-3 text-[17px] leading-relaxed text-muted-foreground">{t("hero.subtitle")}</p>
-            <LeadCapture className="mx-auto mt-8 max-w-xl lg:mx-0" />
+            <p className="mx-auto mt-3 max-w-md text-lg font-semibold leading-snug text-primary sm:text-xl lg:mx-0">{t("hero.tagline")}</p>
+            <LeadCapture className="mx-auto mt-7 max-w-xl lg:mx-0" />
             <p className="mt-3 text-[13px] text-muted-foreground">{t("hero.note")}</p>
-            <div className="mt-4 flex flex-wrap justify-center gap-3 lg:justify-start">
-              <a href="#demo" className={`${CTA} border border-primary bg-card text-primary hover:bg-primary-soft`}>
-                {t("hero.demoCta")}
-              </a>
-            </div>
             <LanguageChips label={t("hero.languages")} />
           </div>
-          <ChatPreview t={t} />
+          <LiveChatDemo
+            initial={t("chat.initial")}
+            name={t("chat.name")}
+            status={t("chat.status")}
+            typingLabel={t("chat.typing")}
+            items={[
+              { kind: "in", text: t("chat.ask") },
+              { kind: "out", text: t("chat.reply") },
+              { kind: "card", title: t("chat.cardTitle"), meta: t("chat.cardMeta") },
+              { kind: "in", text: t("chat.ask2") },
+              { kind: "out", text: t("chat.reply2") },
+              { kind: "chip", text: t("chat.booked") },
+            ]}
+          />
         </section>
 
         <section aria-labelledby="trust-title" className="bg-[#023d39] text-white">
           <h2 id="trust-title" className="sr-only">{t("trust.title")}</h2>
-          <ul className="mx-auto grid max-w-5xl gap-x-8 gap-y-7 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-12">
+          <ul className="mx-auto grid max-w-5xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-7 sm:px-6 lg:grid-cols-4 lg:gap-x-8">
             {TRUST.map(({ key, icon: Icon }) => (
-              <li key={key} className="flex gap-3.5 lg:flex-col lg:gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-white/10">
-                  <Icon className="size-5 text-[#7fe0b8]" strokeWidth={1.75} aria-hidden />
-                </span>
-                <div>
-                  <h3 className="text-[15px] font-bold leading-snug">{t(`trust.${key}.title`)}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-white/75">{t(`trust.${key}.desc`, { phone })}</p>
-                </div>
+              <li key={key} className="flex items-center gap-2.5">
+                <Icon className="size-5 shrink-0 text-[#7fe0b8]" strokeWidth={1.75} aria-hidden />
+                <h3 className="text-[13.5px] font-semibold leading-snug sm:text-sm">{t(`trust.${key}.title`)}</h3>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="showcase-title" className="overflow-hidden py-16 lg:py-20">
+        <section aria-labelledby="showcase-title" className="overflow-hidden py-14 lg:py-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 id="showcase-title" className="text-2xl font-bold text-foreground sm:text-[28px]">{t("showcase.title")}</h2>
-              <p className="mt-2 text-[15px] text-muted-foreground">{t("showcase.subtitle")}</p>
-            </div>
-            <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-12">
+            <h2 id="showcase-title" className="text-center text-2xl font-bold text-foreground sm:text-[28px]">{t("showcase.title")}</h2>
+            <div className="mt-8 grid items-center gap-8 lg:mt-10 lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)] lg:gap-12">
               <div className="relative">
                 <figure className="hidden overflow-hidden rounded-xl border border-border bg-card shadow-[0_2px_6px_rgba(3,62,46,0.06),0_24px_60px_rgba(3,62,46,0.14)] sm:block lg:mr-12">
                   <Image
@@ -260,115 +258,60 @@ export default async function HomePage() {
                     className="h-auto w-full"
                   />
                 </figure>
-                <figure className="mx-auto w-[240px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#0d1f1c] bg-card shadow-[0_12px_40px_rgba(3,62,46,0.25)] sm:hidden lg:absolute lg:-bottom-10 lg:right-0 lg:block lg:w-[150px] lg:rounded-[1.4rem] lg:border-[5px]">
+                <figure className="mx-auto w-[220px] overflow-hidden rounded-[1.75rem] border-[6px] border-[#0d1f1c] bg-card shadow-[0_12px_40px_rgba(3,62,46,0.25)] sm:hidden lg:absolute lg:-bottom-10 lg:right-0 lg:block lg:w-[150px] lg:rounded-[1.4rem] lg:border-[5px]">
                   <Image
                     src={`/landing/chat-phone-${shotLocale}.webp`}
                     alt={t("showcase.altPhone")}
                     width={585}
                     height={1266}
-                    sizes="240px"
+                    sizes="220px"
                     className="h-auto w-full"
                   />
                 </figure>
               </div>
-              <div>
-                <ul className="space-y-6">
-                  {SHOWCASE_POINTS.map(({ key, icon: Icon }) => (
-                    <li key={key} className="flex gap-3.5">
-                      <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-soft">
-                        <Icon className="size-5 text-primary" strokeWidth={1.75} aria-hidden />
-                      </span>
-                      <div>
-                        <h3 className="text-base font-bold text-foreground">{t(`showcase.points.${key}.title`)}</h3>
-                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`showcase.points.${key}.desc`)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <a href="#demo" className={`${CTA} mt-8 w-full gap-2 border border-primary bg-card text-primary hover:bg-primary-soft sm:w-auto`}>
-                  {t("showcase.cta")}
-                  <ArrowRight className="size-4" aria-hidden />
-                </a>
-              </div>
+              <ul className="mx-auto w-full max-w-sm space-y-3 lg:max-w-none">
+                {SHOWCASE_POINTS.map(({ key, icon: Icon }) => (
+                  <li key={key} className="flex items-center gap-3">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft">
+                      <Icon className="size-[18px] text-primary" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <h3 className="text-[15px] font-semibold text-foreground">{t(`showcase.points.${key}.title`)}</h3>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        <section id="demo" className="scroll-mt-6 bg-primary-soft py-14">
-          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6">
-            <h2 className="text-2xl font-bold text-foreground">{t("demo.title")}</h2>
-            <p className="mt-2 max-w-xl text-[15px] text-muted-foreground">{t("demo.subtitle")}</p>
-            <DemoMyBusinessCard className="mt-6 w-full max-w-md text-left" />
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <section className="mx-auto max-w-5xl px-4 pb-14 sm:px-6 lg:pb-16">
           <h2 className="text-center text-2xl font-bold text-foreground">{t("features.title")}</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("features.subtitle")}</p>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {FEATURES.map(({ key, icon: Icon }, i) => (
               <FadeIn
                 as="li"
                 key={key}
                 delay={(i % 3) * 80}
-                className="rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_2px_6px_rgba(3,62,46,0.08),0_12px_28px_rgba(3,62,46,0.10)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                className="flex min-h-[64px] items-center gap-3 rounded-xl border border-border bg-card px-3.5 py-3 sm:px-4"
               >
-                <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft">
-                  <Icon className="size-6 text-primary" strokeWidth={1.5} aria-hidden />
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft">
+                  <Icon className="size-[18px] text-primary" strokeWidth={1.75} aria-hidden />
                 </span>
-                <h3 className="mt-4 text-base font-bold text-foreground">{t(`features.${key}.title`)}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`features.${key}.desc`)}</p>
+                <h3 className="text-[14px] font-semibold leading-snug text-foreground sm:text-[15px]">{t(`features.${key}.title`)}</h3>
               </FadeIn>
             ))}
           </ul>
-          <p className="mt-8 text-center">
-            <Link href="/features" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <p className="mt-6 text-center">
+            <Link href="/features" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
               {t("features.more")}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
           </p>
         </section>
 
-        <section className="bg-card py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <h2 className="text-center text-2xl font-bold text-foreground">{t("who.title")}</h2>
-            <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("who.subtitle")}</p>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {AUDIENCES.map(({ key, icon: Icon }) => (
-                <li key={key} className="overflow-hidden rounded-2xl border border-border bg-card">
-                  <Image
-                    src={`/landing/who-${key}.webp`}
-                    alt=""
-                    width={960}
-                    height={640}
-                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 45vw, 92vw"
-                    className="aspect-[16/9] h-auto w-full object-cover sm:aspect-[3/2]"
-                  />
-                  <div className="p-5">
-                    <h3 className="flex items-center gap-2 text-base font-bold text-foreground">
-                      <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
-                      {t(`who.${key}.title`)}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(`who.${key}.desc`)}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section className="py-16">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <h2 className="text-center text-2xl font-bold text-foreground">{t("steps.title")}</h2>
-            <ol className="mt-8 grid gap-5 sm:grid-cols-3">
-              {(["one", "two", "three"] as const).map((k, i) => (
-                <li key={k} className="rounded-2xl border border-border p-6">
-                  <span className="flex size-10 items-center justify-center rounded-full bg-[#023d39] text-base font-bold text-white">{i + 1}</span>
-                  <h3 className="mt-4 text-base font-bold text-foreground">{t(`steps.${k}.title`)}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`steps.${k}.desc`)}</p>
-                </li>
-              ))}
-            </ol>
+        <section id="demo" className="scroll-mt-6 bg-primary-soft py-12">
+          <div className="mx-auto flex max-w-5xl flex-col items-center px-4 text-center sm:px-6">
+            <h2 className="text-2xl font-bold text-foreground">{t("demo.title")}</h2>
+            <DemoMyBusinessCard className="mt-6 w-full max-w-md text-left" />
           </div>
         </section>
 
@@ -408,6 +351,30 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <section className="py-14 lg:py-16">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6">
+            <h2 className="text-center text-2xl font-bold text-foreground">{t("who.title")}</h2>
+            <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {AUDIENCES.map(({ key, icon: Icon }) => (
+                <li key={key} className="overflow-hidden rounded-xl border border-border bg-card">
+                  <Image
+                    src={`/landing/who-${key}.webp`}
+                    alt=""
+                    width={960}
+                    height={640}
+                    sizes="(min-width: 1024px) 240px, 46vw"
+                    className="aspect-[3/2] h-auto w-full object-cover"
+                  />
+                  <h3 className="flex items-center gap-2 px-3 py-2.5 text-[14px] font-semibold leading-snug text-foreground sm:px-4 sm:text-[15px]">
+                    <Icon className="size-[18px] shrink-0 text-primary" strokeWidth={1.75} aria-hidden />
+                    {t(`who.${key}.title`)}
+                  </h3>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
           <h2 className="text-center text-2xl font-bold text-foreground">{t("faq.title")}</h2>
           <div className="mt-8 divide-y divide-border rounded-2xl border border-border bg-card">
@@ -423,10 +390,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section id="get-started" className="bg-primary-soft py-16">
+        <section id="get-started" className="bg-primary-soft py-14">
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
             <h2 className="text-2xl font-bold text-foreground">{t("cta.title")}</h2>
-            <p className="mt-2 text-[15px] text-muted-foreground">{t("cta.subtitle")}</p>
             <LeadCapture className="mx-auto mt-6 max-w-xl" />
             <div className="mt-5 flex flex-wrap justify-center gap-3">
               <a
@@ -449,48 +415,6 @@ export default async function HomePage() {
       <div aria-hidden className="h-[calc(4.75rem+env(safe-area-inset-bottom))] sm:hidden" />
       <StickyWhatsAppCta href={whatsappUrl()} label={t("cta.whatsapp")} heroId="hero" endId="get-started" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
-    </div>
-  );
-}
-
-/**
- * Static WhatsApp-style chat showing the everyday job FolloUp does: an
- * order, a UPI advance link and a paid receipt. Written in the page's
- * language (Landing.chat), so the language chips switch it too.
- * Decorative only.
- */
-function ChatPreview({ t }: { t: (key: string) => string }) {
-  return (
-    <div aria-hidden className="mx-auto w-full max-w-[340px] rounded-[2rem] border border-border bg-card p-2 shadow-[0_8px_40px_rgba(3,62,46,0.14)]">
-      <div className="overflow-hidden rounded-[1.6rem] bg-[#efeae2]">
-        <div className="flex items-center gap-3 bg-[#023d39] px-4 py-3 text-white">
-          <span className="flex size-9 items-center justify-center rounded-full bg-white/15 text-sm font-bold">{t("chat.initial")}</span>
-          <div className="leading-tight">
-            <p className="text-sm font-semibold">{t("chat.name")}</p>
-            <p className="text-xs text-white/70">{t("chat.status")}</p>
-          </div>
-        </div>
-        <div className="space-y-2 px-3 py-4 text-[13.5px] leading-snug text-[#111b21]">
-          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">{t("chat.ask")}</p>
-          <p className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 shadow-sm">{t("chat.reply")}</p>
-          <div className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] p-1.5 shadow-sm">
-            <div className="flex items-center gap-2 rounded-md bg-white px-3 py-2">
-              <span className="flex size-8 items-center justify-center rounded-full bg-[#e6f2ed] text-[#0b5c4a]">
-                <IndianRupee className="size-4" />
-              </span>
-              <div className="leading-tight">
-                <p className="text-[13px] font-semibold">{t("chat.payTitle")}</p>
-                <p className="text-[11px] text-[#667781]">{t("chat.payMeta")}</p>
-              </div>
-            </div>
-          </div>
-          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">{t("chat.paid")}</p>
-          <p className="mx-auto flex w-fit items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11.5px] font-semibold text-[#0b5c4a]">
-            <CheckCheck className="size-3.5" />
-            {t("chat.receipt")}
-          </p>
-        </div>
-      </div>
     </div>
   );
 }

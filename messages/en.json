@@ -4078,86 +4078,55 @@
     },
     "hero": {
       "title": "WhatsApp CRM for Indian Businesses",
-      "subtitle": "One shared WhatsApp inbox for your whole team, with customer records, broadcasts, AI replies and GST invoices. Made for Indian shops, clinics, coaching classes and service businesses.",
       "cta": "Start free",
       "pricing": "See pricing",
       "note": "Free plan available. Works with your own WhatsApp Business number.",
-      "demoCta": "Try a demo for my business",
       "languages": "Works in",
       "tagline": "Sell more on WhatsApp, without losing a single customer"
     },
     "demo": {
-      "title": "See FolloUp set up for your business",
-      "subtitle": "Pick your business type and get a sample workspace with customers, chats and follow-ups in 5 seconds. No sign-up needed."
+      "title": "See FolloUp set up for your business"
     },
     "features": {
       "title": "What FolloUp does",
       "inbox": {
-        "title": "Shared team inbox",
-        "desc": "Every chat in one place. Assign customers to staff and never miss a reply."
+        "title": "Shared team inbox"
       },
       "contacts": {
-        "title": "Customers and follow-ups",
-        "desc": "Tags, notes, deal stages and reminders so every lead gets a follow-up."
+        "title": "Customers and follow-ups"
       },
       "broadcasts": {
-        "title": "Broadcasts",
-        "desc": "Send offers and reminders to the right customers with Meta-approved templates."
+        "title": "Broadcasts"
       },
       "ai": {
-        "title": "AI replies",
-        "desc": "Answer product and price questions instantly in English, Hindi or Marathi, even at night."
+        "title": "AI replies"
       },
       "invoices": {
-        "title": "GST invoices in chat",
-        "desc": "Create a GST-ready invoice or quotation and send the PDF in the same chat."
+        "title": "GST invoices in chat"
       },
       "automations": {
-        "title": "Automations",
-        "desc": "Welcome messages, auto-replies and WhatsApp forms that work while you're busy."
+        "title": "Automations"
       },
-      "subtitle": "Everything you need to sell on WhatsApp, built on Meta's official WhatsApp Business Cloud API.",
       "more": "See all features"
-    },
-    "steps": {
-      "title": "Get started in three steps",
-      "one": {
-        "title": "Create your account",
-        "desc": "Sign up free and add your business details and products."
-      },
-      "two": {
-        "title": "Connect WhatsApp",
-        "desc": "Link your WhatsApp Business number through Meta's official Cloud API."
-      },
-      "three": {
-        "title": "Start selling",
-        "desc": "Reply from one inbox, send broadcasts and turn chats into orders."
-      }
     },
     "cta": {
       "title": "Ready to grow on WhatsApp?",
-      "subtitle": "Start on the free plan and upgrade when your team needs more.",
       "whatsapp": "Chat on WhatsApp",
       "whatsappNote": "Questions? WhatsApp us at {phone}"
     },
     "who": {
       "title": "Who FolloUp is for",
-      "subtitle": "Small businesses in Nagpur and across India that talk to their customers on WhatsApp.",
       "shops": {
-        "title": "Shops and retail",
-        "desc": "Share products, take orders and send UPI payment details in the chat."
+        "title": "Shops and retail"
       },
       "clinics": {
-        "title": "Clinics and salons",
-        "desc": "Confirm appointments and send reminders so fewer customers miss their slot."
+        "title": "Clinics and salons"
       },
       "coaching": {
-        "title": "Coaching classes",
-        "desc": "Follow up on every enquiry and send batch updates to students and parents."
+        "title": "Coaching classes"
       },
       "services": {
-        "title": "Service businesses",
-        "desc": "Send quotes, collect advances and keep every customer's history in one place."
+        "title": "Service businesses"
       }
     },
     "pricing": {
@@ -4194,15 +4163,17 @@
       }
     },
     "chat": {
-      "initial": "P",
-      "name": "Priya Deshmukh",
-      "status": "Cake order · Follow-up today",
-      "ask": "Can I get a 2 kg chocolate cake by 5 pm on Saturday?",
-      "reply": "Yes! ₹1,400 in total. Sending the UPI link for the ₹500 advance 👇",
-      "payTitle": "Pay ₹500 advance",
-      "payMeta": "UPI · Priya's Cakes",
-      "paid": "Paid ✅ Thank you!",
-      "receipt": "₹500 received · tagged Cake order"
+      "initial": "R",
+      "name": "Rohit Kulkarni",
+      "status": "Property enquiry · 2 BHK",
+      "typing": "typing…",
+      "ask": "Hi! Is the 2 BHK on Wardha Road still available?",
+      "reply": "Yes! Sending you the details 👇",
+      "cardTitle": "2 BHK flat, Wardha Road",
+      "cardMeta": "₹48 lakh · 1,050 sq ft · 6 photos",
+      "ask2": "Looks good. Can I see it on Sunday?",
+      "reply2": "Sure! Sunday 11 am is booked for you 🏠",
+      "booked": "Site visit booked · Sun, 11 am"
     },
     "lead": {
       "label": "Your WhatsApp number",
@@ -4217,42 +4188,33 @@
     "trust": {
       "title": "Why Indian shops can trust FolloUp",
       "official": {
-        "title": "Official WhatsApp Business Platform",
-        "desc": "Built on Meta's official WhatsApp Cloud API, on your own business number. No unofficial apps or QR hacks that get numbers blocked."
+        "title": "Official WhatsApp Business Platform"
       },
       "india": {
-        "title": "Your data stays in India",
-        "desc": "Customer chats and records are stored on servers in Mumbai. Only your team can see them."
+        "title": "Your data stays in India"
       },
       "local": {
-        "title": "A local team in Nagpur",
-        "desc": "Real people you can call or WhatsApp on {phone}, in Hindi, Marathi or English."
+        "title": "A local team in Nagpur"
       },
       "honest": {
-        "title": "Honest pricing",
-        "desc": "Meta bills its message charges to you directly. We add no markup."
+        "title": "No markup on Meta charges"
       }
     },
     "showcase": {
       "title": "This is the real FolloUp inbox",
-      "subtitle": "Screenshots from the live demo, not mockups. Try it yourself in one tap.",
       "altDesktop": "FolloUp inbox on a laptop: chat list, a cake order conversation and the customer's details",
       "altPhone": "FolloUp chat on a phone with an AI reply and a 24-hour window timer",
       "points": {
         "team": {
-          "title": "Every chat has an owner",
-          "desc": "Assign chats to staff and tag them, so no customer waits."
+          "title": "Every chat has an owner"
         },
         "customer": {
-          "title": "The customer's story at a glance",
-          "desc": "Past orders, money spent and where the lead came from, next to the chat."
+          "title": "The customer's story at a glance"
         },
         "window": {
-          "title": "Never miss WhatsApp's 24-hour window",
-          "desc": "A timer shows how long you can still reply for free."
+          "title": "Never miss WhatsApp's 24-hour window"
         }
-      },
-      "cta": "Try the demo"
+      }
     }
   },
   "LowCredits": {
