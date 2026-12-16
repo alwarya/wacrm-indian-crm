@@ -254,15 +254,15 @@ export default function BroadcastsPage() {
           {summary.map((tile) => (
             <div
               key={tile.label}
-              className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
+              className="flex flex-col items-start gap-2 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] sm:flex-row sm:items-center sm:gap-4 sm:p-5"
             >
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                <tile.icon className="size-6" strokeWidth={1.5} />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary sm:size-12">
+                <tile.icon className="size-5 sm:size-6" strokeWidth={1.5} />
               </span>
               <div className="min-w-0">
                 <p className="text-sm text-muted-foreground">{tile.label}</p>
                 <p className="text-2xl font-bold leading-8 tabular-nums text-foreground">{tile.value}</p>
-                <p className="truncate text-xs text-muted-foreground">{tile.hint}</p>
+                <p className="text-xs text-muted-foreground sm:truncate">{tile.hint}</p>
               </div>
             </div>
           ))}

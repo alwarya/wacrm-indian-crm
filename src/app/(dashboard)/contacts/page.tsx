@@ -576,8 +576,9 @@ export default function ContactsPage() {
 
       {/* Search + tag filter */}
       <div className="space-y-2">
-        <div className="flex flex-col sm:flex-row gap-2">
-          <div className="relative w-full max-w-sm">
+        {/* Phones: search on its own row, the four filters two by two. */}
+        <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-row">
+          <div className="relative col-span-2 w-full sm:max-w-sm">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
             <Input
               value={search}
@@ -597,7 +598,7 @@ export default function ContactsPage() {
               render={
                 <Button
                   variant="outline"
-                  className="border-border text-muted-foreground hover:bg-muted shrink-0"
+                  className="h-10 min-w-0 border-border text-muted-foreground hover:bg-muted sm:shrink-0"
                 />
               }
             >
@@ -660,7 +661,7 @@ export default function ContactsPage() {
               setStageFilter(e.target.value);
               setPage(0);
             }}
-            className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllStages')}</option>
             <option value="lead">{t('stageLead')}</option>
@@ -677,7 +678,7 @@ export default function ContactsPage() {
               setLanguageFilter(e.target.value);
               setPage(0);
             }}
-            className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllLanguages')}</option>
             <option value="English">English</option>
@@ -692,7 +693,7 @@ export default function ContactsPage() {
               setOptInFilter(e.target.value);
               setPage(0);
             }}
-            className="h-10 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="h-10 min-w-0 rounded-lg border border-border bg-[#f1f5f5] px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="all">{t('filterAllConsent')}</option>
             <option value="opted_in">{t('consentIn')}</option>
@@ -841,7 +842,7 @@ export default function ContactsPage() {
                 />
               </TableHead>
               <TableHead className="">{t('tableColumns.name')}</TableHead>
-              <TableHead className="">{t('tableColumns.phone')}</TableHead>
+              <TableHead className="hidden sm:table-cell">{t('tableColumns.phone')}</TableHead>
               <TableHead className="hidden 2xl:table-cell">{t('colEmail')}</TableHead>
               <TableHead className="hidden 2xl:table-cell">{t('colNotes')}</TableHead>
               <TableHead className="hidden md:table-cell">{t('colCitySource')}</TableHead>
@@ -925,9 +926,16 @@ export default function ContactsPage() {
                           {contact.company}
                         </p>
                       )}
+                      {/* Phones: the number sits under the name (no Phone column). */}
+                      <p className="mt-0.5 flex items-center gap-1.5 text-[13px] font-normal tabular-nums text-muted-foreground sm:hidden">
+                        <span className="whitespace-nowrap">{formatPhoneDisplay(contact.phone)}</span>
+                        {contact.opted_in === false && (
+                          <span className="rounded bg-red-500/15 px-1.5 py-px text-xs font-medium text-red-600">{t('consentOut')}</span>
+                        )}
+                      </p>
                     </div>
                   </TableCell>
-                  <TableCell className="text-muted-foreground text-[13px] tabular-nums">
+                  <TableCell className="hidden text-muted-foreground text-[13px] tabular-nums sm:table-cell">
                     <div className="flex flex-col gap-0.5">
                       <span className="whitespace-nowrap">{formatPhoneDisplay(contact.phone)}</span>
                       <span
@@ -1096,7 +1104,7 @@ export default function ContactsPage() {
             })}
           </p>
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2 text-sm text-muted-foreground">
+            <label className="hidden items-center gap-2 text-sm text-muted-foreground sm:flex">
               {t('rowsPerPage')}
               <select
                 value={pageSize}

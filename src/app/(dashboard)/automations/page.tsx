@@ -257,9 +257,9 @@ export default function AutomationsPage() {
                 <button
                   key={slug}
                   onClick={() => startFromTemplate(slug)}
-                  className="group flex flex-col items-start rounded-xl border border-border bg-card p-4 text-left transition-colors hover:border-primary/50 hover:bg-card/80"
+                  className="group grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-x-3 rounded-xl border border-border bg-card p-4 text-left md:flex md:flex-col transition-colors hover:border-primary/50 hover:bg-card/80"
                 >
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/15">
+                  <div className="row-span-2 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/15 md:mb-3">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div className="text-sm font-semibold text-foreground">{tp(`tpl.${def.slug}.name`)}</div>
@@ -445,7 +445,9 @@ function AutomationCard({
     : automation.trigger_type
   return (
     <li className="rounded-xl border border-border bg-card transition-colors hover:border-border">
-      <div className="flex items-center gap-4 p-4">
+      {/* Phones: name and trigger get the full width; Test, the switch
+          and the menu sit on their own row underneath. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-3 p-4 sm:flex-nowrap sm:gap-4">
         <div
           className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10"
           aria-hidden
@@ -459,7 +461,7 @@ function AutomationCard({
           className="min-w-0 flex-1 text-left"
         >
           <div className="flex items-center gap-2">
-            <span className="truncate text-sm font-semibold text-foreground">
+            <span className="truncate text-[15px] font-semibold text-foreground sm:text-sm">
               {automation.name}
             </span>
             {automation.is_active && (
@@ -470,7 +472,7 @@ function AutomationCard({
             )}
           </div>
           {automation.description && (
-            <p className="mt-0.5 truncate text-xs text-muted-foreground">{automation.description}</p>
+            <p className="mt-0.5 line-clamp-2 text-[13px] text-muted-foreground sm:truncate sm:text-xs">{automation.description}</p>
           )}
           <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <span
@@ -491,13 +493,13 @@ function AutomationCard({
           </div>
         </button>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex w-full items-center justify-end gap-2.5 border-t border-border pt-3 sm:w-auto sm:border-t-0 sm:pt-0">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={onTest}
-            className="h-7 px-2.5 text-xs border-border text-foreground hover:bg-muted"
+            className="mr-auto h-9 px-3 text-xs border-border text-foreground hover:bg-muted sm:mr-0 sm:h-7 sm:px-2.5"
           >
             <Play className="h-3 w-3" />
             {tp("test")}
@@ -511,7 +513,7 @@ function AutomationCard({
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label={t("openMenu")}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[popup-open]:bg-muted"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground data-[popup-open]:bg-muted sm:h-8 sm:w-8"
             >
               <MoreVertical className="h-4 w-4" />
             </DropdownMenuTrigger>
