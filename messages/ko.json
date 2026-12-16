@@ -2344,10 +2344,20 @@
         "description": "가장 빠른 연결 방법입니다. Facebook으로 로그인하고 WhatsApp Business 계정과 번호를 선택하거나 만들면 나머지는 FolloUp이 설정합니다.",
         "button": "Facebook으로 연결",
         "hint": "Meta의 보안 가입 화면이 열립니다. 완료되면 이 페이지로 돌아옵니다.",
+        "businessApp": {
+          "title": "이미 WhatsApp Business 앱을 사용하고 있나요?",
+          "description": "번호를 그대로 두고 휴대폰에서 앱을 계속 사용하세요. FolloUp이 같은 번호를 연결하고 연락처와 최근 채팅을 가져옵니다.",
+          "button": "내 WhatsApp Business 앱 연결",
+          "hint": "Facebook 창에서 기존 WhatsApp Business 앱 연결을 선택한 다음 휴대폰의 앱으로 코드를 스캔하세요. 앱 버전 2.24.17 이상이 필요합니다."
+        },
         "result": {
           "connected": {
             "title": "WhatsApp 연결됨",
             "body": "번호가 연결되어 메시지를 보내고 받을 준비가 되었습니다."
+          },
+          "connected_business_app": {
+            "title": "WhatsApp Business 앱 연결됨",
+            "body": "이제 번호가 FolloUp과 휴대폰 앱 모두에서 작동합니다. 휴대폰에서 보낸 메시지도 여기에 표시되며, 연락처와 이전 채팅은 몇 분 안에 나타납니다."
           },
           "connected_unregistered": {
             "title": "연결됨, 한 단계 남음",

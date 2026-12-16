@@ -37,6 +37,12 @@ import {
   isTemplateWebhookField,
 } from '@/lib/whatsapp/template-webhook'
 import { applyMessageStatus } from '@/lib/whatsapp/message-status-sync'
+import {
+  handleCoexistenceChange,
+  isCoexistenceField,
+  type CoexistenceDeps,
+  type CoexistenceValue,
+} from '@/lib/whatsapp/coexistence'
 
 // The `after()` callback in POST runs within this route's max duration.
 // Inbound processing can fan out to per-media Meta verification calls, so
@@ -375,6 +381,18 @@ async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
         continue
       }
 
+      // WhatsApp Business app coexistence: messages the shop sent from
+      // the app on its phone, its contacts, and its chat history. Each
+      // has its own value shape, so they never reach the branches below.
+      if (isCoexistenceField(change.field)) {
+        await handleCoexistenceChange(
+          change.field,
+          change.value as unknown as CoexistenceValue,
+          coexistenceDeps
+        )
+        continue
+      }
+
       const value = change.value
 
       // Handle status updates
@@ -454,6 +472,46 @@ async function processWebhook(body: { entry?: WhatsAppWebhookEntry[] }) {
       }
     }
   }
+}
+
+/** The webhook's own lookups, lent to the coexistence handlers. */
+const coexistenceDeps: CoexistenceDeps = {
+  get db() {
+    return supabaseAdmin()
+  },
+  async resolveConfig(phoneNumberId) {
+    const { data, error } = await supabaseAdmin()
+      .from('whatsapp_config')
+      .select('account_id, user_id, access_token, mirror_inbound_media')
+      .eq('phone_number_id', phoneNumberId)
+    if (error || !data || data.length !== 1) {
+      if (error) console.error('[coexistence] config lookup failed:', error.message)
+      return null
+    }
+    const row = data[0]
+    return {
+      accountId: row.account_id,
+      userId: row.user_id,
+      accessToken: decrypt(row.access_token),
+      mirrorMedia: row.mirror_inbound_media !== false,
+    }
+  },
+  findOrCreateContact: (accountId, userId, identity) =>
+    findOrCreateContact(accountId, userId, identity),
+  findOrCreateConversation: (accountId, userId, contactId) =>
+    findOrCreateConversation(accountId, userId, contactId),
+  async parseContent(message, accessToken, mirror) {
+    const parsed = await parseMessageContent(
+      { timestamp: '', type: 'text', ...message, id: message.id ?? '' } as WhatsAppMessage,
+      accessToken,
+      mirror
+    )
+    return {
+      contentText: parsed.contentText,
+      mediaUrl: parsed.mediaUrl,
+      mediaType: parsed.mediaType,
+    }
+  },
 }
 
 async function handleStatusUpdate(
