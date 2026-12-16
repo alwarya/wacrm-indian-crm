@@ -1,9 +1,13 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ChevronRight, Gift } from 'lucide-react';
 import { toast } from 'sonner';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { dayPart, formatToday, upcomingFestival } from '@/lib/dashboard/festivals';
+import { useIstNow } from './use-ist-now';
+import { Toran } from './toran';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { Button } from '@/components/ui/button';
@@ -384,37 +388,70 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
   const greetName = ownerFirst || businessName.trim();
   const waiting = stories.length;
 
+  const now = useIstNow();
+  const locale = useLocale();
+  const festival = now === null ? null : upcomingFestival(now);
+  const festivalName = festival ? t(`festival.${festival.key}`) : '';
+
   return (
     <section
       aria-label={t('startMyDay')}
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-4 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] sm:flex-row sm:items-center sm:gap-5 sm:pr-5"
+      className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
     >
-      <div className="flex min-w-0 flex-1 items-center gap-4">
-        <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground">
-          {businessName.trim().charAt(0).toUpperCase()}
-        </span>
-        <div className="min-w-0">
-          <h2 className="line-clamp-2 text-2xl font-bold leading-8 tracking-tight text-balance break-words text-foreground">
-            {greetName ? t('greeting', { name: greetName }) : t('greetingNoName')}
-          </h2>
-          {ownerFirst && <p className="truncate text-sm text-muted-foreground">{businessName}</p>}
+      <Toran className="absolute inset-x-0 top-0 h-[18px] w-full" />
+      <div className="flex flex-col gap-4 p-4 pt-7 sm:flex-row sm:items-center sm:gap-5 sm:pr-5">
+        <div className="flex min-w-0 flex-1 items-center gap-4">
+          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl font-bold text-primary-foreground">
+            {businessName.trim().charAt(0).toUpperCase()}
+          </span>
+          <div className="min-w-0">
+            <p className="min-h-4 truncate text-xs font-medium text-[#9A6412]">
+              {now !== null ? `${t(`dayPart.${dayPart(now)}`)} · ${formatToday(now, locale)}` : null}
+            </p>
+            <h2 className="line-clamp-2 text-2xl font-bold leading-8 tracking-tight text-balance break-words text-foreground">
+              {greetName ? t('greeting', { name: greetName }) : t('greetingNoName')}
+            </h2>
+            {ownerFirst && <p className="truncate text-sm text-muted-foreground">{businessName}</p>}
+          </div>
         </div>
+
+        <Button
+          type="button"
+          size="lg"
+          onClick={() => setModalOpen(true)}
+          className="h-12 w-full shrink-0 cursor-pointer gap-2 rounded-lg px-6 text-[15px] font-semibold sm:w-auto"
+        >
+          {t('startMyDay')}
+          {waiting > 0 ? (
+            <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white/20 px-1.5 text-xs font-bold tabular-nums">
+              {waiting}
+            </span>
+          ) : null}
+          <ArrowRight className="size-4" aria-hidden />
+        </Button>
       </div>
 
-      <Button
-        type="button"
-        size="lg"
-        onClick={() => setModalOpen(true)}
-        className="h-12 w-full shrink-0 cursor-pointer gap-2 rounded-lg px-6 text-[15px] font-semibold sm:w-auto"
-      >
-        {t('startMyDay')}
-        {waiting > 0 ? (
-          <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-white/20 px-1.5 text-xs font-bold tabular-nums">
-            {waiting}
+      {festival ? (
+        <Link
+          href="/broadcasts/new"
+          className="group flex items-center gap-3 border-t border-[#F1E2CC] bg-[#FBF5EC] px-4 py-3 transition-colors hover:bg-[#F7EDDF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        >
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E8A020]/15 text-[#9A6412]">
+            <Gift className="size-4" aria-hidden />
           </span>
-        ) : null}
-        <ArrowRight className="size-4" aria-hidden />
-      </Button>
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold text-foreground">
+              {festival.days === 0
+                ? t('festivalToday', { festival: festivalName })
+                : festival.days === 1
+                  ? t('festivalTomorrow', { festival: festivalName })
+                  : t('festivalSoon', { festival: festivalName, days: festival.days, count: String(festival.days) })}
+            </span>
+            <span className="block truncate text-xs text-muted-foreground">{t('festivalCta')}</span>
+          </span>
+          <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
+      ) : null}
 
       <StartMyDayModal
         open={modalOpen}

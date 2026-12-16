@@ -3578,7 +3578,48 @@
     "details": "보기",
     "detailsHide": "숨기기",
     "reminderToast": "{count}명의 고객이 기다리고 있어요",
-    "reminderToastDesc": "매일 오전 10시(IST) 후속 조치 알림"
+    "reminderToastDesc": "매일 오전 10시(IST) 후속 조치 알림",
+    "dayPart": {
+      "morning": "좋은 아침이에요",
+      "afternoon": "좋은 오후예요",
+      "evening": "좋은 저녁이에요"
+    },
+    "festivalSoon": "{festival}까지 {days, plural, other {{count}일}}",
+    "festivalTomorrow": "내일은 {festival}",
+    "festivalToday": "즐거운 {festival} 보내세요!",
+    "festivalCta": "명절 할인 준비하기",
+    "tipTitle": "오늘의 팁",
+    "festival": {
+      "christmas": "크리스마스",
+      "newYear": "새해",
+      "sankranti": "마카르 산크란티",
+      "republicDay": "공화국의 날",
+      "shivaratri": "마하 시바라트리",
+      "eid": "이드",
+      "holi": "홀리",
+      "gudiPadwa": "구디 파드와",
+      "ramNavami": "람 나바미",
+      "akshayaTritiya": "악샤야 트리티야",
+      "bakrid": "바크리드",
+      "independenceDay": "독립기념일",
+      "rakhi": "락샤 반단",
+      "janmashtami": "잔마슈타미",
+      "ganesh": "가네시 차투르티",
+      "navratri": "나브라트리",
+      "dussehra": "두세라",
+      "dhanteras": "단테라스",
+      "diwali": "디왈리"
+    },
+    "tips": {
+      "t0": "처음 몇 분 안에 답장하세요. 빠른 답장은 고객이 다른 가게에 묻기 전에 주문을 받게 해 줍니다.",
+      "t1": "가격표, 영업시간, Google 지도 링크를 준비해 두면 자주 묻는 질문에 한 번에 답할 수 있습니다.",
+      "t2": "고객이 망설이면 짧은 음성 메시지를 보내세요. 목소리는 글보다 빨리 신뢰를 줍니다.",
+      "t3": "만족한 고객에게 대화가 끝나기 전에 Google 리뷰를 부탁하세요.",
+      "t4": "명절 할인은 일주일 전에 준비하세요. 고객은 당일이 아니라 그 전에 문의합니다.",
+      "t5": "고객의 답이 끊기면 이틀 뒤 정중하게 한 번 더 연락하세요. 많은 고객이 돌아옵니다.",
+      "t6": "수신에 동의한 고객에게만 메시지를 보내세요. WhatsApp 번호 품질을 지킬 수 있습니다.",
+      "t7": "주문이 확정되면 바로 UPI 정보를 보내 고객이 즉시 결제할 수 있게 하세요."
+    }
   },
   "DemoBanner": {
     "text": "데모 - 실제 데이터는 이렇게 표시됩니다",

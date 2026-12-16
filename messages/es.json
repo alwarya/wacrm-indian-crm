@@ -3578,7 +3578,48 @@
     "details": "Mostrar",
     "detailsHide": "Ocultar",
     "reminderToast": "{count} clientes te están esperando",
-    "reminderToastDesc": "Tu recordatorio diario de seguimiento a las 10 AM (IST)"
+    "reminderToastDesc": "Tu recordatorio diario de seguimiento a las 10 AM (IST)",
+    "dayPart": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "festivalSoon": "{festival} en {days, plural, one {{count} día} other {{count} días}}",
+    "festivalTomorrow": "{festival} es mañana",
+    "festivalToday": "¡Feliz {festival}!",
+    "festivalCta": "Prepara una oferta festiva",
+    "tipTitle": "Consejo del día",
+    "festival": {
+      "christmas": "Navidad",
+      "newYear": "Año Nuevo",
+      "sankranti": "Makar Sankranti",
+      "republicDay": "Día de la República",
+      "shivaratri": "Maha Shivaratri",
+      "eid": "Eid",
+      "holi": "Holi",
+      "gudiPadwa": "Gudi Padwa",
+      "ramNavami": "Ram Navami",
+      "akshayaTritiya": "Akshaya Tritiya",
+      "bakrid": "Bakrid",
+      "independenceDay": "Día de la Independencia",
+      "rakhi": "Raksha Bandhan",
+      "janmashtami": "Janmashtami",
+      "ganesh": "Ganesh Chaturthi",
+      "navratri": "Navratri",
+      "dussehra": "Dussehra",
+      "dhanteras": "Dhanteras",
+      "diwali": "Diwali"
+    },
+    "tips": {
+      "t0": "Responde en los primeros minutos. Una respuesta rápida suele ganar el pedido antes de que el cliente pregunte en otra tienda.",
+      "t1": "Ten a mano tu lista de precios, tu horario y tu enlace de Google Maps para responder las preguntas comunes con un toque.",
+      "t2": "Envía una nota de voz corta cuando un cliente dude. Oír tu voz genera confianza más rápido que el texto.",
+      "t3": "Pide una reseña en Google a los clientes contentos mientras la conversación está reciente.",
+      "t4": "Prepara las ofertas de festivos con una semana de antelación. Los clientes preguntan antes, no el mismo día.",
+      "t5": "Si un cliente deja de responder, envía un recordatorio amable a los dos días. Muchos vuelven.",
+      "t6": "Escribe solo a clientes que aceptaron recibir tus mensajes. Así tu número de WhatsApp se mantiene en buen estado.",
+      "t7": "Comparte tus datos de UPI en cuanto se confirme un pedido para que el cliente pueda pagar al momento."
+    }
   },
   "DemoBanner": {
     "text": "DEMO - Tus datos reales se verán así",

@@ -3578,7 +3578,48 @@
     "details": "Mostrar",
     "detailsHide": "Ocultar",
     "reminderToast": "{count} clientes estão esperando você",
-    "reminderToastDesc": "Seu lembrete diário de acompanhamento às 10h (IST)"
+    "reminderToastDesc": "Seu lembrete diário de acompanhamento às 10h (IST)",
+    "dayPart": {
+      "morning": "Bom dia",
+      "afternoon": "Boa tarde",
+      "evening": "Boa noite"
+    },
+    "festivalSoon": "{festival} em {days, plural, one {{count} dia} other {{count} dias}}",
+    "festivalTomorrow": "{festival} é amanhã",
+    "festivalToday": "Feliz {festival}!",
+    "festivalCta": "Planeje uma oferta festiva",
+    "tipTitle": "Dica do dia",
+    "festival": {
+      "christmas": "Natal",
+      "newYear": "Ano Novo",
+      "sankranti": "Makar Sankranti",
+      "republicDay": "Dia da República",
+      "shivaratri": "Maha Shivaratri",
+      "eid": "Eid",
+      "holi": "Holi",
+      "gudiPadwa": "Gudi Padwa",
+      "ramNavami": "Ram Navami",
+      "akshayaTritiya": "Akshaya Tritiya",
+      "bakrid": "Bakrid",
+      "independenceDay": "Dia da Independência",
+      "rakhi": "Raksha Bandhan",
+      "janmashtami": "Janmashtami",
+      "ganesh": "Ganesh Chaturthi",
+      "navratri": "Navratri",
+      "dussehra": "Dussehra",
+      "dhanteras": "Dhanteras",
+      "diwali": "Diwali"
+    },
+    "tips": {
+      "t0": "Responda nos primeiros minutos. Uma resposta rápida costuma garantir o pedido antes que o cliente pergunte em outra loja.",
+      "t1": "Deixe sua lista de preços, horário e link do Google Maps prontos para responder perguntas comuns com um toque.",
+      "t2": "Envie um áudio curto quando o cliente parecer indeciso. Ouvir sua voz gera confiança mais rápido que texto.",
+      "t3": "Peça uma avaliação no Google aos clientes satisfeitos enquanto a conversa ainda está recente.",
+      "t4": "Planeje ofertas de festas com uma semana de antecedência. Os clientes perguntam antes, não no dia.",
+      "t5": "Se um cliente parar de responder, envie um lembrete educado depois de dois dias. Muitos voltam.",
+      "t6": "Envie mensagens só para clientes que aceitaram recebê-las. Isso mantém seu número de WhatsApp em boa situação.",
+      "t7": "Envie seus dados de UPI assim que o pedido for confirmado, para o cliente pagar na hora."
+    }
   },
   "DemoBanner": {
     "text": "DEMO - Seus dados reais ficarão assim",
