@@ -339,7 +339,8 @@ export default function BroadcastsPage() {
             <GatedButton
               canAct={canCreate}
               gateReason={tGate('reasons.createBroadcasts')}
-              onClick={() => router.push('/broadcasts/new')}
+              variant="outline"
+onClick={() => router.push('/broadcasts/new')}
             >
               <Plus className="h-4 w-4" />
               {t('newBroadcast')}
