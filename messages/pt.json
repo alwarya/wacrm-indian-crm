@@ -1990,7 +1990,7 @@
       "tagsAndFields": "Tags e campos personalizados",
       "tagsCount": "{count} {count, plural, =1 {tag} other {tags}}",
       "fieldsCount": "{count} {count, plural, =1 {campo personalizado} other {campos personalizados}}",
-      "appearance": "modo {mode} · destaque {theme}",
+      "appearance": "modo {mode}",
       "yourAccount": "Sua conta",
       "loading": "Carregando…"
     },
@@ -2496,7 +2496,7 @@
     },
     "appearance": {
       "title": "Aparência",
-      "description": "Defina o modo e a cor de destaque usados no app. As preferências são salvas neste dispositivo e aplicadas imediatamente.",
+      "description": "Escolha claro, escuro ou Sistema para seguir seu telefone. Salvo neste dispositivo e muda na hora.",
       "mode": "Modo",
       "colorMode": "Modo de cor",
       "useMode": "Usar o modo {mode}",
@@ -2505,6 +2505,7 @@
       "useTheme": "Usar o tema {name}",
       "themeId": "ID do tema: {id}",
       "modes": {
+        "system": "sistema",
         "light": "claro",
         "dark": "escuro"
       },
@@ -2533,7 +2534,8 @@
           "name": "Rosa",
           "tagline": "Marcante e moderno — para marcas de consumo, criadores de conteúdo e estilo de vida."
         }
-      }
+      },
+      "systemNow": "Agora {mode}"
     },
     "security": {
       "title": "Login e segurança",
@@ -2565,7 +2567,7 @@
     },
     "apiKeys": {
       "title": "Chaves de API",
-      "description": "As chaves autenticam a API REST pública (<apiCode>/api/v1</apiCode>) para que você crie suas próprias automações. Envie-as como <headerCode>Authorization: Bearer &lt;key&gt;</headerCode>.",
+      "description": "As chaves autenticam a API REST pública (<apiCode>/api/v1</apiCode>) para que você crie suas próprias automações. Envie-as como <headerCode>Authorization: Bearer '<key>'</headerCode>.",
       "newApiKey": "Nova chave de API",
       "noApiKeys": "Nenhuma chave de API ainda.",
       "createOneHint": "Clique em <bold>Nova chave de API</bold> para criar uma.",

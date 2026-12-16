@@ -337,11 +337,12 @@ export function LeadSourcesSettings() {
             const link = buildWaLink(displayNumber, row.code);
             return (
               <div key={row.id} className="space-y-3 p-4">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  <div className="min-w-0 basis-full sm:basis-0 sm:flex-1">
                     <p className="truncate text-sm font-semibold text-foreground">{row.label}</p>
-                    <p className="text-xs text-muted-foreground">
-                      <code>#{row.code}</code> · {counts[row.code] ?? 0} leads
+                    <p className="truncate text-xs text-muted-foreground">
+                      <code>#{row.code}</code> · {counts[row.code] ?? 0}{' '}
+                      {(counts[row.code] ?? 0) === 1 ? 'lead' : 'leads'}
                     </p>
                   </div>
                   <Button
@@ -370,6 +371,7 @@ export function LeadSourcesSettings() {
                     <Button
                       size="sm"
                       variant="ghost"
+                      className="ml-auto sm:ml-0"
                       aria-label={`Delete ${row.label}`}
                       onClick={() => void removeSource(row)}
                     >

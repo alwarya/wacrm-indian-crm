@@ -49,7 +49,7 @@ function SettingsPageInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { defaultCurrency } = useAuth();
-  const { mode } = useTheme();
+  const { modePref } = useTheme();
   const t = useTranslations('Settings');
 
   // The URL (`?tab=`) is the single source of truth for the active
@@ -69,10 +69,10 @@ function SettingsPageInner() {
   // already in context.
   const hints: Partial<Record<SettingsSection, ReactNode>> = useMemo(
     () => ({
-      appearance: mode.charAt(0).toUpperCase() + mode.slice(1),
+      appearance: <span className="capitalize">{t(`appearance.modes.${modePref}`)}</span>,
       deals: defaultCurrency,
     }),
-    [mode, defaultCurrency],
+    [modePref, defaultCurrency, t],
   );
 
   const panel: Record<SettingsSection, ReactNode> = {

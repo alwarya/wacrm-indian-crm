@@ -645,10 +645,10 @@ export function TemplateManager() {
         </Card>
       ) : (
         <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)] lg:items-start">
-        <aside className="space-y-5 rounded-2xl bg-card p-5 shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]" aria-label={t('filterLabel')}>
-          <h3 className="text-lg font-bold text-foreground">{t('filtersTitle')}</h3>
-          <div role="radiogroup" aria-label={t('filterStatus')} className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('filterStatus')}</p>
+        <aside className="space-y-4 rounded-2xl bg-card p-4 lg:space-y-5 lg:p-5 shadow-[0_1px_3px_rgba(2,61,57,0.06),0_8px_24px_rgba(2,61,57,0.05)]" aria-label={t('filterLabel')}>
+          <h3 className="hidden text-lg font-bold text-foreground lg:block">{t('filtersTitle')}</h3>
+          <div role="radiogroup" aria-label={t('filterStatus')} className="flex flex-wrap gap-1.5 lg:block lg:space-y-1">
+            <p className="w-full text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('filterStatus')}</p>
             {(['ALL', 'PENDING', 'APPROVED', 'REJECTED'] as const).map((key) => {
               const count =
                 key === 'ALL'
@@ -662,8 +662,8 @@ export function TemplateManager() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => setStatusFilter(key)}
-                  className={`flex h-10 w-full cursor-pointer items-center justify-between rounded-lg px-3 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-primary-soft'
+                  className={`flex h-9 cursor-pointer items-center justify-between gap-2 rounded-full border border-border px-3 text-sm lg:h-10 lg:w-full lg:rounded-lg lg:border-0 lg:text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active ? 'border-primary bg-primary text-primary-foreground' : 'text-foreground hover:bg-primary-soft'
                   }`}
                 >
                   {key === 'ALL' ? t('filterAll') : tStatus(key)}
@@ -672,8 +672,8 @@ export function TemplateManager() {
               );
             })}
           </div>
-          <div role="radiogroup" aria-label={t('filterCategory')} className="space-y-1">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('filterCategory')}</p>
+          <div role="radiogroup" aria-label={t('filterCategory')} className="flex flex-wrap gap-1.5 lg:block lg:space-y-1">
+            <p className="w-full text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t('filterCategory')}</p>
             {['ALL', ...Array.from(new Set(templates.map((x) => x.category)))].map((key) => {
               const active = categoryFilter === key;
               return (
@@ -683,8 +683,8 @@ export function TemplateManager() {
                   role="radio"
                   aria-checked={active}
                   onClick={() => setCategoryFilter(key)}
-                  className={`flex h-10 w-full cursor-pointer items-center rounded-lg px-3 text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                    active ? 'bg-primary text-primary-foreground' : 'text-foreground hover:bg-primary-soft'
+                  className={`flex h-9 cursor-pointer items-center rounded-full border border-border px-3 text-sm lg:h-10 lg:w-full lg:rounded-lg lg:border-0 lg:text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                    active ? 'border-primary bg-primary text-primary-foreground' : 'text-foreground hover:bg-primary-soft'
                   }`}
                 >
                   {key === 'ALL' ? t('filterAll') : categoryLabel(key)}
@@ -705,11 +705,11 @@ export function TemplateManager() {
             const statusKey = template.status || 'DRAFT';
             const status = templateStatusConfig[statusKey];
             return (
-              <Card key={template.id} className="bg-[#fbf7ef]">
-                <CardContent className="flex items-start justify-between pt-4">
+              <Card key={template.id} className="@container bg-[#fbf7ef] dark:bg-card">
+                <CardContent className="flex flex-col gap-3 pt-4 @md:flex-row @md:items-start @md:justify-between">
                   <div className="space-y-2 min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="font-medium text-foreground">{template.name}</h3>
+                      <h3 className="min-w-0 break-all font-medium text-foreground">{template.name}</h3>
                       <Badge
                         className={`text-xs border ${categoryColors[template.category] || ''}`}
                       >
@@ -755,7 +755,7 @@ export function TemplateManager() {
                       </div>
                     )}
                   </div>
-                  <div className="flex flex-wrap items-center gap-1 shrink-0 ml-2">
+                  <div className="flex flex-wrap items-center gap-1 @md:ml-2 @md:shrink-0">
                     {isDemoMode && statusKey === 'PENDING' && (
                       <>
                         <Button

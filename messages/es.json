@@ -1990,7 +1990,7 @@
       "tagsAndFields": "Etiquetas y campos personalizados",
       "tagsCount": "{count} {count, plural, =1 {etiqueta} other {etiquetas}}",
       "fieldsCount": "{count} {count, plural, =1 {campo personalizado} other {campos personalizados}}",
-      "appearance": "modo {mode} · acento {theme}",
+      "appearance": "modo {mode}",
       "yourAccount": "Tu cuenta",
       "loading": "Cargando…"
     },
@@ -2496,7 +2496,7 @@
     },
     "appearance": {
       "title": "Apariencia",
-      "description": "Define el modo y el color de acento que se usan en toda la app. Se guarda en este dispositivo; pruébalo, cambia al instante.",
+      "description": "Elige claro, oscuro o Sistema para seguir tu teléfono. Se guarda en este dispositivo y cambia al instante.",
       "mode": "Modo",
       "colorMode": "Modo de color",
       "useMode": "Usar el modo {mode}",
@@ -2505,6 +2505,7 @@
       "useTheme": "Usar el tema {name}",
       "themeId": "ID del tema: {id}",
       "modes": {
+        "system": "sistema",
         "light": "claro",
         "dark": "oscuro"
       },
@@ -2533,7 +2534,8 @@
           "name": "Rosa",
           "tagline": "Atrevido y moderno: para marcas de consumo, creadores y estilo de vida."
         }
-      }
+      },
+      "systemNow": "Ahora {mode}"
     },
     "security": {
       "title": "Acceso y seguridad",
@@ -2565,7 +2567,7 @@
     },
     "apiKeys": {
       "title": "Claves de API",
-      "description": "Las claves autentican la API REST pública (<apiCode>/api/v1</apiCode>) para que construyas tus propias automatizaciones. Envíalas como <headerCode>Authorization: Bearer &lt;key&gt;</headerCode>.",
+      "description": "Las claves autentican la API REST pública (<apiCode>/api/v1</apiCode>) para que construyas tus propias automatizaciones. Envíalas como <headerCode>Authorization: Bearer '<key>'</headerCode>.",
       "newApiKey": "Nueva clave de API",
       "noApiKeys": "Aún no hay claves de API.",
       "createOneHint": "Haz clic en <bold>Nueva clave de API</bold> para crear una.",

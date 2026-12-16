@@ -44,7 +44,30 @@ export const MODES = ["light", "dark"] as const;
 
 export type Mode = (typeof MODES)[number];
 
+/** Server-render / no-JS fallback for the resolved mode. */
 export const DEFAULT_MODE: Mode = "light";
+
+/**
+ * MODE PREFERENCE — what the user picked in Settings > Appearance.
+ * "system" follows the device's light/dark setting
+ * (prefers-color-scheme). The default stays "light" until the
+ * remaining hard-coded light colours (dashboard festival strip,
+ * contacts filters…) have dark variants; then flip this to "system"
+ * and drop the `savedMode !== "system"` branch in layout.tsx. Stored under MODE_STORAGE_KEY; the resolved `Mode` is what
+ * lands on `html[data-mode]`.
+ */
+export const MODE_PREFS = ["system", "light", "dark"] as const;
+
+export type ModePref = (typeof MODE_PREFS)[number];
+
+export const DEFAULT_MODE_PREF: ModePref = "light";
+
+export function isModePref(value: unknown): value is ModePref {
+  return (
+    typeof value === "string" &&
+    (MODE_PREFS as ReadonlyArray<string>).includes(value)
+  );
+}
 
 export const MODE_STORAGE_KEY = "folloup.mode";
 

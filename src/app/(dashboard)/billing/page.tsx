@@ -231,7 +231,7 @@ export default function BillingPage() {
       ) : (
         <>
           <div className="flex flex-col items-center gap-3">
-            <div role="radiogroup" aria-label={t("cycleLabel")} className="inline-flex rounded-full bg-[#e6f2ed] p-1.5">
+            <div role="radiogroup" aria-label={t("cycleLabel")} className="inline-flex rounded-full bg-[#e6f2ed] p-1.5 dark:bg-muted">
               {CYCLES.map((c) => (
                 <button
                   key={c}

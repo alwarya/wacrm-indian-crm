@@ -434,9 +434,9 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       {festival ? (
         <Link
           href="/broadcasts/new"
-          className="group flex items-center gap-3 border-t border-[#F1E2CC] bg-[#FBF5EC] px-4 py-3 transition-colors hover:bg-[#F7EDDF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+          className="group flex items-center gap-3 border-t border-[#F1E2CC] bg-[#FBF5EC] px-4 py-3 transition-colors hover:bg-[#F7EDDF] dark:border-border dark:bg-[#E8A020]/10 dark:hover:bg-[#E8A020]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
         >
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E8A020]/15 text-[#9A6412]">
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#E8A020]/15 text-[#9A6412] dark:text-[#f0b54a]">
             <Gift className="size-4" aria-hidden />
           </span>
           <span className="min-w-0 flex-1">
