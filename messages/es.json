@@ -4094,47 +4094,18 @@
       "language": "Idioma"
     },
     "hero": {
-      "title": "CRM de WhatsApp para negocios indios",
-      "subtitle": "Una bandeja de WhatsApp compartida para todo tu equipo, con fichas de clientes, difusiones, respuestas con IA y facturas con GST. Hecho para tiendas, clínicas, academias y negocios de servicios en la India.",
+      "title": "El CRM de WhatsApp que entiende notas de voz y fotos",
+      "subtitle": "Tus clientes mandan una nota de voz o una foto de lo que quieren, muchas veces de noche. La IA de FolloUp escucha, mira y responde en su idioma, y pasa el chat a tu equipo cuando hace falta una persona.",
       "cta": "Empieza gratis",
       "pricing": "Ver precios",
       "note": "Plan gratuito disponible. Funciona con tu propio número de WhatsApp Business.",
       "demoCta": "Probar una demo de mi negocio",
       "languages": "Funciona en",
-      "tagline": "Vende más por WhatsApp sin perder a ningún cliente"
+      "tagline": "Deja de parar tu trabajo para escuchar cada nota de voz."
     },
     "demo": {
       "title": "Mira FolloUp configurado para tu negocio",
       "subtitle": "Elige tu tipo de negocio y obtén un espacio de ejemplo con clientes, chats y seguimientos en 5 segundos. Sin registrarte."
-    },
-    "features": {
-      "title": "Qué hace FolloUp",
-      "inbox": {
-        "title": "Bandeja compartida",
-        "desc": "Todos los chats en un solo lugar. Asigna clientes a tu equipo y no pierdas ninguna respuesta."
-      },
-      "contacts": {
-        "title": "Clientes y seguimientos",
-        "desc": "Etiquetas, notas, etapas de venta y recordatorios para que cada contacto tenga seguimiento."
-      },
-      "broadcasts": {
-        "title": "Difusiones",
-        "desc": "Envía ofertas y recordatorios a los clientes correctos con plantillas aprobadas por Meta."
-      },
-      "ai": {
-        "title": "Respuestas con IA",
-        "desc": "Responde al instante sobre productos y precios en inglés, hindi o maratí, incluso de noche."
-      },
-      "invoices": {
-        "title": "Facturas con GST en el chat",
-        "desc": "Crea una factura o cotización con GST y envía el PDF en el mismo chat."
-      },
-      "automations": {
-        "title": "Automatizaciones",
-        "desc": "Mensajes de bienvenida, respuestas automáticas y formularios de WhatsApp que trabajan por ti."
-      },
-      "subtitle": "Todo lo que necesitas para vender por WhatsApp, sobre la API oficial de WhatsApp Business Cloud de Meta.",
-      "more": "Ver todas las funciones"
     },
     "steps": {
       "title": "Empieza en tres pasos",
@@ -4152,8 +4123,8 @@
       }
     },
     "cta": {
-      "title": "¿Listo para crecer en WhatsApp?",
-      "subtitle": "Empieza con el plan gratuito y mejora cuando tu equipo lo necesite.",
+      "title": "¿Listo para dejar de atender cada chat a mano?",
+      "subtitle": "Empieza hoy con el plan gratis. Cambia de plan cuando tu equipo lo necesite.",
       "whatsapp": "Chatear por WhatsApp",
       "whatsappNote": "¿Dudas? Escríbenos por WhatsApp al {phone}"
     },
@@ -4187,7 +4158,7 @@
       "title": "Preguntas frecuentes",
       "what": {
         "q": "¿Qué es FolloUp?",
-        "a": "FolloUp es un CRM de WhatsApp para pequeños negocios indios. Tu equipo responde a los clientes desde una bandeja compartida, sigue leads y seguimientos, envía difusiones y crea facturas GST, todo en WhatsApp."
+        "a": "FolloUp es un CRM de WhatsApp para pequeños negocios de la India. Tu equipo responde desde una bandeja compartida, la IA contesta notas de voz y fotos, los seguimientos aparecen cada mañana y puedes enviar difusiones, enlaces UPI y facturas con GST, todo en WhatsApp."
       },
       "official": {
         "q": "¿FolloUp usa la API oficial de WhatsApp Business?",
@@ -4208,18 +4179,35 @@
       "payments": {
         "q": "¿Cómo funcionan los pagos?",
         "a": "Los planes se pagan por adelantado por 1, 3 o 12 meses y nunca se renuevan solos. Puedes pagar con UPI, tarjeta, banca en línea o monedero digital."
+      },
+      "voice": {
+        "q": "¿FolloUp puede responder notas de voz y fotos de WhatsApp?",
+        "a": "Sí. Con el asistente de IA activado, FolloUp escucha las notas de voz y mira las fotos que envían tus clientes, y responde en su idioma. Si la pregunta necesita a una persona, pasa el chat a tu equipo."
+      },
+      "followups": {
+        "q": "¿Cómo me ayuda FolloUp con los seguimientos?",
+        "a": "Empezar mi día muestra quién espera respuesta y qué seguimientos tocan hoy. También puedes activar un recordatorio automático para los clientes que llevan 24 horas sin responder."
+      },
+      "keepNumber": {
+        "q": "¿Puedo seguir usando mi app WhatsApp Business?",
+        "a": "Sí. Puedes conectar el número que ya usas en la app WhatsApp Business (versión 2.24.17 o más reciente). Tu teléfono sigue funcionando y los chats también llegan a FolloUp."
+      },
+      "source": {
+        "q": "¿Puedo ver qué anuncio o cartel trajo a un cliente?",
+        "a": "Sí. Crea un código QR o enlace para cada origen y los clientes que escriben desde ahí quedan etiquetados. Los contactos de anuncios de Facebook e Instagram que abren WhatsApp se etiquetan solos."
       }
     },
     "chat": {
       "initial": "P",
       "name": "Priya Deshmukh",
       "status": "Pedido de pastel · Seguimiento hoy",
-      "ask": "¿Me tienen un pastel de chocolate de 2 kg para el sábado a las 5 pm?",
-      "reply": "¡Claro! ₹1,400 en total. Te envío el enlace UPI para el anticipo de ₹500 👇",
+      "ask": "¿Este mismo diseño, de 2 kg, para el sábado a las 5 pm?",
+      "reply": "¡Sí, lo hacemos! ₹1,400 en total. Te envío el enlace UPI para el anticipo de ₹500 👇",
       "payTitle": "Pagar anticipo de ₹500",
       "payMeta": "UPI · Priya's Cakes",
       "paid": "Pagado ✅ ¡Gracias!",
-      "receipt": "₹500 recibidos · etiqueta Pedido de pastel"
+      "receipt": "₹500 recibidos · etiqueta Pedido de pastel",
+      "voice": "0:24"
     },
     "lead": {
       "label": "Tu número de WhatsApp",
@@ -4270,6 +4258,73 @@
         }
       },
       "cta": "Probar la demo"
+    },
+    "voice": {
+      "eyebrow": "El mayor ahorro de tiempo",
+      "title": "Notas de voz y fotos, respondidas por ti",
+      "subtitle": "Muchos clientes prefieren hablar a escribir, o solo mandan una foto y preguntan \"¿lo tienen?\". FolloUp se encarga de ambos.",
+      "listen": {
+        "title": "Escucha las notas de voz",
+        "desc": "En hindi, maratí, inglés o una mezcla. Nadie tiene que parar para reproducir el mensaje: la IA entiende qué quiere el cliente."
+      },
+      "look": {
+        "title": "Mira las fotos",
+        "desc": "Un diseño de pastel, un sari o una pieza de repuesto. La IA ve qué hay en la foto y responde la pregunta que venía con ella."
+      },
+      "reply": {
+        "title": "Responde en el idioma del cliente",
+        "desc": "Precio, horario y disponibilidad, con los datos que tú le das y en el mismo idioma en que preguntó el cliente."
+      },
+      "handoff": {
+        "title": "Sabe cuándo llamarte",
+        "desc": "Si la pregunta necesita a una persona, la IA se detiene y pasa el chat a tu equipo con una nota corta de lo que pasó."
+      },
+      "note": "Activa el asistente de IA en Configuración para usarlo. Llámanos si quieres ayuda para configurarlo."
+    },
+    "pains": {
+      "title": "¿Te suena? Así lo resuelve FolloUp",
+      "subtitle": "Las tareas que los dueños de tiendas aún hacen a mano en WhatsApp, y cómo FolloUp las hace por ti.",
+      "more": "Ver todas las funciones",
+      "followups": {
+        "pain": "Se me olvidó devolver la llamada y el cliente compró en la tienda de al lado.",
+        "title": "Cada seguimiento, a tiempo",
+        "fix": "Empezar mi día muestra quién espera respuesta y a quién toca dar seguimiento hoy. Si un cliente nuevo deja de responder, FolloUp puede enviarle un recordatorio amable a las 24 horas."
+      },
+      "quotes": {
+        "pain": "Mandé la cotización, el cliente dejó de responder y nadie volvió a preguntar.",
+        "title": "Cotizaciones que no se enfrían",
+        "fix": "Envía la cotización con GST en PDF en el mismo chat y agenda un seguimiento para el día siguiente. Esa mañana, el cliente aparece primero en tu lista."
+      },
+      "night": {
+        "pain": "Las consultas de las 11 de la noche esperan hasta la mañana.",
+        "title": "Respuestas mientras duermes",
+        "fix": "La IA responde preguntas de productos y precios a cualquier hora, con tus propios datos. Si no está segura, se detiene y pasa el chat a tu equipo."
+      },
+      "staff": {
+        "pain": "Todo el historial del cliente está en el teléfono de un empleado.",
+        "title": "Una bandeja para todo el equipo",
+        "fix": "Cada chat llega a tu número de empresa en una bandeja compartida. Asigna chats, añade notas y nada se va cuando un empleado se va."
+      },
+      "ads": {
+        "pain": "Gastamos en anuncios y carteles, pero no sabemos cuál funciona.",
+        "title": "Sabe de dónde vino cada cliente",
+        "fix": "Crea un código QR o enlace para cada cartel, mostrador o anuncio. Los clientes de anuncios de Facebook e Instagram se etiquetan solos."
+      },
+      "payments": {
+        "pain": "Escribir los datos de UPI una y otra vez en cada chat.",
+        "title": "Cobra dentro del chat",
+        "fix": "Envía un enlace de pago UPI o una factura con GST en el chat, y el cliente paga con un toque."
+      },
+      "offers": {
+        "pain": "Mandar una oferta de temporada a 300 clientes uno por uno.",
+        "title": "Ofertas de temporada de una vez",
+        "fix": "Elige a tus clientes y envía una oferta aprobada por Meta a todos. Quien respondió STOP queda fuera automáticamente."
+      },
+      "number": {
+        "pain": "No quiero cambiar el número que mis clientes ya conocen.",
+        "title": "Conserva tu app WhatsApp Business",
+        "fix": "Conecta el número que ya usas en la app WhatsApp Business. Tu teléfono sigue funcionando y los chats también llegan a FolloUp."
+      }
     }
   },
   "LowCredits": {
@@ -4279,8 +4334,8 @@
   },
   "Seo": {
     "home": {
-      "title": "CRM de WhatsApp para negocios indios | FolloUp",
-      "description": "FolloUp es un CRM de WhatsApp para pequeños negocios indios: leads, seguimientos y clientes recurrentes en la API oficial de WhatsApp Business. Hecho en Nagpur."
+      "title": "CRM de WhatsApp en India: notas de voz y seguimientos | FolloUp",
+      "description": "CRM de WhatsApp para pequeños negocios de la India. La IA responde notas de voz y fotos, los seguimientos aparecen cada mañana y cada cliente lleva su origen. Empieza gratis."
     },
     "features": {
       "title": "Funciones del CRM de WhatsApp: bandeja e IA | FolloUp",
@@ -4294,7 +4349,7 @@
       "title": "Contacta con FolloUp, CRM de WhatsApp en Nagpur | FolloUp",
       "description": "Contacta con FolloUp, el CRM de WhatsApp para pequeños negocios indios, con sede en Nagpur. Llámanos, escríbenos por WhatsApp o por correo para ayuda con tu cuenta."
     },
-    "softwareDescription": "CRM de WhatsApp para pequeños negocios indios: bandeja compartida del equipo, seguimiento de leads, difusiones, respuestas con IA y facturas GST en la API oficial de WhatsApp Business Cloud.",
+    "softwareDescription": "CRM de WhatsApp para pequeños negocios de la India: respuestas de IA a notas de voz y fotos, bandeja compartida, recordatorios de seguimiento, origen de cada cliente, difusiones, enlaces UPI y facturas con GST en la API oficial de WhatsApp Business Cloud.",
     "businessDescription": "FolloUp crea un CRM de WhatsApp para pequeños negocios en Nagpur y en toda la India.",
     "priceRange": "Gratis hasta ₹{high} al mes"
   },
