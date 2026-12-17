@@ -19,7 +19,7 @@ export interface Plan {
 
 export const PLANS: ReadonlyArray<Plan> = [
   { id: "starter", monthlyInr: 0, maxMembers: 2 },
-  { id: "pro", monthlyInr: 949, freeCredits: 12000, maxMembers: 5 },
+  { id: "pro", monthlyInr: 999, freeCredits: 12000, maxMembers: 5 },
   { id: "enterprise", monthlyInr: 1999, unlimited: true },
 ];
 

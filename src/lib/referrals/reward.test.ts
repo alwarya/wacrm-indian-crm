@@ -4,10 +4,10 @@ import { REFERRAL_CASHBACK_PERCENT, creditsToInr, referralCashbackCredits, withR
 describe('referral cashback', () => {
   it('is 20% of the first payment, as credits at ₹0.20 each', () => {
     expect(REFERRAL_CASHBACK_PERCENT).toBe(20)
-    // ₹949 Pro month -> 949 credits, worth ₹189.80
-    expect(referralCashbackCredits(949)).toBe(949)
-    expect(creditsToInr(referralCashbackCredits(949))).toBe(189.8)
-    expect(referralCashbackCredits(9490)).toBe(9490)
+    // ₹999 Pro month -> 999 credits, worth ₹199.80
+    expect(referralCashbackCredits(999)).toBe(999)
+    expect(creditsToInr(referralCashbackCredits(999))).toBe(199.8)
+    expect(referralCashbackCredits(9990)).toBe(9990)
     expect(referralCashbackCredits(200)).toBe(200)
   })
   it('rounds down and never goes below 0', () => {
