@@ -115,7 +115,7 @@ async function handle(request: NextRequest): Promise<NextResponse> {
   // Protected pages - redirect to login if not authenticated
   // Every top-level route under src/app/(dashboard)/ belongs here —
   // middleware.test.ts reads that directory and fails on a missing one.
-  const protectedPaths = ['/dashboard', '/inbox', '/contacts', '/pipelines', '/broadcasts', '/automations', '/flows', '/agents', '/notifications', '/settings', '/integrations', '/invite', '/billing', '/role', '/projects', '/templates']
+  const protectedPaths = ['/dashboard', '/inbox', '/contacts', '/pipelines', '/payments', '/broadcasts', '/automations', '/flows', '/agents', '/notifications', '/settings', '/integrations', '/invite', '/billing', '/role', '/projects', '/templates']
   if (!user && protectedPaths.some(path => request.nextUrl.pathname.startsWith(path))) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'

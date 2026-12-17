@@ -10,6 +10,7 @@ const CRUMBS: ReadonlyArray<readonly [string, string]> = [
   ["/contacts", "contacts"],
   ["/inbox", "liveChat"],
   ["/pipelines", "pipelines"],
+  ["/payments", "payments"],
   ["/templates", "templates"],
   ["/broadcasts", "campaigns"],
   ["/automations", "automations"],

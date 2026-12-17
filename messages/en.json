@@ -61,7 +61,8 @@
     "expand": "Expand menu",
     "pin": "Keep menu open",
     "home": "Home",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "payments": "Payments"
   },
   "Header": {
     "dashboard": "Dashboard",
@@ -4382,5 +4383,29 @@
     "tipFewer": "Send fewer broadcasts. Space them out over days, not hours.",
     "tipTemplates": "Check templates you added in the last 7 days, and add a \"Reply STOP\" line to offers.",
     "checkTemplates": "Check templates"
+  },
+  "Payments": {
+    "title": "Who still owes",
+    "subtitle": "Payment links and invoices you sent that aren't marked paid yet.",
+    "totalOwed": "Still to collect",
+    "customerCount": "{count, plural, =1 {from 1 customer} other {from # customers}}",
+    "emptyTitle": "Everyone has paid",
+    "emptyBody": "When you send a UPI payment link or an invoice from a chat, it shows here until you mark it paid.",
+    "unknownCustomer": "Customer",
+    "sinceToday": "Asked today",
+    "sinceDays": "{count, plural, =1 {Waiting 1 day} other {Waiting # days}}",
+    "customerSaysPaid": "Says they paid",
+    "customerSaysPaidHint": "The customer wrote that they paid or sent a payment screenshot. Check your bank or UPI app, then mark it paid.",
+    "sourceInvoice": "Invoice",
+    "sourceLink": "Payment link",
+    "markPaid": "Mark paid",
+    "cancel": "Remove from list",
+    "openChat": "Open chat",
+    "markedPaid": "Marked paid",
+    "cancelled": "Removed from the list",
+    "undo": "Undo",
+    "updateFailed": "Could not update. Please try again.",
+    "loadFailed": "Could not load payments.",
+    "retry": "Try again"
   }
 }

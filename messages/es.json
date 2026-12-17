@@ -61,7 +61,8 @@
     "expand": "Expandir menú",
     "pin": "Mantener menú abierto",
     "home": "Inicio",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "payments": "Pagos"
   },
   "Header": {
     "dashboard": "Panel",
@@ -4382,5 +4383,29 @@
     "tipFewer": "Envía menos difusiones. Sepáralas por días, no por horas.",
     "tipTemplates": "Revisa las plantillas añadidas en los últimos 7 días y agrega una línea \"Responde STOP\" a las ofertas.",
     "checkTemplates": "Revisar plantillas"
+  },
+  "Payments": {
+    "title": "Quién debe todavía",
+    "subtitle": "Enlaces de pago y facturas enviados que aún no están marcados como pagados.",
+    "totalOwed": "Por cobrar",
+    "customerCount": "{count, plural, =1 {de 1 cliente} other {de # clientes}}",
+    "emptyTitle": "Todos han pagado",
+    "emptyBody": "Cuando envías un enlace de pago UPI o una factura desde un chat, aparece aquí hasta que lo marques como pagado.",
+    "unknownCustomer": "Cliente",
+    "sinceToday": "Pedido hoy",
+    "sinceDays": "{count, plural, =1 {Esperando 1 día} other {Esperando # días}}",
+    "customerSaysPaid": "Dice que pagó",
+    "customerSaysPaidHint": "El cliente escribió que pagó o envió un comprobante. Revisa tu banco o app UPI y luego márcalo como pagado.",
+    "sourceInvoice": "Factura",
+    "sourceLink": "Enlace de pago",
+    "markPaid": "Marcar pagado",
+    "cancel": "Quitar de la lista",
+    "openChat": "Abrir chat",
+    "markedPaid": "Marcado como pagado",
+    "cancelled": "Quitado de la lista",
+    "undo": "Deshacer",
+    "updateFailed": "No se pudo actualizar. Inténtalo de nuevo.",
+    "loadFailed": "No se pudieron cargar los pagos.",
+    "retry": "Reintentar"
   }
 }
