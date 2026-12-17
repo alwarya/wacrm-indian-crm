@@ -4073,7 +4073,8 @@
       "refund-policy": "Reembolsos e cancelamento",
       "data-deletion": "Excluir dados",
       "contact": "Contato",
-      "features": "Recursos"
+      "features": "Recursos",
+      "blog": "Blog"
     },
     "pricing": {
       "title": "Preços do CRM de WhatsApp para empresas indianas",
@@ -4104,12 +4105,35 @@
       "copyright": "© {year} {name}. Todos os direitos reservados."
     }
   },
+  "Blog": {
+    "title": "Blog do FolloUp",
+    "subtitle": "Guias simples para lojas, clínicas e cursos que vendem pelo WhatsApp.",
+    "empty": "Os primeiros guias estão a caminho. Volte em breve.",
+    "readMore": "Ler o guia",
+    "minutesRead": "{minutes} min de leitura",
+    "published": "Publicado em {date}",
+    "updated": "Atualizado em {date}",
+    "home": "Início",
+    "breadcrumbLabel": "Trilha de navegação",
+    "by": "Por {author}",
+    "team": "a equipe FolloUp",
+    "englishOnly": "Este artigo está em inglês.",
+    "more": "Mais guias",
+    "allPosts": "Todos os posts",
+    "cta": {
+      "title": "Veja o FolloUp funcionando no seu negócio",
+      "subtitle": "Teste em segundos uma demo pronta para o seu tipo de negócio, ou comece no plano gratuito.",
+      "demo": "Testar a demo",
+      "pricing": "Ver planos"
+    }
+  },
   "Landing": {
     "nav": {
       "pricing": "Preços",
       "login": "Entrar",
       "features": "Recursos",
-      "language": "Idioma"
+      "language": "Idioma",
+      "blog": "Blog"
     },
     "hero": {
       "title": "O CRM de WhatsApp que entende áudios e fotos",
@@ -4366,6 +4390,10 @@
     "contact": {
       "title": "Fale com a FolloUp, CRM de WhatsApp em Nagpur | FolloUp",
       "description": "Fale com a FolloUp, o CRM de WhatsApp para pequenas empresas indianas, com sede em Nagpur. Ligue, mande WhatsApp ou e-mail para ajuda com configuração, cobrança ou conta."
+    },
+    "blog": {
+      "title": "Guias de CRM para WhatsApp para pequenas empresas | FolloUp",
+      "description": "Guias simples para lojas, clínicas e cursos que vendem pelo WhatsApp: follow-ups, áudios, orçamentos, pagamentos e como escolher um CRM para WhatsApp."
     },
     "softwareDescription": "CRM de WhatsApp para pequenos negócios da Índia: respostas de IA a áudios e fotos, caixa compartilhada, lembretes de retorno, origem de cada cliente, transmissões, links UPI e notas com GST na API oficial do WhatsApp Business Cloud.",
     "businessDescription": "A FolloUp cria um CRM de WhatsApp para pequenas empresas em Nagpur e em toda a Índia.",

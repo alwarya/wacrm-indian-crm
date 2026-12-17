@@ -12,8 +12,9 @@ export const SITE_URL =
 /**
  * Public pages that search engines may index (also the sitemap). The
  * language is a cookie, not part of the URL, so each page has one URL.
+ * Blog posts (/blog/<slug>) are added to the sitemap from src/content/blog.
  */
-export const MARKETING_PATHS = ["/", "/features", "/pricing", "/contact"] as const;
+export const MARKETING_PATHS = ["/", "/features", "/pricing", "/blog", "/contact"] as const;
 export const POLICY_PATHS = ["/terms", "/privacy", "/refund-policy", "/data-deletion"] as const;
 export const INDEXABLE_PATHS = [...MARKETING_PATHS, ...POLICY_PATHS] as const;
 

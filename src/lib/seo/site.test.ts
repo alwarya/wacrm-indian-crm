@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
+import { publishedPosts } from "@/content/blog";
 import { jsonLd, postalAddress, schemaPhone, whatsappUrl } from "./site";
 
 describe("SEO helpers", () => {
@@ -24,11 +25,12 @@ describe("SEO helpers", () => {
   });
 
   it("lists every public page, with a last-modified date, in the sitemap", () => {
-    const entries = sitemap();
+    const entries = sitemap().filter((e) => !new URL(e.url).pathname.startsWith("/blog/"));
     expect(entries.map((e) => new URL(e.url).pathname)).toEqual([
       "/",
       "/features",
       "/pricing",
+      "/blog",
       "/contact",
       "/terms",
       "/privacy",
@@ -36,6 +38,12 @@ describe("SEO helpers", () => {
       "/data-deletion",
     ]);
     for (const e of entries) expect(e.lastModified).toBeInstanceOf(Date);
+  });
+
+  it("adds live blog posts to the sitemap with their own dates", () => {
+    const posts = sitemap().filter((e) => new URL(e.url).pathname.startsWith("/blog/"));
+    for (const e of posts) expect(e.lastModified).toBeInstanceOf(Date);
+    expect(posts.length).toBe(publishedPosts().length);
   });
 
   it("points robots.txt at the sitemap and keeps app pages crawlable for noindex", () => {

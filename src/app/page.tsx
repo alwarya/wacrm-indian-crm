@@ -231,6 +231,9 @@ export default async function HomePage() {
             <Link href="/pricing" className="hidden text-[15px] font-semibold text-muted-foreground hover:text-primary min-[420px]:inline">
               {t("nav.pricing")}
             </Link>
+            <Link href="/blog" className="hidden text-[15px] font-semibold text-muted-foreground hover:text-primary md:inline">
+              {t("nav.blog")}
+            </Link>
             <Link href="/login" className={`${CTA.replace("px-5", "")} whitespace-nowrap border border-primary bg-card px-3.5 text-primary hover:bg-primary-soft sm:px-5`}>
               {t("nav.login")}
             </Link>
