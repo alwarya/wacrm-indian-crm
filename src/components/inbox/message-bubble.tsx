@@ -38,6 +38,7 @@ import {
   MediaUnavailable,
   MediaVideoBubble,
 } from "./message-media";
+import { MediaTextNote } from "./media-text-note";
 import { InteractivePreview } from "@/components/interactive/interactive-preview";
 import {
   templateMessageView,
@@ -217,6 +218,9 @@ function MessageContent({
               <LinkifyText text={message.content_text} isAgent={isAgent} />
             </p>
           )}
+          {!isAgent && message.ai_media_description ? (
+            <MediaTextNote kind="image" text={message.ai_media_description} t={t} />
+          ) : null}
         </div>
       );
 
@@ -244,6 +248,14 @@ function MessageContent({
           ) : (
             <MediaUnavailable label={t("audio")} t={t} />
           )}
+          {!isAgent && message.content_text ? (
+            <MediaTextNote
+              kind="audio"
+              text={message.content_text}
+              gist={message.ai_media_description}
+              t={t}
+            />
+          ) : null}
         </div>
       );
 

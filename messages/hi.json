@@ -395,7 +395,13 @@
       "viewImage": "छवि देखें",
       "expandVideo": "वीडियो बड़ा करें",
       "imageAlt": "साझा की गई छवि",
-      "internalNote": "अंदरूनी नोट · ग्राहक को नहीं दिखेगा"
+      "internalNote": "अंदरूनी नोट · ग्राहक को नहीं दिखेगा",
+      "voiceAsText": "वॉइस नोट लिखित में",
+      "photoAsText": "फ़ोटो में क्या है",
+      "gist": "सार",
+      "aiMayBeWrong": "AI ने लिखा है, गलती हो सकती है",
+      "showMore": "और देखें",
+      "showLess": "कम देखें"
     },
     "actions": {
       "reply": "जवाब दें",

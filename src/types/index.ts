@@ -278,6 +278,12 @@ export interface Message {
    * Null on every row written before migration 039.
    */
   media_type?: string | null;
+  /**
+   * AI-written text about inbound media (migration 071): a photo's
+   * description, or the one-line gist of a long voice note (whose full
+   * transcript is `content_text`). Shown to staff under the media.
+   */
+  ai_media_description?: string | null;
   template_name?: string;
   message_id?: string;
   status: MessageStatus;

@@ -606,7 +606,13 @@
       "viewImage": "View image",
       "expandVideo": "Expand video",
       "imageAlt": "Shared image",
-      "internalNote": "Internal note · Not visible to customer"
+      "internalNote": "Internal note · Not visible to customer",
+      "voiceAsText": "Voice note as text",
+      "photoAsText": "What's in the photo",
+      "gist": "In short",
+      "aiMayBeWrong": "Written by AI, may have mistakes",
+      "showMore": "Show more",
+      "showLess": "Show less"
     },
     "mediaViewer": {
       "counter": "{index} of {total}",
