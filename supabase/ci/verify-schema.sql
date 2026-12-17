@@ -239,6 +239,20 @@ BEGIN
     RAISE EXCEPTION 'clients can execute charge_conversations — migration 076 grants are wrong';
   END IF;
 
+  -- Sales follow-through (084): quote follow-ups, handover summary, who still owes.
+  IF to_regclass('public.payment_requests') IS NULL THEN
+    RAISE EXCEPTION 'payment_requests is missing — migration 084 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                  WHERE table_schema = 'public' AND table_name = 'follow_up_tasks' AND column_name = 'invoice_id')
+     OR NOT EXISTS (SELECT 1 FROM information_schema.columns
+                  WHERE table_schema = 'public' AND table_name = 'conversations' AND column_name = 'handover_summary') THEN
+    RAISE EXCEPTION 'follow_up_tasks.invoice_id or conversations.handover_summary is missing — migration 084 did not apply';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename = 'payment_requests' AND policyname = 'payment_requests_select') THEN
+    RAISE EXCEPTION 'payment_requests has no RLS policies — migration 084 did not apply';
+  END IF;
+
   RAISE NOTICE 'schema verification passed';
 END
 $$;

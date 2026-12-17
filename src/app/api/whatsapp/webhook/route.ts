@@ -25,7 +25,9 @@ import { RATE_LIMITS, checkRateLimit, getClientIp, rateLimitResponse } from '@/l
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
-import { transcribeInboundVoiceNote } from '@/lib/ai/voice-note'
+import { storeVoiceNoteGist, transcribeInboundVoiceNote } from '@/lib/ai/voice-note'
+import { updateMediaPreview } from '@/lib/inbox/media-preview'
+import { applyCustomerReplySignals } from '@/lib/followups/reply-signals'
 import { describeInboundImage } from '@/lib/ai/inbound-image'
 import { dispatchWebhookEvent } from '@/lib/webhooks/deliver'
 import {
@@ -1025,38 +1027,72 @@ async function processMessage(
     }).catch((err) => console.error('[automations] dispatch failed:', err))
   }
 
+  // Voice notes and photos as text. A voice note is transcribed and a
+  // photo described (when the account's AI is on with a provider that
+  // can), and the text stored on the message: staff read it in the inbox
+  // instead of listening to every clip, and the AI reads it too. Done for
+  // every inbound voice note / photo, including ones a flow consumed,
+  // because the transcript is for staff first. Both helpers never throw.
+  let voiceTranscript: string | null = null
+  let imageDescription: string | null = null
+  if (message.type === 'audio' && message.audio?.id) {
+    voiceTranscript = await transcribeInboundVoiceNote({
+      accountId,
+      messageRowId: insertedRows[0].id,
+      mediaId: message.audio.id,
+      accessToken,
+    })
+    await updateMediaPreview({
+      db: supabaseAdmin(),
+      conversationId: conversation.id,
+      kind: 'audio',
+      text: voiceTranscript,
+    })
+  } else if (message.type === 'image' && message.image?.id) {
+    imageDescription = await describeInboundImage({
+      accountId,
+      messageRowId: insertedRows[0].id,
+      mediaId: message.image.id,
+      accessToken,
+    })
+    if (!inboundText.trim()) {
+      await updateMediaPreview({
+        db: supabaseAdmin(),
+        conversationId: conversation.id,
+        kind: 'image',
+        text: imageDescription,
+      })
+    }
+  }
+
+  // Follow-up bookkeeping from what the customer said: "not now, March"
+  // moves a chased quote's follow-up to March, and "payment done" (or a
+  // payment screenshot) flags their pending payment for staff to
+  // confirm. Never messages anyone, never moves a deal stage, never
+  // throws.
+  await applyCustomerReplySignals({
+    db: supabaseAdmin(),
+    accountId,
+    contactId: contactRecord.id,
+    text: voiceTranscript ?? (inboundText || null),
+    imageDescription,
+  })
+
   // AI auto-reply. Runs only for inbound the deterministic
   // flow runner did NOT consume (flows win over the LLM), and only when
   // the account has enabled it. Awaited inside `after()` (same reason as
   // the webhook dispatch below); `dispatchInboundToAiReply` owns its
   // eligibility gates + try/catch and never throws.
   //
-  // A voice note carries no text, so when the account's AI can do
-  // speech-to-text (Groq / OpenAI Whisper) it's transcribed first and the
-  // transcript stored on the message, which puts it in the AI's context.
-  // The transcript only feeds the AI: flows and automations above still
-  // see the voice note as before.
-  //
-  // An image is likewise described by a vision model and the description
-  // stored on the message. Described or not, the AI then gets a turn: an
-  // image it can't see reaches it marked as such, so it asks the
-  // customer to describe it instead of leaving them waiting.
+  // A voice note reaches the AI as its transcript (stored above). An
+  // image reaches it with its stored description; described or not, the
+  // AI then gets a turn: an image it can't see reaches it marked as such,
+  // so it asks the customer to describe it instead of leaving them
+  // waiting.
   let aiInboundText = inboundText
-  if (!contentConsumed && message.type === 'audio' && message.audio?.id) {
-    aiInboundText =
-      (await transcribeInboundVoiceNote({
-        accountId,
-        messageRowId: insertedRows[0].id,
-        mediaId: message.audio.id,
-        accessToken,
-      })) ?? ''
-  } else if (!contentConsumed && message.type === 'image' && message.image?.id) {
-    await describeInboundImage({
-      accountId,
-      messageRowId: insertedRows[0].id,
-      mediaId: message.image.id,
-      accessToken,
-    })
+  if (message.type === 'audio' && message.audio?.id) {
+    aiInboundText = voiceTranscript ?? ''
+  } else if (message.type === 'image' && message.image?.id) {
     // The AI reads the image from its stored row (see
     // buildConversationContext); this only needs to be non-empty.
     aiInboundText = inboundText || '[image]'
@@ -1070,6 +1106,16 @@ async function processMessage(
       // Lets the bot show "typing…" (and mark the message read) while
       // the reply is generated.
       inboundMessageId: message.id,
+    })
+  }
+
+  // A long voice note also gets a one-line gist for staff. After the AI
+  // reply on purpose, so it never delays the bot.
+  if (voiceTranscript) {
+    await storeVoiceNoteGist({
+      accountId,
+      messageRowId: insertedRows[0].id,
+      transcript: voiceTranscript,
     })
   }
 

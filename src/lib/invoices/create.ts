@@ -15,6 +15,7 @@ import { gstStateName, gstinStateCode, isGstStateCode, isValidGstin, normalizeGs
 import type { InvoiceDocument, InvoiceParty, InvoiceSeller } from './types'
 import { buildMediaPath } from '@/lib/storage/upload-media'
 import { SendMessageError, sendMessageToConversation } from '@/lib/whatsapp/send-message'
+import { recordInvoiceFollowThrough } from './follow-through'
 
 export const INVOICE_BUCKET = 'chat-media'
 
@@ -39,6 +40,9 @@ export interface CreateInvoiceInput {
   saveBuyerToContact?: boolean
   /** Issued by the AI auto-reply: the chat message is marked as the bot's. */
   sentByAi?: boolean
+  /** Proforma only: when to chase the quote. Default tomorrow 10 AM IST;
+   *  null = no follow-up. */
+  followUpAt?: Date | null
 }
 
 export interface CreateInvoiceResult {
@@ -295,7 +299,22 @@ export async function createInvoice(
       err instanceof SendMessageError
         ? { code: err.code, message: err.message }
         : { code: 'send_failed', message: err instanceof Error ? err.message : String(err) }
+    return result
   }
+
+  // ---------- Follow-through (never throws) ----------
+  await recordInvoiceFollowThrough(db, {
+    accountId,
+    userId,
+    kind,
+    invoiceId: inserted.id,
+    invoiceNumber,
+    grandTotalPaise: totals.grandTotalPaise,
+    contactId: contact?.id ?? conv.contact_id ?? null,
+    conversationId: conv.id,
+    followUpAt: input.followUpAt,
+    now,
+  })
   return result
 }
 

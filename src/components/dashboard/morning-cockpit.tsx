@@ -92,7 +92,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
         .eq('account_id', accountId),
       supabase
         .from('follow_up_tasks')
-        .select('id, contact_id, deal_id, title, due_at, status')
+        .select('id, contact_id, deal_id, invoice_id, title, due_at, status')
         .eq('account_id', accountId)
         .eq('status', 'open')
         .order('due_at', { ascending: true }),
@@ -234,10 +234,23 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
     const hotLeads = openConvs.filter((c) => Number(c.unread_count ?? 0) > 0);
     setHotLeadsCount(hotLeads.length);
 
-    const openTasks = (tasksRes.data ?? []) as Array<{
+    // Before migration 084 there is no invoice_id column: load the tasks
+    // without it rather than showing none.
+    let taskRows: unknown[] | null = tasksRes.data;
+    if (tasksRes.error) {
+      const retry = await supabase
+        .from('follow_up_tasks')
+        .select('id, contact_id, deal_id, title, due_at, status')
+        .eq('account_id', accountId)
+        .eq('status', 'open')
+        .order('due_at', { ascending: true });
+      taskRows = retry.data;
+    }
+    const openTasks = (taskRows ?? []) as Array<{
       id: string;
       contact_id: string | null;
       deal_id: string | null;
+      invoice_id?: string | null;
       title: string;
       due_at: string;
     }>;
@@ -304,6 +317,7 @@ export function MorningCockpit({ onRefreshDashboard }: MorningCockpitProps) {
       builtStories.push({
         id: `task-${task.id}`,
         taskId: task.id,
+        quoteTitle: task.invoice_id ? task.title : null,
         contactId: contact.id,
         conversationId: conv?.id,
         name: displayName,

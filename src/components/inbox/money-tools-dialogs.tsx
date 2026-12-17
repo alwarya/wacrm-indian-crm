@@ -222,7 +222,10 @@ interface PaymentLinkDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   contactName: string;
-  onSendPayment: (text: string) => void;
+  onSendPayment: (
+    text: string,
+    details: { amount: number; note: string; alreadyPaid: boolean },
+  ) => void;
 }
 
 export function PaymentLinkDialog({
@@ -255,7 +258,7 @@ export function PaymentLinkDialog({
     setSubmitting(true);
     const badge = status === 'Paid' ? '✅ Paid' : '⏳ Pending';
     const text = `💳 *UPI Payment Link — ${businessName}*\n👤 Customer: ${contactName}\n💰 Amount: ₹${numericAmount.toLocaleString('en-IN')}\n📝 For: ${note || 'Order'}\n📌 Status: ${badge}\n🔗 Pay via GPay / PhonePe / Paytm: ${upiLink}`;
-    onSendPayment(text);
+    onSendPayment(text, { amount: numericAmount, note, alreadyPaid: status === 'Paid' });
     onOpenChange(false);
     setSubmitting(false);
   }

@@ -39,7 +39,8 @@
     "expand": "मेनू बड़ा करें",
     "pin": "मेनू खुला रखें",
     "home": "होम",
-    "breadcrumb": "ब्रेडक्रम्ब"
+    "breadcrumb": "ब्रेडक्रम्ब",
+    "payments": "पेमेंट"
   },
   "Header": {
     "dashboard": "डैशबोर्ड",
@@ -395,7 +396,13 @@
       "viewImage": "छवि देखें",
       "expandVideo": "वीडियो बड़ा करें",
       "imageAlt": "साझा की गई छवि",
-      "internalNote": "अंदरूनी नोट · ग्राहक को नहीं दिखेगा"
+      "internalNote": "अंदरूनी नोट · ग्राहक को नहीं दिखेगा",
+      "voiceAsText": "वॉइस नोट लिखित में",
+      "photoAsText": "फ़ोटो में क्या है",
+      "gist": "सार",
+      "aiMayBeWrong": "AI ने लिखा है, गलती हो सकती है",
+      "showMore": "और देखें",
+      "showLess": "कम देखें"
     },
     "actions": {
       "reply": "जवाब दें",
@@ -447,7 +454,12 @@
       "tookOver": "आपने यह चैट संभाल ली है।",
       "resumed": "AI फिर चालू हो गया।",
       "updateError": "AI असिस्टेंट अपडेट नहीं हो सका।",
-      "networkError": "सर्वर तक नहीं पहुँच सके।"
+      "networkError": "सर्वर तक नहीं पहुँच सके।",
+      "summaryTitle": "चैट संभालने वाले के लिए सार",
+      "summaryWants": "चाहिए",
+      "summaryTried": "बताया",
+      "summaryMissing": "बाकी",
+      "summaryWriting": "इस चैट का छोटा सार लिखा जा रहा है…"
     },
     "mediaViewer": {
       "counter": "{total} में से {index}",
@@ -4009,7 +4021,13 @@
       "setupLink": "इनवॉइस सेटिंग खोलें",
       "noTaxWithoutGstin": "आपके बिज़नेस का GSTIN नहीं है, इसलिए GST नहीं लगाया गया।",
       "loading": "लोड हो रहा है…",
-      "failed": "इनवॉइस नहीं बन सका"
+      "failed": "इनवॉइस नहीं बन सका",
+      "followUpLabel": "फ़ॉलो-अप याद दिलाएँ",
+      "followUpTomorrow": "कल",
+      "followUp3Days": "3 दिन में",
+      "followUpWeek": "एक हफ़्ते में",
+      "followUpNone": "याद न दिलाएँ",
+      "followUpHint": "यह Start My Day में दिखेगा, कोटेशन दोबारा भेजने के लिए तैयार। ग्राहक \"अगले महीने\" कहे तो तारीख अपने आप बदल जाएगी।"
     },
     "catalogue": {
       "loading": "प्रोडक्ट लोड हो रहे हैं…",
@@ -4365,5 +4383,29 @@
     "tipFewer": "ब्रॉडकास्ट कम भेजें। घंटों में नहीं, दिनों में फैलाकर भेजें।",
     "tipTemplates": "पिछले 7 दिनों में जोड़े गए टेम्पलेट जांचें, और ऑफ़र में \"STOP लिखें\" लाइन जोड़ें।",
     "checkTemplates": "टेम्पलेट देखें"
+  },
+  "Payments": {
+    "title": "किसका पेमेंट बाकी है",
+    "subtitle": "भेजे गए पेमेंट लिंक और इनवॉइस जिन्हें अभी पेड नहीं किया गया।",
+    "totalOwed": "अभी लेना बाकी",
+    "customerCount": "{count, plural, =1 {1 ग्राहक से} other {# ग्राहकों से}}",
+    "emptyTitle": "सबने पेमेंट कर दिया",
+    "emptyBody": "चैट से UPI पेमेंट लिंक या इनवॉइस भेजने पर वह यहाँ दिखेगा, जब तक आप उसे पेड मार्क न करें।",
+    "unknownCustomer": "ग्राहक",
+    "sinceToday": "आज माँगा",
+    "sinceDays": "{count, plural, =1 {1 दिन से बाकी} other {# दिन से बाकी}}",
+    "customerSaysPaid": "कहते हैं पेमेंट हो गया",
+    "customerSaysPaidHint": "ग्राहक ने लिखा कि पेमेंट कर दिया या पेमेंट का स्क्रीनशॉट भेजा। अपना बैंक या UPI ऐप देखें, फिर पेड मार्क करें।",
+    "sourceInvoice": "इनवॉइस",
+    "sourceLink": "पेमेंट लिंक",
+    "markPaid": "पेड मार्क करें",
+    "cancel": "लिस्ट से हटाएँ",
+    "openChat": "चैट खोलें",
+    "markedPaid": "पेड मार्क किया",
+    "cancelled": "लिस्ट से हटाया",
+    "undo": "वापस लें",
+    "updateFailed": "अपडेट नहीं हुआ। फिर से कोशिश करें।",
+    "loadFailed": "पेमेंट लोड नहीं हुए।",
+    "retry": "फिर से कोशिश करें"
   }
 }

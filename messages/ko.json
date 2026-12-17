@@ -61,7 +61,8 @@
     "expand": "메뉴 펼치기",
     "pin": "메뉴 계속 열어 두기",
     "home": "홈",
-    "breadcrumb": "현재 위치"
+    "breadcrumb": "현재 위치",
+    "payments": "결제"
   },
   "Header": {
     "dashboard": "대시보드",
@@ -606,7 +607,13 @@
       "viewImage": "이미지 보기",
       "expandVideo": "동영상 확대",
       "imageAlt": "공유된 이미지",
-      "internalNote": "내부 메모 · 고객에게 보이지 않음"
+      "internalNote": "내부 메모 · 고객에게 보이지 않음",
+      "voiceAsText": "음성 메시지 텍스트",
+      "photoAsText": "사진 내용",
+      "gist": "요약",
+      "aiMayBeWrong": "AI가 작성, 틀릴 수 있음",
+      "showMore": "더 보기",
+      "showLess": "접기"
     },
     "mediaViewer": {
       "counter": "{total}개 중 {index}번째",
@@ -695,7 +702,12 @@
       "tookOver": "이 대화를 직접 처리하기 시작했습니다.",
       "resumed": "AI가 재개되었습니다.",
       "updateError": "AI 어시스턴트를 업데이트하지 못했습니다.",
-      "networkError": "서버에 연결할 수 없습니다."
+      "networkError": "서버에 연결할 수 없습니다.",
+      "summaryTitle": "인계받는 사람을 위한 대화 요약",
+      "summaryWants": "요청",
+      "summaryTried": "진행",
+      "summaryMissing": "남은 것",
+      "summaryWriting": "대화 요약을 작성하는 중…"
     },
     "sendError": {
       "sample_template": {
@@ -4009,7 +4021,13 @@
       "setupLink": "인보이스 설정 열기",
       "noTaxWithoutGstin": "사업자에 GSTIN이 없어 GST가 부과되지 않습니다.",
       "loading": "불러오는 중…",
-      "failed": "인보이스를 만들지 못했습니다"
+      "failed": "인보이스를 만들지 못했습니다",
+      "followUpLabel": "후속 연락 알림",
+      "followUpTomorrow": "내일",
+      "followUp3Days": "3일 후",
+      "followUpWeek": "1주일 후",
+      "followUpNone": "알림 없음",
+      "followUpHint": "Start My Day에 이 견적서를 다시 보낼 수 있게 표시됩니다. 고객이 \"다음 달\"이라고 하면 날짜가 자동으로 바뀝니다."
     },
     "catalogue": {
       "loading": "상품을 불러오는 중…",
@@ -4365,5 +4383,29 @@
     "tipFewer": "단체 메시지를 줄이고, 몇 시간이 아니라 며칠 간격으로 보내세요.",
     "tipTemplates": "최근 7일 안에 추가한 템플릿을 확인하고, 혜택 메시지에 \"STOP 회신\" 문구를 넣으세요.",
     "checkTemplates": "템플릿 확인"
+  },
+  "Payments": {
+    "title": "아직 결제하지 않은 고객",
+    "subtitle": "보냈지만 아직 결제 완료로 표시하지 않은 결제 링크와 인보이스입니다.",
+    "totalOwed": "받을 금액",
+    "customerCount": "{count, plural, other {고객 #명}}",
+    "emptyTitle": "모두 결제했습니다",
+    "emptyBody": "채팅에서 UPI 결제 링크나 인보이스를 보내면 결제 완료로 표시할 때까지 여기에 표시됩니다.",
+    "unknownCustomer": "고객",
+    "sinceToday": "오늘 요청",
+    "sinceDays": "{count, plural, other {#일째 대기 중}}",
+    "customerSaysPaid": "결제했다고 함",
+    "customerSaysPaidHint": "고객이 결제했다고 쓰거나 결제 캡처를 보냈습니다. 은행이나 UPI 앱을 확인한 뒤 결제 완료로 표시하세요.",
+    "sourceInvoice": "인보이스",
+    "sourceLink": "결제 링크",
+    "markPaid": "결제 완료",
+    "cancel": "목록에서 삭제",
+    "openChat": "채팅 열기",
+    "markedPaid": "결제 완료로 표시함",
+    "cancelled": "목록에서 삭제함",
+    "undo": "실행 취소",
+    "updateFailed": "업데이트하지 못했습니다. 다시 시도하세요.",
+    "loadFailed": "결제 내역을 불러오지 못했습니다.",
+    "retry": "다시 시도"
   }
 }

@@ -61,7 +61,8 @@
     "expand": "Expandir menú",
     "pin": "Mantener menú abierto",
     "home": "Inicio",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "payments": "Pagos"
   },
   "Header": {
     "dashboard": "Panel",
@@ -606,7 +607,13 @@
       "viewImage": "Ver imagen",
       "expandVideo": "Ampliar video",
       "imageAlt": "Imagen compartida",
-      "internalNote": "Nota interna · El cliente no la ve"
+      "internalNote": "Nota interna · El cliente no la ve",
+      "voiceAsText": "Nota de voz en texto",
+      "photoAsText": "Qué hay en la foto",
+      "gist": "En resumen",
+      "aiMayBeWrong": "Escrito por IA, puede tener errores",
+      "showMore": "Ver más",
+      "showLess": "Ver menos"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
@@ -695,7 +702,12 @@
       "tookOver": "Tomaste el control de este chat.",
       "resumed": "IA reanudada.",
       "updateError": "No se pudo actualizar el asistente de IA.",
-      "networkError": "No se pudo conectar con el servidor."
+      "networkError": "No se pudo conectar con el servidor.",
+      "summaryTitle": "Resumen del chat para quien lo tome",
+      "summaryWants": "Quiere",
+      "summaryTried": "Hecho",
+      "summaryMissing": "Falta",
+      "summaryWriting": "Escribiendo un breve resumen de este chat…"
     },
     "sendError": {
       "sample_template": {
@@ -4009,7 +4021,13 @@
       "setupLink": "Abrir ajustes de facturas",
       "noTaxWithoutGstin": "No se cobra GST porque tu negocio no tiene GSTIN.",
       "loading": "Cargando…",
-      "failed": "No se pudo crear la factura"
+      "failed": "No se pudo crear la factura",
+      "followUpLabel": "Recordarme hacer seguimiento",
+      "followUpTomorrow": "Mañana",
+      "followUp3Days": "En 3 días",
+      "followUpWeek": "En una semana",
+      "followUpNone": "Sin recordatorio",
+      "followUpHint": "Aparece en Start My Day con esta cotización lista para reenviar. Si el cliente dice \"el mes que viene\", la fecha cambia sola."
     },
     "catalogue": {
       "loading": "Cargando productos…",
@@ -4365,5 +4383,29 @@
     "tipFewer": "Envía menos difusiones. Sepáralas por días, no por horas.",
     "tipTemplates": "Revisa las plantillas añadidas en los últimos 7 días y agrega una línea \"Responde STOP\" a las ofertas.",
     "checkTemplates": "Revisar plantillas"
+  },
+  "Payments": {
+    "title": "Quién debe todavía",
+    "subtitle": "Enlaces de pago y facturas enviados que aún no están marcados como pagados.",
+    "totalOwed": "Por cobrar",
+    "customerCount": "{count, plural, =1 {de 1 cliente} other {de # clientes}}",
+    "emptyTitle": "Todos han pagado",
+    "emptyBody": "Cuando envías un enlace de pago UPI o una factura desde un chat, aparece aquí hasta que lo marques como pagado.",
+    "unknownCustomer": "Cliente",
+    "sinceToday": "Pedido hoy",
+    "sinceDays": "{count, plural, =1 {Esperando 1 día} other {Esperando # días}}",
+    "customerSaysPaid": "Dice que pagó",
+    "customerSaysPaidHint": "El cliente escribió que pagó o envió un comprobante. Revisa tu banco o app UPI y luego márcalo como pagado.",
+    "sourceInvoice": "Factura",
+    "sourceLink": "Enlace de pago",
+    "markPaid": "Marcar pagado",
+    "cancel": "Quitar de la lista",
+    "openChat": "Abrir chat",
+    "markedPaid": "Marcado como pagado",
+    "cancelled": "Quitado de la lista",
+    "undo": "Deshacer",
+    "updateFailed": "No se pudo actualizar. Inténtalo de nuevo.",
+    "loadFailed": "No se pudieron cargar los pagos.",
+    "retry": "Reintentar"
   }
 }

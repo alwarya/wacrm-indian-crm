@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Sparkles, Hand, Undo2, Loader2 } from "lucide-react";
+import { parseHandoverSummary } from "@/lib/ai/handover-summary-lines";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
@@ -14,6 +15,9 @@ interface AiThreadBannerProps {
   disabled: boolean;
   /** `conversations.ai_handoff_summary` — note the bot left on handoff. */
   handoffSummary?: string | null;
+  /** `conversations.handover_summary` — wants / tried / missing lines
+   *  written when someone took over or the bot handed off. */
+  handoverSummary?: string | null;
   /** Current assignee; when a human owns the thread the bot won't run,
    *  so the "AI active" banner is suppressed. */
   assignedAgentId?: string | null;
@@ -40,6 +44,7 @@ export function AiThreadBanner({
   conversationId,
   disabled,
   handoffSummary,
+  handoverSummary,
   assignedAgentId,
   currentUserId,
   onChange,
@@ -53,6 +58,16 @@ export function AiThreadBanner({
   // state via realtime) changes.
   const [paused, setPaused] = useState(disabled);
   useEffect(() => setPaused(disabled), [conversationId, disabled]);
+  // After Take over, the summary is written in the background and arrives
+  // over realtime; until then say it's coming. Stops waiting after 30 s.
+  const [awaitingSummary, setAwaitingSummary] = useState(false);
+  useEffect(() => setAwaitingSummary(false), [conversationId, handoverSummary]);
+  useEffect(() => {
+    if (!awaitingSummary) return;
+    const timer = setTimeout(() => setAwaitingSummary(false), 30_000);
+    return () => clearTimeout(timer);
+  }, [awaitingSummary]);
+  const summaryLines = parseHandoverSummary(handoverSummary);
 
   useEffect(() => {
     if (!accountId) return;
@@ -79,6 +94,7 @@ export function AiThreadBanner({
           return;
         }
         setPaused(paused);
+        if (paused) setAwaitingSummary(true);
         onChange?.({
           ai_autoreply_disabled: paused,
           // Take over assigns to the acting agent; resume releases only
@@ -107,14 +123,21 @@ export function AiThreadBanner({
   // Paused here (a human took over, or the model handed off).
   if (paused) {
     return (
-      <Banner tone="muted">
+      <Banner tone="muted" top={summaryLines.length > 0}>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium text-foreground">{t("pausedTitle")}</p>
-          {handoffSummary && (
+          {summaryLines.length > 0 ? (
+            <SummaryLines lines={summaryLines} t={t} />
+          ) : awaitingSummary ? (
+            <p className="flex items-center gap-1 text-muted-foreground">
+              <Loader2 className="h-3 w-3 animate-spin" />
+              {t("summaryWriting")}
+            </p>
+          ) : handoffSummary ? (
             <p className="hidden truncate text-muted-foreground sm:block" title={handoffSummary}>
               {handoffSummary}
             </p>
-          )}
+          ) : null}
         </div>
         <BannerButton onClick={() => toggle(false)} busy={busy} icon={Undo2}>
           {t("resume")}
@@ -126,14 +149,19 @@ export function AiThreadBanner({
   // Active, but a human already owns it → the bot won't fire; no banner.
   if (assignedAgentId) return null;
 
-  // Active on this thread.
+  // Active on this thread. When the bot has asked for a person, show
+  // what the customer wants before anyone presses Take over.
+  const showLines = !!handoffSummary && summaryLines.length > 0;
   return (
-    <Banner tone="primary">
-      <div className="flex min-w-0 flex-1 items-center gap-1.5">
-        <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
-        <span className="truncate font-medium text-foreground">
-          {t("activeText")}
-        </span>
+    <Banner tone="primary" top={showLines}>
+      <div className="min-w-0 flex-1">
+        <div className="flex min-w-0 items-center gap-1.5">
+          <Sparkles className="h-3.5 w-3.5 flex-shrink-0 text-primary" />
+          <span className="truncate font-medium text-foreground">
+            {t("activeText")}
+          </span>
+        </div>
+        {showLines ? <SummaryLines lines={summaryLines} t={t} /> : null}
       </div>
       <BannerButton onClick={() => toggle(true)} busy={busy} icon={Hand}>
         {t("takeOver")}
@@ -142,17 +170,43 @@ export function AiThreadBanner({
   );
 }
 
+/** Wants / Tried / Missing, one short line each; on phones too. */
+function SummaryLines({
+  lines,
+  t,
+}: {
+  lines: ReturnType<typeof parseHandoverSummary>;
+  t: ReturnType<typeof useTranslations>;
+}) {
+  return (
+    <dl className="mt-1 space-y-0.5" aria-label={t("summaryTitle")}>
+      {lines.map((line) => (
+        <div key={line.label} className="flex gap-1.5">
+          <dt className="w-14 flex-shrink-0 font-medium text-foreground">
+            {t(`summary${line.label}`)}
+          </dt>
+          <dd className="min-w-0 break-words text-muted-foreground">{line.text}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Banner({
   tone,
+  top = false,
   children,
 }: {
   tone: "primary" | "muted";
+  /** Align to the top when the banner carries summary lines. */
+  top?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div
       className={cn(
-        "flex items-center gap-2 border-b px-3 py-1.5 text-xs sm:gap-3 sm:px-4 sm:py-2",
+        "flex gap-2 border-b px-3 py-1.5 text-xs sm:gap-3 sm:px-4 sm:py-2",
+        top ? "items-start" : "items-center",
         tone === "primary"
           ? "border-primary/20 bg-primary/5"
           : "border-border bg-muted/40",

@@ -151,6 +151,37 @@ export const TEMPLATE_LIBRARY: LibraryTemplate[] = [
     },
   },
   {
+    // Chases a quotation after the 24-hour window. Start My Day sends it
+    // when staff tap "Resend quote" on a quote follow-up.
+    id: 'g-quote-followup',
+    industry: 'general',
+    name: 'quote_followup',
+    category: 'Utility',
+    popular: true,
+    content: {
+      en: {
+        title: "Follow up on a quotation",
+        body: "Hi {{1}}, following up on quotation {{2}} we shared with you. Reply to this message if you have any questions or want to go ahead 🙏",
+        samples: ["Aarav", "PI-2026-27/0012"],
+      },
+      hi: {
+        title: "कोटेशन पर फ़ॉलो-अप",
+        body: "नमस्ते {{1}} जी, हमने आपको जो कोटेशन {{2}} भेजा था, उसके बारे में फ़ॉलो-अप कर रहे हैं। कोई सवाल हो या आगे बढ़ना हो तो इस मैसेज का जवाब दें 🙏",
+        samples: ["आरव", "PI-2026-27/0012"],
+      },
+      mr: {
+        title: "कोटेशनचा फॉलो-अप",
+        body: "नमस्कार {{1}}, आम्ही पाठवलेल्या कोटेशन {{2}} बद्दल फॉलो-अप करत आहोत. काही प्रश्न असल्यास किंवा पुढे जायचे असल्यास या मेसेजला उत्तर द्या 🙏",
+        samples: ["आरव", "PI-2026-27/0012"],
+      },
+      hinglish: {
+        title: "Follow up on a quotation",
+        body: "Namaste {{1}} ji, humne aapko quotation {{2}} bheja tha, uske baare mein follow-up kar rahe hain. Koi sawaal ho ya aage badhna ho toh is message ka reply karein 🙏",
+        samples: ["Aarav", "PI-2026-27/0012"],
+      },
+    },
+  },
+  {
     id: 'g-payment',
     industry: 'general',
     name: 'payment_reminder_upi',

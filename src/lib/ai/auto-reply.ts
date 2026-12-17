@@ -7,6 +7,7 @@ import { loadBusinessGrounding } from './catalogue'
 import { resolveProformaItems, sendAutoProforma } from './proforma'
 import { generateReply } from './generate'
 import { buildSystemPrompt, buildTurnReminder } from './defaults'
+import { writeHandoverSummary } from './handover-summary'
 import { buildHandoffSummary } from './handoff'
 import { logAiUsage } from './usage'
 import { latestUserMessage } from './query'
@@ -307,6 +308,9 @@ export async function dispatchInboundToAiReply(
         sentHolding ? 'holding_sent' : text || failure ? 'handed_off' : 'empty_response',
         failure,
       )
+      // A short wants / tried / missing summary for whoever picks the chat
+      // up. Last, so the customer's holding reply is never held up by it.
+      await writeHandoverSummary({ db, accountId, conversationId, config, messages })
     }
 
     if (handoff || (!text && !proformaItems)) {
