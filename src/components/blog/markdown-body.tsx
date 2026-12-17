@@ -53,7 +53,7 @@ function renderBlock(block: Block, i: number): ReactNode {
     }
     case 'quote':
       return (
-        <blockquote key={i} className="mt-3 rounded-r-lg border-l-4 border-primary bg-primary-soft px-4 py-3 text-foreground">
+        <blockquote key={i} className="mt-3 rounded-lg border border-primary/20 bg-primary-soft px-4 py-3 text-foreground">
           {block.paragraphs.map((p, j) => (
             <p key={j} className={j ? 'mt-2' : undefined}>
               {renderInline(p)}
