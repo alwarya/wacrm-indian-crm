@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   CheckCircle2,
+  FileText,
   Loader2,
   Phone,
   Send,
@@ -15,6 +16,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 import { isDemoModeBrowser } from '@/lib/demo/mode';
 import { WINDOW_CLOSED_CODE, WINDOW_CLOSED_MESSAGE_HINGLISH } from '@/lib/whatsapp/service-window';
+import { NO_QUOTE_TEMPLATE_CODE } from '@/lib/followups/quote-chase';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -28,6 +30,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 export interface FollowUpStoryItem {
   id: string;
   taskId?: string;
+  /** Set when the task chases a sent quote: offers "Resend quote". */
+  quoteTitle?: string | null;
   contactId: string;
   conversationId?: string;
   name: string;
@@ -315,6 +319,42 @@ export function StartMyDayModal({
     }
   }
 
+  /** Quote follow-up: resend the quotation PDF (or, past 24 hours, the
+   *  approved quote_followup template). The server marks the task done. */
+  async function handleResendQuote() {
+    if (!current?.taskId || busy || sendingLockRef.current) return;
+    if (isDemoMode || isDemoModeBrowser()) {
+      toast.info('Resending quotes works on a connected WhatsApp number.');
+      return;
+    }
+    sendingLockRef.current = true;
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/follow-ups/${current.taskId}/resend-quote`, { method: 'POST' });
+      const body = (await res.json().catch(() => ({}))) as { error?: string; code?: string; via?: string };
+      if (!res.ok) {
+        if (body.code === NO_QUOTE_TEMPLATE_CODE) {
+          throw new Error(
+            'Chat is older than 24 hours. Submit the quote_followup template in Templates to chase quotes after that.',
+          );
+        }
+        throw new Error(body.error || 'Could not resend the quote. Please try again.');
+      }
+      setContactedCount((c) => c + 1);
+      toast.success(
+        body.via === 'template'
+          ? `Sent a quote reminder to ${current.name}`
+          : `Resent the quote to ${current.name}`,
+      );
+      setIndex((i) => i + 1);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not resend the quote.');
+    } finally {
+      sendingLockRef.current = false;
+      setBusy(false);
+    }
+  }
+
   async function handleMarkDone() {
     if (!current || busy) return;
     setBusy(true);
@@ -430,6 +470,25 @@ export function StartMyDayModal({
                 “{current.lastMessage}”
               </div>
             </div>
+
+            {current.quoteTitle ? (
+              <div className="flex items-center justify-between gap-2 rounded-lg border border-primary/30 bg-primary/5 p-3">
+                <p className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-foreground">
+                  <FileText className="h-3.5 w-3.5 shrink-0 text-primary" />
+                  <span className="truncate">{current.quoteTitle}</span>
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  disabled={busy}
+                  onClick={() => void handleResendQuote()}
+                  className="shrink-0"
+                >
+                  Resend quote
+                </Button>
+              </div>
+            ) : null}
 
             {/* AI Suggested Hinglish Reply */}
             <div className="space-y-1.5">

@@ -4020,7 +4020,13 @@
       "setupLink": "인보이스 설정 열기",
       "noTaxWithoutGstin": "사업자에 GSTIN이 없어 GST가 부과되지 않습니다.",
       "loading": "불러오는 중…",
-      "failed": "인보이스를 만들지 못했습니다"
+      "failed": "인보이스를 만들지 못했습니다",
+      "followUpLabel": "후속 연락 알림",
+      "followUpTomorrow": "내일",
+      "followUp3Days": "3일 후",
+      "followUpWeek": "1주일 후",
+      "followUpNone": "알림 없음",
+      "followUpHint": "Start My Day에 이 견적서를 다시 보낼 수 있게 표시됩니다. 고객이 \"다음 달\"이라고 하면 날짜가 자동으로 바뀝니다."
     },
     "catalogue": {
       "loading": "상품을 불러오는 중…",

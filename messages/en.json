@@ -4020,7 +4020,13 @@
       "setupLink": "Open invoice settings",
       "noTaxWithoutGstin": "No GST is charged because your business has no GSTIN.",
       "loading": "Loading…",
-      "failed": "Could not create the invoice"
+      "failed": "Could not create the invoice",
+      "followUpLabel": "Remind me to follow up",
+      "followUpTomorrow": "Tomorrow",
+      "followUp3Days": "In 3 days",
+      "followUpWeek": "In a week",
+      "followUpNone": "No reminder",
+      "followUpHint": "It shows in Start My Day with this quote ready to resend. If the customer says \"next month\", the date moves by itself."
     },
     "catalogue": {
       "loading": "Loading products…",

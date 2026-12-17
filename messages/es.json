@@ -4020,7 +4020,13 @@
       "setupLink": "Abrir ajustes de facturas",
       "noTaxWithoutGstin": "No se cobra GST porque tu negocio no tiene GSTIN.",
       "loading": "Cargando…",
-      "failed": "No se pudo crear la factura"
+      "failed": "No se pudo crear la factura",
+      "followUpLabel": "Recordarme hacer seguimiento",
+      "followUpTomorrow": "Mañana",
+      "followUp3Days": "En 3 días",
+      "followUpWeek": "En una semana",
+      "followUpNone": "Sin recordatorio",
+      "followUpHint": "Aparece en Start My Day con esta cotización lista para reenviar. Si el cliente dice \"el mes que viene\", la fecha cambia sola."
     },
     "catalogue": {
       "loading": "Cargando productos…",

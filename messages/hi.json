@@ -4020,7 +4020,13 @@
       "setupLink": "इनवॉइस सेटिंग खोलें",
       "noTaxWithoutGstin": "आपके बिज़नेस का GSTIN नहीं है, इसलिए GST नहीं लगाया गया।",
       "loading": "लोड हो रहा है…",
-      "failed": "इनवॉइस नहीं बन सका"
+      "failed": "इनवॉइस नहीं बन सका",
+      "followUpLabel": "फ़ॉलो-अप याद दिलाएँ",
+      "followUpTomorrow": "कल",
+      "followUp3Days": "3 दिन में",
+      "followUpWeek": "एक हफ़्ते में",
+      "followUpNone": "याद न दिलाएँ",
+      "followUpHint": "यह Start My Day में दिखेगा, कोटेशन दोबारा भेजने के लिए तैयार। ग्राहक \"अगले महीने\" कहे तो तारीख अपने आप बदल जाएगी।"
     },
     "catalogue": {
       "loading": "प्रोडक्ट लोड हो रहे हैं…",

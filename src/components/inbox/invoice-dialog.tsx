@@ -16,6 +16,7 @@ import {
   type InvoiceTotals,
 } from '@/lib/invoices/gst';
 import { GST_STATES, gstinStateCode, isValidGstin, normalizeGstin } from '@/lib/invoices/states';
+import { indiaMorningAfter } from '@/lib/invoices/follow-through';
 import { GST_RATES, type ProductRow } from '@/components/settings/invoice-settings';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -30,6 +31,13 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { displayMediaUrl } from '@/lib/storage/chat-media-url';
+
+const FOLLOW_UP_CHOICES = [
+  { days: 1, labelKey: 'followUpTomorrow' },
+  { days: 3, labelKey: 'followUp3Days' },
+  { days: 7, labelKey: 'followUpWeek' },
+  { days: 0, labelKey: 'followUpNone' },
+] as const;
 
 const selectClass =
   'h-10 w-full rounded-[10px] border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
@@ -109,6 +117,8 @@ export function InvoiceDialog({
   const [buyerState, setBuyerState] = useState('');
   const [rows, setRows] = useState<Row[]>([blankRow()]);
   const [notes, setNotes] = useState('');
+  // Quote chase: days until the follow-up (0 = none).
+  const [followUpDays, setFollowUpDays] = useState<number>(1);
   const [saveToContact, setSaveToContact] = useState(true);
   const [sending, setSending] = useState(false);
 
@@ -214,6 +224,12 @@ export function InvoiceDialog({
           place_of_supply_state_code: placeOfSupply || null,
           notes,
           save_buyer_to_contact: saveToContact,
+          ...(kind === 'proforma'
+            ? {
+                follow_up_at:
+                  followUpDays > 0 ? indiaMorningAfter(new Date(), followUpDays).toISOString() : null,
+              }
+            : {}),
           items: rows.map((r) => ({
             description: r.description,
             sku: r.sku || null,
@@ -529,6 +545,30 @@ export function InvoiceDialog({
                   placeholder={t('notesPlaceholder')}
                   onChange={(e) => setNotes(e.target.value)}
                 />
+                {kind === 'proforma' ? (
+                  <div className="mt-3">
+                    <p className="mb-1.5 text-xs font-semibold">{t('followUpLabel')}</p>
+                    <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label={t('followUpLabel')}>
+                      {FOLLOW_UP_CHOICES.map((c) => (
+                        <button
+                          key={c.days}
+                          type="button"
+                          role="radio"
+                          aria-checked={followUpDays === c.days}
+                          onClick={() => setFollowUpDays(c.days)}
+                          className={
+                            followUpDays === c.days
+                              ? 'rounded-full border border-primary bg-primary/10 px-3 py-1 text-xs font-semibold text-primary'
+                              : 'rounded-full border border-border bg-background px-3 py-1 text-xs font-semibold text-muted-foreground hover:border-primary/50'
+                          }
+                        >
+                          {t(c.labelKey)}
+                        </button>
+                      ))}
+                    </div>
+                    <p className="mt-1 text-[11px] text-muted-foreground">{t('followUpHint')}</p>
+                  </div>
+                ) : null}
               </div>
               <dl className="space-y-1.5 rounded-2xl border border-border p-4 text-sm tabular-nums">
                 <TotalRow label={t('taxable')} value={totals ? formatRupees(totals.taxablePaise) : '—'} />

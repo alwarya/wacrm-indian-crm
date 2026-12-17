@@ -4020,7 +4020,13 @@
       "setupLink": "Abrir configurações de faturas",
       "noTaxWithoutGstin": "Nenhum GST é cobrado porque seu negócio não tem GSTIN.",
       "loading": "Carregando…",
-      "failed": "Não foi possível criar a fatura"
+      "failed": "Não foi possível criar a fatura",
+      "followUpLabel": "Lembrar de acompanhar",
+      "followUpTomorrow": "Amanhã",
+      "followUp3Days": "Em 3 dias",
+      "followUpWeek": "Em uma semana",
+      "followUpNone": "Sem lembrete",
+      "followUpHint": "Aparece no Start My Day com este orçamento pronto para reenviar. Se o cliente disser \"mês que vem\", a data muda sozinha."
     },
     "catalogue": {
       "loading": "Carregando produtos…",
