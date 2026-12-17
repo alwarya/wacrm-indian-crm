@@ -8,24 +8,32 @@ import { redirect } from "next/navigation";
 import {
   ArrowRight,
   BadgeIndianRupee,
-  Bot,
+  Cake,
+  CalendarClock,
   CheckCheck,
   ChevronDown,
   FileText,
   GraduationCap,
+  Hand,
   History,
+  ImageIcon,
   IndianRupee,
+  Languages,
   Megaphone,
   MessageCircle,
+  Mic,
+  Moon,
   PhoneCall,
+  Play,
+  QrCode,
   Server,
   ShieldCheck,
+  Smartphone,
   Stethoscope,
   Store,
   Timer,
   UserCheck,
   Users,
-  Workflow,
   Wrench,
 } from "lucide-react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -66,7 +74,18 @@ const AUDIENCES = [
   { key: "services", icon: Wrench },
 ] as const;
 
-const FAQ_KEYS = ["what", "official", "free", "languages", "nagpur", "payments"] as const;
+const FAQ_KEYS = [
+  "what",
+  "voice",
+  "followups",
+  "keepNumber",
+  "source",
+  "official",
+  "free",
+  "languages",
+  "nagpur",
+  "payments",
+] as const;
 
 const TRUST = [
   { key: "official", icon: ShieldCheck },
@@ -84,13 +103,28 @@ const SHOWCASE_POINTS = [
 /** Locales that have their own app screenshots in public/landing/. */
 const SCREENSHOT_LOCALES = ["en", "hi", "mr", "es", "pt", "ko"] as const;
 
-const FEATURES = [
-  { key: "inbox", icon: MessageCircle },
-  { key: "contacts", icon: Users },
-  { key: "broadcasts", icon: Megaphone },
-  { key: "ai", icon: Bot },
-  { key: "invoices", icon: FileText },
-  { key: "automations", icon: Workflow },
+/** The headline solution: what the AI does with a voice note or a photo. */
+const VOICE_POINTS = [
+  { key: "listen", icon: Mic },
+  { key: "look", icon: ImageIcon },
+  { key: "reply", icon: Languages },
+  { key: "handoff", icon: Hand },
+] as const;
+
+/**
+ * Jobs WhatsApp sellers still do by hand, each turned into what FolloUp
+ * does today. Only live features: copy for work still in progress (voice
+ * text for staff, quote chasing, "who still owes") waits for that code.
+ */
+const PAINS = [
+  { key: "followups", icon: CalendarClock },
+  { key: "quotes", icon: FileText },
+  { key: "night", icon: Moon },
+  { key: "staff", icon: Users },
+  { key: "ads", icon: QrCode },
+  { key: "payments", icon: IndianRupee },
+  { key: "offers", icon: Megaphone },
+  { key: "number", icon: Smartphone },
 ] as const;
 
 const CTA =
@@ -224,6 +258,72 @@ export default async function HomePage() {
           <ChatPreview t={t} />
         </section>
 
+        <section id="voice-notes" aria-labelledby="voice-title" className="scroll-mt-6 px-4 pb-16 sm:px-6 lg:pb-20">
+          <div className="mx-auto max-w-6xl rounded-3xl bg-primary-soft px-5 py-12 sm:px-10 lg:py-14">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-[13px] font-semibold text-primary">
+                <Mic className="size-3.5" aria-hidden />
+                {t("voice.eyebrow")}
+              </p>
+              <h2 id="voice-title" className="mt-4 text-[26px] font-bold leading-tight text-foreground sm:text-[34px]">
+                {t("voice.title")}
+              </h2>
+              <p className="mt-3 text-[16px] leading-relaxed text-muted-foreground">{t("voice.subtitle")}</p>
+            </div>
+            <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {VOICE_POINTS.map(({ key, icon: Icon }, i) => (
+                <FadeIn
+                  as="li"
+                  key={key}
+                  delay={i * 80}
+                  className="rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
+                >
+                  <span className="flex size-12 items-center justify-center rounded-xl bg-[#023d39]">
+                    <Icon className="size-6 text-[#7fe0b8]" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  <h3 className="mt-4 text-base font-bold text-foreground">{t(`voice.${key}.title`)}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`voice.${key}.desc`)}</p>
+                </FadeIn>
+              ))}
+            </ol>
+            <p className="mx-auto mt-8 max-w-2xl text-center text-[13px] text-muted-foreground">{t("voice.note")}</p>
+          </div>
+        </section>
+
+        <section aria-labelledby="pains-title" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:pb-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 id="pains-title" className="text-2xl font-bold text-foreground sm:text-[28px]">{t("pains.title")}</h2>
+            <p className="mt-2 text-[15px] text-muted-foreground">{t("pains.subtitle")}</p>
+          </div>
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PAINS.map(({ key, icon: Icon }, i) => (
+              <FadeIn
+                as="li"
+                key={key}
+                delay={(i % 4) * 80}
+                className="flex flex-col rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]"
+              >
+                <p className="text-[15px] italic leading-snug text-muted-foreground">&ldquo;{t(`pains.${key}.pain`)}&rdquo;</p>
+                <div className="mt-4 border-t border-dashed border-border pt-4">
+                  <h3 className="flex items-center gap-2 text-base font-bold text-foreground">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary-soft">
+                      <Icon className="size-4 text-primary" strokeWidth={1.75} aria-hidden />
+                    </span>
+                    {t(`pains.${key}.title`)}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t(`pains.${key}.fix`)}</p>
+                </div>
+              </FadeIn>
+            ))}
+          </ul>
+          <p className="mt-8 text-center">
+            <Link href="/features" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {t("pains.more")}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </p>
+        </section>
+
         <section aria-labelledby="trust-title" className="bg-[#023d39] text-white">
           <h2 id="trust-title" className="sr-only">{t("trust.title")}</h2>
           <ul className="mx-auto grid max-w-5xl gap-x-8 gap-y-7 px-4 py-10 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:py-12">
@@ -299,33 +399,6 @@ export default async function HomePage() {
             <p className="mt-2 max-w-xl text-[15px] text-muted-foreground">{t("demo.subtitle")}</p>
             <DemoMyBusinessCard className="mt-6 w-full max-w-md text-left" />
           </div>
-        </section>
-
-        <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
-          <h2 className="text-center text-2xl font-bold text-foreground">{t("features.title")}</h2>
-          <p className="mx-auto mt-2 max-w-2xl text-center text-[15px] text-muted-foreground">{t("features.subtitle")}</p>
-          <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ key, icon: Icon }, i) => (
-              <FadeIn
-                as="li"
-                key={key}
-                delay={(i % 3) * 80}
-                className="rounded-2xl border border-border bg-card p-6 shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)] transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_2px_6px_rgba(3,62,46,0.08),0_12px_28px_rgba(3,62,46,0.10)] motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft">
-                  <Icon className="size-6 text-primary" strokeWidth={1.5} aria-hidden />
-                </span>
-                <h3 className="mt-4 text-base font-bold text-foreground">{t(`features.${key}.title`)}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`features.${key}.desc`)}</p>
-              </FadeIn>
-            ))}
-          </ul>
-          <p className="mt-8 text-center">
-            <Link href="/features" className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              {t("features.more")}
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-          </p>
         </section>
 
         <section className="bg-card py-16">
@@ -433,11 +506,15 @@ export default async function HomePage() {
 }
 
 /**
- * Static WhatsApp-style chat showing the everyday job FolloUp does: an
- * order, a UPI advance link and a paid receipt. Written in the page's
+ * Static WhatsApp-style chat showing the job FolloUp does best: a
+ * customer's voice note and photo answered with a price, a UPI advance
+ * link and a paid receipt. Written in the page's
  * language (Landing.chat), so the language chips switch it too.
  * Decorative only.
  */
+/** Bar heights (%) for the voice-note waveform in the hero chat. */
+const VOICE_BARS = [40, 70, 55, 90, 65, 35, 80, 100, 60, 45, 75, 50, 30, 65, 85, 40, 55, 30];
+
 function ChatPreview({ t }: { t: (key: string) => string }) {
   return (
     <div aria-hidden className="mx-auto w-full max-w-[340px] rounded-[2rem] border border-border bg-card p-2 shadow-[0_8px_40px_rgba(3,62,46,0.14)]">
@@ -450,7 +527,26 @@ function ChatPreview({ t }: { t: (key: string) => string }) {
           </div>
         </div>
         <div className="space-y-2 px-3 py-4 text-[13.5px] leading-snug text-[#111b21]">
-          <p className="max-w-[80%] rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">{t("chat.ask")}</p>
+          <div className="flex w-[72%] items-center gap-2.5 rounded-lg rounded-tl-none bg-white px-3 py-2 shadow-sm">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0b5c4a] text-white">
+              <Play className="ml-0.5 size-3.5 fill-current" />
+            </span>
+            <span className="flex h-6 flex-1 items-center gap-[3px]">
+              {VOICE_BARS.map((h, i) => (
+                <span key={i} className="w-[3px] rounded-full bg-[#8696a0]" style={{ height: `${h}%` }} />
+              ))}
+            </span>
+            <span className="flex items-center gap-1 text-[11px] text-[#667781]">
+              <Mic className="size-3 text-[#53bdeb]" />
+              {t("chat.voice")}
+            </span>
+          </div>
+          <div className="w-[72%] rounded-lg rounded-tl-none bg-white p-1 shadow-sm">
+            <div className="flex aspect-[3/2] items-center justify-center rounded-md bg-gradient-to-br from-[#f6d7c3] via-[#e9a97f] to-[#8a4b2a]">
+              <Cake className="size-12 text-white/90" strokeWidth={1.25} />
+            </div>
+            <p className="px-2 pb-1 pt-1.5">{t("chat.ask")}</p>
+          </div>
           <p className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] px-3 py-2 shadow-sm">{t("chat.reply")}</p>
           <div className="ml-auto max-w-[80%] rounded-lg rounded-tr-none bg-[#d9fdd3] p-1.5 shadow-sm">
             <div className="flex items-center gap-2 rounded-md bg-white px-3 py-2">
