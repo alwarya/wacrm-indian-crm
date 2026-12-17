@@ -254,6 +254,70 @@ export async function registerPhoneNumber(
   throw error
 }
 
+export interface PhoneNumberPlatform {
+  /** True when the number is also in use on the WhatsApp Business app. */
+  isOnBizApp: boolean
+  /** e.g. 'CLOUD_API', 'ON_PREMISE', 'NOT_APPLICABLE'. Null when absent. */
+  platformType: string | null
+}
+
+/**
+ * Whether a number is shared with the WhatsApp Business app
+ * ("coexistence"). Meta's check: `is_on_biz_app` true and
+ * `platform_type` CLOUD_API. Such a number is already registered, so
+ * /register must not be called on it.
+ */
+export async function getPhoneNumberPlatform(args: {
+  phoneNumberId: string
+  accessToken: string
+}): Promise<PhoneNumberPlatform> {
+  const url = `${META_API_BASE}/${args.phoneNumberId}?fields=is_on_biz_app,platform_type`
+  const response = await fetch(url, {
+    headers: { Authorization: `Bearer ${args.accessToken}` },
+  })
+  if (!response.ok) {
+    await throwMetaError(response, `Meta API error: ${response.status}`)
+  }
+  const data = (await response.json()) as {
+    is_on_biz_app?: boolean
+    platform_type?: string
+  }
+  return {
+    isOnBizApp: data.is_on_biz_app === true,
+    platformType: typeof data.platform_type === 'string' ? data.platform_type : null,
+  }
+}
+
+/** The two one-time syncs Meta offers a coexistence number. */
+export type SmbAppSyncType = 'smb_app_state_sync' | 'history'
+
+/**
+ * Ask Meta to send a coexistence number's WhatsApp Business app data
+ * to our webhook: its contacts (`smb_app_state_sync`) or up to 180 days
+ * of chat history (`history`). Each can be requested once, within 24
+ * hours of onboarding. Returns Meta's request_id (kept for support).
+ */
+export async function requestSmbAppDataSync(args: {
+  phoneNumberId: string
+  accessToken: string
+  syncType: SmbAppSyncType
+}): Promise<string | null> {
+  const url = `${META_API_BASE}/${args.phoneNumberId}/smb_app_data`
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${args.accessToken}`,
+    },
+    body: JSON.stringify({ messaging_product: 'whatsapp', sync_type: args.syncType }),
+  })
+  if (!response.ok) {
+    await throwMetaError(response, `Meta API error: ${response.status}`)
+  }
+  const data = (await response.json().catch(() => ({}))) as { request_id?: string }
+  return typeof data.request_id === 'string' ? data.request_id : null
+}
+
 export interface SubscribeWabaToAppArgs {
   wabaId: string
   accessToken: string

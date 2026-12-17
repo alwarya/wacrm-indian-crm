@@ -2344,10 +2344,20 @@
         "description": "La forma más rápida de conectar. Inicia sesión con Facebook, elige o crea tu cuenta y número de WhatsApp Business, y FolloUp configura el resto.",
         "button": "Conectar con Facebook",
         "hint": "Abre el registro seguro de Meta. Volverás aquí al terminar.",
+        "businessApp": {
+          "title": "¿Ya usas la app WhatsApp Business?",
+          "description": "Conserva tu número y sigue usando la app en tu teléfono. FolloUp conecta el mismo número y trae tus contactos y chats recientes.",
+          "button": "Conectar mi app WhatsApp Business",
+          "hint": "En la ventana de Facebook, elige conectar tu app WhatsApp Business existente y escanea el código con la app de tu teléfono. Necesitas la versión 2.24.17 o más reciente."
+        },
         "result": {
           "connected": {
             "title": "WhatsApp conectado",
             "body": "Tu número está conectado y listo para enviar y recibir mensajes."
+          },
+          "connected_business_app": {
+            "title": "App WhatsApp Business conectada",
+            "body": "Tu número ahora funciona en FolloUp y en la app de tu teléfono. Los mensajes que envíes desde el teléfono también aparecen aquí, y tus contactos y chats anteriores llegarán en unos minutos."
           },
           "connected_unregistered": {
             "title": "Conectado, falta un paso",

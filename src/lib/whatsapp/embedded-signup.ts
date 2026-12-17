@@ -16,6 +16,11 @@
  *      number, and saves the row the same way the manual Settings form
  *      does (token encrypted with ENCRYPTION_KEY).
  *
+ * A number that stays on the WhatsApp Business app ("coexistence",
+ * started with `?mode=business_app`) is already registered by Meta, so
+ * the callback skips /register for it and instead asks Meta to sync the
+ * app's contacts and chat history (see ./coexistence).
+ *
  * The helpers here are pure or take explicit args so they can be tested
  * with a mocked fetch.
  */
@@ -91,12 +96,37 @@ export function checkSignupState(args: {
   return timingSafeEqual(a, b)
 }
 
+/**
+ * Which Embedded Signup flow to open.
+ *
+ * - `new`: the default flow. The customer picks or creates a WhatsApp
+ *   Business Account and adds a number that is not on any WhatsApp app
+ *   (or that they first removed from the WhatsApp Business app).
+ * - `business_app`: Meta's "coexistence" flow for a number already on
+ *   the WhatsApp Business app. The shop keeps using the app on its
+ *   phone, and the same number works in FolloUp through Cloud API.
+ *   Docs: https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users
+ */
+export type SignupMode = 'new' | 'business_app'
+
+/** Cookie that remembers which flow the admin picked, for the callback. */
+export const ES_MODE_COOKIE = 'folloup_es_mode'
+
+/** Meta's feature type for the coexistence flow. */
+export const BUSINESS_APP_FEATURE_TYPE = 'whatsapp_business_app_onboarding'
+
+/** `?mode=` on the start route (or the mode cookie) as a SignupMode. */
+export function parseSignupMode(v: string | null | undefined): SignupMode {
+  return v === 'business_app' ? 'business_app' : 'new'
+}
+
 /** Meta's OAuth dialog URL for our Embedded Signup configuration. */
 export function buildSignupDialogUrl(args: {
   appId: string
   configId: string
   redirectUri: string
   state: string
+  mode?: SignupMode
 }): string {
   const url = new URL(`https://www.facebook.com/${ES_GRAPH_VERSION}/dialog/oauth`)
   url.searchParams.set('client_id', args.appId)
@@ -107,7 +137,11 @@ export function buildSignupDialogUrl(args: {
   url.searchParams.set('override_default_response_type', 'true')
   url.searchParams.set(
     'extras',
-    JSON.stringify({ setup: {}, featureType: '', sessionInfoVersion: '3' }),
+    JSON.stringify({
+      setup: {},
+      featureType: args.mode === 'business_app' ? BUSINESS_APP_FEATURE_TYPE : '',
+      sessionInfoVersion: '3',
+    }),
   )
   return url.toString()
 }
@@ -242,6 +276,7 @@ export function newRegistrationPin(): string {
 /** Result codes passed back to Settings as `?es=`. */
 export type SignupOutcome =
   | 'connected'
+  | 'connected_business_app'
   | 'connected_unregistered'
   | 'cancelled'
   | 'expired'
@@ -254,6 +289,7 @@ export type SignupOutcome =
 
 export const SIGNUP_OUTCOMES: readonly SignupOutcome[] = [
   'connected',
+  'connected_business_app',
   'connected_unregistered',
   'cancelled',
   'expired',

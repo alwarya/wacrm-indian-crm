@@ -9,6 +9,7 @@ import {
   newRegistrationPin,
   newSignupState,
   inspectSignupToken,
+  parseSignupMode,
   tokenExpiryIso,
   tokenExpiryState,
   stateCookieValue,
@@ -61,6 +62,32 @@ describe('buildSignupDialogUrl', () => {
     expect(u.searchParams.get('redirect_uri')).toBe('https://r/cb');
     expect(u.searchParams.get('state')).toBe('S');
     expect(u.searchParams.get('response_type')).toBe('code');
+    expect(JSON.parse(u.searchParams.get('extras')!).featureType).toBe('');
+  });
+
+  it('asks for the WhatsApp Business app flow in business_app mode', () => {
+    const u = new URL(
+      buildSignupDialogUrl({
+        appId: 'A',
+        configId: 'C',
+        redirectUri: 'https://r/cb',
+        state: 'S',
+        mode: 'business_app',
+      }),
+    );
+    const extras = JSON.parse(u.searchParams.get('extras')!);
+    expect(extras.featureType).toBe('whatsapp_business_app_onboarding');
+    expect(extras.sessionInfoVersion).toBe('3');
+  });
+});
+
+describe('parseSignupMode', () => {
+  it('only accepts business_app, everything else is the normal flow', () => {
+    expect(parseSignupMode('business_app')).toBe('business_app');
+    expect(parseSignupMode('new')).toBe('new');
+    expect(parseSignupMode('other')).toBe('new');
+    expect(parseSignupMode(null)).toBe('new');
+    expect(parseSignupMode(undefined)).toBe('new');
   });
 });
 
@@ -134,6 +161,7 @@ describe('small helpers', () => {
   });
   it('knows its outcomes', () => {
     expect(isSignupOutcome('connected')).toBe(true);
+    expect(isSignupOutcome('connected_business_app')).toBe(true);
     expect(isSignupOutcome('nope')).toBe(false);
     expect(isSignupOutcome(null)).toBe(false);
   });
