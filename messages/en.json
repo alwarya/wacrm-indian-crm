@@ -4073,7 +4073,8 @@
       "refund-policy": "Refunds & cancellation",
       "data-deletion": "Data deletion",
       "contact": "Contact us",
-      "features": "Features"
+      "features": "Features",
+      "blog": "Blog"
     },
     "pricing": {
       "title": "WhatsApp CRM pricing for Indian businesses",
@@ -4104,12 +4105,35 @@
       "copyright": "© {year} {name}. All rights reserved."
     }
   },
+  "Blog": {
+    "title": "FolloUp blog",
+    "subtitle": "Plain guides for Indian shops, clinics and classes that sell on WhatsApp.",
+    "empty": "The first guides are on their way. Please check back soon.",
+    "readMore": "Read the guide",
+    "minutesRead": "{minutes} min read",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "home": "Home",
+    "breadcrumbLabel": "Breadcrumb",
+    "by": "By {author}",
+    "team": "the FolloUp team",
+    "englishOnly": "This article is in English.",
+    "more": "More guides",
+    "allPosts": "All posts",
+    "cta": {
+      "title": "See FolloUp work for your business",
+      "subtitle": "Try a demo set up for your business type in a few seconds, or start on the free plan.",
+      "demo": "Try the demo",
+      "pricing": "See plans"
+    }
+  },
   "Landing": {
     "nav": {
       "pricing": "Pricing",
       "login": "Log in",
       "features": "Features",
-      "language": "Language"
+      "language": "Language",
+      "blog": "Blog"
     },
     "hero": {
       "title": "WhatsApp CRM that understands voice notes and photos",
@@ -4366,6 +4390,10 @@
     "contact": {
       "title": "Contact FolloUp, WhatsApp CRM in Nagpur | FolloUp",
       "description": "Contact FolloUp, the WhatsApp CRM for Indian small businesses based in Nagpur. Call or WhatsApp us, or email us for help with setup, billing or your account."
+    },
+    "blog": {
+      "title": "WhatsApp CRM Guides for Small Businesses in India | FolloUp",
+      "description": "Plain guides for Indian shops, clinics and classes that sell on WhatsApp: follow-ups, voice notes, quotes, payments and choosing a WhatsApp CRM."
     },
     "softwareDescription": "WhatsApp CRM for Indian small businesses: AI replies to voice notes and photos, shared team inbox, follow-up reminders, lead-source tracking, broadcasts, UPI links and GST invoices on the official WhatsApp Business Cloud API.",
     "businessDescription": "FolloUp builds a WhatsApp CRM for small businesses in Nagpur and across India.",
