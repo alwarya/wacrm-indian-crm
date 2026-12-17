@@ -606,7 +606,13 @@
       "viewImage": "이미지 보기",
       "expandVideo": "동영상 확대",
       "imageAlt": "공유된 이미지",
-      "internalNote": "내부 메모 · 고객에게 보이지 않음"
+      "internalNote": "내부 메모 · 고객에게 보이지 않음",
+      "voiceAsText": "음성 메시지 텍스트",
+      "photoAsText": "사진 내용",
+      "gist": "요약",
+      "aiMayBeWrong": "AI가 작성, 틀릴 수 있음",
+      "showMore": "더 보기",
+      "showLess": "접기"
     },
     "mediaViewer": {
       "counter": "{total}개 중 {index}번째",
@@ -695,7 +701,12 @@
       "tookOver": "이 대화를 직접 처리하기 시작했습니다.",
       "resumed": "AI가 재개되었습니다.",
       "updateError": "AI 어시스턴트를 업데이트하지 못했습니다.",
-      "networkError": "서버에 연결할 수 없습니다."
+      "networkError": "서버에 연결할 수 없습니다.",
+      "summaryTitle": "인계받는 사람을 위한 대화 요약",
+      "summaryWants": "요청",
+      "summaryTried": "진행",
+      "summaryMissing": "남은 것",
+      "summaryWriting": "대화 요약을 작성하는 중…"
     },
     "sendError": {
       "sample_template": {

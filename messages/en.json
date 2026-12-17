@@ -701,7 +701,12 @@
       "tookOver": "You’ve taken over this chat.",
       "resumed": "AI resumed.",
       "updateError": "Couldn’t update the AI assistant.",
-      "networkError": "Couldn’t reach the server."
+      "networkError": "Couldn’t reach the server.",
+      "summaryTitle": "Chat summary for whoever takes over",
+      "summaryWants": "Wants",
+      "summaryTried": "Tried",
+      "summaryMissing": "Missing",
+      "summaryWriting": "Writing a short summary of this chat…"
     },
     "sendError": {
       "sample_template": {

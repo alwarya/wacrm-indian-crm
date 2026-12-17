@@ -453,7 +453,12 @@
       "tookOver": "आपने यह चैट संभाल ली है।",
       "resumed": "AI फिर चालू हो गया।",
       "updateError": "AI असिस्टेंट अपडेट नहीं हो सका।",
-      "networkError": "सर्वर तक नहीं पहुँच सके।"
+      "networkError": "सर्वर तक नहीं पहुँच सके।",
+      "summaryTitle": "चैट संभालने वाले के लिए सार",
+      "summaryWants": "चाहिए",
+      "summaryTried": "बताया",
+      "summaryMissing": "बाकी",
+      "summaryWriting": "इस चैट का छोटा सार लिखा जा रहा है…"
     },
     "mediaViewer": {
       "counter": "{total} में से {index}",

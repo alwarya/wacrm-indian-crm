@@ -606,7 +606,13 @@
       "viewImage": "Ver imagem",
       "expandVideo": "Expandir vídeo",
       "imageAlt": "Imagem compartilhada",
-      "internalNote": "Nota interna · O cliente não vê"
+      "internalNote": "Nota interna · O cliente não vê",
+      "voiceAsText": "Áudio em texto",
+      "photoAsText": "O que há na foto",
+      "gist": "Resumo",
+      "aiMayBeWrong": "Escrito por IA, pode ter erros",
+      "showMore": "Ver mais",
+      "showLess": "Ver menos"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
@@ -695,7 +701,12 @@
       "tookOver": "Você assumiu esta conversa.",
       "resumed": "IA retomada.",
       "updateError": "Não foi possível atualizar o assistente de IA.",
-      "networkError": "Não foi possível conectar ao servidor."
+      "networkError": "Não foi possível conectar ao servidor.",
+      "summaryTitle": "Resumo da conversa para quem assumir",
+      "summaryWants": "Quer",
+      "summaryTried": "Feito",
+      "summaryMissing": "Falta",
+      "summaryWriting": "Escrevendo um resumo curto desta conversa…"
     },
     "sendError": {
       "sample_template": {

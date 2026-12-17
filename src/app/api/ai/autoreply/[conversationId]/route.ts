@@ -1,7 +1,8 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { getRequestT } from '@/lib/i18n/translate-request'
+import { writeHandoverSummary } from '@/lib/ai/handover-summary'
 
 const t = getRequestT('Api')
 
@@ -18,6 +19,9 @@ type Params = { params: Promise<{ conversationId: string }> }
  *                     `assign_to_me` is set, also assign the thread to the
  *                     caller (the usual "Take over" flow). Assignment
  *                     fires the `on_conversation_assigned` trigger.
+ *                     A 2-3 line handover summary (wants / tried /
+ *                     missing) is then written in the background and
+ *                     reaches the banner over realtime.
  *   - paused: false → hand the thread back to the bot: clear the pause,
  *                     reset the per-conversation reply count so it gets
  *                     fresh slots, and clear the handoff note. If the
@@ -97,6 +101,12 @@ export async function POST(request: Request, { params }: Params) {
         { error: t('ai.updateConversationFailed') },
         { status: 500 },
       )
+    }
+
+    // The person taking over gets a short summary of the chat so far.
+    // After the response, so the banner flips at once; best-effort.
+    if (paused) {
+      after(() => writeHandoverSummary({ accountId, conversationId }))
     }
 
     return NextResponse.json({ success: true, paused })

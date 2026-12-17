@@ -453,7 +453,12 @@
       "tookOver": "तुम्ही ही चॅट स्वतः सांभाळली आहे.",
       "resumed": "AI पुन्हा चालू झाले.",
       "updateError": "AI असिस्टंट अपडेट करता आला नाही.",
-      "networkError": "सर्व्हरपर्यंत पोहोचता आले नाही."
+      "networkError": "सर्व्हरपर्यंत पोहोचता आले नाही.",
+      "summaryTitle": "चॅट घेणाऱ्यासाठी सारांश",
+      "summaryWants": "हवे",
+      "summaryTried": "सांगितले",
+      "summaryMissing": "बाकी",
+      "summaryWriting": "या चॅटचा छोटा सारांश लिहित आहे…"
     },
     "mediaViewer": {
       "counter": "{total} पैकी {index}",

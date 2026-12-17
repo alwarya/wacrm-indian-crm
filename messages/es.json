@@ -606,7 +606,13 @@
       "viewImage": "Ver imagen",
       "expandVideo": "Ampliar video",
       "imageAlt": "Imagen compartida",
-      "internalNote": "Nota interna · El cliente no la ve"
+      "internalNote": "Nota interna · El cliente no la ve",
+      "voiceAsText": "Nota de voz en texto",
+      "photoAsText": "Qué hay en la foto",
+      "gist": "En resumen",
+      "aiMayBeWrong": "Escrito por IA, puede tener errores",
+      "showMore": "Ver más",
+      "showLess": "Ver menos"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
@@ -695,7 +701,12 @@
       "tookOver": "Tomaste el control de este chat.",
       "resumed": "IA reanudada.",
       "updateError": "No se pudo actualizar el asistente de IA.",
-      "networkError": "No se pudo conectar con el servidor."
+      "networkError": "No se pudo conectar con el servidor.",
+      "summaryTitle": "Resumen del chat para quien lo tome",
+      "summaryWants": "Quiere",
+      "summaryTried": "Hecho",
+      "summaryMissing": "Falta",
+      "summaryWriting": "Escribiendo un breve resumen de este chat…"
     },
     "sendError": {
       "sample_template": {
