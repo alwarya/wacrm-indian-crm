@@ -7,9 +7,10 @@ import { BUSINESS, businessName } from "@/lib/legal/business";
 import { whatsappUrl } from "@/lib/seo/site";
 
 /**
- * Single unified site footer (Zerodha-style 5-column layout) using FolloUp's
- * original light surface (#ffffff), #086054 BrandLogo, #0b5d4f primary hover,
- * and Inter/Noto Sans Devanagari font stack.
+ * Single unified site footer modeled on Zerodha's airy 5-column layout
+ * (#fbfbfb surface, 1px #eee borders, 18px medium headings, 14px links,
+ * copyright + icon in left column) using FolloUp's #086054 logo and
+ * #0b5d4f hover color.
  */
 export async function SiteFooter({
   bottomSpaceForWa = false,
@@ -22,43 +23,54 @@ export async function SiteFooter({
   const waHref = whatsappUrl();
 
   const linkClass =
-    "text-sm text-[#4a5f55] transition-colors hover:text-[#0b5d4f] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]";
+    "text-[14px] font-normal leading-7 text-[#666] transition-colors hover:text-[#0b5d4f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]";
+  const headingClass =
+    "mb-2.5 text-[18px] font-medium leading-9 text-[#162d28]";
 
   return (
     <footer
-      className={`border-t border-[#e2e8f0] bg-white font-sans text-[#162d28] ${
-        bottomSpaceForWa ? "pt-12 pb-24 lg:pb-10" : "py-12"
+      className={`border-t border-[#eee] bg-[#fbfbfb] font-sans text-[#162d28] ${
+        bottomSpaceForWa ? "pt-10 pb-24 lg:pb-8" : "pt-10 pb-8"
       }`}
     >
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
-          {/* Left column: BrandLogo, WhatsApp */}
-          <div className="space-y-3 min-[420px]:col-span-2 lg:col-span-1">
+      <div className="mx-auto max-w-[1100px] px-5">
+        <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 lg:grid-cols-[240px_repeat(4,minmax(0,1fr))] lg:gap-10">
+          {/* Left column: BrandLogo, copyright, divider, WhatsApp */}
+          <div className="min-[420px]:col-span-2 lg:col-span-1">
             <Link
               href="/"
               aria-label={BUSINESS.brandName}
-              className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
+              className="inline-block py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
             >
-              <BrandLogo className="h-8" alt={BUSINESS.brandName} />
+              <BrandLogo className="h-7" alt={BUSINESS.brandName} />
             </Link>
 
-            <div className="pt-1">
+            <p className="mt-3 text-[12.8px] leading-relaxed text-[#666]">
+              {tFoot("copyright", {
+                year: new Date().getFullYear(),
+                name: businessName(),
+              })}
+            </p>
+
+            <hr className="my-4 border-0 border-t border-[#eee]" />
+
+            <div className="flex items-center gap-3">
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={tSite("whatsappLabel")}
-                className="inline-flex size-9 items-center justify-center rounded-full border border-[#e2e8f0] bg-[#eaf4f1] text-[#0b5d4f] transition-colors hover:bg-[#cfe6dc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
+                className="inline-flex size-8 items-center justify-center rounded-full text-[#666] transition-colors hover:bg-[#eaf4f1] hover:text-[#0b5d4f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
               >
-                <MessageCircle className="size-4" aria-hidden />
+                <MessageCircle className="size-5" aria-hidden />
               </a>
             </div>
           </div>
 
           {/* Column 1: Product */}
-          <div className="space-y-3">
-            <h2 className="text-sm font-bold text-[#162d28]">{tSite("product")}</h2>
-            <ul className="space-y-2">
+          <div>
+            <h2 className={headingClass}>{tSite("product")}</h2>
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/features" className={linkClass}>
                   {tNav("features")}
@@ -88,9 +100,9 @@ export async function SiteFooter({
           </div>
 
           {/* Column 2: Seekho */}
-          <div className="space-y-3">
-            <h2 className="text-sm font-bold text-[#162d28]">{tSite("seekho")}</h2>
-            <ul className="space-y-2">
+          <div>
+            <h2 className={headingClass}>{tSite("seekho")}</h2>
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/skillup" className={linkClass}>
                   {tNav("skillup")}
@@ -120,9 +132,9 @@ export async function SiteFooter({
           </div>
 
           {/* Column 3: Company */}
-          <div className="space-y-3">
-            <h2 className="text-sm font-bold text-[#162d28]">{tSite("company")}</h2>
-            <ul className="space-y-2">
+          <div>
+            <h2 className={headingClass}>{tSite("company")}</h2>
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/contact" className={linkClass}>
                   {tNav("contact")}
@@ -132,9 +144,9 @@ export async function SiteFooter({
           </div>
 
           {/* Column 4: Legal */}
-          <div className="space-y-3">
-            <h2 className="text-sm font-bold text-[#162d28]">{tSite("legal")}</h2>
-            <ul className="space-y-2">
+          <div>
+            <h2 className={headingClass}>{tSite("legal")}</h2>
+            <ul className="space-y-1.5">
               <li>
                 <Link href="/terms" className={linkClass}>
                   {tNav("terms")}
@@ -160,14 +172,19 @@ export async function SiteFooter({
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-2 border-t border-[#e2e8f0] pt-6 text-xs text-[#4a5f55] sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            {tFoot("copyright", {
-              year: new Date().getFullYear(),
-              name: businessName(),
-            })}
-          </p>
-          <p className="font-medium text-[#162d28]">{tSite("madeInNagpur")}</p>
+        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-[#eee] pt-5 text-[12px] text-[#666] sm:flex-row">
+          <p>{tSite("madeInNagpur")}</p>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[#9b9b9b]">
+            <Link href="/terms" className="hover:text-[#0b5d4f]">
+              {tNav("terms")}
+            </Link>
+            <Link href="/privacy" className="hover:text-[#0b5d4f]">
+              {tNav("privacy")}
+            </Link>
+            <Link href="/sitemap.xml" className="hover:text-[#0b5d4f]">
+              Sitemap
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
