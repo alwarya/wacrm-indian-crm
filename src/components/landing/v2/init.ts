@@ -2,11 +2,12 @@
 // @ts-nocheck
 /**
  * Runtime for the approved landing page (Dec 2026): hero sample chats,
- * pricing toggle, EN / हिं / मरा switch, reveal and count-up animations.
+ * pricing savings calculator, EN / हिं / मरा switch, reveal and count-up animations.
  * Ported as-is from the approved preview; everything is scoped to `root`,
  * and the returned function stops every timer, observer and listener.
  */
 import COPY from "./copy.json";
+import { inr, savingsFor } from "./savings";
 
 export type LandingLang = "en" | "hi" | "mr";
 
@@ -30,8 +31,6 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
-/* Plans and prices copied from folloup.in/pricing on 17 Dec 2026 */
-const P=[{n:"Starter",p:{m:0,q:0,y:0},f:["fS1"],c:"c0",h:"https://folloup.in"},{n:"Pro",p:{m:999,q:2997,y:9990},was:{m:2000,q:6000,y:24000},f:["fP1","fP2","fP3","fP4"],c:"c1",h:"https://folloup.in",hi:1},{n:"Enterprise",p:{m:1999,q:5997,y:19990},f:["fE1"],c:"c2",h:"wa"}];
 const Q=[["Will my number get banned?","Official Meta API. Opted-in offers only."],["Keep my existing number?","Usually yes. App 2.24.17 or newer."],["How long is setup?","One call. Live same day."],["Which languages?","Hindi, Marathi, English, Hinglish."],["What if I stop?","Prepaid. No auto-renewal."],["Is there a free plan?","Yes. Starter, free for 2 users."]];
 
 const BZ=[["📚","Coaching"],["💇","Salon"],["🩺","Clinic"],["💊","Pharmacy"],["🏠","Real Estate"],["🛍️","Shop"],["🍽️","Restaurant"],["🏋️","Gym"],["🧰","Services"],["🔧","Repair"],["✏️","Classes"],["💍","Jewellery"],["🛋️","Furniture"],["✈️","Travel"],["🎉","Events"]];
@@ -92,23 +91,16 @@ $$(".oc").forEach(e=>RM?e.classList.add("in"):ro2.observe(e));
 const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);e.target.querySelectorAll(".num").forEach(n=>{const to=+n.dataset.n,x=n.dataset.x||"";if(RM){n.textContent=to.toLocaleString("en-IN")+x;return}const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/900);n.textContent=Math.round(to*(1-(1-p)**3)).toLocaleString("en-IN")+x;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4});
 cu.observe($("#trust"));
 /* language + pricing */
-let lang="en",bill="m";
-const fmt=n=>"₹"+n.toLocaleString("en-IN");
+let lang="en";
 const waUrl=()=>"https://wa.me/919699626418?text="+encodeURIComponent(T[lang].wa);
-const suf=t=>({m:t.pm,q:t.pq,y:t.py})[bill];
-const STW="https://wa.me/919699626418?text="+encodeURIComponent("Hi, I want to start with the FolloUp Starter plan"),ENW="https://wa.me/919699626418?text="+encodeURIComponent("Hi, I want to talk about the FolloUp Enterprise plan");
-const NAG="https://wa.me/919699626418?text="+encodeURIComponent("Hi, I want the Nagpur 50 offer at ₹999 with free installation");
-function plans(){const t=T[lang],[st,pro,en]=P,v=pro.p[bill],w=pro.was[bill],arr=' →';
-$("#plans").innerHTML='<div class="pro"><span class="pbadge">★ NAGPUR 50 · '+t.oH+'</span><h3>'+pro.n+'</h3><div class="prow"><s aria-label="Regular price">'+fmt(w)+'</s><span class="pv" data-i="1">'+fmt(v)+'</span></div><p class="per"><span class="off">'+Math.round((1-v/w)*100)+'% '+t.off+'</span>'+t["per"+bill]+'</p><ul>'+pro.f.map(x=>'<li>'+tick+'<span>'+t[x]+'</span></li>').join("")+'</ul><a class="btn" id="nagpur" href="'+NAG+'" target="_blank" rel="noopener">'+t.oB+arr+'</a><p class="pnote">'+t.oL+'</p></div>'
-+'<div class="mini"><div class="mp"><span class="pn">'+st.n+'</span><div class="pb">'+t.free+'</div><span class="pf">'+t[st.f[0]]+'</span><a class="btn b-ghost" href="'+STW+'" target="_blank" rel="noopener">'+t.cS+arr+'</a></div><div class="mp"><span class="pn">'+en.n+'</span><div class="pb"><span class="pv" data-i="2">'+fmt(en.p[bill])+'</span><small>'+suf(t)+'</small></div><span class="pf">'+t[en.f[0]]+'</span><a class="btn b-teal" href="'+ENW+'" target="_blank" rel="noopener">'+t.c2+arr+'</a></div></div>'}
-function animPrices(from){$$(".pv").forEach(el=>{const p=P[+el.dataset.i],a=p.p[from],b=p.p[bill];if(RM||!a||!b||a===b)return;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/450);el.textContent=fmt(Math.round(a+(b-a)*(1-(1-k)**3)));if(k<1)requestAnimationFrame(f);else el.textContent=fmt(b)};requestAnimationFrame(f)})}
-function knob(){const b=$('.tog button[data-b="'+bill+'"]'),k=$("#knob");if(!b||!k)return;k.style.left=b.offsetLeft+"px";k.style.width=b.offsetWidth+"px"}
-function setBill(b){if(b===bill)return;const was=bill;bill=b;$$(".tog button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.b===b));plans();animPrices(was);knob()}
-$$(".tog button").forEach(x=>x.addEventListener("click",()=>setBill(x.dataset.b)));
-function setLang(l,silent){lang=l;LANG0=l;document.documentElement.lang=l;$$("[data-k]").forEach(e=>{const v=T[l][e.dataset.k];if(v)e.textContent=v});$$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$$(".wa-link").forEach(a=>a.href=waUrl());plans();knob();if(!silent)onLang(l);}
+/* savings calculator (pricing section) */
+const calcSel=$("#calcChats");
+function calc(){if(!calcSel)return;const t=T[lang];[...calcSel.options].forEach(o=>{o.textContent=(+o.value).toLocaleString("en-IN")+" "+t.calcUnit});
+const s=savingsFor(+calcSel.value);$("#calcOther").textContent=inr(s.other);$("#calcUs").textContent=inr(s.folloup);$("#calcSaveM").textContent=inr(s.monthly);$("#calcSaveY").textContent=inr(s.yearly)}
+calcSel&&calcSel.addEventListener("change",calc);
+function setLang(l,silent){lang=l;LANG0=l;document.documentElement.lang=l;$$("[data-k]").forEach(e=>{const v=T[l][e.dataset.k];if(v)e.textContent=v});$$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$$(".wa-link").forEach(a=>a.href=waUrl());calc();if(!silent)onLang(l);}
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 setLang(T[initial]?initial:"en",true);
-addEventListener("resize",knob);document.fonts&&document.fonts.ready.then(()=>{if(alive)knob()});
 }
 
 return () => {
