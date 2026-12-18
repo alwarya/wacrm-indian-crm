@@ -4401,7 +4401,15 @@
         "b2": "Safe broadcasts to customers who opted in, even if they did not save your number.",
         "b3": "No sudden SIM ban when you follow Meta's approved template rules.",
         "b4": "Eligible for official verification tick and automated order/payment replies.",
-        "template": "Namaste {{1}} ji! Welcome to {{2}}. You can now check our latest stock, place orders, and get bill updates directly on this official WhatsApp number. Reply CATALOG to see today's items or HELP to talk to our shop team."
+        "template": "Namaste {{1}} ji! Welcome to {{2}}. You can now check our latest stock, place orders, and get bill updates directly on this official WhatsApp number. Reply CATALOG to see today's items or HELP to talk to our shop team.",
+        "chat": {
+          "initial": "V",
+          "name": "Verma Electronics",
+          "status": "Verified Business",
+          "m1": "Hello, is the shop open today?",
+          "m2": "Namaste! Welcome to Verma Electronics. Our team is ready to help you here.",
+          "m3": "Official API · Multi-staff inbox"
+        }
       },
       "lesson2": {
         "title": "How to take orders from Catalog?",
@@ -4414,7 +4422,16 @@
         "b2": "Write weight, size, or flavour clearly in the item name and price.",
         "b3": "Share your single catalog link whenever a customer asks for rates or photos.",
         "b4": "Confirm the cart total and send your UPI details immediately to close the order.",
-        "template": "Namaste {{1}} ji! Thank you for checking {{2}}. Tap our WhatsApp Catalog below to pick your items and see today's prices: {{3}}. Once you send your cart, we will confirm stock and share the UPI link for quick delivery."
+        "template": "Namaste {{1}} ji! Thank you for checking {{2}}. Tap our WhatsApp Catalog below to pick your items and see today's prices: {{3}}. Once you send your cart, we will confirm stock and share the UPI link for quick delivery.",
+        "chat": {
+          "initial": "R",
+          "name": "Ramesh Bakery",
+          "status": "Catalog enabled",
+          "m1": "Selected from Catalog: Chocolate Truffle 500g",
+          "m2": "Order confirmed! ₹550. Pay via UPI for 4 PM delivery.",
+          "cardTitle": "Chocolate Truffle 500g · ₹550",
+          "cardMeta": "Added from WhatsApp Catalog"
+        }
       },
       "lesson3": {
         "title": "How to send a broadcast without getting banned?",
@@ -4427,7 +4444,16 @@
         "b2": "Always use Official WhatsApp API approved templates, never unofficial bulk-sender tools.",
         "b3": "Add a clear 'Reply STOP to opt out' line so unhappy users do not report your number.",
         "b4": "Space out your broadcasts (avoid spamming daily) to keep your quality rating High.",
-        "template": "Namaste {{1}} ji! Festive special at {{2}}: get {{3}}% off on new arrivals this weekend (valid till Sunday). Show this message at the counter or reply ORDER to book on WhatsApp. Reply STOP if you do not wish to receive offer updates."
+        "template": "Namaste {{1}} ji! Festive special at {{2}}: get {{3}}% off on new arrivals this weekend (valid till Sunday). Show this message at the counter or reply ORDER to book on WhatsApp. Reply STOP if you do not wish to receive offer updates.",
+        "chat": {
+          "initial": "K",
+          "name": "Kaveri Boutique",
+          "status": "Official Broadcast",
+          "m1": "Festive special: 15% off on new cotton kurtis till Sunday. Reply STOP to opt out.",
+          "cardTitle": "Book on WhatsApp",
+          "cardMeta": "Tap to reply ORDER",
+          "m2": "ORDER — Please keep 2 M-size kurtis aside!"
+        }
       },
       "lesson4": {
         "title": "How to ask for payment with a follow-up reminder?",
@@ -4440,7 +4466,17 @@
         "b2": "Send reminders politely—assume they were busy, not avoiding payment.",
         "b3": "Follow a simple 3-step rhythm: gentle reminder on due date, second nudge after 3 days, polite call if needed.",
         "b4": "Always send a quick thank-you receipt once they pay.",
-        "template": "Namaste {{1}} ji, gentle reminder from {{2}}. Your bill #{{3}} of ₹{{4}} is pending. You can pay easily via UPI at {{5}} and share a screenshot here. Please ignore if already paid. Thank you!"
+        "template": "Namaste {{1}} ji, gentle reminder from {{2}}. Your bill #{{3}} of ₹{{4}} is pending. You can pay easily via UPI at {{5}} and share a screenshot here. Please ignore if already paid. Thank you!",
+        "chat": {
+          "initial": "G",
+          "name": "Gupta Hardware",
+          "status": "Payment reminder",
+          "m1": "Namaste ji, gentle reminder for Bill #412 of ₹2,400.",
+          "cardTitle": "Pay ₹2,400 via UPI",
+          "cardMeta": "guptahardware@upi",
+          "m2": "Paid ₹2,400! Screenshot sent.",
+          "m3": "Payment received, thank you!"
+        }
       },
       "lesson5": {
         "title": "How to bring a customer back to your shop?",
@@ -4453,8 +4489,28 @@
         "b2": "Time your follow-up to when the product finishes or service is due (usually 30 days).",
         "b3": "Offer a simple perk like priority delivery or a small repeat-buyer discount.",
         "b4": "Automate the 30-day nudge in FolloUp so no regular customer is ever forgotten.",
-        "template": "Namaste {{1}} ji! It has been a month since your last order with {{2}}. We have fresh stock in today and would love to serve you again. Reply YES to get free delivery on your next order this week! Reply STOP to opt out."
+        "template": "Namaste {{1}} ji! It has been a month since your last order with {{2}}. We have fresh stock in today and would love to serve you again. Reply YES to get free delivery on your next order this week! Reply STOP to opt out.",
+        "chat": {
+          "initial": "A",
+          "name": "Anand Dry Fruits",
+          "status": "30-day follow-up",
+          "m1": "Namaste! It's been 30 days since your last order. Fresh almonds arrived—free delivery this week!",
+          "m2": "Send 1kg almonds & 500g cashews!",
+          "m3": "Repeat order booked"
+        }
       }
+    },
+    "heroChat": {
+      "initial": "S",
+      "name": "Sharma Kirana Store",
+      "status": "Official WhatsApp API",
+      "badge": "Catalog se order",
+      "m1": "Bhaiya, aata 10kg hai kya?",
+      "m2": "Haan hai, ₹420. Order karu?",
+      "m3": "Haan, ghar bhej do",
+      "m4": "Order confirm ho gaya. 30 min mein pahunch jayega.",
+      "cardTitle": "Aashirvaad Atta 10kg · ₹420",
+      "cardMeta": "Order #1084 · Confirmed"
     }
   }
 }

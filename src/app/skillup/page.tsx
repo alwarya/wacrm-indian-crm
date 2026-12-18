@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { SkillUpChatPreview } from "@/components/skillup/skillup-chat-preview";
+import { getHeroChatProps, getLessonChatProps } from "@/lib/skillup/chat-data";
 import {
   SKILLUP_BRAND_NAME,
   SKILLUP_LESSONS,
@@ -27,41 +29,46 @@ const SECONDARY_CTA =
 
 export default async function SkillUpPage() {
   const t = await getTranslations("SkillUp");
+  const heroChat = getHeroChatProps((key) => t(key));
 
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Header / Hero Section */}
-      <section className="rounded-2xl border border-border bg-card p-6 sm:p-10">
-        <div className="max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-            <BookOpen className="size-3.5" aria-hidden />
-            {t("hero.badge")}
-          </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-[42px] sm:leading-tight">
-            {SKILLUP_BRAND_NAME}
-          </h1>
-          <p className="mt-3 text-lg font-semibold leading-snug text-primary sm:text-xl">
-            {t("hero.subtitle")}
-          </p>
-          <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            {t("hero.note")}
-          </p>
+      <section className="rounded-2xl border border-border bg-card p-5 sm:p-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
+              <BookOpen className="size-3.5" aria-hidden />
+              {t("hero.badge")}
+            </span>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-[42px] sm:leading-tight">
+              {SKILLUP_BRAND_NAME}
+            </h1>
+            <p className="mt-3 text-lg font-semibold leading-snug text-primary sm:text-xl">
+              {t("hero.subtitle")}
+            </p>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+              {t("hero.note")}
+            </p>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link href="/skillup/lesson-1" className={PRIMARY_CTA}>
-              <span>{t("hero.primaryCta")}</span>
-              <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <a
-              href={SKILLUP_WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={SECONDARY_CTA}
-            >
-              <MessageCircle className="size-4" aria-hidden />
-              <span>{t("hero.secondaryCta")}</span>
-            </a>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link href="/skillup/lesson-1" className={PRIMARY_CTA}>
+                <span>{t("hero.primaryCta")}</span>
+                <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <a
+                href={SKILLUP_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={SECONDARY_CTA}
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                <span>{t("hero.secondaryCta")}</span>
+              </a>
+            </div>
           </div>
+
+          <SkillUpChatPreview {...heroChat} />
         </div>
       </section>
 
@@ -101,6 +108,9 @@ export default async function SkillUpPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {t(`lessons.${lesson.key}.benefit`)}
                 </p>
+                <div className="mt-4">
+                  <SkillUpChatPreview {...getLessonChatProps(lesson.key, (key) => t(key), true)} />
+                </div>
               </div>
 
               <div className="mt-5 pt-2">

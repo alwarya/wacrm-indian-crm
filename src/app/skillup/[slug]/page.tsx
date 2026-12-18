@@ -5,6 +5,8 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Clock, MessageCircle } from "lucid
 import { getTranslations } from "next-intl/server";
 
 import { CopyTemplateBox } from "@/components/skillup/copy-template-box";
+import { SkillUpChatPreview } from "@/components/skillup/skillup-chat-preview";
+import { getLessonChatProps } from "@/lib/skillup/chat-data";
 import {
   getSkillUpLesson,
   SKILLUP_BRAND_NAME,
@@ -91,6 +93,9 @@ export default async function SkillUpLessonPage({
           {t(`${prefix}.benefit`)}
         </p>
       </div>
+
+      {/* Lesson Chat Preview */}
+      <SkillUpChatPreview {...getLessonChatProps(lesson.key, (key) => t(key), false)} />
 
       {/* Lesson Body */}
       <div className="space-y-4 rounded-2xl border border-border bg-card p-5 sm:p-8">
