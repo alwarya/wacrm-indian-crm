@@ -5,7 +5,8 @@ import { getTranslations } from "next-intl/server";
 import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { BusinessFooter } from "@/components/legal/business-footer";
+import { KakajiChatWidget } from "@/components/kakaji/kakaji-chat-widget";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/legal/business";
 
 // Public pages: pricing and policies. No login needed; the payment
@@ -23,6 +24,12 @@ export default async function LegalLayout({ children }: { children: ReactNode })
           </Link>
           <nav className="flex items-center gap-2">
             <Link
+              href="/skillup"
+              className="hidden h-10 items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+            >
+              {t("skillup")}
+            </Link>
+            <Link
               href="/login"
               className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
@@ -38,7 +45,8 @@ export default async function LegalLayout({ children }: { children: ReactNode })
         </div>
       </header>
       <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">{children}</main>
-      <BusinessFooter />
+      <SiteFooter />
+      <KakajiChatWidget />
     </div>
   );
 }
