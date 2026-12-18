@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { KakajiAvatar } from "@/components/kakaji/kakaji-avatar";
 import { CopyTemplateBox } from "@/components/skillup/copy-template-box";
 import { SkillUpChatPreview } from "@/components/skillup/skillup-chat-preview";
 import { getLessonChatProps } from "@/lib/skillup/chat-data";
@@ -109,8 +110,9 @@ export default async function SkillUpLessonPage({
         ))}
 
         <div className="mt-6 border-t border-border pt-5">
-          <h2 className="text-base font-bold text-foreground sm:text-lg">
-            {t("keyPointsHeading")}
+          <h2 className="flex items-center gap-2.5 text-base font-bold text-foreground sm:text-lg">
+            <KakajiAvatar pose="thumbsup" size="sm" />
+            <span>{t("keyPointsHeading")}</span>
           </h2>
           <ul className="mt-3 space-y-2.5">
             {bullets.map((item, idx) => (

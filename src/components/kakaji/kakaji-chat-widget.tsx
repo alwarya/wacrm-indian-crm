@@ -77,7 +77,7 @@ export function KakajiChatWidget() {
           {/* Header */}
           <div className="flex items-center justify-between gap-3 bg-[#0b5d4f] px-4 py-3 text-white">
             <div className="flex min-w-0 items-center gap-2.5">
-              <KakajiAvatar size="md" />
+              <KakajiAvatar pose="support" size="md" />
               <div className="min-w-0 leading-tight">
                 <p className="truncate text-sm font-bold">{t("name")}</p>
                 <p className="truncate text-[11px] text-white/80">{t("byLine")}</p>
@@ -193,7 +193,7 @@ export function KakajiChatWidget() {
           onClick={() => setOpen(true)}
           className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-[#e2e8f0] bg-white pr-4 pl-2 text-sm font-bold text-[#162d28] shadow-[0_8px_28px_rgba(3,62,46,0.18)] transition-transform hover:scale-[1.02] hover:border-[#0b5d4f]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
         >
-          <KakajiAvatar size="sm" />
+          <KakajiAvatar pose="wave" size="sm" />
           <span>{t("buttonText")}</span>
         </button>
       )}

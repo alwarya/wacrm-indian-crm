@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BellRing, BookOpen, Clock, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, BookOpen, MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { KakajiAvatar } from "@/components/kakaji/kakaji-avatar";
@@ -76,17 +76,17 @@ export default async function KakajiPage() {
   ];
 
   const duties = [
-    { key: "replies", icon: Clock },
-    { key: "reminders", icon: BellRing },
-    { key: "official", icon: ShieldCheck },
+    { key: "replies", pose: "support" as const },
+    { key: "reminders", pose: "thumbsup" as const },
+    { key: "official", pose: "happy" as const },
   ] as const;
 
   return (
     <div className="space-y-12 sm:space-y-16">
       {/* Intro Section */}
       <section className="rounded-2xl border border-border bg-card p-6 sm:p-10">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <KakajiAvatar size="lg" />
+        <div className="flex flex-col items-center gap-6 text-center sm:flex-row sm:items-start sm:text-left">
+          <KakajiAvatar pose="namaste" size="2xl" alt={t("heading")} />
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-wide text-primary">
               {t("byLine")}
@@ -130,14 +130,12 @@ export default async function KakajiPage() {
           {t("dutiesHeading")}
         </h2>
         <div className="grid gap-4 sm:grid-cols-3">
-          {duties.map(({ key, icon: Icon }) => (
+          {duties.map(({ key, pose }) => (
             <div
               key={key}
               className="rounded-2xl border border-border bg-card p-5"
             >
-              <span className="inline-flex size-10 items-center justify-center rounded-full bg-primary-soft text-primary">
-                <Icon className="size-5" aria-hidden />
-              </span>
+              <KakajiAvatar pose={pose} size="lg" />
               <h3 className="mt-3 text-base font-bold text-foreground">
                 {t(`duties.${key}.title`)}
               </h3>

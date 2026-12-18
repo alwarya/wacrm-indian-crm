@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Clock, MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
+import { KakajiAvatar } from "@/components/kakaji/kakaji-avatar";
 import { SkillUpChatPreview } from "@/components/skillup/skillup-chat-preview";
 import { getHeroChatProps, getLessonChatProps } from "@/lib/skillup/chat-data";
 import {
@@ -50,9 +51,12 @@ export default async function SkillUpPage() {
             <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
               {t("hero.note")}
             </p>
-            <p className="mt-2 text-sm font-medium text-foreground">
-              {t("hero.teacherIntro")}
-            </p>
+            <div className="mt-3 flex items-center gap-2.5">
+              <KakajiAvatar pose="namaste" size="sm" />
+              <p className="text-sm font-medium text-foreground">
+                {t("hero.teacherIntro")}
+              </p>
+            </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link href="/skillup/lesson-1" className={PRIMARY_CTA}>
@@ -133,13 +137,16 @@ export default async function SkillUpPage() {
       {/* Bottom CTA Section */}
       <section className="rounded-2xl border border-border bg-card p-6 sm:p-10">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              {t("bottom.headline")}
-            </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-              {t("bottom.copy")}
-            </p>
+          <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
+            <KakajiAvatar pose="happy" size="xl" />
+            <div className="max-w-xl">
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                {t("bottom.headline")}
+              </h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                {t("bottom.copy")}
+              </p>
+            </div>
           </div>
           <a
             href={SKILLUP_WHATSAPP_URL}
