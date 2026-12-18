@@ -4045,7 +4045,8 @@
       "refund-policy": "Refunds & cancellation",
       "data-deletion": "Data deletion",
       "contact": "Contact us",
-      "features": "Features"
+      "features": "Features",
+      "skillup": "SkillUp"
     },
     "pricing": {
       "title": "WhatsApp CRM pricing for Indian businesses",
@@ -4081,7 +4082,8 @@
       "pricing": "Pricing",
       "login": "Log in",
       "features": "Features",
-      "language": "Language"
+      "language": "Language",
+      "skillup": "SkillUp"
     },
     "hero": {
       "title": "WhatsApp CRM for Indian Businesses",
@@ -4286,7 +4288,11 @@
     },
     "softwareDescription": "WhatsApp CRM for Indian small businesses: shared team inbox, lead follow-ups, broadcasts, AI replies and GST invoices on the official WhatsApp Business Cloud API.",
     "businessDescription": "FolloUp builds a WhatsApp CRM for small businesses in Nagpur and across India.",
-    "priceRange": "Free to ₹{high} a month"
+    "priceRange": "Free to ₹{high} a month",
+    "skillup": {
+      "title": "SkillUp by FolloUp - Learn to run your shop on WhatsApp",
+      "description": "Learn WhatsApp API, catalog orders, broadcast, and follow-up for free in Hindi. For shops, clinics, and boutiques."
+    }
   },
   "Features": {
     "title": "WhatsApp CRM features for Indian businesses",
@@ -4355,5 +4361,100 @@
     "tipFewer": "Send fewer broadcasts. Space them out over days, not hours.",
     "tipTemplates": "Check templates you added in the last 7 days, and add a \"Reply STOP\" line to offers.",
     "checkTemplates": "Check templates"
+  },
+  "SkillUp": {
+    "hero": {
+      "badge": "Learn for free",
+      "subtitle": "Learn to run your shop on WhatsApp. Free, in Hindi.",
+      "note": "No course fees. No signup. Read the lesson directly and apply it in your shop.",
+      "primaryCta": "Start the first lesson",
+      "secondaryCta": "Get a demo on WhatsApp"
+    },
+    "listHeading": "All 5 Lessons",
+    "lessonCount": "5 short lessons",
+    "lessonLabel": "Lesson {number}",
+    "lessonOfTotal": "Lesson {number} of {total}",
+    "readTime": "3-5 min",
+    "readButton": "Read",
+    "backToAll": "Back to all lessons",
+    "keyPointsHeading": "Key points to remember",
+    "templateHeading": "Ready-to-copy WhatsApp template",
+    "templateLabel": "WhatsApp Template",
+    "copyButton": "Copy template",
+    "copiedButton": "Copied!",
+    "useTemplateCta": "Use this template in FolloUp",
+    "nextLesson": "Next Lesson",
+    "bottom": {
+      "headline": "Learned it? Now apply it in your shop.",
+      "copy": "FolloUp ₹499/month flat. Meta's money goes directly to Meta. No per-message extra charge.",
+      "cta": "Get a demo on WhatsApp"
+    },
+    "lessons": {
+      "lesson1": {
+        "title": "What is WhatsApp API, and how is it different from normal WhatsApp?",
+        "benefit": "Understand green tick, broadcast, and the truth about bans",
+        "p1": "Most shopkeepers start taking orders on the normal WhatsApp or WhatsApp Business app on their phone. It works fine when you get 10 to 15 messages a day. But the moment your shop grows and 100 customers message at once, one phone is not enough. Messages get buried, staff cannot reply from their own phones, and sending a festive offer to 500 customers often gets the number blocked.",
+        "p2": "This is where the Official WhatsApp Business API comes in. Think of normal WhatsApp as a single shop counter with one register, while WhatsApp API is a proper billing and support desk where your whole team can reply using the same shop number. You do not install a separate app from the Play Store. Instead, you connect your number through an official partner like FolloUp, and Meta approves your business account.",
+        "p3": "With the official API, you can send approved broadcasts to thousands of opted-in customers without risking a sudden ban. Normal WhatsApp broadcast only reaches people who saved your number, and sending too many messages triggers spam blocks. On the API, Meta checks your message template first, so delivery is clean and reliable. You also become eligible for the verified tick once your business documents and brand presence meet Meta's criteria.",
+        "p4": "Best of all, your staff can log in from their own laptops or phones without sharing your personal SIM card. Every customer chat, order note, and pending payment stays saved in one place even if a staff member leaves. You pay Meta directly for official conversation charges, and FolloUp charges a simple flat monthly fee with no extra per-message markup.",
+        "b1": "One shop number, multiple staff members replying together from their own devices.",
+        "b2": "Safe broadcasts to customers who opted in, even if they did not save your number.",
+        "b3": "No sudden SIM ban when you follow Meta's approved template rules.",
+        "b4": "Eligible for official verification tick and automated order/payment replies.",
+        "template": "Namaste {{1}} ji! Welcome to {{2}}. You can now check our latest stock, place orders, and get bill updates directly on this official WhatsApp number. Reply CATALOG to see today's items or HELP to talk to our shop team."
+      },
+      "lesson2": {
+        "title": "How to take orders from Catalog?",
+        "benefit": "With ready examples for kirana, boutique, and bakery",
+        "p1": "Sending 20 separate product photos on WhatsApp confuses the customer and fills up their phone storage. Worse, you have to type prices again and again for every person who asks 'rate kya hai?'. A WhatsApp Catalog solves this in five minutes. Customers tap your shop profile, browse items with photos and prices, add what they want to their cart, and send the order list to your chat.",
+        "p2": "For a kirana store, keep your top 20 daily items in the catalog—atta, dal, cooking oil, tea, and monthly combo packs. Group them clearly with packet weights like 1 kg or 5 L so customers do not have to ask sizes. When a regular customer messages 'send ration', you simply share the catalog link and they pick their exact items in one go.",
+        "p3": "For a boutique, put clear front and back photos of kurtis, sarees, or unstitched suits with fabric details and price in the description. Mention available sizes (M, L, XL) right in the title so you do not waste time answering size questions. For a bakery, list your 500g and 1kg cake flavours, eggless options, and snack boxes with a note like 'Order 4 hours before delivery'.",
+        "p4": "Once the customer sends their cart on WhatsApp, confirm the total bill and share your UPI ID or QR code in the very next message. Inside FolloUp, every catalog order lands in your inbox with the customer's name and order history, so you can pack faster and never miss an address or special instruction.",
+        "b1": "Add your top 15-20 fast-moving items first instead of trying to upload the whole shop.",
+        "b2": "Write weight, size, or flavour clearly in the item name and price.",
+        "b3": "Share your single catalog link whenever a customer asks for rates or photos.",
+        "b4": "Confirm the cart total and send your UPI details immediately to close the order.",
+        "template": "Namaste {{1}} ji! Thank you for checking {{2}}. Tap our WhatsApp Catalog below to pick your items and see today's prices: {{3}}. Once you send your cart, we will confirm stock and share the UPI link for quick delivery."
+      },
+      "lesson3": {
+        "title": "How to send a broadcast without getting banned?",
+        "benefit": "Send offers, keep your number safe, do not make this mistake",
+        "p1": "Every festival season, hundreds of shopkeepers lose their main business WhatsApp number because they send the same forwarded offer to 1,000 contacts from a normal phone. WhatsApp's automated system sees sudden bulk forwarding as spam, especially if people block or report the message. Losing your number means losing years of customer trust.",
+        "p2": "The biggest mistake is messaging people who never asked to hear from you, or buying random phone number lists. Never do that. Always message customers who have actually visited your shop, bought from you, or messaged you first. On the Official WhatsApp API, every promotional broadcast goes through a pre-approved Meta template, which protects your number quality.",
+        "p3": "Keep two simple rules for safe broadcasting. First, do not send offers every single day—one useful message a week or during festivals is plenty. Second, always include a polite opt-out line like 'Reply STOP if you do not want offer updates'. When a customer replies STOP, FolloUp automatically pauses marketing messages to them so they never feel forced to hit Report or Block.",
+        "p4": "Also watch your message tone. Avoid all-caps screaming text, fake urgency, or too many emojis. Write like a real shopkeeper talking to a regular customer: clear offer, valid dates, and one simple action like 'Reply YES to book' or 'Visit before Sunday'. Clean, respectful messages keep your WhatsApp quality rating High.",
+        "b1": "Only broadcast to customers who know your shop and opted in.",
+        "b2": "Always use Official WhatsApp API approved templates, never unofficial bulk-sender tools.",
+        "b3": "Add a clear 'Reply STOP to opt out' line so unhappy users do not report your number.",
+        "b4": "Space out your broadcasts (avoid spamming daily) to keep your quality rating High.",
+        "template": "Namaste {{1}} ji! Festive special at {{2}}: get {{3}}% off on new arrivals this weekend (valid till Sunday). Show this message at the counter or reply ORDER to book on WhatsApp. Reply STOP if you do not wish to receive offer updates."
+      },
+      "lesson4": {
+        "title": "How to ask for payment with a follow-up reminder?",
+        "benefit": "Ready messages for credit and pending payments",
+        "p1": "In Indian retail and wholesale, udhar and pending bills are part of daily business. Most shopkeepers feel awkward calling a regular customer again and again for ₹1,500 or ₹5,000, so they delay calling and the cash gets stuck for weeks. A polite, clear WhatsApp reminder solves this without hurting your relationship.",
+        "p2": "The secret is timing and tone. Send the first reminder gently one day before or on the due date, assuming the customer simply forgot. Always include three things in the message: the invoice or bill date, the exact pending amount, and a direct UPI ID or payment link so they can pay in 10 seconds without asking 'number kaunsa hai?'.",
+        "p3": "Never send angry or blaming messages in the first two reminders. Keep it short, respectful, and helpful. Many customers open WhatsApp at night after closing their own shop or office—if your UPI ID is right there in the message, they clear the bill on the spot and send a screenshot.",
+        "p4": "With FolloUp, you can tag pending-payment customers and track who has paid and who needs a gentle second nudge after 3 days. Once the payment lands, send a quick 'Payment received, thank you!' reply so your customer feels valued and comes back for the next order.",
+        "b1": "Always include bill number/date, exact ₹ amount, and your UPI ID in one message.",
+        "b2": "Send reminders politely—assume they were busy, not avoiding payment.",
+        "b3": "Follow a simple 3-step rhythm: gentle reminder on due date, second nudge after 3 days, polite call if needed.",
+        "b4": "Always send a quick thank-you receipt once they pay.",
+        "template": "Namaste {{1}} ji, gentle reminder from {{2}}. Your bill #{{3}} of ₹{{4}} is pending. You can pay easily via UPI at {{5}} and share a screenshot here. Please ignore if already paid. Thank you!"
+      },
+      "lesson5": {
+        "title": "How to bring a customer back to your shop?",
+        "benefit": "The 30-day message that brings sales",
+        "p1": "Getting a new customer takes ad money and hard work. Bringing back an old customer who already liked your quality costs almost nothing—yet most shops forget customers as soon as they walk out the door. A simple 30-day check-in message on WhatsApp brings steady repeat orders every week.",
+        "p2": "Think about what your customer bought 30 days ago. In a kirana or dry-fruit shop, monthly ration finishes in 30 days. In a salon or clinic, a haircut, facial, or dental check-up is due in 30 to 45 days. In a boutique or electronics shop, new seasonal stock arrives every month. Messaging them right when they need you feels like good service, not an ad.",
+        "p3": "Keep your 30-day message personal and short. Mention their name, thank them for their last visit, and give them one easy reason to reply—like a small repeat-customer perk, free delivery on their next order, or early access to new stock. Avoid sending long catalogues; just start a friendly conversation.",
+        "p4": "Inside FolloUp, you can set an automatic 30-day follow-up rule so the message goes out on time without you remembering every customer's date. Even if 10 out of 100 past customers reply and order again, that is pure extra profit for your shop every single month.",
+        "b1": "Repeat customers buy faster and trust your prices more than cold leads.",
+        "b2": "Time your follow-up to when the product finishes or service is due (usually 30 days).",
+        "b3": "Offer a simple perk like priority delivery or a small repeat-buyer discount.",
+        "b4": "Automate the 30-day nudge in FolloUp so no regular customer is ever forgotten.",
+        "template": "Namaste {{1}} ji! It has been a month since your last order with {{2}}. We have fresh stock in today and would love to serve you again. Reply YES to get free delivery on your next order this week! Reply STOP to opt out."
+      }
+    }
   }
 }

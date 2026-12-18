@@ -23,6 +23,12 @@ export default async function LegalLayout({ children }: { children: ReactNode })
           </Link>
           <nav className="flex items-center gap-2">
             <Link
+              href="/skillup"
+              className="hidden h-10 items-center rounded-lg px-3 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:inline-flex"
+            >
+              {t("skillup")}
+            </Link>
+            <Link
               href="/login"
               className="inline-flex h-10 items-center rounded-lg px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
