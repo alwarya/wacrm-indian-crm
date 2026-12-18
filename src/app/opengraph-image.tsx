@@ -4,11 +4,11 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Share card for WhatsApp, Facebook, LinkedIn and X previews of any
-// public page. Uses the FolloUp logo with tagline from the brand pack
-// (public/brand/); English only, because crawlers fetch it without a
-// language cookie.
+// public page. Matches the v2 landing page (cream, deep green, yellow).
+// English only, because crawlers fetch it without a language cookie.
+// Uses the existing logo from the brand pack (public/brand/).
 
-export const alt = "FolloUp: WhatsApp CRM for Indian businesses";
+export const alt = "FolloUp: Never lose a WhatsApp customer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,21 +23,29 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 80px",
-          background: "#FFFFFF",
-          color: "#162D28",
+          padding: "60px 80px",
+          background: "#FBF9F1",
+          color: "#0F2E22",
           fontFamily: "sans-serif",
-          borderBottom: "14px solid #00A881",
+          borderBottom: "16px solid #F4C542",
         }}
       >
-        {/* 1899x600 source; 20:6.3 keeps its ratio */}
-        <img src={`data:image/png;base64,${logo}`} width={570} height={180} alt="" />
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          <div style={{ fontSize: 64, fontWeight: 700, lineHeight: 1.1, letterSpacing: -1, color: "#086054" }}>
-            WhatsApp CRM for Indian Businesses
+        {/* 1899x600 source; keeps its ratio */}
+        <img src={`data:image/png;base64,${logo}`} width={443} height={140} alt="" />
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: -1, color: "#0B4A34" }}>
+            Never lose a WhatsApp customer.
           </div>
-          <div style={{ fontSize: 32, color: "#5A6B66", lineHeight: 1.3 }}>
-            Leads, follow-ups and repeat customers in one shared inbox, on the official WhatsApp Business API.
+          <div style={{ fontSize: 34, color: "#4A5F55", lineHeight: 1.3 }}>
+            Every enquiry answered. Every follow-up remembered.
+          </div>
+          <div style={{ display: "flex", gap: 14, marginTop: 8 }}>
+            <div style={{ display: "flex", background: "#0B4A34", color: "#FFFFFF", fontSize: 26, fontWeight: 700, borderRadius: 999, padding: "10px 24px" }}>
+              Official WhatsApp Business API
+            </div>
+            <div style={{ display: "flex", background: "#E7F4EC", color: "#0B4A34", fontSize: 26, fontWeight: 700, borderRadius: 999, padding: "10px 24px" }}>
+              Free plan
+            </div>
           </div>
         </div>
       </div>
