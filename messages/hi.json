@@ -4648,5 +4648,18 @@
       "cardTitle": "आटा 10kg · ₹420",
       "cardMeta": "ऑर्डर #1084 · कन्फर्म"
     }
+  },
+  "SiteFooter": {
+    "product": "प्रोडक्ट",
+    "seekho": "सीखो",
+    "company": "कंपनी",
+    "legal": "कानूनी",
+    "referral": "रेफ़रल",
+    "whatsappDemo": "WhatsApp डेमो",
+    "lesson1": "पाठ 1",
+    "lesson2": "पाठ 2",
+    "lesson3": "पाठ 3",
+    "whatsappLabel": "WhatsApp पर बात करें",
+    "madeInNagpur": "भारत की ऑरेंज सिटी में गर्व से बना 🍊"
   }
 }

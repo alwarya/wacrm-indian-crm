@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { BusinessFooter } from "@/components/legal/business-footer";
+import { SiteFooter } from "@/components/layout/site-footer";
 
 // Shared metadata for auth pages (login / signup / forgot-password).
 // None of these should be indexed — they'd compete with the marketing
@@ -26,7 +26,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
     <>
       {children}
       {/* Business details + policy links: payment gateways check these. */}
-      <BusinessFooter />
+      <SiteFooter />
     </>
   );
 }

@@ -7,7 +7,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import LANDING_V2_COPY from "@/components/landing/v2/copy.json";
 import { LandingV2 } from "@/components/landing/v2/landing-v2";
-import { DarkFooter } from "@/components/layout/dark-footer";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
 import { PLANS } from "@/lib/billing/plans";
 import { BUSINESS } from "@/lib/legal/business";
@@ -109,7 +109,7 @@ export default async function HomePage() {
       <GoogleTagManager />
       <MicrosoftClarity />
       <LandingV2 locale={locale} />
-      <DarkFooter bottomSpaceForWa />
+      <SiteFooter bottomSpaceForWa />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
     </>
   );

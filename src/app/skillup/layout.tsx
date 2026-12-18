@@ -6,7 +6,7 @@ import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { LanguageToggle } from "@/components/landing/language-toggle";
-import { DarkFooter } from "@/components/layout/dark-footer";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/legal/business";
 
 /**
@@ -59,7 +59,7 @@ export default async function SkillUpLayout({ children }: { children: ReactNode 
         </div>
       </header>
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">{children}</main>
-      <DarkFooter />
+      <SiteFooter />
     </div>
   );
 }

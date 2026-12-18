@@ -4648,5 +4648,18 @@
       "cardTitle": "Aashirvaad Atta 10kg · ₹420",
       "cardMeta": "Order #1084 · Confirmed"
     }
+  },
+  "SiteFooter": {
+    "product": "Product",
+    "seekho": "Seekho",
+    "company": "Company",
+    "legal": "Legal",
+    "referral": "Referral",
+    "whatsappDemo": "WhatsApp demo",
+    "lesson1": "Lesson 1",
+    "lesson2": "Lesson 2",
+    "lesson3": "Lesson 3",
+    "whatsappLabel": "Chat on WhatsApp",
+    "madeInNagpur": "Proudly made in the Orange City, India 🍊"
   }
 }
