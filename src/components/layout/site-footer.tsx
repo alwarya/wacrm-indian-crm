@@ -19,7 +19,6 @@ export async function SiteFooter({
   const tNav = await getTranslations("Legal.nav");
   const tFoot = await getTranslations("Legal.footer");
   const tSite = await getTranslations("SiteFooter");
-  const phoneHref = `tel:${BUSINESS.supportPhone.replace(/\s/g, "")}`;
   const waHref = whatsappUrl();
 
   const linkClass =
@@ -33,7 +32,7 @@ export async function SiteFooter({
     >
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,minmax(0,1fr))]">
-          {/* Left column: BrandLogo, KYC address/phone/email, WhatsApp */}
+          {/* Left column: BrandLogo, WhatsApp */}
           <div className="space-y-3 min-[420px]:col-span-2 lg:col-span-1">
             <Link
               href="/"
@@ -42,29 +41,6 @@ export async function SiteFooter({
             >
               <BrandLogo className="h-8" alt={BUSINESS.brandName} />
             </Link>
-
-            <address className="space-y-1 text-xs leading-relaxed text-[#4a5f55] not-italic">
-              {BUSINESS.address ? <p>{BUSINESS.address}</p> : null}
-              {BUSINESS.supportPhone ? (
-                <p>
-                  {tFoot("phone")}:{" "}
-                  <a href={phoneHref} className="font-medium text-[#162d28] hover:text-[#0b5d4f] hover:underline">
-                    {BUSINESS.supportPhone}
-                  </a>
-                </p>
-              ) : null}
-              {BUSINESS.supportEmail ? (
-                <p>
-                  {tFoot("email")}:{" "}
-                  <a
-                    href={`mailto:${BUSINESS.supportEmail}`}
-                    className="font-medium text-[#162d28] hover:text-[#0b5d4f] hover:underline"
-                  >
-                    {BUSINESS.supportEmail}
-                  </a>
-                </p>
-              ) : null}
-            </address>
 
             <div className="pt-1">
               <a
