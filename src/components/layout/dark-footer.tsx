@@ -16,7 +16,6 @@ export async function DarkFooter({
 }) {
   const tNav = await getTranslations("Legal.nav");
   const tFooter = await getTranslations("Legal.footer");
-  const phoneHref = `tel:${BUSINESS.supportPhone.replace(/\s/g, "")}`;
 
   return (
     <footer
@@ -54,32 +53,6 @@ export async function DarkFooter({
           <p className="text-sm font-medium text-white">
             {tFooter("madeInNagpur")}
           </p>
-
-          <address className="space-y-1 text-xs leading-relaxed text-[#CFE3D8]/85 not-italic">
-            <p className="font-semibold text-white/95">{businessName()}</p>
-            <p className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-              {BUSINESS.supportPhone ? (
-                <span>
-                  {tFooter("phone")}:{" "}
-                  <a href={phoneHref} className="text-white underline-offset-2 hover:underline">
-                    {BUSINESS.supportPhone}
-                  </a>
-                </span>
-              ) : null}
-              {BUSINESS.supportEmail ? (
-                <span>
-                  {tFooter("email")}:{" "}
-                  <a
-                    href={`mailto:${BUSINESS.supportEmail}`}
-                    className="text-white underline-offset-2 hover:underline"
-                  >
-                    {BUSINESS.supportEmail}
-                  </a>
-                </span>
-              ) : null}
-              {BUSINESS.gstin ? <span>GSTIN: {BUSINESS.gstin}</span> : null}
-            </p>
-          </address>
 
           <p className="text-xs text-[#CFE3D8]/75">
             {tFooter("copyright", {
