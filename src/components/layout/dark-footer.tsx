@@ -57,7 +57,6 @@ export async function DarkFooter({
 
           <address className="space-y-1 text-xs leading-relaxed text-[#CFE3D8]/85 not-italic">
             <p className="font-semibold text-white/95">{businessName()}</p>
-            {BUSINESS.address ? <p>{BUSINESS.address}</p> : null}
             <p className="flex flex-wrap justify-center gap-x-4 gap-y-1">
               {BUSINESS.supportPhone ? (
                 <span>
