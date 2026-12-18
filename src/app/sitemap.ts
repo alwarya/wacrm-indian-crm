@@ -9,6 +9,7 @@ const PRIORITY: Record<(typeof INDEXABLE_PATHS)[number], number> = {
   "/features": 0.8,
   "/pricing": 0.8,
   "/blog": 0.7,
+  "/kakaji": 0.8,
   "/skillup": 0.8,
   "/skillup/lesson-1": 0.7,
   "/skillup/lesson-2": 0.7,

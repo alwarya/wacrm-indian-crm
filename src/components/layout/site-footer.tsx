@@ -94,6 +94,11 @@ export async function SiteFooter({
                 </Link>
               </li>
               <li>
+                <Link href="/kakaji" className={linkClass}>
+                  {tSite("kakaji")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/blog" className={linkClass}>
                   {tNav("blog")}
                 </Link>

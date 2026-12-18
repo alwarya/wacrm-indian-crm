@@ -19,6 +19,7 @@ export interface SkillUpChatPreviewProps {
   name: string;
   status: string;
   verified?: boolean;
+  senderName?: string;
   floatingBadge?: string;
   messages: SkillUpChatMessage[];
   mode?: "loop" | "once";
@@ -36,6 +37,7 @@ export function SkillUpChatPreview({
   name,
   status,
   verified = false,
+  senderName,
   floatingBadge,
   messages,
   mode = "once",
@@ -227,7 +229,14 @@ export function SkillUpChatPreview({
                 >
                   {msg.card ? (
                     <div className="space-y-1.5">
-                      <p className="px-1.5 pt-1">{msg.text}</p>
+                      {isShop && senderName ? (
+                        <p className="px-1.5 pt-1 text-[10.5px] font-bold text-[#0b5d4f]">
+                          {senderName}
+                        </p>
+                      ) : null}
+                      <p className={isShop && senderName ? "px-1.5" : "px-1.5 pt-1"}>
+                        {msg.text}
+                      </p>
                       <div className="flex items-center gap-2 rounded-md bg-white px-2.5 py-2">
                         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#e6f2ed] text-[#0b5c4a]">
                           {msg.card.kind === "payment" ? (
@@ -249,7 +258,14 @@ export function SkillUpChatPreview({
                       </div>
                     </div>
                   ) : (
-                    <p>{msg.text}</p>
+                    <>
+                      {isShop && senderName ? (
+                        <p className="mb-0.5 text-[10.5px] font-bold text-[#0b5d4f]">
+                          {senderName}
+                        </p>
+                      ) : null}
+                      <p>{msg.text}</p>
+                    </>
                   )}
                 </div>
               );

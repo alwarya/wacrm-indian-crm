@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
 import { MicrosoftClarity } from "@/components/analytics/microsoft-clarity";
 import { BrandLogo } from "@/components/brand/brand-logo";
+import { KakajiChatWidget } from "@/components/kakaji/kakaji-chat-widget";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/legal/business";
 
@@ -45,6 +46,7 @@ export default async function LegalLayout({ children }: { children: ReactNode })
       </header>
       <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6">{children}</main>
       <SiteFooter />
+      <KakajiChatWidget />
     </div>
   );
 }

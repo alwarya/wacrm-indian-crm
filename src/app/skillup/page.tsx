@@ -50,6 +50,9 @@ export default async function SkillUpPage() {
             <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
               {t("hero.note")}
             </p>
+            <p className="mt-2 text-sm font-medium text-foreground">
+              {t("hero.teacherIntro")}
+            </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link href="/skillup/lesson-1" className={PRIMARY_CTA}>

@@ -4380,7 +4380,7 @@
   "Seo": {
     "home": {
       "title": "CRM de WhatsApp na Índia: áudios e retornos | FolloUp",
-      "description": "CRM de WhatsApp para pequenos negócios da Índia. A IA responde áudios e fotos, os retornos aparecem toda manhã e cada cliente tem a origem marcada. Comece grátis."
+      "description": "FolloUp with Kakaji (Kakaji AI) replies to WhatsApp enquiries, even voice notes, and lists every follow-up each morning. Official WhatsApp Business API. Start free."
     },
     "features": {
       "title": "Recursos do CRM de WhatsApp: caixa de entrada e IA | FolloUp",
@@ -4398,12 +4398,16 @@
       "title": "Guias de CRM para WhatsApp para pequenas empresas | FolloUp",
       "description": "Guias simples para lojas, clínicas e cursos que vendem pelo WhatsApp: follow-ups, áudios, orçamentos, pagamentos e como escolher um CRM para WhatsApp."
     },
-    "softwareDescription": "CRM de WhatsApp para pequenos negócios da Índia: respostas de IA a áudios e fotos, caixa compartilhada, lembretes de retorno, origem de cada cliente, transmissões, links UPI e notas com GST na API oficial do WhatsApp Business Cloud.",
+    "softwareDescription": "WhatsApp CRM for Indian small businesses (Kakaji wala app): Kakaji replies to voice notes and photos, shared team inbox, follow-up reminders, broadcasts, UPI links and GST invoices on the official WhatsApp Business Cloud API.",
     "businessDescription": "A FolloUp cria um CRM de WhatsApp para pequenas empresas em Nagpur e em toda a Índia.",
     "priceRange": "Grátis até ₹{high} por mês",
     "skillup": {
       "title": "SkillUp by FolloUp - Learn to run your shop on WhatsApp",
       "description": "Learn WhatsApp API, catalog orders, broadcast, and follow-up for free in Hindi. For shops, clinics, and boutiques."
+    },
+    "kakaji": {
+      "title": "Kakaji — Kakaji AI & Kakaji Wala App for Indian Shops | FolloUp",
+      "description": "Meet Kakaji by FolloUp (Kakaji AI, the Kakaji wala app for WhatsApp). Kakaji replies to customers, sends follow-up reminders, and helps run your shop."
     }
   },
   "Features": {
@@ -4504,7 +4508,8 @@
       "subtitle": "Learn to run your shop on WhatsApp. Free, in Hindi.",
       "note": "No course fees. No signup. Read the lesson directly and apply it in your shop.",
       "primaryCta": "Start the first lesson",
-      "secondaryCta": "Get a demo on WhatsApp"
+      "secondaryCta": "Get a demo on WhatsApp",
+      "teacherIntro": "Learn with Kakaji — your friendly teacher for running your shop on WhatsApp."
     },
     "listHeading": "All 5 Lessons",
     "lessonCount": "5 short lessons",
@@ -4513,7 +4518,7 @@
     "readTime": "3-5 min",
     "readButton": "Read",
     "backToAll": "Back to all lessons",
-    "keyPointsHeading": "Key points to remember",
+    "keyPointsHeading": "Kakaji's Advice",
     "templateHeading": "Ready-to-copy WhatsApp template",
     "templateLabel": "WhatsApp Template",
     "copyButton": "Copy template",
@@ -4647,7 +4652,8 @@
       "m4": "Order confirm ho gaya. 30 min mein pahunch jayega.",
       "cardTitle": "Aashirvaad Atta 10kg · ₹420",
       "cardMeta": "Order #1084 · Confirmed"
-    }
+    },
+    "chatSender": "Kakaji"
   },
   "SiteFooter": {
     "product": "Product",
@@ -4660,6 +4666,79 @@
     "lesson2": "Lesson 2",
     "lesson3": "Lesson 3",
     "whatsappLabel": "Chat on WhatsApp",
-    "madeInNagpur": "Proudly made in the Orange City, India 🍊"
+    "madeInNagpur": "Proudly made in the Orange City, India 🍊",
+    "kakaji": "Kakaji"
+  },
+  "KakajiWidget": {
+    "buttonText": "Ask Kakaji",
+    "name": "Kakaji",
+    "byLine": "by FolloUp",
+    "firstMessage": "Hello, I am Kakaji. I will make running your shop easier. Tell me, what kind of shop do you have?",
+    "typing": "Kakaji is typing...",
+    "placeholder": "Ask Kakaji anything",
+    "close": "Close chat",
+    "send": "Send message",
+    "learnSkillup": "Learn on SkillUp",
+    "whatsappDemo": "WhatsApp demo",
+    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds, send payment reminders, and keep every order in one place. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
+    "chips": {
+      "kirana": "Kirana store",
+      "boutique": "Boutique",
+      "clinic": "Clinic",
+      "salon": "Salon"
+    }
+  },
+  "KakajiPage": {
+    "heading": "Kakaji",
+    "byLine": "by FolloUp",
+    "subtitle": "Your trusted shop helper on Official WhatsApp API.",
+    "intro": "Kakaji answers customer enquiries day and night, remembers every follow-up, and sends polite payment reminders—so you never lose a customer while running your shop.",
+    "whatsappCta": "Get a demo on WhatsApp",
+    "skillupCta": "Learn free on SkillUp",
+    "dutiesHeading": "How Kakaji helps your shop every day",
+    "duties": {
+      "replies": {
+        "title": "Replies to customers in seconds",
+        "desc": "Understands Hindi, Marathi, English, Hinglish, voice notes, and product photos—even at 11 pm."
+      },
+      "reminders": {
+        "title": "Sends reminders & never forgets",
+        "desc": "Follows up on pending quotes, appointments, and due bills politely so cash never gets stuck."
+      },
+      "official": {
+        "title": "Safe on Official WhatsApp API",
+        "desc": "Works inside FolloUp with Meta's official Cloud API and hands complex chats cleanly to your staff."
+      }
+    },
+    "chatsHeading": "See Kakaji in action",
+    "senderName": "Kakaji",
+    "chats": {
+      "c1": {
+        "initial": "S",
+        "name": "Sharma Kirana",
+        "status": "Official WhatsApp API",
+        "m1": "Bhaiya, 5L mustard oil ka rate kya hai?",
+        "m2": "Namaste! 5L Mustard Oil ₹740 hai. Order confirm karu?",
+        "m3": "Replied in 4 seconds"
+      },
+      "c2": {
+        "initial": "M",
+        "name": "Meera Clinic",
+        "status": "Official WhatsApp API",
+        "m1": "Doctor sahab kal shaam milenge?",
+        "m2": "Ji haan, kal 6:30 PM ka slot khali hai. Book kar diya!",
+        "m3": "Appointment booked"
+      },
+      "c3": {
+        "initial": "G",
+        "name": "Gupta Hardware",
+        "status": "Official WhatsApp API",
+        "m1": "Namaste ji, Bill #412 (₹2,400) ka gentle reminder.",
+        "cardTitle": "Pay ₹2,400 via UPI",
+        "cardMeta": "guptahardware@upi",
+        "m2": "Paid! Screenshot bhej diya.",
+        "m3": "Payment received"
+      }
+    }
   }
 }

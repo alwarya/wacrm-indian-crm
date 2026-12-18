@@ -7,6 +7,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 
 import LANDING_V2_COPY from "@/components/landing/v2/copy.json";
 import { LandingV2 } from "@/components/landing/v2/landing-v2";
+import { KakajiChatWidget } from "@/components/kakaji/kakaji-chat-widget";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
 import { PLANS } from "@/lib/billing/plans";
@@ -110,6 +111,7 @@ export default async function HomePage() {
       <MicrosoftClarity />
       <LandingV2 locale={locale} />
       <SiteFooter bottomSpaceForWa />
+      <KakajiChatWidget />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />
     </>
   );
