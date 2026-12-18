@@ -95,7 +95,7 @@ let lang="en";
 const waUrl=()=>"https://wa.me/919699626418?text="+encodeURIComponent(T[lang].wa);
 /* number tween: rolls a number from what is shown to `to`, ease-out, cancels a running roll */
 const ease=p=>1-(1-p)**3;
-function tw(el,to,f=inr,ms=700){if(!el)return;window.cancelAnimationFrame(el._r);const from=el._c!=null?el._c:+(el.textContent.replace(/[^\d]/g,"")||0);el._c=to;if(RM||from===to){el.textContent=f(to);return}const t0=performance.now();const st=now=>{const p=Math.min(1,(now-t0)/ms);const v=Math.round(from+(to-from)*ease(p));el._c=v;el.textContent=f(v);if(p<1)el._r=requestAnimationFrame(st);else el._c=to};el._r=requestAnimationFrame(st)}
+function tw(el,to,f=inr,ms=700){if(!el)return;window.cancelAnimationFrame(el._r);const from=el._c!=null?el._c:+(el.textContent.replace(/[^\d]/g,"")||0);el._c=to;if(RM||from===to){el.textContent=f(to);return}const lr=el.closest("[aria-live]");lr&&lr.setAttribute("aria-busy","true");const t0=performance.now();const st=now=>{const p=Math.min(1,(now-t0)/ms);const v=Math.round(from+(to-from)*ease(p));el._c=v;el.textContent=f(v);if(p<1)el._r=requestAnimationFrame(st);else{el._c=to;lr&&lr.removeAttribute("aria-busy")}};el._r=requestAnimationFrame(st)}
 const setKey=(el,k)=>{if(!el)return;el.dataset.k=k;el.textContent=T[lang][k]};
 /* pricing table: pick a plan, monthly / yearly, column and row highlight */
 const WA="https://wa.me/919699626418?text=";
@@ -117,16 +117,17 @@ calcSel&&calcSel.addEventListener("input",calc);
 /* referral: shop picker and a one-time count-up when the section comes into view */
 let ri=REFERRAL_SHOP_STEPS.indexOf(10);
 const rMinus=$("#refMinus"),rPlus=$("#refPlus");
-function refUpd(){const n=REFERRAL_SHOP_STEPS[ri];tw($("#refN"),n,String);tw($("#refEarn"),referralMonthly(n));if(rMinus)rMinus.disabled=ri===0;if(rPlus)rPlus.disabled=ri===REFERRAL_SHOP_STEPS.length-1}
+function refUpd(){const n=REFERRAL_SHOP_STEPS[ri];tw($("#refN"),n,String);tw($("#refEarn"),referralMonthly(n));if(rMinus)rMinus.setAttribute("aria-disabled",ri===0);if(rPlus)rPlus.setAttribute("aria-disabled",ri===REFERRAL_SHOP_STEPS.length-1)}
 rMinus&&rMinus.addEventListener("click",()=>{if(ri>0){ri--;refUpd()}});
 rPlus&&rPlus.addEventListener("click",()=>{if(ri<REFERRAL_SHOP_STEPS.length-1){ri++;refUpd()}});
 if(rMinus)refUpd();
 const RF=$("#referral");
-if(RF&&!RM){const rn=[...RF.querySelectorAll(".rn"),$("#refEarn")].filter(Boolean);rn.forEach(n=>{n._t=n._c!=null?n._c:+n.textContent.replace(/[^\d]/g,"");n._c=0;n.textContent=inr(0)});
+if(RF&&!RM){const rn=[...RF.querySelectorAll(".rn"),$("#refEarn")].filter(Boolean);rn.forEach(n=>{n._t=+(n.dataset.n||0);n._c=0;n.textContent=inr(0)});
 const ro3=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ro3.disconnect();rn.forEach(n=>tw(n,n.id==="refEarn"?referralMonthly(REFERRAL_SHOP_STEPS[ri]):n._t,inr,900))}),{threshold:.35});ro3.observe(RF)}
 function setLang(l,silent){lang=l;LANG0=l;document.documentElement.lang=l;$$("[data-k]").forEach(e=>{const v=T[l][e.dataset.k];if(v)e.textContent=v});$$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$$(".wa-link").forEach(a=>a.href=waUrl());calcTxt();knob();if(!silent)onLang(l);}
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 setLang(T[initial]?initial:"en",true);
+calc();
 }
 
 return () => {
