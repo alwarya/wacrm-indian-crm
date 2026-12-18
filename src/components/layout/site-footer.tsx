@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { BrandLogo } from "@/components/brand/brand-logo";
@@ -35,7 +34,7 @@ export async function SiteFooter({
     >
       <div className="mx-auto max-w-[1100px] px-5">
         <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 lg:grid-cols-[240px_repeat(4,minmax(0,1fr))] lg:gap-10">
-          {/* Left column: BrandLogo, copyright, divider, WhatsApp */}
+          {/* Left column: BrandLogo, copyright */}
           <div className="min-[420px]:col-span-2 lg:col-span-1">
             <Link
               href="/"
@@ -51,20 +50,6 @@ export async function SiteFooter({
                 name: businessName(),
               })}
             </p>
-
-            <hr className="my-4 border-0 border-t border-[#eee]" />
-
-            <div className="flex items-center gap-3">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={tSite("whatsappLabel")}
-                className="inline-flex size-8 items-center justify-center rounded-full text-[#666] transition-colors hover:bg-[#eaf4f1] hover:text-[#0b5d4f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
-              >
-                <MessageCircle className="size-5" aria-hidden />
-              </a>
-            </div>
           </div>
 
           {/* Column 1: Product */}
@@ -111,21 +96,6 @@ export async function SiteFooter({
               <li>
                 <Link href="/blog" className={linkClass}>
                   {tNav("blog")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/skillup/lesson-1" className={linkClass}>
-                  {tSite("lesson1")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/skillup/lesson-2" className={linkClass}>
-                  {tSite("lesson2")}
-                </Link>
-              </li>
-              <li>
-                <Link href="/skillup/lesson-3" className={linkClass}>
-                  {tSite("lesson3")}
                 </Link>
               </li>
             </ul>
