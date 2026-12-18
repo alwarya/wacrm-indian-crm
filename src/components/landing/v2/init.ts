@@ -7,7 +7,7 @@
  * and the returned function stops every timer, observer and listener.
  */
 import COPY from "./copy.json";
-import { inr, savingsFor } from "./savings";
+import { CHAT_STEPS, inr, PLANS, REFERRAL_SHOP_STEPS, referralMonthly, savingPercent, savingsFor } from "./savings";
 
 export type LandingLang = "en" | "hi" | "mr";
 
@@ -93,12 +93,38 @@ cu.observe($("#trust"));
 /* language + pricing */
 let lang="en";
 const waUrl=()=>"https://wa.me/919699626418?text="+encodeURIComponent(T[lang].wa);
+/* number tween: rolls a number from what is shown to `to`, ease-out, cancels a running roll */
+const ease=p=>1-(1-p)**3;
+function tw(el,to,f=inr,ms=700){if(!el)return;window.cancelAnimationFrame(el._r);const from=el._c!=null?el._c:+(el.textContent.replace(/[^\d]/g,"")||0);el._c=to;if(RM||from===to){el.textContent=f(to);return}const t0=performance.now();const st=now=>{const p=Math.min(1,(now-t0)/ms);const v=Math.round(from+(to-from)*ease(p));el._c=v;el.textContent=f(v);if(p<1)el._r=requestAnimationFrame(st);else el._c=to};el._r=requestAnimationFrame(st)}
+const setKey=(el,k)=>{if(!el)return;el.dataset.k=k;el.textContent=T[lang][k]};
+/* pricing table: pick a plan, monthly / yearly, column and row highlight */
+const WA="https://wa.me/919699626418?text=";
+const PT=$("#ptw"),TG=$("#ptTog");let per="m",sel=1;
+function knob(){if(!TG)return;const b=TG.querySelector("[aria-pressed=true]"),k=TG.querySelector(".knob");if(b&&k){k.style.left=b.offsetLeft+"px";k.style.width=b.offsetWidth+"px"}}
+function ptCta(){if(!PT)return;const P=PLANS[sel],btn=$("#ptBtn"),lab=btn.firstElementChild;$("#ptName").textContent=P.name;tw($("#ptPrice"),per==="y"?P.yearly:P.monthly);setKey($("#ptPer"),sel===0?"prForever":per==="y"?"prPerY":"prPerM");
+if(sel===0){btn.href="/signup";btn.className="btn b-ghost";btn.removeAttribute("target");btn.removeAttribute("rel");setKey(lab,"prCtaFree")}else{btn.href=WA+encodeURIComponent("Hi, I want a demo of the FolloUp "+P.name+" plan ("+inr(per==="y"?P.yearly:P.monthly)+(per==="y"?"/year":"/month")+")");btn.className="btn b-acc";btn.target="_blank";btn.rel="noopener";setKey(lab,"prCtaDemo")}}
+if(PT){PT.addEventListener("click",e=>{const c=e.target.closest("[data-c]");if(!c)return;sel=+c.dataset.c;PT.dataset.col=sel;$$("#ptw thead button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===sel));ptCta()});
+PT.addEventListener("mouseover",e=>{const c=e.target.closest("[data-c]");PT.dataset.hov=c?c.dataset.c:""});
+PT.addEventListener("mouseleave",()=>{PT.dataset.hov=""})}
+if(TG){TG.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{per=b.dataset.b;TG.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));knob();
+$$("#ptw [data-p]").forEach(el=>{const P=PLANS[+el.dataset.p];tw(el,per==="y"?P.yearly:P.monthly)});$$("#ptw .pper").forEach(el=>setKey(el,per==="y"?"prPerY":"prPerM"));ptCta()}));
+addEventListener("resize",knob);document.fonts&&document.fonts.ready.then(()=>{if(alive)knob()})}
 /* savings calculator (pricing section) */
 const calcSel=$("#calcChats");
-function calc(){if(!calcSel)return;const t=T[lang];[...calcSel.options].forEach(o=>{o.textContent=(+o.value).toLocaleString("en-IN")+" "+t.calcUnit});
-const s=savingsFor(+calcSel.value);$("#calcOther").textContent=inr(s.other);$("#calcUs").textContent=inr(s.folloup);$("#calcSaveM").textContent=inr(s.monthly);$("#calcSaveY").textContent=inr(s.yearly)}
-calcSel&&calcSel.addEventListener("change",calc);
-function setLang(l,silent){lang=l;LANG0=l;document.documentElement.lang=l;$$("[data-k]").forEach(e=>{const v=T[l][e.dataset.k];if(v)e.textContent=v});$$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$$(".wa-link").forEach(a=>a.href=waUrl());calc();if(!silent)onLang(l);}
+function calcTxt(){if(calcSel)calcSel.setAttribute("aria-valuetext",CHAT_STEPS[+calcSel.value].toLocaleString("en-IN")+" "+T[lang].calcUnit)}
+function calc(){if(!calcSel)return;const c=CHAT_STEPS[+calcSel.value],s=savingsFor(c),p=savingPercent(c);tw($("#calcN"),c,n=>n.toLocaleString("en-IN"));tw($("#calcOther"),s.other);tw($("#calcUs"),s.folloup);tw($("#calcSaveM"),s.monthly);tw($("#calcSaveY"),s.yearly);tw($("#calcPct"),p,n=>n+"%");$("#calcBar").style.width=p+"%";calcTxt()}
+calcSel&&calcSel.addEventListener("input",calc);
+/* referral: shop picker and a one-time count-up when the section comes into view */
+let ri=REFERRAL_SHOP_STEPS.indexOf(10);
+const rMinus=$("#refMinus"),rPlus=$("#refPlus");
+function refUpd(){const n=REFERRAL_SHOP_STEPS[ri];tw($("#refN"),n,String);tw($("#refEarn"),referralMonthly(n));if(rMinus)rMinus.disabled=ri===0;if(rPlus)rPlus.disabled=ri===REFERRAL_SHOP_STEPS.length-1}
+rMinus&&rMinus.addEventListener("click",()=>{if(ri>0){ri--;refUpd()}});
+rPlus&&rPlus.addEventListener("click",()=>{if(ri<REFERRAL_SHOP_STEPS.length-1){ri++;refUpd()}});
+if(rMinus)refUpd();
+const RF=$("#referral");
+if(RF&&!RM){const rn=[...RF.querySelectorAll(".rn"),$("#refEarn")].filter(Boolean);rn.forEach(n=>{n._t=n._c!=null?n._c:+n.textContent.replace(/[^\d]/g,"");n._c=0;n.textContent=inr(0)});
+const ro3=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ro3.disconnect();rn.forEach(n=>tw(n,n.id==="refEarn"?referralMonthly(REFERRAL_SHOP_STEPS[ri]):n._t,inr,900))}),{threshold:.35});ro3.observe(RF)}
+function setLang(l,silent){lang=l;LANG0=l;document.documentElement.lang=l;$$("[data-k]").forEach(e=>{const v=T[l][e.dataset.k];if(v)e.textContent=v});$$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));$$(".wa-link").forEach(a=>a.href=waUrl());calcTxt();knob();if(!silent)onLang(l);}
 $$(".lang button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
 setLang(T[initial]?initial:"en",true);
 }
