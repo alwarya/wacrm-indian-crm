@@ -19,17 +19,20 @@ export function pageMetadata({
   title,
   description,
   path,
+  article,
 }: {
   title: string;
   description: string;
   path: string;
+  /** For a blog post: Open Graph type "article" with its dates and author. */
+  article?: { publishedTime: string; modifiedTime?: string; authors?: string[]; tags?: string[] };
 }): Metadata {
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: {
-      type: "website",
+      ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
       siteName: "FolloUp",
       locale: "en_IN",
       url: path,

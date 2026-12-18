@@ -14,6 +14,8 @@ import {
 } from '@/lib/whatsapp/embedded-signup';
 
 const START_URL = '/api/whatsapp/embedded-signup/start';
+/** Meta's flow for a number that stays on the WhatsApp Business app. */
+const START_BUSINESS_APP_URL = `${START_URL}?mode=business_app`;
 
 /**
  * "Connect with Facebook" (Meta Embedded Signup). Shown only when the
@@ -59,13 +61,19 @@ export function EmbeddedSignupCard({
 
   useEffect(() => {
     if (!isSignupOutcome(searchParams.get('es'))) return;
-    if (outcome === 'connected' || outcome === 'connected_unregistered') onConnected?.();
+    if (
+      outcome === 'connected' ||
+      outcome === 'connected_business_app' ||
+      outcome === 'connected_unregistered'
+    ) {
+      onConnected?.();
+    }
     const params = new URLSearchParams(searchParams.toString());
     params.delete('es');
     router.replace(`?${params.toString()}`, { scroll: false });
   }, [searchParams, router, onConnected, outcome]);
 
-  const good = outcome === 'connected' || outcome === 'demo';
+  const good = outcome === 'connected' || outcome === 'connected_business_app' || outcome === 'demo';
   const expiry = tokenExpiryState(tokenExpiresAt);
   const expiryDate = tokenExpiresAt
     ? new Date(tokenExpiresAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
@@ -135,6 +143,15 @@ export function EmbeddedSignupCard({
               <ExternalLink className="size-4" aria-hidden />
             </a>
             <p className="text-xs leading-5 text-muted-foreground">{t('hint')}</p>
+            <div className="mt-4 border-t border-border pt-4 space-y-2">
+              <p className="text-sm font-medium text-foreground">{t('businessApp.title')}</p>
+              <p className="text-sm text-muted-foreground">{t('businessApp.description')}</p>
+              <a href={START_BUSINESS_APP_URL} className={buttonVariants({ variant: 'outline' })}>
+                {t('businessApp.button')}
+                <ExternalLink className="size-4" aria-hidden />
+              </a>
+              <p className="text-xs leading-5 text-muted-foreground">{t('businessApp.hint')}</p>
+            </div>
           </CardContent>
         </Card>
       )}

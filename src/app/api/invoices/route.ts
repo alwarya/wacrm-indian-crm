@@ -3,6 +3,7 @@ import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { checkRateLimit, rateLimitResponse, RATE_LIMITS } from '@/lib/rate-limit'
 import { InvoiceInputError } from '@/lib/invoices/gst'
 import { createInvoice, toLineInput, type CreateInvoiceInput } from '@/lib/invoices/create'
+import { resolveFollowUpAt } from '@/lib/invoices/follow-through'
 
 // PDF rendering + storage upload + the WhatsApp send, in one request.
 export const maxDuration = 30
@@ -14,7 +15,8 @@ export const maxDuration = 30
  *   conversation_id, kind ('proforma' | 'tax_invoice' | 'invoice'),
  *   buyer { name, address?, phone?, gstin?, state_code? },
  *   place_of_supply_state_code?, notes?, send? (default true),
- *   save_buyer_to_contact?, items [{ description, sku?, hsn_sac?, unit?,
+ *   save_buyer_to_contact?, follow_up_at? (proforma: ISO time, or null
+ *   for no follow-up; default tomorrow 10 AM IST), items [{ description, sku?, hsn_sac?, unit?,
  *   quantity, unit_price, gst_rate, price_includes_gst?, discount? }]
  */
 export async function POST(request: Request) {
@@ -51,6 +53,7 @@ export async function POST(request: Request) {
       notes: str(body.notes),
       send: body.send !== false,
       saveBuyerToContact: body.save_buyer_to_contact === true,
+      followUpAt: 'follow_up_at' in body ? resolveFollowUpAt(body.follow_up_at, new Date()) : undefined,
     }
     if (!input.conversationId) {
       return NextResponse.json({ error: 'conversation_id is required' }, { status: 400 })

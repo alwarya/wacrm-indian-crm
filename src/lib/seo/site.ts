@@ -12,11 +12,13 @@ export const SITE_URL =
 /**
  * Public pages that search engines may index (also the sitemap). The
  * language is a cookie, not part of the URL, so each page has one URL.
+ * Blog posts (/blog/<slug>) are added to the sitemap from src/content/blog.
  */
 export const MARKETING_PATHS = [
   "/",
   "/features",
   "/pricing",
+  "/blog",
   "/skillup",
   "/skillup/lesson-1",
   "/skillup/lesson-2",

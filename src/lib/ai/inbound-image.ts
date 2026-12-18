@@ -4,16 +4,17 @@ import { MAX_VISION_IMAGE_BYTES, describeImage, visionTarget } from './vision'
 import { downloadMedia, getMediaUrl } from '@/lib/whatsapp/meta-api'
 
 /**
- * Describe an inbound WhatsApp image with a vision model so the AI
- * auto-reply can answer it, and store the description on the message
- * (`messages.ai_media_description`, migration 071) — which is what puts
- * it in the AI's conversation context. The customer's caption stays in
- * `content_text`, untouched.
+ * Describe an inbound WhatsApp image with a vision model and store the
+ * description on the message (`messages.ai_media_description`,
+ * migration 071). Staff see it under the photo in the inbox ("What's in
+ * the photo"), and it puts the image in the AI's conversation context.
+ * The customer's caption stays in `content_text`, untouched.
  *
- * Returns true when a description was stored. Only runs when the
- * account has AI auto-reply on and a provider with a known vision model.
- * Never throws: on any failure the image reaches the AI as "couldn't be
- * viewed", so the bot hands off instead of guessing.
+ * Returns the stored description, or null. Runs whenever the account's
+ * AI is switched on with a provider that has a known vision model,
+ * whether or not the bot auto-replies. Never throws: on any failure the
+ * image reaches the AI as "couldn't be viewed", so the bot hands off
+ * instead of guessing.
  */
 export async function describeInboundImage(args: {
   accountId: string
@@ -23,15 +24,15 @@ export async function describeInboundImage(args: {
   mediaId: string
   /** The account's decrypted WhatsApp access token. */
   accessToken: string
-}): Promise<boolean> {
+}): Promise<string | null> {
   const { accountId, messageRowId, mediaId, accessToken } = args
   try {
     const db = supabaseAdmin()
     const config = await loadAiConfig(db, accountId)
-    if (!config || !config.autoReplyEnabled || !visionTarget(config)) return false
+    if (!config || !visionTarget(config)) return null
 
     const info = await getMediaUrl({ mediaId, accessToken })
-    if (info.fileSize !== null && info.fileSize > MAX_VISION_IMAGE_BYTES) return false
+    if (info.fileSize !== null && info.fileSize > MAX_VISION_IMAGE_BYTES) return null
     const { buffer } = await downloadMedia({ downloadUrl: info.url, accessToken })
 
     const description = await describeImage({
@@ -39,7 +40,7 @@ export async function describeInboundImage(args: {
       image: buffer,
       mimeType: info.mimeType,
     })
-    if (!description) return false
+    if (!description) return null
 
     const { error } = await db
       .from('messages')
@@ -50,14 +51,14 @@ export async function describeInboundImage(args: {
         '[ai image] storing description failed (migration 071 applied?):',
         error.message,
       )
-      return false
+      return null
     }
-    return true
+    return description
   } catch (err) {
     console.warn(
       '[ai image] description failed (image goes to the AI as not viewable):',
       err instanceof Error ? err.message : err,
     )
-    return false
+    return null
   }
 }

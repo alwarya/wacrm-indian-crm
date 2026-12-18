@@ -4,13 +4,16 @@ import { requireRole, toErrorResponse, UnauthorizedError, ForbiddenError } from 
 import { isDemoClient } from '@/lib/demo/mode'
 import { encrypt } from '@/lib/whatsapp/encryption'
 import {
+  getPhoneNumberPlatform,
   listWabaPhoneNumbers,
   registerPhoneNumber,
+  requestSmbAppDataSync,
   subscribeWabaToApp,
   MetaApiError,
 } from '@/lib/whatsapp/meta-api'
 import { explainMetaError } from '@/lib/whatsapp/meta-error-explain'
 import {
+  ES_MODE_COOKIE,
   ES_STATE_COOKIE,
   checkSignupState,
   embeddedSignupEnv,
@@ -18,6 +21,7 @@ import {
   exchangeSignupCode,
   newRegistrationPin,
   inspectSignupToken,
+  parseSignupMode,
   type SignupOutcome,
 } from '@/lib/whatsapp/embedded-signup'
 
@@ -58,6 +62,7 @@ export async function GET(request: NextRequest) {
     settings.searchParams.set('es', outcome)
     const res = NextResponse.redirect(settings)
     res.cookies.set(ES_STATE_COOKIE, '', { path: '/api/whatsapp/embedded-signup', maxAge: 0 })
+    res.cookies.set(ES_MODE_COOKIE, '', { path: '/api/whatsapp/embedded-signup', maxAge: 0 })
     return res
   }
 
@@ -160,21 +165,39 @@ export async function GET(request: NextRequest) {
     }
     const subscribedAt = new Date().toISOString()
 
+    // A number that stays on the WhatsApp Business app (coexistence) is
+    // already registered by Meta, and /register must be skipped for it.
+    // Ask Meta rather than trusting the button the admin pressed: in the
+    // coexistence flow the customer can still choose a new number
+    // instead. If Meta can't say, go by the flow they started.
+    const mode = parseSignupMode(request.cookies.get(ES_MODE_COOKIE)?.value)
+    let onBusinessApp = mode === 'business_app'
+    try {
+      const platform = await getPhoneNumberPlatform({ phoneNumberId, accessToken: token })
+      onBusinessApp = platform.isOnBizApp
+    } catch (err) {
+      logMeta('phone platform', err)
+    }
+
     // New Embedded Signup numbers have no two-step PIN; /register sets
     // one. If the number already had a PIN this fails, and the admin can
     // enter it under Settings like a manually connected number.
     let registeredAt: string | null = null
     let registrationError: string | null = null
-    try {
-      await registerPhoneNumber({
-        phoneNumberId,
-        accessToken: token,
-        pin: newRegistrationPin(),
-      })
+    if (onBusinessApp) {
       registeredAt = new Date().toISOString()
-    } catch (err) {
-      logMeta('register', err)
-      registrationError = explainMetaError(err, 'register', { phoneNumberId, wabaId }).summary
+    } else {
+      try {
+        await registerPhoneNumber({
+          phoneNumberId,
+          accessToken: token,
+          pin: newRegistrationPin(),
+        })
+        registeredAt = new Date().toISOString()
+      } catch (err) {
+        logMeta('register', err)
+        registrationError = explainMetaError(err, 'register', { phoneNumberId, wabaId }).summary
+      }
     }
 
     const { data: existing } = await supabase
@@ -213,6 +236,28 @@ export async function GET(request: NextRequest) {
       .update({ access_token_expires_at: tokenExpiresAt })
       .eq('account_id', accountId)
     if (expiryErr) console.warn('[embedded-signup] token expiry not saved:', expiryErr.message)
+
+    if (onBusinessApp) {
+      // Bring the WhatsApp Business app's contacts and past chats into
+      // FolloUp. Meta allows each sync once, within 24 hours of
+      // onboarding, and sends the data to our webhook. Requested only
+      // now, after the row is saved, so the webhook can match the
+      // number to this account when the data arrives. A failure here
+      // doesn't undo the connection: new messages still flow.
+      for (const syncType of ['smb_app_state_sync', 'history'] as const) {
+        try {
+          const requestId = await requestSmbAppDataSync({
+            phoneNumberId,
+            accessToken: token,
+            syncType,
+          })
+          console.info(`[embedded-signup] ${syncType} requested`, { request_id: requestId })
+        } catch (err) {
+          logMeta(`${syncType} sync`, err)
+        }
+      }
+      return done('connected_business_app')
+    }
 
     return done(registrationError ? 'connected_unregistered' : 'connected')
   } catch (error) {

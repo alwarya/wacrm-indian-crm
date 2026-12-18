@@ -61,7 +61,8 @@
     "expand": "Expandir menu",
     "pin": "Manter menu aberto",
     "home": "Início",
-    "breadcrumb": "Trilha de navegação"
+    "breadcrumb": "Trilha de navegação",
+    "payments": "Pagamentos"
   },
   "Header": {
     "dashboard": "Painel",
@@ -606,7 +607,13 @@
       "viewImage": "Ver imagem",
       "expandVideo": "Expandir vídeo",
       "imageAlt": "Imagem compartilhada",
-      "internalNote": "Nota interna · O cliente não vê"
+      "internalNote": "Nota interna · O cliente não vê",
+      "voiceAsText": "Áudio em texto",
+      "photoAsText": "O que há na foto",
+      "gist": "Resumo",
+      "aiMayBeWrong": "Escrito por IA, pode ter erros",
+      "showMore": "Ver mais",
+      "showLess": "Ver menos"
     },
     "mediaViewer": {
       "counter": "{index} de {total}",
@@ -695,7 +702,12 @@
       "tookOver": "Você assumiu esta conversa.",
       "resumed": "IA retomada.",
       "updateError": "Não foi possível atualizar o assistente de IA.",
-      "networkError": "Não foi possível conectar ao servidor."
+      "networkError": "Não foi possível conectar ao servidor.",
+      "summaryTitle": "Resumo da conversa para quem assumir",
+      "summaryWants": "Quer",
+      "summaryTried": "Feito",
+      "summaryMissing": "Falta",
+      "summaryWriting": "Escrevendo um resumo curto desta conversa…"
     },
     "sendError": {
       "sample_template": {
@@ -2344,10 +2356,20 @@
         "description": "A forma mais rápida de conectar. Entre com o Facebook, escolha ou crie sua conta e número do WhatsApp Business, e o FolloUp configura o resto.",
         "button": "Conectar com o Facebook",
         "hint": "Abre o cadastro seguro da Meta. Você volta aqui ao terminar.",
+        "businessApp": {
+          "title": "Já usa o app WhatsApp Business?",
+          "description": "Mantenha seu número e continue usando o app no seu celular. O FolloUp conecta o mesmo número e traz seus contatos e conversas recentes.",
+          "button": "Conectar meu app WhatsApp Business",
+          "hint": "Na janela do Facebook, escolha conectar seu app WhatsApp Business existente e escaneie o código com o app no celular. É preciso a versão 2.24.17 ou mais recente."
+        },
         "result": {
           "connected": {
             "title": "WhatsApp conectado",
             "body": "Seu número está conectado e pronto para enviar e receber mensagens."
+          },
+          "connected_business_app": {
+            "title": "App WhatsApp Business conectado",
+            "body": "Seu número agora funciona no FolloUp e no app do celular. As mensagens enviadas pelo celular também aparecem aqui, e seus contatos e conversas anteriores chegam nos próximos minutos."
           },
           "connected_unregistered": {
             "title": "Conectado, falta um passo",
@@ -3999,7 +4021,13 @@
       "setupLink": "Abrir configurações de faturas",
       "noTaxWithoutGstin": "Nenhum GST é cobrado porque seu negócio não tem GSTIN.",
       "loading": "Carregando…",
-      "failed": "Não foi possível criar a fatura"
+      "failed": "Não foi possível criar a fatura",
+      "followUpLabel": "Lembrar de acompanhar",
+      "followUpTomorrow": "Amanhã",
+      "followUp3Days": "Em 3 dias",
+      "followUpWeek": "Em uma semana",
+      "followUpNone": "Sem lembrete",
+      "followUpHint": "Aparece no Start My Day com este orçamento pronto para reenviar. Se o cliente disser \"mês que vem\", a data muda sozinha."
     },
     "catalogue": {
       "loading": "Carregando produtos…",
@@ -4046,6 +4074,7 @@
       "data-deletion": "Excluir dados",
       "contact": "Contato",
       "features": "Recursos",
+      "blog": "Blog",
       "skillup": "SkillUp"
     },
     "pricing": {
@@ -4074,7 +4103,30 @@
     "footer": {
       "phone": "Telefone",
       "email": "E-mail",
-      "copyright": "© {year} {name}. Todos os direitos reservados."
+      "copyright": "© {year} {name}. Todos os direitos reservados.",
+      "madeInNagpur": "Proudly made in Orange City 🍊 of India"
+    }
+  },
+  "Blog": {
+    "title": "Blog do FolloUp",
+    "subtitle": "Guias simples para lojas, clínicas e cursos que vendem pelo WhatsApp.",
+    "empty": "Os primeiros guias estão a caminho. Volte em breve.",
+    "readMore": "Ler o guia",
+    "minutesRead": "{minutes} min de leitura",
+    "published": "Publicado em {date}",
+    "updated": "Atualizado em {date}",
+    "home": "Início",
+    "breadcrumbLabel": "Trilha de navegação",
+    "by": "Por {author}",
+    "team": "a equipe FolloUp",
+    "englishOnly": "Este artigo está em inglês.",
+    "more": "Mais guias",
+    "allPosts": "Todos os posts",
+    "cta": {
+      "title": "Veja o FolloUp funcionando no seu negócio",
+      "subtitle": "Teste em segundos uma demo pronta para o seu tipo de negócio, ou comece no plano gratuito.",
+      "demo": "Testar a demo",
+      "pricing": "Ver planos"
     }
   },
   "Landing": {
@@ -4083,50 +4135,22 @@
       "login": "Entrar",
       "features": "Recursos",
       "language": "Idioma",
+      "blog": "Blog",
       "skillup": "SkillUp"
     },
     "hero": {
-      "title": "CRM de WhatsApp para empresas indianas",
-      "subtitle": "Uma caixa de entrada do WhatsApp compartilhada para toda a equipe, com cadastro de clientes, transmissões, respostas com IA e faturas com GST. Feito para lojas, clínicas, cursos e serviços na Índia.",
+      "title": "O CRM de WhatsApp que entende áudios e fotos",
+      "subtitle": "Seus clientes mandam um áudio ou uma foto do que querem, muitas vezes à noite. A IA do FolloUp ouve, olha e responde no idioma deles, e passa a conversa para sua equipe quando precisa de uma pessoa.",
       "cta": "Comece grátis",
       "pricing": "Ver preços",
       "note": "Plano gratuito disponível. Funciona com seu próprio número do WhatsApp Business.",
       "demoCta": "Ver uma demo do meu negócio",
       "languages": "Funciona em",
-      "tagline": "Venda mais pelo WhatsApp sem perder nenhum cliente"
+      "tagline": "Pare de interromper o trabalho para ouvir cada áudio."
     },
     "demo": {
       "title": "Veja o FolloUp configurado para o seu negócio",
       "subtitle": "Escolha o tipo de negócio e receba um espaço de exemplo com clientes, conversas e follow-ups em 5 segundos. Sem cadastro."
-    },
-    "features": {
-      "title": "O que o FolloUp faz",
-      "inbox": {
-        "title": "Caixa de entrada compartilhada",
-        "desc": "Todas as conversas em um só lugar. Atribua clientes à equipe e nunca perca uma resposta."
-      },
-      "contacts": {
-        "title": "Clientes e follow-ups",
-        "desc": "Tags, notas, etapas de venda e lembretes para que todo lead receba retorno."
-      },
-      "broadcasts": {
-        "title": "Transmissões",
-        "desc": "Envie ofertas e lembretes aos clientes certos com modelos aprovados pela Meta."
-      },
-      "ai": {
-        "title": "Respostas com IA",
-        "desc": "Responda na hora sobre produtos e preços em inglês, hindi ou marathi, até à noite."
-      },
-      "invoices": {
-        "title": "Faturas com GST no chat",
-        "desc": "Crie uma fatura ou orçamento com GST e envie o PDF na mesma conversa."
-      },
-      "automations": {
-        "title": "Automações",
-        "desc": "Mensagens de boas-vindas, respostas automáticas e formulários do WhatsApp que trabalham por você."
-      },
-      "subtitle": "Tudo o que você precisa para vender pelo WhatsApp, na API oficial do WhatsApp Business Cloud da Meta.",
-      "more": "Ver todos os recursos"
     },
     "steps": {
       "title": "Comece em três passos",
@@ -4144,8 +4168,8 @@
       }
     },
     "cta": {
-      "title": "Pronto para crescer no WhatsApp?",
-      "subtitle": "Comece no plano gratuito e faça upgrade quando a equipe precisar.",
+      "title": "Pronto para parar de cuidar de cada conversa à mão?",
+      "subtitle": "Comece hoje no plano grátis. Mude de plano quando sua equipe precisar.",
       "whatsapp": "Conversar no WhatsApp",
       "whatsappNote": "Dúvidas? Fale conosco no WhatsApp: {phone}"
     },
@@ -4179,7 +4203,7 @@
       "title": "Perguntas frequentes",
       "what": {
         "q": "O que é o FolloUp?",
-        "a": "O FolloUp é um CRM de WhatsApp para pequenas empresas indianas. Sua equipe responde aos clientes em uma caixa de entrada compartilhada, acompanha leads e follow-ups, envia transmissões e cria faturas GST, tudo no WhatsApp."
+        "a": "O FolloUp é um CRM de WhatsApp para pequenos negócios da Índia. Sua equipe responde de uma caixa compartilhada, a IA responde áudios e fotos, os retornos aparecem toda manhã e você pode enviar transmissões, links UPI e notas com GST, tudo no WhatsApp."
       },
       "official": {
         "q": "O FolloUp usa a API oficial do WhatsApp Business?",
@@ -4200,18 +4224,35 @@
       "payments": {
         "q": "Como funcionam os pagamentos?",
         "a": "Os planos são pré-pagos por 1, 3 ou 12 meses e nunca renovam automaticamente. Você pode pagar com UPI, cartão, internet banking ou carteira digital."
+      },
+      "voice": {
+        "q": "O FolloUp responde áudios e fotos do WhatsApp?",
+        "a": "Sim. Com o assistente de IA ativado, o FolloUp ouve os áudios e olha as fotos que seus clientes mandam, e responde no idioma deles. Se a pergunta precisa de uma pessoa, passa a conversa para sua equipe."
+      },
+      "followups": {
+        "q": "Como o FolloUp me ajuda com os retornos?",
+        "a": "O Começar meu dia mostra quem espera resposta e quais retornos vencem hoje. Você também pode ativar um lembrete automático para clientes que estão 24 horas sem responder."
+      },
+      "keepNumber": {
+        "q": "Posso continuar usando meu app WhatsApp Business?",
+        "a": "Sim. Você pode conectar o número que já usa no app WhatsApp Business (versão 2.24.17 ou mais nova). Seu celular continua funcionando e as conversas também chegam ao FolloUp."
+      },
+      "source": {
+        "q": "Consigo ver qual anúncio ou cartaz trouxe um cliente?",
+        "a": "Sim. Crie um QR code ou link para cada origem, e os clientes que escrevem por ele são marcados. Contatos de anúncios do Facebook e do Instagram que abrem o WhatsApp são marcados sozinhos."
       }
     },
     "chat": {
       "initial": "P",
       "name": "Priya Deshmukh",
       "status": "Pedido de bolo · Retorno hoje",
-      "ask": "Consigo um bolo de chocolate de 2 kg para sábado às 17h?",
-      "reply": "Claro! ₹1.400 no total. Enviando o link UPI do sinal de ₹500 👇",
+      "ask": "Esse mesmo modelo, de 2 kg, até as 17h de sábado?",
+      "reply": "Sim, fazemos! ₹1.400 no total. Enviando o link UPI do sinal de ₹500 👇",
       "payTitle": "Pagar sinal de ₹500",
       "payMeta": "UPI · Priya's Cakes",
       "paid": "Pago ✅ Obrigada!",
-      "receipt": "₹500 recebidos · etiqueta Pedido de bolo"
+      "receipt": "₹500 recebidos · etiqueta Pedido de bolo",
+      "voice": "0:24"
     },
     "lead": {
       "label": "Seu número de WhatsApp",
@@ -4262,6 +4303,73 @@
         }
       },
       "cta": "Testar a demo"
+    },
+    "voice": {
+      "eyebrow": "A maior economia de tempo",
+      "title": "Áudios e fotos, respondidos por você",
+      "subtitle": "Muitos clientes preferem falar a digitar, ou só mandam uma foto e perguntam \"tem esse?\". O FolloUp cuida dos dois.",
+      "listen": {
+        "title": "Ouve os áudios",
+        "desc": "Em híndi, marata, inglês ou tudo misturado. Ninguém precisa parar para ouvir a mensagem: a IA entende o que o cliente quer."
+      },
+      "look": {
+        "title": "Olha as fotos",
+        "desc": "Um modelo de bolo, um sári ou uma peça de reposição. A IA vê o que há na foto e responde à pergunta que veio junto."
+      },
+      "reply": {
+        "title": "Responde no idioma do cliente",
+        "desc": "Preço, horário e disponibilidade, com as informações que você deu, no mesmo idioma em que o cliente perguntou."
+      },
+      "handoff": {
+        "title": "Sabe quando chamar você",
+        "desc": "Se a pergunta precisa de uma pessoa, a IA para e passa a conversa para sua equipe com uma nota curta do que aconteceu."
+      },
+      "note": "Ative o assistente de IA em Configurações para usar. Ligue para nós se quiser ajuda na configuração."
+    },
+    "pains": {
+      "title": "Parece familiar? Veja como o FolloUp resolve",
+      "subtitle": "As tarefas que donos de loja ainda fazem à mão no WhatsApp, e como o FolloUp faz por você.",
+      "more": "Ver todos os recursos",
+      "followups": {
+        "pain": "Esqueci de retornar e o cliente comprou na loja ao lado.",
+        "title": "Cada retorno, na hora certa",
+        "fix": "O Começar meu dia mostra quem espera resposta e quem precisa de retorno hoje. Se um cliente novo some, o FolloUp pode mandar um lembrete gentil depois de 24 horas."
+      },
+      "quotes": {
+        "pain": "Mandei o orçamento, o cliente sumiu e ninguém perguntou de novo.",
+        "title": "Orçamentos que não esfriam",
+        "fix": "Envie o orçamento com GST em PDF na mesma conversa e marque um retorno para o dia seguinte. Nessa manhã, o cliente aparece no topo da sua lista."
+      },
+      "night": {
+        "pain": "As mensagens das 23h ficam sem resposta até de manhã.",
+        "title": "Respostas enquanto você dorme",
+        "fix": "A IA responde perguntas sobre produtos e preços a qualquer hora, com seus próprios dados. Se não tiver certeza, para e passa a conversa para sua equipe."
+      },
+      "staff": {
+        "pain": "Todo o histórico do cliente está no celular de um funcionário.",
+        "title": "Uma caixa de entrada para a equipe toda",
+        "fix": "Cada conversa chega ao número da empresa numa caixa compartilhada. Atribua conversas, adicione notas, e nada vai embora quando um funcionário sai."
+      },
+      "ads": {
+        "pain": "Gastamos com anúncios e cartazes, mas não sabemos qual funciona.",
+        "title": "Saiba de onde veio cada cliente",
+        "fix": "Crie um QR code ou link para cada cartaz, balcão ou anúncio. Clientes vindos de anúncios do Facebook e do Instagram são marcados sozinhos."
+      },
+      "payments": {
+        "pain": "Digitar os dados do UPI de novo em cada conversa.",
+        "title": "Receba dentro da conversa",
+        "fix": "Envie um link de pagamento UPI ou uma nota com GST na conversa, e o cliente paga com um toque."
+      },
+      "offers": {
+        "pain": "Mandar uma oferta de festival para 300 clientes, um por um.",
+        "title": "Ofertas de festival de uma vez",
+        "fix": "Escolha os clientes e envie uma oferta aprovada pela Meta para todos. Quem respondeu STOP fica de fora sozinho."
+      },
+      "number": {
+        "pain": "Não quero trocar o número que meus clientes já conhecem.",
+        "title": "Continue com seu app WhatsApp Business",
+        "fix": "Conecte o número que você já usa no app WhatsApp Business. Seu celular continua funcionando e as conversas também chegam ao FolloUp."
+      }
     }
   },
   "LowCredits": {
@@ -4271,8 +4379,8 @@
   },
   "Seo": {
     "home": {
-      "title": "CRM de WhatsApp para empresas indianas | FolloUp",
-      "description": "FolloUp é um CRM de WhatsApp para pequenas empresas indianas: leads, follow-ups e clientes recorrentes na API oficial do WhatsApp Business. Feito em Nagpur."
+      "title": "CRM de WhatsApp na Índia: áudios e retornos | FolloUp",
+      "description": "CRM de WhatsApp para pequenos negócios da Índia. A IA responde áudios e fotos, os retornos aparecem toda manhã e cada cliente tem a origem marcada. Comece grátis."
     },
     "features": {
       "title": "Recursos do CRM de WhatsApp: caixa de entrada e IA | FolloUp",
@@ -4286,7 +4394,11 @@
       "title": "Fale com a FolloUp, CRM de WhatsApp em Nagpur | FolloUp",
       "description": "Fale com a FolloUp, o CRM de WhatsApp para pequenas empresas indianas, com sede em Nagpur. Ligue, mande WhatsApp ou e-mail para ajuda com configuração, cobrança ou conta."
     },
-    "softwareDescription": "CRM de WhatsApp para pequenas empresas indianas: caixa de entrada da equipe, follow-up de leads, transmissões, respostas com IA e faturas GST na API oficial do WhatsApp Business Cloud.",
+    "blog": {
+      "title": "Guias de CRM para WhatsApp para pequenas empresas | FolloUp",
+      "description": "Guias simples para lojas, clínicas e cursos que vendem pelo WhatsApp: follow-ups, áudios, orçamentos, pagamentos e como escolher um CRM para WhatsApp."
+    },
+    "softwareDescription": "CRM de WhatsApp para pequenos negócios da Índia: respostas de IA a áudios e fotos, caixa compartilhada, lembretes de retorno, origem de cada cliente, transmissões, links UPI e notas com GST na API oficial do WhatsApp Business Cloud.",
     "businessDescription": "A FolloUp cria um CRM de WhatsApp para pequenas empresas em Nagpur e em toda a Índia.",
     "priceRange": "Grátis até ₹{high} por mês",
     "skillup": {
@@ -4361,6 +4473,30 @@
     "tipFewer": "Envie menos transmissões. Espaçe por dias, não por horas.",
     "tipTemplates": "Confira os modelos adicionados nos últimos 7 dias e coloque uma linha \"Responda STOP\" nas ofertas.",
     "checkTemplates": "Ver modelos"
+  },
+  "Payments": {
+    "title": "Quem ainda deve",
+    "subtitle": "Links de pagamento e faturas enviados que ainda não foram marcados como pagos.",
+    "totalOwed": "A receber",
+    "customerCount": "{count, plural, =1 {de 1 cliente} other {de # clientes}}",
+    "emptyTitle": "Todos pagaram",
+    "emptyBody": "Quando você envia um link de pagamento UPI ou uma fatura pelo chat, ele aparece aqui até você marcar como pago.",
+    "unknownCustomer": "Cliente",
+    "sinceToday": "Pedido hoje",
+    "sinceDays": "{count, plural, =1 {Aguardando 1 dia} other {Aguardando # dias}}",
+    "customerSaysPaid": "Diz que pagou",
+    "customerSaysPaidHint": "O cliente escreveu que pagou ou enviou um comprovante. Confira seu banco ou app UPI e depois marque como pago.",
+    "sourceInvoice": "Fatura",
+    "sourceLink": "Link de pagamento",
+    "markPaid": "Marcar pago",
+    "cancel": "Tirar da lista",
+    "openChat": "Abrir chat",
+    "markedPaid": "Marcado como pago",
+    "cancelled": "Retirado da lista",
+    "undo": "Desfazer",
+    "updateFailed": "Não foi possível atualizar. Tente de novo.",
+    "loadFailed": "Não foi possível carregar os pagamentos.",
+    "retry": "Tentar de novo"
   },
   "SkillUp": {
     "hero": {

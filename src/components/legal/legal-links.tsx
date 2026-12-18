@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 
-export const LEGAL_PAGES = ["features", "pricing", "skillup", "terms", "privacy", "refund-policy", "data-deletion", "contact"] as const;
+export const LEGAL_PAGES = ["features", "pricing", "blog", "skillup", "terms", "privacy", "refund-policy", "data-deletion", "contact"] as const;
 
-/** Footer links to the public pages: features, pricing and the policies. */
+/** Footer links to the public pages: features, pricing, the blog and the policies. */
 export async function LegalLinks({ className }: { className?: string }) {
   const t = await getTranslations("Legal.nav");
   return (

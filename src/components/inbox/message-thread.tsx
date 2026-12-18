@@ -73,6 +73,7 @@ import {
 } from "./message-composer";
 import { deleteAccountMedia } from "@/lib/storage/upload-media";
 import { TemplatePicker } from "./template-picker";
+import { recordPaymentRequest } from "@/lib/payments/requests";
 import { useApprovedTemplates } from "@/hooks/use-approved-templates";
 import {
   explainSendError,
@@ -236,7 +237,7 @@ export function MessageThread({
   const tTimer = useTranslations("Inbox.sessionTimer");
   const tQuote = useTranslations("Inbox.replyQuote");
 
-  const { user, account, isDemoMode } = useAuth();
+  const { user, account, accountId, isDemoMode } = useAuth();
   const [simModalOpen, setSimModalOpen] = useState(false);
   const [simText, setSimText] = useState("10% discount milega?");
   const [simSending, setSimSending] = useState(false);
@@ -1735,6 +1736,7 @@ export function MessageThread({
         conversationId={conversation.id}
         disabled={conversation.ai_autoreply_disabled ?? false}
         handoffSummary={conversation.ai_handoff_summary}
+        handoverSummary={conversation.handover_summary}
         assignedAgentId={assignedAgentId}
         currentUserId={user?.id}
         onChange={(patch) => {
@@ -1831,7 +1833,22 @@ export function MessageThread({
         open={paymentOpen}
         onOpenChange={setPaymentOpen}
         contactName={displayName}
-        onSendPayment={(text) => {
+        onSendPayment={(text, details) => {
+          // Add it to "who still owes" (Payments) so nobody has to
+          // remember it; staff mark it paid there or from this chat.
+          if (accountId) {
+            void recordPaymentRequest(createClient(), {
+              accountId,
+              userId: user?.id ?? null,
+              contactId: contact.id,
+              conversationId: conversation.id,
+              amount: details.amount,
+              note: details.note,
+              alreadyPaid: details.alreadyPaid,
+            }).then((r) => {
+              if ("error" in r) console.warn("[payments] not recorded:", r.error);
+            });
+          }
           if (isDemoMode || isDemoModeBrowser()) {
             const nowIso = new Date().toISOString();
             onNewMessage({
