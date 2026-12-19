@@ -4380,7 +4380,7 @@
   "Seo": {
     "home": {
       "title": "WhatsApp CRM इंडिया: कोई ग्राहक न छूटे | FolloUp",
-      "description": "FolloUp के काकाजी (Kakaji AI) WhatsApp पर हर पूछताछ का जवाब देते हैं और हर सुबह फॉलो-अप की लिस्ट देते हैं। Official WhatsApp Business API।"
+      "description": "FolloUp के काका (Kaka AI) WhatsApp पर हर पूछताछ का जवाब देते हैं और हर सुबह फॉलो-अप की लिस्ट देते हैं। Official WhatsApp Business API।"
     },
     "features": {
       "title": "WhatsApp CRM की सुविधाएँ: इनबॉक्स, ब्रॉडकास्ट, AI | FolloUp",
@@ -4406,8 +4406,8 @@
       "description": "WhatsApp API, कैटलॉग ऑर्डर, ब्रॉडकास्ट और फॉलो-अप हिंदी में मुफ़्त सीखें। दुकानों, क्लिनिक और बुटीक के लिए।"
     },
     "kakaji": {
-      "title": "काकाजी — Kakaji AI और Kakaji Wala App दुकानों के लिए | FolloUp",
-      "description": "FolloUp के काकाजी (Kakaji AI, Kakaji wala app) से मिलें। काकाजी WhatsApp पर ग्राहकों को जवाब देते हैं और फॉलो-अप रिमाइंडर भेजते हैं।"
+      "title": "काका — Kaka AI और Kaka Wala App दुकानों के लिए | FolloUp",
+      "description": "FolloUp के काका (Kaka AI, Kaka wala app) से मिलें। काका WhatsApp पर ग्राहकों को जवाब देते हैं और फॉलो-अप रिमाइंडर भेजते हैं।"
     }
   },
   "Features": {
@@ -4509,7 +4509,7 @@
       "note": "कोई कोर्स फीस नहीं। कोई साइनअप नहीं। सीधे पाठ पढ़ें और अपनी दुकान में लागू करें।",
       "primaryCta": "पहला पाठ शुरू करें",
       "secondaryCta": "WhatsApp पर डेमो देखें",
-      "teacherIntro": "काकाजी के साथ सीखें — WhatsApp पर दुकान चलाने के आपके भरोसेमंद शिक्षक।"
+      "teacherIntro": "काका के साथ सीखें — WhatsApp पर दुकान चलाने के आपके भरोसेमंद शिक्षक।"
     },
     "listHeading": "सभी 5 पाठ",
     "lessonCount": "5 आसान पाठ",
@@ -4518,7 +4518,7 @@
     "readTime": "3-5 मिनट",
     "readButton": "पढ़ें",
     "backToAll": "सभी पाठों पर वापस जाएं",
-    "keyPointsHeading": "काकाजी की सलाह",
+    "keyPointsHeading": "काका की सलाह",
     "templateHeading": "कॉपी करने के लिए तैयार WhatsApp टेम्पलेट",
     "templateLabel": "WhatsApp टेम्पलेट",
     "copyButton": "टेम्पलेट कॉपी करें",
@@ -4653,7 +4653,7 @@
       "cardTitle": "आटा 10kg · ₹420",
       "cardMeta": "ऑर्डर #1084 · कन्फर्म"
     },
-    "chatSender": "काकाजी"
+    "chatSender": "काका"
   },
   "SiteFooter": {
     "product": "प्रोडक्ट",
@@ -4667,15 +4667,15 @@
     "lesson3": "पाठ 3",
     "whatsappLabel": "WhatsApp पर बात करें",
     "madeInNagpur": "भारत की ऑरेंज सिटी में गर्व से बना 🍊",
-    "kakaji": "काकाजी"
+    "kakaji": "काका"
   },
   "KakajiWidget": {
-    "buttonText": "काकाजी से पूछें",
-    "name": "काकाजी",
+    "buttonText": "काका से पूछें",
+    "name": "काका",
     "byLine": "FolloUp की ओर से",
-    "firstMessage": "नमस्ते, मैं काकाजी हूँ। मैं आपकी दुकान चलाना आसान बना दूँगा। बताइए, आपकी किस चीज़ की दुकान है?",
-    "typing": "काकाजी लिख रहे हैं...",
-    "placeholder": "काकाजी से कुछ भी पूछें",
+    "firstMessage": "नमस्ते, मैं काका हूँ। मैं आपकी दुकान चलाना आसान बना दूँगा। बताइए, आपकी किस चीज़ की दुकान है?",
+    "typing": "काका लिख रहे हैं...",
+    "placeholder": "काका से कुछ भी पूछें",
     "close": "चैट बंद करें",
     "send": "मैसेज भेजें",
     "learnSkillup": "SkillUp पर सीखें",
@@ -4689,13 +4689,13 @@
     }
   },
   "KakajiPage": {
-    "heading": "काकाजी",
+    "heading": "काका",
     "byLine": "FolloUp की ओर से",
     "subtitle": "ऑफिशियल WhatsApp API पर आपकी दुकान के भरोसेमंद साथी।",
-    "intro": "काकाजी दिन-रात ग्राहकों के सवालों का जवाब देते हैं, हर फॉलो-अप याद रखते हैं और विनम्र पेमेंट रिमाइंडर भेजते हैं—ताकि दुकान संभालते हुए आपका एक भी ग्राहक न छूटे।",
+    "intro": "काका दिन-रात ग्राहकों के सवालों का जवाब देते हैं, हर फॉलो-अप याद रखते हैं और विनम्र पेमेंट रिमाइंडर भेजते हैं—ताकि दुकान संभालते हुए आपका एक भी ग्राहक न छूटे।",
     "whatsappCta": "WhatsApp पर डेमो देखें",
     "skillupCta": "SkillUp पर मुफ़्त सीखें",
-    "dutiesHeading": "काकाजी हर दिन आपकी दुकान की मदद कैसे करते हैं",
+    "dutiesHeading": "काका हर दिन आपकी दुकान की मदद कैसे करते हैं",
     "duties": {
       "replies": {
         "title": "सेकंडों में ग्राहकों को जवाब",
@@ -4710,8 +4710,8 @@
         "desc": "FolloUp के अंदर Meta के ऑफिशियल API पर काम करते हैं और ज़रूरत पड़ने पर चैट स्टाफ को सौंप देते हैं।"
       }
     },
-    "chatsHeading": "काकाजी को काम करते देखें",
-    "senderName": "काकाजी",
+    "chatsHeading": "काका को काम करते देखें",
+    "senderName": "काका",
     "chats": {
       "c1": {
         "initial": "श",

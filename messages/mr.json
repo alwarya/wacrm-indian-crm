@@ -4380,7 +4380,7 @@
   "Seo": {
     "home": {
       "title": "WhatsApp CRM इंडिया: एकही ग्राहक सुटू नये | FolloUp",
-      "description": "FolloUp चे काकाजी (Kakaji AI) WhatsApp वर प्रत्येक चौकशीला उत्तर देतात आणि रोज सकाळी फॉलो-अपची यादी देतात. Official WhatsApp Business API."
+      "description": "FolloUp चे काका (Kaka AI) WhatsApp वर प्रत्येक चौकशीला उत्तर देतात आणि रोज सकाळी फॉलो-अपची यादी देतात. Official WhatsApp Business API."
     },
     "features": {
       "title": "WhatsApp CRM ची वैशिष्ट्ये: इनबॉक्स, ब्रॉडकास्ट, AI | FolloUp",
@@ -4406,8 +4406,8 @@
       "description": "WhatsApp API, कॅटलॉग ऑर्डर, ब्रॉडकास्ट आणि फॉलो-अप मोफत शिका. दुकाने, क्लिनिक आणि बुटीकसाठी."
     },
     "kakaji": {
-      "title": "काकाजी — Kakaji AI आणि Kakaji Wala App दुकानांसाठी | FolloUp",
-      "description": "FolloUp चे काकाजी (Kakaji AI, Kakaji wala app) यांना भेटा. काकाजी WhatsApp वर ग्राहकांना उत्तर देतात आणि फॉलो-अप रिमाइंडर पाठवतात."
+      "title": "काका — Kaka AI आणि Kaka Wala App दुकानांसाठी | FolloUp",
+      "description": "FolloUp चे काका (Kaka AI, Kaka wala app) यांना भेटा. काका WhatsApp वर ग्राहकांना उत्तर देतात आणि फॉलो-अप रिमाइंडर पाठवतात."
     }
   },
   "Features": {
@@ -4509,7 +4509,7 @@
       "note": "कोणतीही कोर्स फी नाही. साइनअप नाही. थेट धडा वाचा आणि दुकानात वापरा.",
       "primaryCta": "पहिला धडा सुरू करा",
       "secondaryCta": "WhatsApp वर डेमो पहा",
-      "teacherIntro": "काकाजींसोबत शिका — WhatsApp वर दुकान चालवण्याचे तुमचे विश्वासू शिक्षक."
+      "teacherIntro": "काकांसोबत शिका — WhatsApp वर दुकान चालवण्याचे तुमचे विश्वासू शिक्षक."
     },
     "listHeading": "सर्व 5 धडे",
     "lessonCount": "5 सोपे धडे",
@@ -4518,7 +4518,7 @@
     "readTime": "3-5 मिनिटे",
     "readButton": "वाचा",
     "backToAll": "सर्व धड्यांवर परत जा",
-    "keyPointsHeading": "काकाजींचा सल्ला",
+    "keyPointsHeading": "काकांचा सल्ला",
     "templateHeading": "कॉपी करण्यासाठी तयार WhatsApp टेम्पलेट",
     "templateLabel": "WhatsApp टेम्पलेट",
     "copyButton": "टेम्पलेट कॉपी करा",
@@ -4653,7 +4653,7 @@
       "cardTitle": "पीठ 10kg · ₹420",
       "cardMeta": "ऑर्डर #1084 · कन्फर्म"
     },
-    "chatSender": "काकाजी"
+    "chatSender": "काका"
   },
   "SiteFooter": {
     "product": "प्रोडक्ट",
@@ -4667,15 +4667,15 @@
     "lesson3": "धडा 3",
     "whatsappLabel": "WhatsApp वर बोला",
     "madeInNagpur": "भारताच्या ऑरेंज सिटीमध्ये अभिमानाने बनवलेले 🍊",
-    "kakaji": "काकाजी"
+    "kakaji": "काका"
   },
   "KakajiWidget": {
-    "buttonText": "काकाजींना विचारा",
-    "name": "काकाजी",
+    "buttonText": "काकांना विचारा",
+    "name": "काका",
     "byLine": "FolloUp तर्फे",
-    "firstMessage": "नमस्कार, मी काकाजी आहे. मी तुमचे दुकान चालवणे सोपे करेन. सांगा, तुमचे कशाचे दुकान आहे?",
-    "typing": "काकाजी टाइप करत आहेत...",
-    "placeholder": "काकाजींना काहीही विचारा",
+    "firstMessage": "नमस्कार, मी काका आहे. मी तुमचे दुकान चालवणे सोपे करेन. सांगा, तुमचे कशाचे दुकान आहे?",
+    "typing": "काका टाइप करत आहेत...",
+    "placeholder": "काकांना काहीही विचारा",
     "close": "चॅट बंद करा",
     "send": "मेसेज पाठवा",
     "learnSkillup": "SkillUp वर शिका",
@@ -4689,13 +4689,13 @@
     }
   },
   "KakajiPage": {
-    "heading": "काकाजी",
+    "heading": "काका",
     "byLine": "FolloUp तर्फे",
     "subtitle": "अधिकृत WhatsApp API वर तुमच्या दुकानाचे विश्वासू मदतनीस.",
-    "intro": "काकाजी दिवस-रात्र ग्राहकांच्या प्रश्नांना उत्तर देतात, प्रत्येक फॉलो-अप लक्षात ठेवतात आणि नम्र पेमेंट रिमाइंडर पाठवतात—जेणेकरून दुकान सांभाळताना एकही ग्राहक सुटणार नाही.",
+    "intro": "काका दिवस-रात्र ग्राहकांच्या प्रश्नांना उत्तर देतात, प्रत्येक फॉलो-अप लक्षात ठेवतात आणि नम्र पेमेंट रिमाइंडर पाठवतात—जेणेकरून दुकान सांभाळताना एकही ग्राहक सुटणार नाही.",
     "whatsappCta": "WhatsApp वर डेमो पहा",
     "skillupCta": "SkillUp वर मोफत शिका",
-    "dutiesHeading": "काकाजी रोज तुमच्या दुकानाला कशी मदत करतात",
+    "dutiesHeading": "काका रोज तुमच्या दुकानाला कशी मदत करतात",
     "duties": {
       "replies": {
         "title": "काही सेकंदांत ग्राहकांना उत्तर",
@@ -4710,8 +4710,8 @@
         "desc": "FolloUp मध्ये Meta च्या अधिकृत API वर काम करतात आणि गरज भासल्यास चॅट स्टाफकडे देतात."
       }
     },
-    "chatsHeading": "काकाजी कसे काम करतात ते पहा",
-    "senderName": "काकाजी",
+    "chatsHeading": "काका कसे काम करतात ते पहा",
+    "senderName": "काका",
     "chats": {
       "c1": {
         "initial": "श",

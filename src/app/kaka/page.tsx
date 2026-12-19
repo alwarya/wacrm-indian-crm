@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: t("title"),
     description: t("description"),
-    path: "/kakaji",
+    path: "/kaka",
   });
 }
 
@@ -121,7 +121,7 @@ export default async function KakajiPage() {
         </div>
       </section>
 
-      {/* What Kakaji does for shops */}
+      {/* What Kaka does for shops */}
       <section aria-labelledby="kakaji-duties" className="space-y-5">
         <h2
           id="kakaji-duties"

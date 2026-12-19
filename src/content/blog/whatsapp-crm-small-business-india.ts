@@ -30,7 +30,7 @@ Small business owners who sell on WhatsApp still do these jobs by hand every day
 
 ### 1. Listening to every voice note
 
-Many customers would rather speak than type. A two-minute voice note means stopping work to listen. A good WhatsApp CRM turns voice notes into text, so your staff can read them in seconds. FolloUp's Kakaji (Kakaji AI) can also look at a photo, like a cake design or a spare part, and answer the question that came with it.
+Many customers would rather speak than type. A two-minute voice note means stopping work to listen. A good WhatsApp CRM turns voice notes into text, so your staff can read them in seconds. FolloUp's Kaka (Kaka AI) can also look at a photo, like a cake design or a spare part, and answer the question that came with it.
 
 ### 2. Remembering who to call back
 
@@ -42,7 +42,7 @@ You send a quotation and the customer goes silent. A CRM reminds you the next da
 
 ### 4. Replying to enquiries at night
 
-Enquiries at 11 pm wait till morning, and by then the customer has asked another shop. Kakaji can answer common product and price questions at any hour, from details you give him, and pass the chat to a person when he is not sure.
+Enquiries at 11 pm wait till morning, and by then the customer has asked another shop. Kaka can answer common product and price questions at any hour, from details you give him, and pass the chat to a person when he is not sure.
 
 ### 5. Keeping history when staff change
 
@@ -75,7 +75,7 @@ Typing UPI details again and again is slow, and it is easy to lose track of who 
 
 ## How FolloUp does it
 
-FolloUp is a WhatsApp CRM (a Kakaji wala app) built in Nagpur for Indian small businesses. It runs on Meta's official WhatsApp Cloud API and lets you keep the number you use on the WhatsApp Business app. Kakaji listens to voice notes and looks at photos, replies in Hindi, Marathi or English, and hands the chat to your staff when a person is needed. Start My Day shows who to follow up every morning. Your data is stored on servers in Mumbai.
+FolloUp is a WhatsApp CRM (a Kaka wala app) built in Nagpur for Indian small businesses. It runs on Meta's official WhatsApp Cloud API and lets you keep the number you use on the WhatsApp Business app. Kaka listens to voice notes and looks at photos, replies in Hindi, Marathi or English, and hands the chat to your staff when a person is needed. Start My Day shows who to follow up every morning. Your data is stored on servers in Mumbai.
 
 You can [start on the free plan](/pricing), or [try a demo set up for your type of business](/#demo) in a few seconds.
 `,
