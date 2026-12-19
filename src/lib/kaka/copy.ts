@@ -206,8 +206,10 @@ function planLines(k: KakaKnowledge, lang: KakaLang): string {
   return k.pricing.plans
     .map((p) => {
       if (p.monthlyInr === 0) return `• *${p.name}*: ${formatInr(0)}, ${trial}`
-      const yearly = p.yearlyInr != null ? `, ${per[2]} ${formatInr(p.yearlyInr)} + GST / ${per[1]}` : ''
-      return `• *${p.name}*: ${formatInr(p.monthlyInr)} + GST / ${per[0]}${yearly}`
+      // "+ GST" only once GST is really charged (FolloUp's GSTIN is set).
+      const gst = k.pricing.gstChargedNow ? ' + GST' : ''
+      const yearly = p.yearlyInr != null ? `, ${per[2]} ${formatInr(p.yearlyInr)}${gst} / ${per[1]}` : ''
+      return `• *${p.name}*: ${formatInr(p.monthlyInr)}${gst} / ${per[0]}${yearly}`
     })
     .join('\n')
 }
@@ -236,6 +238,22 @@ export function referralLine(k: KakaKnowledge, lang: KakaLang): string {
   }[lang]
 }
 
+/** Said with every price while FolloUp's GSTIN is not set (checkout charges no GST then). */
+export const GST_NOT_CHARGED_LINE: L = {
+  en: 'No GST is charged for now. If that changes, we\'ll tell you before your next payment. No setup fee. Cancel anytime.',
+  hi: 'अभी कोई GST नहीं लिया जाता। अगर यह बदला, तो अगली पेमेंट से पहले हम आपको बताएँगे। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
+  hl: 'Abhi koi GST nahi liya jaata. Agar ye badla, to agli payment se pehle hum aapko batayenge. Koi setup fee nahi. Kabhi bhi band karein.',
+  mr: 'सध्या कोणताही GST आकारला जात नाही. यात बदल झाला, तर पुढच्या पेमेंटपूर्वी आम्ही तुम्हाला कळवू. सेटअप फी नाही. कधीही बंद करा.',
+}
+
+/** Plans heading while GST is not charged. */
+export const GST_NOT_CHARGED_HEAD: L = {
+  en: 'FolloUp plans (GST not charged currently):',
+  hi: 'FolloUp के प्लान (अभी GST नहीं लिया जाता):',
+  hl: 'FolloUp ke plans (abhi GST nahi liya jaata):',
+  mr: 'FolloUp चे प्लॅन (सध्या GST आकारला जात नाही):',
+}
+
 /** What each plan includes that works today, then GST and message charges. */
 function knownLines(k: KakaKnowledge, lang: KakaLang): string[] {
   const out: string[] = []
@@ -243,12 +261,14 @@ function knownLines(k: KakaKnowledge, lang: KakaLang): string[] {
     if (p.includes.length) out.push(`*${p.name}*: ${p.includes.map((t) => pick(t, lang)).join(', ')}`)
   }
   out.push(
-    {
-      en: 'Prices are plus GST. GST is extra and shown before you pay. No setup fee. Cancel anytime.',
-      hi: 'दाम + GST हैं। GST अलग से, पेमेंट से पहले दिखता है। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
-      hl: 'Daam + GST hain. GST alag se, payment se pehle dikhta hai. Koi setup fee nahi. Kabhi bhi band karein.',
-      mr: 'किमती + GST आहेत. GST वेगळा, पेमेंटपूर्वी दिसतो. सेटअप फी नाही. कधीही बंद करा.',
-    }[lang],
+    (k.pricing.gstChargedNow
+      ? {
+          en: 'Prices are plus GST. GST is extra and shown before you pay. No setup fee. Cancel anytime.',
+          hi: 'दाम + GST हैं। GST अलग से, पेमेंट से पहले दिखता है। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
+          hl: 'Daam + GST hain. GST alag se, payment se pehle dikhta hai. Koi setup fee nahi. Kabhi bhi band karein.',
+          mr: 'किमती + GST आहेत. GST वेगळा, पेमेंटपूर्वी दिसतो. सेटअप फी नाही. कधीही बंद करा.',
+        }
+      : GST_NOT_CHARGED_LINE)[lang],
     {
       en: 'No per-chat charge from FolloUp. Meta\'s template or marketing charges, if any, are extra at actual cost.',
       hi: 'FolloUp का कोई प्रति-चैट चार्ज नहीं। Meta के टेम्पलेट या मार्केटिंग चार्ज, अगर लगें, तो असली क़ीमत पर अलग से।',
@@ -283,7 +303,9 @@ function confirmLine(k: KakaKnowledge, lang: KakaLang): string | null {
 }
 
 export function offerMessage(k: KakaKnowledge, lang: KakaLang): string {
-  const head = { en: 'FolloUp plans:', hi: 'FolloUp के प्लान:', hl: 'FolloUp ke plans:', mr: 'FolloUp चे प्लॅन:' }[lang]
+  const head = (k.pricing.gstChargedNow
+    ? { en: 'FolloUp plans:', hi: 'FolloUp के प्लान:', hl: 'FolloUp ke plans:', mr: 'FolloUp चे प्लॅन:' }
+    : GST_NOT_CHARGED_HEAD)[lang]
   const offers = k.offers.map((o) => `• ${o.fact}`).join('\n')
   return [head, planLines(k, lang), monthsFreeLine(k, lang), ...knownLines(k, lang), offers || null, '', referralLine(k, lang), '', confirmLine(k, lang)]
     .filter((x) => x != null)

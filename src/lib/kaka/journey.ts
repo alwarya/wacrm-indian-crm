@@ -253,7 +253,7 @@ const SLOT_WORDS: Record<CallSlot, RegExp> = {
 
 const FAQ_WORDS: Array<[Exclude<FaqId, 'human'>, RegExp]> = [
   ['referral', /refer|referral|commission|रेफ़रल|रेफरल|कमीशन/u],
-  ['pricing', /price|pricing|plan|kitna|kitne|cost|charge|fees?|rate|daam|paisa lagega|कीमत|किंमत|दाम|प्लान|प्लॅन|कितना|किती|₹|discount|offer|coupon|छूट|ऑफ़र|ऑफर/u],
+  ['pricing', /price|pricing|plan|\bgst\b|kitna|kitne|cost|charge|fees?|rate|daam|paisa lagega|कीमत|किंमत|दाम|प्लान|प्लॅन|कितना|किती|₹|discount|offer|coupon|छूट|ऑफ़र|ऑफर/u],
   ['safety', /\bban\b|block|banned|safe|official|risk|बैन|बॅन|ब्लॉक|सुरक्षित|अधिकृत/u],
   ['payments', /payment|udhaar|udhar|baaki|baki|due|upi|reminder|पेमेंट|उधार|बाकी|रिमाइंडर/u],
   ['followups', /follow|yaad|remind me|फॉलो|याद/u],

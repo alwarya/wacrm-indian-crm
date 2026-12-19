@@ -77,8 +77,11 @@ const OVERPROMISE =
  * configured, or a "never banned" style promise fails the check; the
  * caller then sends the safe "I'll confirm" answer instead.
  */
-/** "GST included", "inclusive of GST", "GST सहित"... Prices are always plus GST. */
+/** "GST included", "inclusive of GST", "GST सहित"... FolloUp prices never include GST. */
 const GST_INCLUDED = /\b(incl(?:\.|uding|udes|usive of)?|with)\s+(?:all\s+)?GST\b|\bGST\s+(?:is\s+)?(?:included|inclusive|incl\.?)\b|GST\s*(?:सहित|समेत|शामिल|के साथ|धरून|सह)|GST\s+ke\s+saath/i
+
+/** "+ GST", "plus GST", "GST extra", "GST alag"... wrong while FolloUp charges no GST. */
+const GST_ADDED = /\+\s*GST\b|\bplus\s+GST\b|\bGST\s+(?:is\s+)?(?:extra|additional|separate)\b|GST\s+(?:alag|अलग|वेगळा)/i
 
 export function checkReply(text: string, k: KakaKnowledge = KAKA_KNOWLEDGE): ReplyCheck {
   const reasons: string[] = []
@@ -91,5 +94,6 @@ export function checkReply(text: string, k: KakaKnowledge = KAKA_KNOWLEDGE): Rep
   if (k.offers.length === 0 && DISCOUNT.test(text)) reasons.push('discount or coupon mentioned')
   if (OVERPROMISE.test(text)) reasons.push('over-promise')
   if (!k.pricing.includesGst && GST_INCLUDED.test(text)) reasons.push('says GST is included')
+  if (!k.pricing.gstChargedNow && GST_ADDED.test(text)) reasons.push('adds GST while none is charged')
   return { ok: reasons.length === 0, reasons }
 }

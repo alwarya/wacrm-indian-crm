@@ -45,15 +45,16 @@ describe('one pricing config, from the owner\'s final facts', () => {
     expect(priceConflicts()).toEqual([])
   })
 
-  it('feeds Kaka, who quotes only these prices and always says plus GST', () => {
+  it('feeds Kaka, who quotes only these prices and says GST is not charged currently', () => {
     expect(KAKA_KNOWLEDGE.pricing.plans.map((p) => p.monthlyInr)).toEqual(SITE.plans.map((p) => p.monthlyInr))
     const allowed = allowedRupeeAmounts()
     for (const p of SITE.plans) expect(allowed.has(p.monthlyInr)).toBe(true)
     for (const old of [1999, 4990, 9990]) expect(allowed.has(old)).toBe(false)
     for (const lang of ['en', 'hi', 'hl', 'mr'] as const) {
       const text = offerMessage(KAKA_KNOWLEDGE, lang)
-      expect(text).toContain('₹499 + GST')
-      expect(text).toContain('₹999 + GST')
+      expect(text).toContain('₹499 /')
+      expect(text).toContain('₹999 /')
+      expect(text).not.toContain('+ GST')
       expect(text).not.toMatch(/muft|\u092e\u0941\u092b\u093c\u094d\u0924|1,999|4,990|9,990|0\.20|20%|months free|महीने फ़्री/i)
       expect(checkReply(text).ok, `${lang}: ${checkReply(text).reasons.join(', ')}`).toBe(true)
     }
@@ -95,6 +96,6 @@ describe('one pricing config, from the owner\'s final facts', () => {
   it('blocks a reply that says GST is included', () => {
     expect(checkReply('Dukaan is ₹499 a month including GST.').ok).toBe(false)
     expect(checkReply('Dukaan ₹499, GST included.').ok).toBe(false)
-    expect(checkReply('Dukaan ₹499 + GST a month.').ok).toBe(true)
+    expect(checkReply('Dukaan ₹499 per month, GST not charged currently.').ok).toBe(true)
   })
 })

@@ -402,6 +402,7 @@ export default function BillingPage() {
                     <dd className="text-foreground">{rupees(confirm.basePaise + gst)}</dd>
                   </div>
                 </dl>
+                {rate > 0 ? null : <p className="text-sm font-medium text-foreground">{t("summaryNoGst")}</p>}
                 <p className="text-sm text-muted-foreground">{t("summaryNote")}</p>
                 <button
                   type="button"

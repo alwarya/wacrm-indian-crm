@@ -403,7 +403,7 @@
       "comingSoon": "곧 제공",
       "credits": {
         "title": "플랜",
-        "desc": "채팅당 요금 없음. Dukaan 월 {dukaan} + GST, Badi Dukaan 월 {badi} + GST.",
+        "desc": "채팅당 요금 없음. Dukaan 월 {dukaan}, Badi Dukaan 월 {badi}. 현재 GST는 부과되지 않습니다.",
         "cta": "요금제 보기"
       },
       "tutorials": {
@@ -3774,7 +3774,7 @@
       "quarterly": "분기",
       "yearly": "연간"
     },
-    "cycleNote": "연간은 12개월 가격을 선불로 냅니다. 가격은 GST 별도입니다.",
+    "cycleNote": "연간은 12개월 가격을 선불로 냅니다. 현재 GST는 부과되지 않습니다.",
     "yearlySaving": "12개월 선불",
     "current": "현재",
     "plan": {
@@ -3838,8 +3838,8 @@
     "invoicePdf": "인보이스 PDF",
     "noPerChat": "FolloUp 채팅당 요금 없음",
     "metaAtCost": "Meta 템플릿·마케팅 요금은 있을 경우 실제 비용 그대로",
-    "gstExtra": "가격에 GST 미포함, GST 별도",
-    "plusGst": " + GST",
+    "gstExtra": "현재 GST는 부과되지 않습니다.",
+    "plusGst": "",
     "trialChatsLeft": "남은 체험 채팅",
     "trialChatsNote": "무료 체험에 고객 채팅 최대 {count}건 포함",
     "chatsThisMonth": "이번 달 채팅",
@@ -3847,7 +3847,8 @@
     "summaryTitle": "결제 전 확인",
     "summaryPrice": "플랜 가격",
     "summaryGst": "GST ({rate}%)",
-    "summaryGstNone": "GST (아직 부과 안 됨)",
+    "summaryGstNone": "GST (현재 부과 안 됨)",
+    "summaryNoGst": "현재는 GST가 부과되지 않습니다. 바뀌게 되면 다음 결제 전에 알려 드리겠습니다.",
     "summaryTotal": "결제 총액",
     "summaryNote": "이 금액만 결제하며 결제 후 추가 요금은 없습니다. 인보이스가 발급됩니다."
   },
@@ -4103,10 +4104,10 @@
     },
     "pricing": {
       "title": "인도 비즈니스를 위한 WhatsApp CRM 요금",
-      "subtitle": "무료 체험으로 시작하세요. 가격은 INR, GST 별도. 설치비 없음, 언제든 해지.",
+      "subtitle": "무료 체험으로 시작하세요. 가격은 INR. 현재 GST는 부과되지 않습니다. 설치비 없음, 언제든 해지.",
       "creditsTitle": "대화 크레딧",
       "creditsDesc": "언제든 충전하세요. 1 크레딧 = {price}. 결제가 완료되면 바로 크레딧이 추가됩니다.",
-      "note1": "플랜은 1개월 또는 12개월 선불이며 자동 갱신되지 않습니다. 결제 전에 GST가 표시됩니다.",
+      "note1": "플랜은 1개월 또는 12개월 선불이며 자동 갱신되지 않습니다. 결제 전에 전체 금액이 표시됩니다.",
       "note2": "설치비 없음. 언제든 해지할 수 있고, 결제한 기간이 끝날 때까지 이용할 수 있습니다.",
       "note3": "UPI, 카드, 인터넷 뱅킹, 지갑으로 안전하게 결제하세요.",
       "refundLink": "환불 및 취소 정책 보기",
@@ -4128,9 +4129,9 @@
       "charges1": "FolloUp는 채팅당 요금을 받지 않습니다.",
       "charges2": "고객 24시간 창 안에서 Kaka가 보내는 답장은 플랜에 포함됩니다.",
       "charges3": "Meta 템플릿·마케팅 메시지 요금이 있으면 실제 비용 그대로 별도 청구되며, FolloUp은 마진을 붙이지 않습니다.",
-      "charges4": "GST는 별도입니다. 결제 전에 표시되며 인보이스가 발급됩니다.",
+      "charges4": "현재는 GST가 부과되지 않습니다. 바뀌게 되면 다음 결제 전에 알려 드리겠습니다. 모든 결제에 인보이스가 발급됩니다.",
       "freeTrial": "{days}일 무료 체험. 카드 불필요.",
-      "payYearly": "12개월분 {total} + GST를 한 번에 결제.",
+      "payYearly": "12개월분 {total}를 한 번에 결제.",
       "payMonthly": "월 선불. 자동 갱신 없음."
     },
     "footer": {
@@ -4421,7 +4422,7 @@
     },
     "pricing": {
       "title": "인도 WhatsApp CRM 요금, 무료 체험 | FolloUp",
-      "description": "FolloUp WhatsApp CRM 요금(INR): {days}일 무료 체험, Dukaan 월 {dukaan} + GST, Badi Dukaan 월 {badi} + GST. 설치비·채팅당 요금·자동 갱신 없음."
+      "description": "FolloUp WhatsApp CRM 요금(INR): {days}일 무료 체험, Dukaan 월 {dukaan}, Badi Dukaan 월 {badi}. 현재 GST는 부과되지 않습니다. 설치비·채팅당 요금·자동 갱신 없음."
     },
     "contact": {
       "title": "FolloUp 문의, 나그푸르의 WhatsApp CRM | FolloUp",
@@ -4562,7 +4563,7 @@
     "nextLesson": "Next Lesson",
     "bottom": {
       "headline": "Learned it? Now apply it in your shop.",
-      "copy": "FolloUp 월 ₹499 + GST 정액. FolloUp 채팅당 요금 없음. Meta 요금은 있을 경우 실제 비용 그대로.",
+      "copy": "FolloUp 월 ₹499 정액. 현재 GST는 부과되지 않습니다. FolloUp 채팅당 요금 없음. Meta 요금은 있을 경우 실제 비용 그대로.",
       "cta": "Get a demo on WhatsApp"
     },
     "lessons": {

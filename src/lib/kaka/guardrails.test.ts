@@ -13,9 +13,19 @@ import { KAKA_KNOWLEDGE, allowedRupeeAmounts } from './knowledge'
 
 describe('checkReply', () => {
   it('passes prices that are in the knowledge config', () => {
-    expect(checkReply('Dukaan plan ₹499 + GST mahina, ya ₹5,988 + GST saal.').ok).toBe(true)
+    expect(checkReply('Dukaan plan ₹499 mahina, ya ₹5,988 saal.').ok).toBe(true)
     expect(checkReply('Dukaan plan ₹4,990 saal.').ok).toBe(false)
     expect(checkReply('Badi Dukaan is Rs. 999 a month').ok).toBe(true)
+  })
+
+  it('blocks "+ GST" while FolloUp charges no GST, and allows it once GST is charged', () => {
+    const noGst = { ...KAKA_KNOWLEDGE, pricing: { ...KAKA_KNOWLEDGE.pricing, gstChargedNow: false } }
+    const withGst = { ...KAKA_KNOWLEDGE, pricing: { ...KAKA_KNOWLEDGE.pricing, gstChargedNow: true } }
+    for (const t of ['Dukaan ₹499 + GST a month.', 'Dukaan is ₹499 plus GST.', 'GST is extra.', 'Daam ₹499, GST alag.']) {
+      expect(checkReply(t, noGst).ok, t).toBe(false)
+    }
+    expect(checkReply('Dukaan ₹499 per month, GST not charged currently.', noGst).ok).toBe(true)
+    expect(checkReply('Dukaan ₹499 + GST a month.', withGst).ok).toBe(true)
   })
 
   it('blocks any amount that is not in the config', () => {

@@ -138,13 +138,26 @@ describe('demo and offer', () => {
 })
 
 describe('pricing and offer questions', () => {
+  it('answers a typed GST question with the price and "GST not charged currently"', async () => {
+    const { last } = await run([say('Hi'), tap('k1:lang:en'), tap('k1:biz:kirana'), say('Is GST included?')])
+    const text = bodies(last)
+    expect(text).toContain('FolloUp plans (GST not charged currently):')
+    expect(text).toContain('₹499 / a month')
+    expect(text).toContain("No GST is charged for now. If that changes, we'll tell you before your next payment.")
+    expect(text).not.toContain('+ GST')
+  })
+
   it('answers a typed price question from the knowledge config', async () => {
     const { last } = await run([...TO_MENU, say('kitna paisa lagega mahine ka?')])
     const text = bodies(last)
     for (const p of KAKA_KNOWLEDGE.pricing.plans) expect(text).toContain(p.name)
-    expect(text).toContain('₹499 + GST')
-    expect(text).toContain('₹5,988 + GST')
-    expect(text).toContain('₹11,988 + GST')
+    // No GSTIN yet, so no GST is charged: prices alone, never "+ GST".
+    expect(text).toContain('₹499 / mahina')
+    expect(text).toContain('₹5,988 / saal')
+    expect(text).toContain('₹11,988 / saal')
+    expect(text).toContain('abhi GST nahi liya jaata')
+    expect(text).toContain('Agar ye badla, to agli payment se pehle hum aapko batayenge.')
+    expect(text).not.toContain('+ GST')
     expect(text).not.toMatch(/mahine free|muft/i)
     // Features that are not live yet are not promised; Kaka will confirm them.
     expect(text).toMatch(/confirm/i)
