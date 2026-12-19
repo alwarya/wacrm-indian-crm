@@ -8,6 +8,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import LANDING_V2_COPY from "@/components/landing/v2/copy.json";
 import { LandingV2 } from "@/components/landing/v2/landing-v2";
 import { KakajiChatWidget } from "@/components/kakaji/kakaji-chat-widget";
+import { KakajiIntroSection } from "@/components/kakaji/kakaji-intro-section";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { DEMO_COOKIE_NAME, isDemoEnvForced, isSupabaseConfigured } from "@/lib/demo/mode";
 import { PLANS } from "@/lib/billing/plans";
@@ -28,13 +29,23 @@ const FAQ_COUNT = [0, 1, 2, 3, 4, 5] as const;
  * dashboard; everyone else — customers, Meta, payment-gateway reviewers
  * — sees what FolloUp is and who runs it.
  */
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ preview?: string }>;
+}) {
+  const sp = await searchParams;
   const demo = (await cookies()).get(DEMO_COOKIE_NAME)?.value === "1";
-  if (isDemoEnvForced() || !isSupabaseConfigured() || demo) redirect("/dashboard");
-  const {
-    data: { user },
-  } = await (await createClient()).auth.getUser();
-  if (user) redirect("/dashboard");
+  const isDev = process.env.NODE_ENV === "development";
+  if (sp.preview !== "1" && (isDemoEnvForced() || (!isDev && (demo || !isSupabaseConfigured())))) {
+    redirect("/dashboard");
+  }
+  if (isSupabaseConfigured()) {
+    const {
+      data: { user },
+    } = await (await createClient()).auth.getUser();
+    if (user) redirect("/dashboard");
+  }
 
   const tSeo = await getTranslations("Seo");
   const format = await getFormatter();
@@ -109,7 +120,10 @@ export default async function HomePage() {
     <>
       <GoogleTagManager />
       <MicrosoftClarity />
-      <LandingV2 locale={locale} />
+      <LandingV2
+        locale={locale}
+        kakajiSlot={<KakajiIntroSection headingAs="h2" embedded />}
+      />
       <SiteFooter bottomSpaceForWa />
       <KakajiChatWidget />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structuredData) }} />

@@ -5,6 +5,8 @@ import Link from "next/link";
 import { ArrowRight, MessageCircle, Send, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { WHATSAPP_DEMO_URL } from "@/lib/legal/business";
+
 import { KakajiAvatar } from "./kakaji-avatar";
 
 interface WidgetMessage {
@@ -13,7 +15,7 @@ interface WidgetMessage {
   text: string;
 }
 
-const WHATSAPP_URL = "https://wa.me/919699626418";
+const WHATSAPP_URL = WHATSAPP_DEMO_URL;
 
 /**
  * Public-facing Ask Kakaji chat widget mounted on marketing and SkillUp pages.
