@@ -133,19 +133,23 @@ const EX=[
  fill(0);if(RM){run(0);return}
  new IntersectionObserver(es=>es.forEach(en=>{vis=en.isIntersecting;if(vis){clr();fill(cur);run(cur)}else clr()}),{threshold:.3}).observe(scr)})();
 
-/* ---- what you get: outcome cards ---- */
-const OC=[
- ['<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',"Every enquiry answered instantly",'<div class="m">Price kya hai?</div><div class="m me">₹300. Aaj 6 PM free hai.</div><span class="mt" data-k="ocm0">⚡ Instant reply</span>'],
- ['<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>',"Follow-up never forgotten",'<div class="cardm"><span class="ic" style="background:#FFF4D6">⏰</span>Rahul · follow-up 10 AM</div><span class="mt" data-k="ocm1">On your list every morning</span>'],
- ['<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',"Reminders sent automatically",'<div class="m me">Reminder: kal 10:30 AM appointment 🙂</div><span class="mt" data-k="ocm2">✓✓ Delivered</span>'],
- ['<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15 9a4 4 0 010 6M18 6a8 8 0 010 12"/>',"Offers sent to old customers",'<div class="m me">🎉 Diwali offer: 20% off this week</div><span class="mt" data-k="ocm3">Only to opted-in customers</span>'],
- ['<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2h6l1-2h5"/>',"All chats in one place",'<div class="avs"><i style="background:#F9DC8B">R</i><i style="background:#BDEBCB">S</i><i style="background:#BFE3F7">A</i><b data-k="ocm4">One inbox, whole team</b></div>'],
- ['<path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-2.5z"/>',"Setup done for you",'<div class="cardm ok"><span class="ic" style="background:#25D366;color:#fff">✓</span><span data-k="occ5">WhatsApp number connected</span></div><span class="mt" data-k="ocm5">We set it up on one call</span>']];
-$("#ocRow").innerHTML=OC.map(([i,t,v],k)=>'<article class="oc" style="--d:'+(k%3*.12)+'s"><div class="oc-top"><div class="oci">'+svg(i)+'</div><h3 data-k="oc'+k+'">'+t+'</h3><span class="ck">'+tick+'</span></div><div class="ocv" aria-hidden="true">'+v+'</div></article>').join("");
-
-const ro2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro2.unobserve(e.target)}}),{threshold:.05});
-$$(".oc").forEach(e=>RM?e.classList.add("in"):ro2.observe(e));
-(()=>{const row=$("#ocRow"),pd=$("#ocDots");pd.innerHTML=OC.map(()=>'<i></i>').join("");const ds=[...pd.children];const upd=()=>{const w=row.firstElementChild.offsetWidth+14;const i=Math.min(OC.length-1,Math.round(row.scrollLeft/w));ds.forEach((d,k)=>d.classList.toggle("on",k===i))};row.addEventListener("scroll",upd,{passive:true});upd()})();
+/* ---- what you get: outcome cards (keep SSR cards directly so all 6 are visible immediately) ---- */
+(()=>{
+  const row=$("#ocRow"),pd=$("#ocDots");
+  if(!row||!pd)return;
+  const cards=[...row.querySelectorAll(".oc")];
+  pd.innerHTML=cards.map(()=>'<i></i>').join("");
+  const ds=[...pd.children];
+  const upd=()=>{
+    if(!cards.length)return;
+    const step=cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:(cards[0].offsetWidth+14);
+    const i=Math.max(0,Math.min(cards.length-1,Math.round(row.scrollLeft/Math.max(1,step))));
+    ds.forEach((d,k)=>d.classList.toggle("on",k===i));
+  };
+  row.addEventListener("scroll",upd,{passive:true});
+  window.addEventListener("resize",upd,{passive:true});
+  upd();
+})();
 
 /* count up */
 const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cu.unobserve(e.target);e.target.querySelectorAll(".num").forEach(n=>{if(n.dataset.n==null)return;const to=+n.dataset.n,x=n.dataset.x||"";if(RM){n.textContent=to.toLocaleString("en-IN")+x;return}const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/900);n.textContent=Math.round(to*(1-(1-p)**3)).toLocaleString("en-IN")+x;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.4});
