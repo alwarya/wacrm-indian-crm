@@ -76,7 +76,10 @@ describe("landing pricing and referral copy", () => {
     expect(all).not.toMatch(/2 months free|2 mahine free|2 महीने फ़्री|2 महिने मोफत/i);
     expect(all).not.toContain("₹0.20");
     expect(all).not.toContain("Kakaji");
-    for (const l of langs) expect(LANDING_V2_MARKUP[l]).toContain("₹499/month + GST");
+    for (const l of langs) expect(LANDING_V2_MARKUP[l]).toContain("₹499/month. Flat.");
+    // No GST is charged until FolloUp's GSTIN is added, so no "+ GST" anywhere on the page.
+    expect(all).not.toContain("+ GST");
+    expect(all).not.toContain("%2B%20GST");
   });
 
   it("never uses the word loot in any language", () => {

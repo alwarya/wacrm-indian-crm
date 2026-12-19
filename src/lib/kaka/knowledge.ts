@@ -15,6 +15,7 @@
 // ============================================================
 
 import { AFTER_TRIAL, REFERRAL_LIVE, SITE, SUPPORT, TERMS, TRIAL_DAYS, type SitePlanId, type Text3 } from '@/lib/pricing/config'
+import { BUSINESS } from '@/lib/legal/business'
 
 export interface KakaPlan {
   id: SitePlanId
@@ -52,8 +53,14 @@ export interface KakaKnowledge {
     /** Where these numbers were taken from, for whoever edits this file. */
     source: string
     plans: KakaPlan[]
-    /** Prices never include GST: Kaka always says "plus GST", never "GST included". */
+    /** Prices never include GST: Kaka never says "GST included". */
     includesGst: false
+    /**
+     * True only once FolloUp's own GSTIN is set (BUSINESS.gstin), which is
+     * also when checkout starts adding GST. Until then Kaka quotes the price
+     * alone and says GST is not charged currently, never "+ GST".
+     */
+    gstChargedNow: boolean
     /** Message charges in one plain English line, as the owner set them. */
     messageCharges: string
     /** No setup fee. */
@@ -112,6 +119,7 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
       notLiveYet: notLive(p.features),
     })),
     includesGst: false,
+    gstChargedNow: Boolean(BUSINESS.gstin),
     messageCharges:
       'No per-chat charge from FolloUp. Kaka\'s replies inside the 24 hour customer window are included in the plan. ' +
       'Meta\'s template or marketing message charges, if any, are extra at actual cost; FolloUp adds no markup.',
@@ -146,8 +154,18 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     { id: 'no_unofficial', fact: 'FolloUp never uses unofficial WhatsApp tools, QR-code web login or number scraping.' },
     { id: 'meta_approval', fact: 'Template messages need Meta\'s approval before they can be sent.' },
     { id: 'window_24h', fact: 'Free replies can be sent only within 24 hours of the customer\'s last message. After that, only approved templates can be sent.' },
-    { id: 'no_yearly_discount', fact: 'Yearly is 12 months\' price paid upfront, plus GST. There is no yearly discount.' },
-    { id: 'gst', fact: 'All prices are plus GST. GST is never included in the price. Checkout shows the GST before payment, and an invoice is given.' },
+    {
+      id: 'no_yearly_discount',
+      fact: BUSINESS.gstin
+        ? 'Yearly is 12 months\' price paid upfront, plus GST. There is no yearly discount.'
+        : 'Yearly is 12 months\' price paid upfront. There is no yearly discount.',
+    },
+    {
+      id: 'gst',
+      fact: BUSINESS.gstin
+        ? 'All prices are plus GST. GST is never included in the price. Checkout shows the GST before payment, and an invoice is given.'
+        : 'GST is not charged currently: FolloUp is not registered under GST yet. Quote the price alone, never "+ GST" and never "GST included". No GST is charged for now. If that changes, FolloUp will tell the customer before their next payment. An invoice is given.',
+    },
     { id: 'trial', fact: `The Free plan is a ${TRIAL_DAYS} day free trial with no card needed, for demo and trial only.` },
     { id: 'after_trial', fact: AFTER_TRIAL.en },
     { id: 'human_hours', fact: `Kaka replies 24 x 7 on WhatsApp. The team replies ${SUPPORT.humanHours.en}. ${SUPPORT.sunday.en} No instant human support outside these hours.` },

@@ -20,12 +20,14 @@ function bullets(items: Array<{ fact: string }>): string {
 }
 
 function factsBlock(k: KakaKnowledge): string {
+  // "+ GST" only once FolloUp's GSTIN is set and checkout really adds it.
+  const gst = k.pricing.gstChargedNow ? ' + GST' : ''
   const plans = k.pricing.plans
     .map((p) => {
       if (p.monthlyInr === 0) return `- ${p.name}: ${formatInr(0)}. ${p.forWho.en}`
-      const yearly = p.yearlyInr != null ? `, or ${formatInr(p.yearlyInr)} + GST for 12 months paid upfront` : ''
+      const yearly = p.yearlyInr != null ? `, or ${formatInr(p.yearlyInr)}${gst} for 12 months paid upfront` : ''
       const free = yearlyMonthsFree(p)
-      return `- ${p.name}: ${formatInr(p.monthlyInr)} + GST a month${yearly}${free ? ` (${free} months free on yearly)` : ''}. ${p.forWho.en}`
+      return `- ${p.name}: ${formatInr(p.monthlyInr)}${gst} a month${yearly}${free ? ` (${free} months free on yearly)` : ''}. ${p.forWho.en}`
     })
     .join('\n')
   const includes = k.pricing.plans
@@ -38,18 +40,27 @@ function factsBlock(k: KakaKnowledge): string {
   if (k.handoff.replyHours == null) unknown.push('the team\'s working hours')
 
   return [
-    'PLANS (the only prices that exist; every price is plus GST):',
+    k.pricing.gstChargedNow
+      ? 'PLANS (the only prices that exist; every price is plus GST):'
+      : 'PLANS (the only prices that exist; GST is not charged currently):',
     plans,
     '',
     'WHAT EACH PLAN INCLUDES (only these; never add to them):',
     includes,
     '',
     'GST, CHARGES AND TERMS:',
-    '- Prices do not include GST. GST is extra. Always say "plus GST" with a price. Never say GST is included.',
-    '- Checkout shows the GST amount before payment. An invoice is given.',
+    ...(k.pricing.gstChargedNow
+      ? [
+          '- Prices do not include GST. GST is extra. Always say "plus GST" with a price. Never say GST is included.',
+          '- Checkout shows the GST amount before payment. An invoice is given.',
+        ]
+      : [
+          '- GST is not charged currently, because FolloUp is not registered under GST yet. Quote the price alone, for example "₹499 per month, GST not charged currently". Never write "+ GST", "plus GST", "GST extra" or "GST included".',
+          '- If asked about GST, say: "No GST is charged for now. If that changes, we\'ll tell you before your next payment." An invoice is given for every payment.',
+        ]),
     `- ${k.pricing.messageCharges}`,
     '- No setup fee. Cancel anytime; access continues till the end of the paid period.',
-    '- Yearly is 12 months\' price paid upfront, plus GST. There is no yearly discount; never promise one.',
+    `- Yearly is 12 months' price paid upfront${k.pricing.gstChargedNow ? ', plus GST' : ''}. There is no yearly discount; never promise one.`,
     '',
     'SUPPORT:',
     `- Kaka replies ${k.handoff.kakaHours}.`,

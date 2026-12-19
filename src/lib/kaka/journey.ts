@@ -9,14 +9,16 @@
 // without sending a real message.
 //
 // Journey:
-//   new → welcome + language list → business type list → main menu
-//   main menu: [See live demo] [Pricing] [Talk to a person]
-//   demo → sample enquiry → [See the offer] [Main menu] [Talk to a person]
-//   offer/pricing → plans + referral → [Start onboarding] [Book a call] [Ask a question]
-//   ask → topic list (10 rows) or typed question → answer → [Start onboarding] [Book a call] [Main menu]
-//   start onboarding / book a call → name → (shop type) → city → consent
+//   new → welcome + language list → (warm ack) business type list → main menu
+//   main menu: [See a demo] [See the price] [Talk to a person]
+//   demo → customer bubble, Kaka bubble (matched to the shop type), benefit → [See the price] [Start free]
+//   price → one recommendation → [Start free] [See all plans] [Talk to a person]
+//   all plans → full comparison + referral → [Start free] [Book a call] [Ask a question]
+//   ask → topic list (10 rows) or typed question → answer → [Start free] [Ask a question]
+//   start free / book a call → name → (shop type) → city → say it back + consent
 //     → (call: time of day) → done
 // Typed "menu", "back", "human", "language", STOP and START work anywhere.
+// Saying Hi again mid-way re-welcomes and picks up the open question.
 // ============================================================
 
 import {
@@ -27,6 +29,7 @@ import {
   ASK_NAME,
   BIZ_IDS,
   BIZ_LABELS,
+  ASK_NAME_CALL,
   BUTTONS,
   CITY_INVALID,
   CONSENT_UNCLEAR,
@@ -35,11 +38,16 @@ import {
   FAQ_PROMPT,
   FOOTER,
   HUMAN_HOLDING,
+  LANG_ACK,
+  LANG_HELP,
   LANG_PICK_LABEL,
   LANG_SET,
   NAME_INVALID,
   OFFER_NEXT,
   RESTARTED,
+  RESUME_BUSINESS,
+  RESUME_LANG,
+  REWELCOME,
   SENSITIVE,
   STALE_BUTTON,
   STOPPED,
@@ -47,9 +55,9 @@ import {
   TIMEOUT_RESUME,
   TOO_MANY,
   UNSURE,
+  askBusinessByName,
   askCity,
-  demoGroup,
-  demoMessage,
+  demoMessages,
   faqAnswer,
   handoffMessage,
   leadDoneCall,
@@ -57,6 +65,8 @@ import {
   leadNoConsent,
   mainMenu,
   offerMessage,
+  reflectBack,
+  shortPricing,
   welcome,
   type BizId,
   type FaqId,
@@ -82,6 +92,7 @@ export type KakaStep =
   | 'menu'
   | 'demo'
   | 'offer'
+  | 'plans'
   | 'faq'
   | 'answered'
   | 'ask_name'
@@ -253,7 +264,7 @@ const SLOT_WORDS: Record<CallSlot, RegExp> = {
 
 const FAQ_WORDS: Array<[Exclude<FaqId, 'human'>, RegExp]> = [
   ['referral', /refer|referral|commission|रेफ़रल|रेफरल|कमीशन/u],
-  ['pricing', /price|pricing|plan|kitna|kitne|cost|charge|fees?|rate|daam|paisa lagega|कीमत|किंमत|दाम|प्लान|प्लॅन|कितना|किती|₹|discount|offer|coupon|छूट|ऑफ़र|ऑफर/u],
+  ['pricing', /price|pricing|plan|\bgst\b|kitna|kitne|cost|charge|fees?|rate|daam|paisa lagega|कीमत|किंमत|दाम|प्लान|प्लॅन|कितना|किती|₹|discount|offer|coupon|छूट|ऑफ़र|ऑफर/u],
   ['safety', /\bban\b|block|banned|safe|official|risk|बैन|बॅन|ब्लॉक|सुरक्षित|अधिकृत/u],
   ['payments', /payment|udhaar|udhar|baaki|baki|due|upi|reminder|पेमेंट|उधार|बाकी|रिमाइंडर/u],
   ['followups', /follow|yaad|remind me|फॉलो|याद/u],
@@ -289,8 +300,13 @@ function bizLabel(state: KakaState, lang: KakaLang): string | null {
   return null
 }
 
-function signupUrl(k: KakaKnowledge, phone10: string | null | undefined): string {
-  return phone10 ? `${k.persona.signupUrl}?phone=${phone10}` : k.persona.signupUrl
+/**
+ * The plain signup link. It never carries the owner's phone number: a
+ * link in a chat can be forwarded or screenshotted. (Matching the signup
+ * to this lead would need a short code, which signup doesn't support yet.)
+ */
+function signupUrl(k: KakaKnowledge): string {
+  return k.persona.signupUrl
 }
 
 function langList(lang: KakaLang, body: string): OutMessage {
@@ -302,64 +318,85 @@ function langList(lang: KakaLang, body: string): OutMessage {
   }
 }
 
-function businessList(lang: KakaLang): OutMessage {
+function businessList(lang: KakaLang, body: string = ASK_BUSINESS[lang]): OutMessage {
   return {
     kind: 'list',
-    body: ASK_BUSINESS[lang],
+    body,
     buttonLabel: BUTTONS.shopType[lang],
     rows: BIZ_IDS.map((b) => ({ id: id('biz', b), title: BIZ_LABELS[b][lang] })),
-    footer: FOOTER[lang],
   }
 }
 
-function menuButtons(state: KakaState, lang: KakaLang): OutMessage {
+function menuButtons(state: KakaState, lang: KakaLang, intro?: string): OutMessage {
+  const body = mainMenu(bizLabel(state, lang))[lang]
   return {
     kind: 'buttons',
-    body: mainMenu(bizLabel(state, lang))[lang],
+    body: intro ? `${intro}\n${body}` : body,
     buttons: [
       { id: id('go', 'demo'), title: BUTTONS.demo[lang] },
       { id: id('go', 'offer'), title: BUTTONS.pricing[lang] },
       { id: id('nav', 'human'), title: BUTTONS.human[lang] },
     ],
-    footer: FOOTER[lang],
   }
 }
 
-function demoButtons(state: KakaState, lang: KakaLang): OutMessage {
-  return {
-    kind: 'buttons',
-    body: demoMessage(demoGroup(state.business))[lang],
-    buttons: [
-      { id: id('go', 'offer'), title: BUTTONS.offer[lang] },
-      { id: id('nav', 'menu'), title: BUTTONS.menu[lang] },
-      { id: id('nav', 'human'), title: BUTTONS.human[lang] },
-    ],
-    footer: FOOTER[lang],
-  }
-}
-
-function offerMessages(k: KakaKnowledge, lang: KakaLang): OutMessage[] {
+/** Two short bubbles and one benefit line, matched to the shop type. */
+function demoBubbles(state: KakaState, lang: KakaLang): OutMessage[] {
+  const d = demoMessages(state.business)
   return [
-    { kind: 'text', body: offerMessage(k, lang) },
-    nextStepButtons(lang, OFFER_NEXT[lang], 'ask'),
+    { kind: 'text', body: d.customer[lang] },
+    { kind: 'text', body: d.reply[lang] },
+    {
+      kind: 'buttons',
+      body: d.benefit[lang],
+      buttons: [
+        { id: id('go', 'offer'), title: BUTTONS.pricing[lang] },
+        { id: id('go', 'onb'), title: BUTTONS.startFree[lang] },
+      ],
+    },
   ]
 }
 
-function nextStepButtons(lang: KakaLang, body: string, third: 'ask' | 'menu'): OutMessage {
+/** Price: one recommendation first; the full comparison only on "See all plans". */
+function pricingButtons(k: KakaKnowledge, lang: KakaLang): OutMessage {
   return {
     kind: 'buttons',
-    body,
+    body: shortPricing(k, lang),
     buttons: [
-      { id: id('go', 'onb'), title: BUTTONS.startOnboarding[lang] },
-      { id: id('go', 'call'), title: BUTTONS.bookCall[lang] },
-      third === 'ask'
-        ? { id: id('go', 'ask'), title: BUTTONS.ask[lang] }
-        : { id: id('nav', 'menu'), title: BUTTONS.menu[lang] },
+      { id: id('go', 'onb'), title: BUTTONS.startFree[lang] },
+      { id: id('go', 'plans'), title: BUTTONS.allPlans[lang] },
+      { id: id('nav', 'human'), title: BUTTONS.human[lang] },
     ],
-    footer: FOOTER[lang],
   }
 }
 
+function allPlansMessages(k: KakaKnowledge, lang: KakaLang): OutMessage[] {
+  return [
+    { kind: 'text', body: offerMessage(k, lang) },
+    {
+      kind: 'buttons',
+      body: OFFER_NEXT[lang],
+      buttons: [
+        { id: id('go', 'onb'), title: BUTTONS.startFree[lang] },
+        { id: id('go', 'call'), title: BUTTONS.bookCall[lang] },
+        { id: id('go', 'ask'), title: BUTTONS.ask[lang] },
+      ],
+    },
+  ]
+}
+
+function afterAnswerButtons(lang: KakaLang): OutMessage {
+  return {
+    kind: 'buttons',
+    body: AFTER_ANSWER[lang],
+    buttons: [
+      { id: id('go', 'onb'), title: BUTTONS.startFree[lang] },
+      { id: id('go', 'ask'), title: BUTTONS.ask[lang] },
+    ],
+  }
+}
+
+/** The topic list is "first help", so it is the one list that shows the menu / person hint. */
 function faqList(lang: KakaLang): OutMessage {
   return {
     kind: 'list',
@@ -377,7 +414,6 @@ function consentButtons(lang: KakaLang, body = ASK_CONSENT[lang]): OutMessage {
     buttons: [
       { id: id('consent', 'yes'), title: BUTTONS.consentYes[lang] },
       { id: id('consent', 'no'), title: BUTTONS.consentNo[lang] },
-      { id: id('nav', 'menu'), title: BUTTONS.menu[lang] },
     ],
   }
 }
@@ -391,7 +427,6 @@ function slotButtons(lang: KakaLang): OutMessage {
       { id: id('slot', 'afternoon'), title: BUTTONS.afternoon[lang] },
       { id: id('slot', 'evening'), title: BUTTONS.evening[lang] },
     ],
-    footer: FOOTER[lang],
   }
 }
 
@@ -399,22 +434,22 @@ function unsureButtons(lang: KakaLang): OutMessage {
   return {
     kind: 'buttons',
     body: UNSURE[lang],
-    buttons: [
-      { id: id('nav', 'human'), title: BUTTONS.human[lang] },
-      { id: id('nav', 'menu'), title: BUTTONS.menu[lang] },
-    ],
+    buttons: [{ id: id('nav', 'human'), title: BUTTONS.human[lang] }],
   }
 }
 
-function menuOnly(lang: KakaLang, body: string): OutMessage {
+function humanOnly(lang: KakaLang, body: string): OutMessage {
   return {
     kind: 'buttons',
     body,
-    buttons: [
-      { id: id('nav', 'menu'), title: BUTTONS.menu[lang] },
-      { id: id('nav', 'human'), title: BUTTONS.human[lang] },
-    ],
+    buttons: [{ id: id('nav', 'human'), title: BUTTONS.human[lang] }],
   }
+}
+
+/** The owner seems stuck: say so kindly, with the one-time menu / person hint, then repeat the step. */
+function stuck(ctx: Ctx, step: KakaStep): void {
+  ctx.out.push({ kind: 'text', body: TAP_PLEASE[ctx.lang] })
+  prompt(ctx, step)
 }
 
 // ---------- the engine ----------
@@ -452,22 +487,25 @@ function prompt(ctx: Ctx, step: KakaStep): void {
       out.push(menuButtons(s, lang))
       return
     case 'demo':
-      out.push(demoButtons(s, lang))
+      out.push(...demoBubbles(s, lang))
       return
     case 'offer':
-      out.push(...offerMessages(k, lang))
+      out.push(pricingButtons(k, lang))
+      return
+    case 'plans':
+      out.push(...allPlansMessages(k, lang))
       return
     case 'faq':
       out.push(faqList(lang))
       return
     case 'answered':
-      out.push(nextStepButtons(lang, AFTER_ANSWER[lang], 'menu'))
+      out.push(afterAnswerButtons(lang))
       return
     case 'ask_name':
-      out.push(menuOnly(lang, ASK_NAME[lang]))
+      out.push({ kind: 'text', body: (s.lead.intent === 'call' ? ASK_NAME_CALL : ASK_NAME)[lang] })
       return
     case 'ask_city':
-      out.push(menuOnly(lang, askCity(s.lead.name ?? '')[lang]))
+      out.push({ kind: 'text', body: askCity(s.lead.name ?? '')[lang] })
       return
     case 'ask_consent':
       out.push(consentButtons(lang))
@@ -509,26 +547,36 @@ function startLead(ctx: Ctx, intent: LeadIntent): void {
 function nextLeadStep(ctx: Ctx): void {
   const { s } = ctx
   if (!s.lead.name) return toStep(ctx, 'ask_name')
-  if (!s.business && !s.businessText) return toStep(ctx, 'business')
+  if (!s.business && !s.businessText) {
+    go(ctx, 'business')
+    ctx.out.push(businessList(ctx.lang, askBusinessByName(s.lead.name)[ctx.lang]))
+    return
+  }
   if (!s.lead.city) return toStep(ctx, 'ask_city')
-  if (s.lead.consent == null) return toStep(ctx, 'ask_consent')
+  if (s.lead.consent == null) {
+    // Say back what we heard before asking for consent.
+    go(ctx, 'ask_consent')
+    const heard = reflectBack(s.lead.name, s.lead.city, s.business, s.businessText)[ctx.lang]
+    ctx.out.push(consentButtons(ctx.lang, `${heard}\n\n${ASK_CONSENT[ctx.lang]}`))
+    return
+  }
   if (s.lead.intent === 'call' && s.lead.consent && !s.lead.callSlot) return toStep(ctx, 'ask_call_slot')
   finishLead(ctx)
 }
 
 function finishLead(ctx: Ctx): void {
-  const { s, lang, k, deps } = ctx
+  const { s, lang, k } = ctx
   ctx.effects.push({ type: 'lead', lead: { ...s.lead }, business: s.business, businessText: s.businessText, lang })
   const name = s.lead.name ?? ''
-  const url = signupUrl(k, deps.phone10)
+  const url = signupUrl(k)
   if (!s.lead.consent) {
-    ctx.out.push(menuOnly(lang, leadNoConsent(s.lead.intent ?? 'onboarding', url)[lang]))
+    ctx.out.push({ kind: 'text', body: leadNoConsent(s.lead.intent ?? 'onboarding', url)[lang] })
   } else if (s.lead.intent === 'call') {
     const slot = s.lead.callSlot ? BUTTONS[s.lead.callSlot][lang] : ''
     ctx.effects.push({ type: 'handoff', reason: 'call_requested' })
-    ctx.out.push(menuOnly(lang, leadDoneCall(name, slot)[lang]))
+    ctx.out.push({ kind: 'text', body: leadDoneCall(name, slot)[lang] })
   } else {
-    ctx.out.push(menuOnly(lang, leadDoneOnboarding(name, url)[lang]))
+    ctx.out.push({ kind: 'text', body: leadDoneOnboarding(name, url)[lang] })
   }
   go(ctx, 'lead_done')
   s.history = []
@@ -537,7 +585,7 @@ function finishLead(ctx: Ctx): void {
 async function answerQuestion(ctx: Ctx, text: string): Promise<void> {
   const { lang, deps } = ctx
   if (isSensitiveTopic(text)) {
-    ctx.out.push(menuOnly(lang, SENSITIVE[lang]))
+    ctx.out.push(humanOnly(lang, SENSITIVE[lang]))
     go(ctx, 'answered')
     return
   }
@@ -551,7 +599,7 @@ async function answerQuestion(ctx: Ctx, text: string): Promise<void> {
   if (ai) {
     ctx.out.push({ kind: 'text', body: ai })
     go(ctx, 'answered')
-    ctx.out.push(nextStepButtons(lang, AFTER_ANSWER[lang], 'menu'))
+    ctx.out.push(afterAnswerButtons(lang))
     return
   }
   ctx.out.push(unsureButtons(lang))
@@ -560,9 +608,11 @@ async function answerQuestion(ctx: Ctx, text: string): Promise<void> {
 
 function showFaq(ctx: Ctx, topic: Exclude<FaqId, 'human'>): void {
   const { lang, k } = ctx
+  // A price question gets the short recommendation, not the full wall of plans.
+  if (topic === 'pricing') return toStep(ctx, 'offer')
   ctx.out.push({ kind: 'text', body: faqAnswer(topic, k, lang) })
   go(ctx, 'answered')
-  ctx.out.push(nextStepButtons(lang, AFTER_ANSWER[lang], 'menu'))
+  ctx.out.push(afterAnswerButtons(lang))
 }
 
 function back(ctx: Ctx): void {
@@ -577,6 +627,19 @@ function back(ctx: Ctx): void {
 function setLang(ctx: Ctx, lang: KakaLang): void {
   ctx.s.lang = lang
   ctx.lang = lang
+}
+
+/** Right after a language is picked: a warm word, then the next question in the same bubble. */
+function afterLanguage(ctx: Ctx): void {
+  const { s, lang } = ctx
+  if (s.business || s.businessText) {
+    s.history = []
+    s.step = 'menu'
+    ctx.out.push(menuButtons(s, lang, LANG_ACK[lang]))
+    return
+  }
+  go(ctx, 'business')
+  ctx.out.push(businessList(lang, `${LANG_ACK[lang]}\n${ASK_BUSINESS[lang]}`))
 }
 
 async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
@@ -599,8 +662,7 @@ async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
         prompt(ctx, s.step)
         return
       }
-      if (s.business || s.businessText) return toMenu(ctx)
-      return toStep(ctx, 'business')
+      return afterLanguage(ctx)
     }
     case 'biz': {
       if (!(BIZ_IDS as readonly string[]).includes(value)) return stale()
@@ -625,6 +687,7 @@ async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
     case 'go': {
       if (value === 'demo') return toStep(ctx, 'demo')
       if (value === 'offer') return toStep(ctx, 'offer')
+      if (value === 'plans') return toStep(ctx, 'plans')
       if (value === 'ask') return toStep(ctx, 'faq')
       if (value === 'onb') return startLead(ctx, 'onboarding')
       if (value === 'call') return startLead(ctx, 'call')
@@ -661,9 +724,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
       prompt(ctx, 'lang')
       return
     }
-    ctx.out.push({ kind: 'text', body: TAP_PLEASE[ctx.lang] })
-    prompt(ctx, s.step === 'resume' ? 'menu' : s.step)
-    return
+    return stuck(ctx, s.step === 'resume' ? 'menu' : s.step)
   }
 
   // Anywhere: menu, back, person, language.
@@ -683,15 +744,18 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
       return
     }
     case 'lang': {
+      // Hi again while we were choosing a language: welcome back warmly, don't scold.
+      if (GREETING.test(t) && !KAKA_LANGS.some((l) => matchAny(t, LANG_WORDS[l]))) {
+        ctx.out.push(langList(ctx.lang, `${REWELCOME[ctx.lang]}\n${RESUME_LANG[ctx.lang]}`))
+        return
+      }
       const picked = KAKA_LANGS.find((l) => matchAny(t, LANG_WORDS[l])) ?? detectLanguage(text)
       if (!picked) {
-        ctx.out.push(langList(ctx.lang, TAP_PLEASE[ctx.lang]))
+        ctx.out.push(langList(ctx.lang, LANG_HELP[ctx.lang]))
         return
       }
       setLang(ctx, picked)
-      ctx.out.push({ kind: 'text', body: LANG_SET[ctx.lang] })
-      if (s.business || s.businessText) return toMenu(ctx)
-      return toStep(ctx, 'business')
+      return afterLanguage(ctx)
     }
     case 'business': {
       const biz = BIZ_IDS.find((b) => BIZ_WORDS[b].test(t)) ?? BIZ_IDS[Number(t) - 1]
@@ -699,7 +763,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
         s.business = biz
         s.businessText = null
       } else if (GREETING.test(t)) {
-        ctx.out.push(businessList(ctx.lang))
+        ctx.out.push(businessList(ctx.lang, `${REWELCOME[ctx.lang]}\n${RESUME_BUSINESS[ctx.lang]}`))
         return
       } else if (looksLikeQuestion(text) && /[?]|kya|what|how|kaise|kitna|क्या|कैसे|काय/u.test(t)) {
         return answerQuestion(ctx, text)
@@ -759,12 +823,17 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
     }
     default: {
       // Choice steps: menu, demo, offer, faq, answered, lead_done, resume.
-      if (GREETING.test(t) && t.split(/\s+/).length <= 3) return toMenu(ctx)
+      if (GREETING.test(t) && t.split(/\s+/).length <= 3) {
+        ctx.s.history = []
+        ctx.s.step = 'menu'
+        ctx.out.push(menuButtons(s, ctx.lang, REWELCOME[ctx.lang]))
+        return
+      }
       if (s.step === 'menu' || s.step === 'lead_done' || s.step === 'resume') {
         if (matchAny(t, MENU_CHOICE.demo)) return toStep(ctx, 'demo')
         if (/^2$/.test(t)) return toStep(ctx, 'offer')
       }
-      if (s.step === 'offer' || s.step === 'answered') {
+      if (s.step === 'offer' || s.step === 'plans' || s.step === 'answered') {
         if (matchAny(t, OFFER_CHOICE.onboarding)) return startLead(ctx, 'onboarding')
         if (matchAny(t, OFFER_CHOICE.call) && t.split(/\s+/).length <= 4) return startLead(ctx, 'call')
         if (matchAny(t, OFFER_CHOICE.ask) && t.split(/\s+/).length <= 3) return toStep(ctx, 'faq')
@@ -778,11 +847,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
         }
       }
       if (s.step === 'demo' && /^1$/.test(t)) return toStep(ctx, 'offer')
-      if (t.length <= 2 && !looksLikeQuestion(text)) {
-        ctx.out.push({ kind: 'text', body: TAP_PLEASE[ctx.lang] })
-        prompt(ctx, s.step === 'resume' ? 'menu' : s.step)
-        return
-      }
+      if (t.length <= 2 && !looksLikeQuestion(text)) return stuck(ctx, s.step === 'resume' ? 'menu' : s.step)
       return answerQuestion(ctx, text)
     }
   }

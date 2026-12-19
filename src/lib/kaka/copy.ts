@@ -6,7 +6,7 @@
 // stay within Meta's 20-character limit and list rows within 24; the
 // tests check both.
 
-import { SUPPORT, type Text3 } from '@/lib/pricing/config'
+import { SUPPORT, TRIAL_DAYS, type Text3 } from '@/lib/pricing/config'
 import { formatInr, KAKA_KNOWLEDGE, yearlyMonthsFree, type KakaKnowledge } from './knowledge'
 import type { KakaLang } from './language'
 
@@ -76,16 +76,16 @@ export const LANG_PICK_LABEL: L = {
 }
 
 export const BUTTONS = {
-  demo: { en: 'See live demo', hi: 'लाइव डेमो देखें', hl: 'Live demo dekhein', mr: 'लाइव्ह डेमो पाहा' },
-  pricing: { en: 'Pricing', hi: 'कीमत जानें', hl: 'Price jaanein', mr: 'किंमत पाहा' },
+  demo: { en: 'See a demo', hi: 'डेमो देखें', hl: 'Demo dekhein', mr: 'डेमो पाहा' },
+  pricing: { en: 'See the price', hi: 'दाम जानें', hl: 'Daam jaanein', mr: 'किंमत पाहा' },
   human: { en: 'Talk to a person', hi: 'टीम से बात करें', hl: 'Team se baat', mr: 'टीमशी बोला' },
-  offer: { en: 'See the offer', hi: 'ऑफ़र देखें', hl: 'Offer dekhein', mr: 'ऑफर पाहा' },
+  allPlans: { en: 'See all plans', hi: 'सारे प्लान देखें', hl: 'Saare plan dekhein', mr: 'सगळे प्लॅन पाहा' },
   menu: { en: 'Main menu', hi: 'मुख्य मेनू', hl: 'Main menu', mr: 'मुख्य मेनू' },
-  startOnboarding: { en: 'Start onboarding', hi: 'शुरू करें', hl: 'Shuru karein', mr: 'सुरू करा' },
+  startFree: { en: 'Start free', hi: 'फ़्री शुरू करें', hl: 'Free shuru karein', mr: 'मोफत सुरू करा' },
   bookCall: { en: 'Book a call', hi: 'कॉल बुक करें', hl: 'Call book karein', mr: 'कॉल बुक करा' },
   ask: { en: 'Ask a question', hi: 'सवाल पूछें', hl: 'Sawaal poochein', mr: 'प्रश्न विचारा' },
-  consentYes: { en: 'Yes, that is fine', hi: 'हाँ, ठीक है', hl: 'Haan, theek hai', mr: 'हो, चालेल' },
-  consentNo: { en: 'No, not now', hi: 'नहीं, अभी नहीं', hl: 'Nahi, abhi nahi', mr: 'नको, आत्ता नाही' },
+  consentYes: { en: 'Yes, please', hi: 'हाँ जी', hl: 'Haan ji', mr: 'हो जी' },
+  consentNo: { en: 'Not now', hi: 'अभी नहीं', hl: 'Abhi nahi', mr: 'आत्ता नको' },
   morning: { en: 'Morning', hi: 'सुबह', hl: 'Subah', mr: 'सकाळी' },
   afternoon: { en: 'Afternoon', hi: 'दोपहर', hl: 'Dopahar', mr: 'दुपारी' },
   evening: { en: 'Evening', hi: 'शाम', hl: 'Shaam', mr: 'संध्याकाळी' },
@@ -94,7 +94,7 @@ export const BUTTONS = {
   shopType: { en: 'Choose shop type', hi: 'दुकान चुनें', hl: 'Dukaan chunein', mr: 'दुकान निवडा' },
 } satisfies Record<string, L>
 
-/** Grey footer on every menu-style message (≤ 60 chars). */
+/** Grey footer, shown only on the topic list (first help), never on every message (≤ 60 chars). */
 export const FOOTER: L = {
   en: 'Type anytime: menu · back · human',
   hi: 'कभी भी लिखें: menu · back · human',
@@ -120,81 +120,269 @@ export const LANG_SET: L = {
   mr: 'ठीक आहे, आता मराठीत बोलूया.',
 }
 
+/** Said right after a language is picked, before the next question. */
+export const LANG_ACK: L = {
+  en: "Lovely, let's talk in English 🙏",
+  hi: 'बढ़िया जी, हिंदी में बात करते हैं 🙏',
+  hl: 'Badhiya ji, Hinglish mein baat karte hain 🙏',
+  mr: 'छान जी, मराठीत बोलूया 🙏',
+}
+
 export const ASK_BUSINESS: L = {
-  en: 'What kind of shop or business do you run?',
-  hi: 'सेठ जी, आपकी दुकान या कारोबार किस चीज़ का है?',
-  hl: 'Seth ji, aapki dukaan ya business kis cheez ka hai?',
-  mr: 'शेठजी, तुमचं दुकान किंवा व्यवसाय कशाचा आहे?',
+  en: 'Tell me, what kind of shop do you run?',
+  hi: 'बताइए जी, आपकी दुकान किस चीज़ की है?',
+  hl: 'Bataiye ji, aapki dukaan kis cheez ki hai?',
+  mr: 'सांगा जी, तुमचं दुकान कशाचं आहे?',
+}
+
+/** A returning owner who says Hi again: welcome back, then pick up the open question. */
+export const REWELCOME: L = {
+  en: 'Namaste ji, Kaka is here again 🙏',
+  hi: 'नमस्ते जी, काका फिर हाज़िर है 🙏',
+  hl: 'Namaste ji, Kaka phir hazir hai 🙏',
+  mr: 'नमस्कार जी, काका पुन्हा हजर आहे 🙏',
+}
+
+export const RESUME_LANG: L = {
+  en: 'We were choosing a language. Which one is easiest for you?',
+  hi: 'हम भाषा चुन रहे थे। आपको कौन सी भाषा आसान लगेगी?',
+  hl: 'Hum bhasha chun rahe the. Aapko kaunsi bhasha easy lagegi?',
+  mr: 'आपण भाषा निवडत होतो. तुम्हाला कोणती भाषा सोपी वाटेल?',
+}
+
+export const RESUME_BUSINESS: L = {
+  en: 'We were talking about your shop. What kind of shop is it?',
+  hi: 'हम आपकी दुकान की बात कर रहे थे। दुकान किस चीज़ की है?',
+  hl: 'Hum aapki dukaan ki baat kar rahe the. Dukaan kis cheez ki hai?',
+  mr: 'आपण तुमच्या दुकानाबद्दल बोलत होतो. दुकान कशाचं आहे?',
+}
+
+/** Typed text at the language step that names no language. */
+export const LANG_HELP: L = {
+  en: 'No problem ji 🙏 Pick a language below, or just type English, Hindi, Hinglish or Marathi.',
+  hi: 'कोई बात नहीं जी 🙏 नीचे से भाषा चुन लीजिए, या लिख दीजिए: English, हिंदी, Hinglish या मराठी।',
+  hl: 'Koi baat nahi ji 🙏 Neeche se bhasha chun lijiye, ya likh dijiye: English, Hindi, Hinglish ya Marathi.',
+  mr: 'काही हरकत नाही जी 🙏 खालून भाषा निवडा, किंवा लिहा: English, हिंदी, Hinglish किंवा मराठी.',
 }
 
 export function mainMenu(biz: string | null): L {
   if (!biz) {
     return {
-      en: 'What would you like to see first?',
-      hi: 'आप पहले क्या देखना चाहेंगे?',
-      hl: 'Aap pehle kya dekhna chahenge?',
-      mr: 'तुम्हाला आधी काय पाहायला आवडेल?',
+      en: 'What should I show you first?',
+      hi: 'पहले क्या दिखाऊँ?',
+      hl: 'Pehle kya dikhaun?',
+      mr: 'आधी काय दाखवू?',
     }
   }
   return {
-    en: `Good. Let me show you how FolloUp helps a ${biz} business. What would you like to see first?`,
-    hi: `बढ़िया! ${biz} के कारोबार में FolloUp कैसे मदद करता है, मैं दिखाता हूँ। पहले क्या देखना चाहेंगे?`,
-    hl: `Badhiya! ${biz} ke business mein FolloUp kaise madad karta hai, main dikhata hoon. Pehle kya dekhna chahenge?`,
-    mr: `छान! ${biz} व्यवसायात FolloUp कशी मदत करतं ते दाखवतो. आधी काय पाहायचं आहे?`,
+    en: `Nice, ${biz} 👍 I'll show you how your customers get answered on WhatsApp. What first?`,
+    hi: `अच्छा जी, ${biz} 👍 आपके ग्राहकों को WhatsApp पर जवाब कैसे मिलेगा, ये दिखाता हूँ। पहले क्या देखेंगे?`,
+    hl: `Achha ji, ${biz} 👍 Aapke customers ko WhatsApp par jawab kaise milega, ye dikhata hoon. Pehle kya dekhenge?`,
+    mr: `बरं जी, ${biz} 👍 तुमच्या ग्राहकांना WhatsApp वर उत्तर कसं मिळेल ते दाखवतो. आधी काय पाहाल?`,
   }
 }
 
-export type DemoGroup = 'retail' | 'fashion' | 'service' | 'food'
-
-export function demoGroup(biz: BizId | null): DemoGroup {
-  switch (biz) {
-    case 'clothes':
-      return 'fashion'
-    case 'salon':
-    case 'clinic':
-      return 'service'
-    case 'food':
-      return 'food'
-    default:
-      return 'retail'
-  }
+interface DemoChat {
+  /** What the customer writes. */
+  customer: L
+  /** What Kaka replies for the shop. */
+  reply: L
 }
 
-const DEMO_SAMPLE: Record<DemoGroup, L> = {
-  retail: {
-    en: '👤 *Customer (10 pm):* Do you have 5 kg atta? Can you deliver?\n🤖 *Your shop:* Yes ji, 5 kg atta is on our list 🙏 Please send your address. I\'ll share the total and a UPI payment link.',
-    hi: '👤 *ग्राहक (रात 10 बजे):* 5 किलो आटा है? घर भेज दोगे?\n🤖 *आपकी दुकान:* जी हाँ, 5 किलो आटा हमारी लिस्ट में है 🙏 अपना पता भेज दीजिए, मैं कुल बिल और UPI पेमेंट लिंक भेजता हूँ।',
-    hl: '👤 *Customer (raat 10 baje):* 5 kg atta hai? Ghar bhej doge?\n🤖 *Aapki dukaan:* Ji haan, 5 kg atta hamari list mein hai 🙏 Apna address bhej dijiye, main total bill aur UPI payment link bhejta hoon.',
-    mr: '👤 *ग्राहक (रात्री 10 वाजता):* 5 किलो पीठ आहे का? घरी पाठवाल का?\n🤖 *तुमचं दुकान:* हो जी, 5 किलो पीठ आमच्या यादीत आहे 🙏 तुमचा पत्ता पाठवा, मी एकूण बिल आणि UPI पेमेंट लिंक पाठवतो.',
+/** One short sample chat per shop type, so a medical store never sees an atta order. */
+const DEMO_CHATS: Record<BizId, DemoChat> = {
+  kirana: {
+    customer: {
+      en: 'Bhaiya, 5 kg atta and 1 litre oil, can you send it home?',
+      hi: 'भैया, 5 किलो आटा और 1 लीटर तेल घर भेज दोगे?',
+      hl: 'Bhaiya, 5 kg atta aur 1 litre tel ghar bhej doge?',
+      mr: 'दादा, 5 किलो पीठ आणि 1 लिटर तेल घरी पाठवाल का?',
+    },
+    reply: {
+      en: "Yes ji, both are in stock 🙏 Send your address and I'll share the total with a UPI link.",
+      hi: 'जी हाँ, दोनों हैं 🙏 पता भेज दीजिए, कुल बिल और UPI लिंक भेजता हूँ।',
+      hl: 'Ji haan, dono hain 🙏 Address bhej dijiye, total aur UPI link bhejta hoon.',
+      mr: 'हो जी, दोन्ही आहेत 🙏 पत्ता पाठवा, एकूण बिल आणि UPI लिंक पाठवतो.',
+    },
   },
-  fashion: {
-    en: '👤 *Customer (voice note):* "Do you have a red lehenga for a wedding?"\n🤖 *Your shop:* Yes ji, we have lehengas in red 🙏 What size and budget? I\'ll share it with the owner, who will send photos.',
-    hi: '👤 *ग्राहक (वॉइस नोट):* "शादी के लिए लाल लहंगा है क्या?"\n🤖 *आपकी दुकान:* जी हाँ, लाल लहंगे हैं 🙏 साइज़ और बजट बताइए, मालिक फ़ोटो भेज देंगे।',
-    hl: '👤 *Customer (voice note):* "Shaadi ke liye red lehenga hai kya?"\n🤖 *Aapki dukaan:* Ji haan, red lehenge hain 🙏 Size aur budget bataiye, maalik photos bhej denge.',
-    mr: '👤 *ग्राहक (व्हॉइस नोट):* "लग्नासाठी लाल लेहेंगा आहे का?"\n🤖 *तुमचं दुकान:* हो जी, लाल लेहेंगे आहेत 🙏 साइज आणि बजेट सांगा, मालक फोटो पाठवतील.',
+  clothes: {
+    customer: {
+      en: 'Is this kurti there in XL? What is the price?',
+      hi: 'ये कुर्ती XL में है? कितने की है?',
+      hl: 'Ye kurti XL mein hai? Kitne ki hai?',
+      mr: 'ही कुर्ती XL मध्ये आहे का? किंमत किती?',
+    },
+    reply: {
+      en: 'Yes ji, XL is there 🙏 Sending photos of 3 colours with their prices right now.',
+      hi: 'जी हाँ, XL है 🙏 अभी 3 रंगों की फ़ोटो दाम के साथ भेजता हूँ।',
+      hl: 'Ji haan, XL hai 🙏 Abhi 3 colour ki photo daam ke saath bhejta hoon.',
+      mr: 'हो जी, XL आहे 🙏 आत्ता 3 रंगांचे फोटो किमतीसह पाठवतो.',
+    },
   },
-  service: {
-    en: '👤 *Customer:* Can I get an appointment tomorrow evening?\n🤖 *Your business:* Yes ji 🙏 What time suits you, 5 pm or 6 pm? I\'ll note it and the owner will confirm.',
-    hi: '👤 *ग्राहक:* कल शाम का अपॉइंटमेंट मिलेगा?\n🤖 *आपका बिज़नेस:* जी हाँ 🙏 आपको कौन सा समय ठीक रहेगा, 5 बजे या 6 बजे? मैं नोट कर लेता हूँ, मालिक कन्फ़र्म करेंगे।',
-    hl: '👤 *Customer:* Kal shaam ka appointment milega?\n🤖 *Aapka business:* Ji haan 🙏 Kaunsa time theek rahega, 5 baje ya 6 baje? Main note kar leta hoon, maalik confirm karenge.',
-    mr: '👤 *ग्राहक:* उद्या संध्याकाळची अपॉइंटमेंट मिळेल का?\n🤖 *तुमचा व्यवसाय:* हो जी 🙏 कोणती वेळ सोयीची, 5 वाजता की 6 वाजता? मी नोंद करतो, मालक कन्फर्म करतील.',
+  mobile: {
+    customer: {
+      en: 'Is the 8 GB phone from your status still in stock? Will you take my old phone?',
+      hi: 'आपके स्टेटस वाला 8 GB फ़ोन स्टॉक में है? पुराना फ़ोन एक्सचेंज होगा?',
+      hl: 'Status wala 8 GB phone stock mein hai? Purana phone exchange hoga?',
+      mr: 'स्टेटसवाला 8 GB फोन स्टॉकमध्ये आहे का? जुना फोन एक्सचेंज होईल का?',
+    },
+    reply: {
+      en: "Yes ji, it's in stock 🙏 Send a photo of your old phone and we'll tell you its exchange value.",
+      hi: 'जी हाँ, स्टॉक में है 🙏 पुराने फ़ोन की फ़ोटो भेजिए, एक्सचेंज वैल्यू बता देते हैं।',
+      hl: 'Ji haan, stock mein hai 🙏 Purane phone ki photo bhejiye, exchange value bata dete hain.',
+      mr: 'हो जी, स्टॉकमध्ये आहे 🙏 जुन्या फोनचा फोटो पाठवा, एक्सचेंजची किंमत सांगतो.',
+    },
+  },
+  medical: {
+    customer: {
+      en: 'Sending my prescription photo. Are these medicines available?',
+      hi: 'पर्ची की फ़ोटो भेज रहा हूँ, ये दवाइयाँ मिलेंगी?',
+      hl: 'Prescription ki photo bhej raha hoon, ye dawaiyan milengi?',
+      mr: 'चिठ्ठीचा फोटो पाठवतोय, ही औषधं मिळतील का?',
+    },
+    reply: {
+      en: "Got the photo ji 🙏 We'll check stock and confirm in a few minutes. Will you pick up, or shall we deliver?",
+      hi: 'फ़ोटो मिल गई जी 🙏 स्टॉक देखकर थोड़ी देर में बताते हैं। दुकान से लेंगे या घर भेजें?',
+      hl: 'Photo mil gayi ji 🙏 Stock check karke thodi der mein batate hain. Dukaan se lenge ya ghar bhejein?',
+      mr: 'फोटो मिळाला जी 🙏 स्टॉक पाहून थोड्या वेळात सांगतो. दुकानातून घ्याल की घरी पाठवू?',
+    },
+  },
+  hardware: {
+    customer: {
+      en: 'Do you have 10 litres of white wall paint? Can you deliver to my site?',
+      hi: '10 लीटर सफ़ेद दीवार वाला पेंट है? साइट पर डिलीवरी होगी?',
+      hl: '10 litre white wall paint hai? Site par delivery hogi?',
+      mr: '10 लिटर पांढरा भिंतीचा पेंट आहे का? साइटवर डिलिव्हरी होईल का?',
+    },
+    reply: {
+      en: "Yes ji, we have it 🙏 Send the site address and I'll tell you the total and delivery time.",
+      hi: 'जी हाँ, है 🙏 साइट का पता भेजिए, कुल बिल और डिलीवरी का समय बताता हूँ।',
+      hl: 'Ji haan, hai 🙏 Site ka address bhejiye, total aur delivery ka time batata hoon.',
+      mr: 'हो जी, आहे 🙏 साइटचा पत्ता पाठवा, एकूण बिल आणि डिलिव्हरीची वेळ सांगतो.',
+    },
+  },
+  salon: {
+    customer: {
+      en: 'Can I get a haircut and facial on Sunday morning?',
+      hi: 'रविवार सुबह हेयरकट और फ़ेशियल का टाइम मिलेगा?',
+      hl: 'Sunday subah haircut aur facial ka time milega?',
+      mr: 'रविवारी सकाळी हेअरकट आणि फेशियलची वेळ मिळेल का?',
+    },
+    reply: {
+      en: "Yes ji 🙏 Sunday 11 am or 12 noon, which suits you? I'll note your name and we'll confirm.",
+      hi: 'जी हाँ 🙏 रविवार 11 बजे या 12 बजे, कौन सा ठीक रहेगा? नाम नोट करके कन्फ़र्म करते हैं।',
+      hl: 'Ji haan 🙏 Sunday 11 baje ya 12 baje, kaunsa theek rahega? Naam note karke confirm karte hain.',
+      mr: 'हो जी 🙏 रविवारी 11 वाजता की 12 वाजता, कोणती वेळ सोयीची? नाव नोंदवून कन्फर्म करतो.',
+    },
+  },
+  clinic: {
+    customer: {
+      en: 'Is the doctor available tomorrow evening? I want an appointment.',
+      hi: 'कल शाम डॉक्टर साहब मिलेंगे? अपॉइंटमेंट चाहिए।',
+      hl: 'Kal shaam doctor sahab milenge? Appointment chahiye.',
+      mr: 'उद्या संध्याकाळी डॉक्टर भेटतील का? अपॉइंटमेंट हवी आहे.',
+    },
+    reply: {
+      en: "Yes ji 🙏 Tomorrow 6 pm or 7 pm, which suits you? Send the patient's name and we'll confirm.",
+      hi: 'जी हाँ 🙏 कल 6 बजे या 7 बजे, कौन सा ठीक रहेगा? मरीज़ का नाम भेजिए, कन्फ़र्म करते हैं।',
+      hl: 'Ji haan 🙏 Kal 6 baje ya 7 baje, kaunsa theek rahega? Patient ka naam bhejiye, confirm karte hain.',
+      mr: 'हो जी 🙏 उद्या 6 वाजता की 7 वाजता, कोणती वेळ सोयीची? रुग्णाचं नाव पाठवा, कन्फर्म करतो.',
+    },
   },
   food: {
-    en: '👤 *Customer:* I need 2 kg kaju katli for Sunday.\n🤖 *Your shop:* Noted ji 🙏 2 kg kaju katli for Sunday. Please share your address or pickup time; I\'ll send the total and a UPI link.',
-    hi: '👤 *ग्राहक:* रविवार के लिए 2 किलो काजू कतली चाहिए।\n🤖 *आपकी दुकान:* नोट कर लिया जी 🙏 रविवार के लिए 2 किलो काजू कतली। पता या लेने का समय बताइए, मैं कुल बिल और UPI लिंक भेजता हूँ।',
-    hl: '👤 *Customer:* Sunday ke liye 2 kg kaju katli chahiye.\n🤖 *Aapki dukaan:* Note kar liya ji 🙏 Sunday ke liye 2 kg kaju katli. Address ya pickup time bataiye, main total aur UPI link bhejta hoon.',
-    mr: '👤 *ग्राहक:* रविवारसाठी 2 किलो काजू कतली हवी आहे.\n🤖 *तुमचं दुकान:* नोंद केली जी 🙏 रविवारसाठी 2 किलो काजू कतली. पत्ता किंवा घ्यायला येण्याची वेळ सांगा, मी एकूण बिल आणि UPI लिंक पाठवतो.',
+    customer: {
+      en: 'Need 2 kg kaju katli and 20 samosas for Sunday 5 pm.',
+      hi: 'रविवार 5 बजे के लिए 2 किलो काजू कतली और 20 समोसे चाहिए।',
+      hl: 'Sunday 5 baje ke liye 2 kg kaju katli aur 20 samose chahiye.',
+      mr: 'रविवारी 5 वाजता 2 किलो काजू कतली आणि 20 समोसे हवेत.',
+    },
+    reply: {
+      en: "Noted ji 🙏 Pickup or delivery? I'll send the total and a UPI link to confirm the order.",
+      hi: 'नोट कर लिया जी 🙏 लेने आएँगे या भेजें? कुल बिल और UPI लिंक भेजता हूँ, ऑर्डर पक्का।',
+      hl: 'Note kar liya ji 🙏 Lene aayenge ya bhejein? Total aur UPI link bhejta hoon, order pakka.',
+      mr: 'नोंद केली जी 🙏 घ्यायला याल की पाठवू? एकूण बिल आणि UPI लिंक पाठवतो, ऑर्डर पक्की.',
+    },
+  },
+  wholesale: {
+    customer: {
+      en: 'What is your rate for 50 cartons? Can you send the rate list?',
+      hi: '50 कार्टन का रेट क्या है? रेट लिस्ट भेजोगे?',
+      hl: '50 carton ka rate kya hai? Rate list bhejoge?',
+      mr: '50 कार्टनचा दर काय? दरपत्रक पाठवाल का?',
+    },
+    reply: {
+      en: "Yes ji 🙏 Sending today's rate list now. Tell me the delivery town and I'll share the total.",
+      hi: 'जी हाँ 🙏 आज की रेट लिस्ट अभी भेजता हूँ। डिलीवरी किस शहर में है, बताइए, कुल बता दूँगा।',
+      hl: 'Ji haan 🙏 Aaj ki rate list abhi bhejta hoon. Delivery kis shehar mein hai, bataiye, total bata dunga.',
+      mr: 'हो जी 🙏 आजचं दरपत्रक आत्ता पाठवतो. डिलिव्हरी कोणत्या शहरात ते सांगा, एकूण सांगतो.',
+    },
+  },
+  other: {
+    customer: {
+      en: 'What are your timings? Can I come today?',
+      hi: 'आपका टाइम क्या है? आज आ सकता हूँ?',
+      hl: 'Aapka timing kya hai? Aaj aa sakta hoon?',
+      mr: 'तुमची वेळ काय आहे? आज येऊ शकतो का?',
+    },
+    reply: {
+      en: "Yes ji 🙏 We're open 10 am to 8 pm. Tell me what you need and we'll keep it ready.",
+      hi: 'जी हाँ 🙏 सुबह 10 से रात 8 बजे तक खुले हैं। क्या चाहिए बताइए, तैयार रखते हैं।',
+      hl: 'Ji haan 🙏 Subah 10 se raat 8 baje tak khule hain. Kya chahiye bataiye, ready rakhte hain.',
+      mr: 'हो जी 🙏 सकाळी 10 ते रात्री 8 पर्यंत उघडं आहे. काय हवंय ते सांगा, तयार ठेवतो.',
+    },
   },
 }
 
-export function demoMessage(group: DemoGroup): L {
-  const s = DEMO_SAMPLE[group]
-  return {
-    en: `Here's a sample. Your customer messages late at night:\n\n${s.en}\n\nThe chat lands in your FolloUp inbox. If they don't pay, they show in your "who still owes" list. If they go quiet, they show in tomorrow's follow-up list.\n\n_Example only. Real replies use your own products and prices._`,
-    hi: `एक नमूना देखिए। आपका ग्राहक देर रात मैसेज करता है:\n\n${s.hi}\n\nयह चैट आपके FolloUp इनबॉक्स में आती है। पेमेंट न आए तो "किसका बाकी है" लिस्ट में दिखता है। ग्राहक चुप हो जाए तो कल की फॉलो-अप लिस्ट में दिखता है।\n\n_यह सिर्फ़ उदाहरण है। असली जवाब आपके अपने प्रोडक्ट और दाम से बनते हैं।_`,
-    hl: `Ek sample dekhiye. Aapka customer der raat message karta hai:\n\n${s.hl}\n\nYe chat aapke FolloUp inbox mein aati hai. Payment na aaye to "kiska baaki hai" list mein dikhta hai. Customer chup ho jaye to kal ki follow-up list mein dikhta hai.\n\n_Ye sirf example hai. Asli jawab aapke apne products aur daam se bante hain._`,
-    mr: `एक नमुना पाहा. तुमचा ग्राहक रात्री उशिरा मेसेज करतो:\n\n${s.mr}\n\nही चॅट तुमच्या FolloUp इनबॉक्समध्ये येते. पेमेंट आलं नाही तर "कोणाचं बाकी आहे" यादीत दिसतं. ग्राहक शांत झाला तर उद्याच्या फॉलो-अप यादीत दिसतो.\n\n_हे फक्त उदाहरण आहे. खरी उत्तरं तुमच्या स्वतःच्या प्रॉडक्ट आणि किमतींवरून बनतात._`,
+const DEMO_FROM_CUSTOMER: L = {
+  en: '👤 *Your customer, 10 pm*',
+  hi: '👤 *आपका ग्राहक, रात 10 बजे*',
+  hl: '👤 *Aapka customer, raat 10 baje*',
+  mr: '👤 *तुमचा ग्राहक, रात्री 10 वाजता*',
+}
+
+const DEMO_FROM_KAKA: L = {
+  en: '🤖 *Kaka, replying for you*',
+  hi: '🤖 *आपकी तरफ़ से काका*',
+  hl: '🤖 *Aapki taraf se Kaka*',
+  mr: '🤖 *तुमच्या वतीने काका*',
+}
+
+/** The one line under the sample that says what the owner gets. */
+function demoBenefit(biz: BizId | null): L {
+  if (biz === 'medical') {
+    return {
+      en: 'Kaka only notes the enquiry and never suggests a medicine. You check stock and confirm.',
+      hi: 'काका सिर्फ़ पूछताछ नोट करता है, कभी दवा नहीं सुझाता। स्टॉक आप देखकर कन्फ़र्म करते हैं।',
+      hl: 'Kaka sirf enquiry note karta hai, kabhi dawai nahi sujhata. Stock aap check karke confirm karte hain.',
+      mr: 'काका फक्त चौकशी नोंदवतो, कधीही औषध सुचवत नाही. स्टॉक तुम्ही पाहून कन्फर्म करता.',
+    }
   }
+  if (biz === 'clinic') {
+    return {
+      en: 'Kaka only fixes the time and never gives medical advice. Your clinic confirms.',
+      hi: 'काका सिर्फ़ समय तय करता है, कोई मेडिकल सलाह नहीं देता। कन्फ़र्म आपका क्लिनिक करता है।',
+      hl: 'Kaka sirf time fix karta hai, koi medical salah nahi deta. Confirm aapka clinic karta hai.',
+      mr: 'काका फक्त वेळ ठरवतो, कोणताही वैद्यकीय सल्ला देत नाही. कन्फर्म तुमचं क्लिनिक करतं.',
+    }
+  }
+  return {
+    en: 'Kaka answers like this in seconds, even at 10 pm, and the chat waits in your follow-up list.',
+    hi: 'काका ऐसे तुरंत जवाब देता है, रात 10 बजे भी, और चैट आपकी फॉलो-अप लिस्ट में रहती है।',
+    hl: 'Kaka aise turant jawab deta hai, raat 10 baje bhi, aur chat aapki follow-up list mein rehti hai.',
+    mr: 'काका असं लगेच उत्तर देतो, रात्री 10 वाजतासुद्धा, आणि चॅट तुमच्या फॉलो-अप यादीत राहते.',
+  }
+}
+
+/** Two short bubbles (customer, Kaka) and one benefit line, matched to the owner's shop type. */
+export function demoMessages(biz: BizId | null): { customer: L; reply: L; benefit: L } {
+  const chat = DEMO_CHATS[biz ?? 'other']
+  const join = (head: L, body: L): L => ({
+    en: `${head.en}\n${body.en}`,
+    hi: `${head.hi}\n${body.hi}`,
+    hl: `${head.hl}\n${body.hl}`,
+    mr: `${head.mr}\n${body.mr}`,
+  })
+  return { customer: join(DEMO_FROM_CUSTOMER, chat.customer), reply: join(DEMO_FROM_KAKA, chat.reply), benefit: demoBenefit(biz) }
 }
 
 /** A Text3 line in the chat language; Hinglish uses the English line. */
@@ -206,8 +394,10 @@ function planLines(k: KakaKnowledge, lang: KakaLang): string {
   return k.pricing.plans
     .map((p) => {
       if (p.monthlyInr === 0) return `• *${p.name}*: ${formatInr(0)}, ${trial}`
-      const yearly = p.yearlyInr != null ? `, ${per[2]} ${formatInr(p.yearlyInr)} + GST / ${per[1]}` : ''
-      return `• *${p.name}*: ${formatInr(p.monthlyInr)} + GST / ${per[0]}${yearly}`
+      // "+ GST" only once GST is really charged (FolloUp's GSTIN is set).
+      const gst = k.pricing.gstChargedNow ? ' + GST' : ''
+      const yearly = p.yearlyInr != null ? `, ${per[2]} ${formatInr(p.yearlyInr)}${gst} / ${per[1]}` : ''
+      return `• *${p.name}*: ${formatInr(p.monthlyInr)}${gst} / ${per[0]}${yearly}`
     })
     .join('\n')
 }
@@ -236,6 +426,22 @@ export function referralLine(k: KakaKnowledge, lang: KakaLang): string {
   }[lang]
 }
 
+/** Said with every price while FolloUp's GSTIN is not set (checkout charges no GST then). */
+export const GST_NOT_CHARGED_LINE: L = {
+  en: 'No GST is charged for now. If that changes, we\'ll tell you before your next payment. No setup fee. Cancel anytime.',
+  hi: 'अभी कोई GST नहीं लिया जाता। अगर यह बदला, तो अगली पेमेंट से पहले हम आपको बताएँगे। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
+  hl: 'Abhi koi GST nahi liya jaata. Agar ye badla, to agli payment se pehle hum aapko batayenge. Koi setup fee nahi. Kabhi bhi band karein.',
+  mr: 'सध्या कोणताही GST आकारला जात नाही. यात बदल झाला, तर पुढच्या पेमेंटपूर्वी आम्ही तुम्हाला कळवू. सेटअप फी नाही. कधीही बंद करा.',
+}
+
+/** Plans heading while GST is not charged. */
+export const GST_NOT_CHARGED_HEAD: L = {
+  en: 'FolloUp plans (GST not charged currently):',
+  hi: 'FolloUp के प्लान (अभी GST नहीं लिया जाता):',
+  hl: 'FolloUp ke plans (abhi GST nahi liya jaata):',
+  mr: 'FolloUp चे प्लॅन (सध्या GST आकारला जात नाही):',
+}
+
 /** What each plan includes that works today, then GST and message charges. */
 function knownLines(k: KakaKnowledge, lang: KakaLang): string[] {
   const out: string[] = []
@@ -243,12 +449,14 @@ function knownLines(k: KakaKnowledge, lang: KakaLang): string[] {
     if (p.includes.length) out.push(`*${p.name}*: ${p.includes.map((t) => pick(t, lang)).join(', ')}`)
   }
   out.push(
-    {
-      en: 'Prices are plus GST. GST is extra and shown before you pay. No setup fee. Cancel anytime.',
-      hi: 'दाम + GST हैं। GST अलग से, पेमेंट से पहले दिखता है। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
-      hl: 'Daam + GST hain. GST alag se, payment se pehle dikhta hai. Koi setup fee nahi. Kabhi bhi band karein.',
-      mr: 'किमती + GST आहेत. GST वेगळा, पेमेंटपूर्वी दिसतो. सेटअप फी नाही. कधीही बंद करा.',
-    }[lang],
+    (k.pricing.gstChargedNow
+      ? {
+          en: 'Prices are plus GST. GST is extra and shown before you pay. No setup fee. Cancel anytime.',
+          hi: 'दाम + GST हैं। GST अलग से, पेमेंट से पहले दिखता है। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
+          hl: 'Daam + GST hain. GST alag se, payment se pehle dikhta hai. Koi setup fee nahi. Kabhi bhi band karein.',
+          mr: 'किमती + GST आहेत. GST वेगळा, पेमेंटपूर्वी दिसतो. सेटअप फी नाही. कधीही बंद करा.',
+        }
+      : GST_NOT_CHARGED_LINE)[lang],
     {
       en: 'No per-chat charge from FolloUp. Meta\'s template or marketing charges, if any, are extra at actual cost.',
       hi: 'FolloUp का कोई प्रति-चैट चार्ज नहीं। Meta के टेम्पलेट या मार्केटिंग चार्ज, अगर लगें, तो असली क़ीमत पर अलग से।',
@@ -283,13 +491,35 @@ function confirmLine(k: KakaKnowledge, lang: KakaLang): string | null {
 }
 
 export function offerMessage(k: KakaKnowledge, lang: KakaLang): string {
-  const head = { en: 'FolloUp plans:', hi: 'FolloUp के प्लान:', hl: 'FolloUp ke plans:', mr: 'FolloUp चे प्लॅन:' }[lang]
+  const head = (k.pricing.gstChargedNow
+    ? { en: 'FolloUp plans:', hi: 'FolloUp के प्लान:', hl: 'FolloUp ke plans:', mr: 'FolloUp चे प्लॅन:' }
+    : GST_NOT_CHARGED_HEAD)[lang]
   const offers = k.offers.map((o) => `• ${o.fact}`).join('\n')
   return [head, planLines(k, lang), monthsFreeLine(k, lang), ...knownLines(k, lang), offers || null, '', referralLine(k, lang), '', confirmLine(k, lang)]
     .filter((x) => x != null)
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim()
+}
+
+/**
+ * The short price answer: one recommendation first. The full comparison
+ * comes only when the owner taps "See all plans" (offerMessage).
+ */
+export function shortPricing(k: KakaKnowledge, lang: KakaLang): string {
+  const plan = k.pricing.plans.find((p) => p.id === 'dukaan') ?? k.pricing.plans.find((p) => p.monthlyInr > 0)
+  if (!plan) return offerMessage(k, lang)
+  const price = formatInr(plan.monthlyInr)
+  const days = TRIAL_DAYS
+  const gst = k.pricing.gstChargedNow
+    ? { en: 'Price is plus GST', hi: 'दाम + GST', hl: 'Daam + GST', mr: 'किंमत + GST' }
+    : { en: 'GST not charged currently', hi: 'अभी GST नहीं लिया जाता', hl: 'Abhi GST nahi liya jaata', mr: 'सध्या GST आकारला जात नाही' }
+  return {
+    en: `My suggestion: the *${plan.name}* plan, ${price} a month.\n• ${days} days free, no card needed\n• ${gst.en}\n• No per-chat charge from FolloUp`,
+    hi: `मेरी सलाह: *${plan.name}* प्लान, ${price} महीना।\n• ${days} दिन फ़्री, कार्ड नहीं चाहिए\n• ${gst.hi}\n• FolloUp का कोई प्रति-चैट चार्ज नहीं`,
+    hl: `Mera suggestion: *${plan.name}* plan, ${price} mahina.\n• ${days} din free, card nahi chahiye\n• ${gst.hl}\n• FolloUp ka koi per-chat charge nahi`,
+    mr: `माझा सल्ला: *${plan.name}* प्लॅन, ${price} महिना.\n• ${days} दिवस मोफत, कार्ड लागत नाही\n• ${gst.mr}\n• FolloUp चा प्रति-चॅट चार्ज नाही`,
+  }[lang]
 }
 
 export function faqAnswer(id: Exclude<FaqId, 'human'>, k: KakaKnowledge, lang: KakaLang): string {
@@ -382,24 +612,73 @@ export const FAQ_PROMPT: L = {
 }
 
 export const AFTER_ANSWER: L = {
-  en: 'Anything else? You can also type your question.',
-  hi: 'और कुछ? आप अपना सवाल लिख भी सकते हैं।',
-  hl: 'Aur kuch? Aap apna sawaal likh bhi sakte hain.',
-  mr: 'अजून काही? तुम्ही प्रश्न लिहूसुद्धा शकता.',
+  en: 'Anything else I can help with, ji?',
+  hi: 'और कुछ पूछना है जी?',
+  hl: 'Aur kuch poochna hai ji?',
+  mr: 'अजून काही विचारायचं आहे जी?',
 }
 
+/** Under the full plan list. */
 export const OFFER_NEXT: L = {
-  en: 'How would you like to go ahead?',
-  hi: 'आगे कैसे बढ़ना चाहेंगे?',
-  hl: 'Aage kaise badhna chahenge?',
-  mr: 'पुढे कसं जायचं?',
+  en: 'Which plan feels right? You can start free today.',
+  hi: 'कौन सा प्लान ठीक लग रहा है? आज ही फ़्री शुरू कर सकते हैं।',
+  hl: 'Kaunsa plan theek lag raha hai? Aaj hi free shuru kar sakte hain.',
+  mr: 'कोणता प्लॅन योग्य वाटतो? आजच मोफत सुरू करू शकता.',
 }
 
+/** First question once they choose to start (setup) or book a call. */
 export const ASK_NAME: L = {
-  en: 'Happy to help 🙏 May I know your name?',
-  hi: 'ज़रूर 🙏 आपका शुभ नाम क्या है?',
-  hl: 'Zaroor 🙏 Aapka shubh naam kya hai?',
-  mr: 'नक्की 🙏 तुमचं नाव काय?',
+  en: 'Wonderful ji 🙏 Setup takes just 2 minutes. First, may I know your name?',
+  hi: 'बहुत बढ़िया जी 🙏 सेटअप में बस 2 मिनट लगेंगे। पहले आपका शुभ नाम?',
+  hl: 'Bahut badhiya ji 🙏 Setup mein bas 2 minute lagenge. Pehle aapka shubh naam?',
+  mr: 'खूप छान जी 🙏 सेटअपला फक्त 2 मिनिटं लागतील. आधी तुमचं नाव सांगा?',
+}
+
+export const ASK_NAME_CALL: L = {
+  en: 'Sure ji, our team will call you 🙏 First, may I know your name?',
+  hi: 'ज़रूर जी, हमारी टीम आपको फ़ोन करेगी 🙏 पहले आपका शुभ नाम?',
+  hl: 'Zaroor ji, hamari team aapko call karegi 🙏 Pehle aapka shubh naam?',
+  mr: 'नक्की जी, आमची टीम तुम्हाला फोन करेल 🙏 आधी तुमचं नाव सांगा?',
+}
+
+/** After the name, when the shop type is not known yet. */
+export function askBusinessByName(name: string): L {
+  return {
+    en: `Thank you, ${name} ji 🙏 What kind of shop do you run?`,
+    hi: `धन्यवाद ${name} जी 🙏 आपकी दुकान किस चीज़ की है?`,
+    hl: `Dhanyavaad ${name} ji 🙏 Aapki dukaan kis cheez ki hai?`,
+    mr: `धन्यवाद ${name} जी 🙏 तुमचं दुकान कशाचं आहे?`,
+  }
+}
+
+/** "a medical store in Nagpur" in each language, to say back before the consent question. */
+const SHOP_IN: Record<BizId, (city: string) => L> = {
+  kirana: (c) => ({ en: `a kirana store in ${c}`, hi: `${c} की किराना दुकान`, hl: `${c} ki kirana dukaan`, mr: `${c} मधलं किराणा दुकान` }),
+  clothes: (c) => ({ en: `a clothes shop in ${c}`, hi: `${c} की कपड़ों की दुकान`, hl: `${c} ki kapdon ki dukaan`, mr: `${c} मधलं कपड्यांचं दुकान` }),
+  mobile: (c) => ({ en: `a mobile shop in ${c}`, hi: `${c} की मोबाइल दुकान`, hl: `${c} ki mobile dukaan`, mr: `${c} मधलं मोबाईल दुकान` }),
+  medical: (c) => ({ en: `a medical store in ${c}`, hi: `${c} की मेडिकल दुकान`, hl: `${c} ki medical dukaan`, mr: `${c} मधलं मेडिकल दुकान` }),
+  hardware: (c) => ({ en: `a hardware shop in ${c}`, hi: `${c} की हार्डवेयर दुकान`, hl: `${c} ki hardware dukaan`, mr: `${c} मधलं हार्डवेअर दुकान` }),
+  salon: (c) => ({ en: `a salon in ${c}`, hi: `${c} का सैलून`, hl: `${c} ka salon`, mr: `${c} मधलं सलून` }),
+  clinic: (c) => ({ en: `a clinic in ${c}`, hi: `${c} का क्लिनिक`, hl: `${c} ka clinic`, mr: `${c} मधलं क्लिनिक` }),
+  food: (c) => ({ en: `a food business in ${c}`, hi: `${c} का खाने का कारोबार`, hl: `${c} ka khaane ka business`, mr: `${c} मधला खाण्याचा व्यवसाय` }),
+  wholesale: (c) => ({ en: `a wholesale business in ${c}`, hi: `${c} का होलसेल का काम`, hl: `${c} ka wholesale ka kaam`, mr: `${c} मधला होलसेल व्यवसाय` }),
+  other: (c) => ({ en: `your business in ${c}`, hi: `${c} में आपका कारोबार`, hl: `${c} mein aapka business`, mr: `${c} मधला तुमचा व्यवसाय` }),
+}
+
+/** "Alwarya ji, Nagpur ki medical dukaan, samajh gaya 👍" */
+export function reflectBack(name: string, city: string, biz: BizId | null, bizText: string | null): L {
+  const shop =
+    biz && biz !== 'other'
+      ? SHOP_IN[biz](city)
+      : bizText
+        ? { en: `${bizText} in ${city}`, hi: `${city} में ${bizText}`, hl: `${city} mein ${bizText}`, mr: `${city} मध्ये ${bizText}` }
+        : SHOP_IN.other(city)
+  return {
+    en: `${name} ji, ${shop.en}. Got it 👍`,
+    hi: `${name} जी, ${shop.hi}, समझ गया 👍`,
+    hl: `${name} ji, ${shop.hl}, samajh gaya 👍`,
+    mr: `${name} जी, ${shop.mr}, समजलं 👍`,
+  }
 }
 
 export const NAME_INVALID: L = {
@@ -411,10 +690,10 @@ export const NAME_INVALID: L = {
 
 export function askCity(name: string): L {
   return {
-    en: `Thank you, ${name} ji. Which city is your shop in?`,
-    hi: `धन्यवाद, ${name} जी। आपकी दुकान किस शहर में है?`,
-    hl: `Dhanyavaad, ${name} ji. Aapki dukaan kis shehar mein hai?`,
-    mr: `धन्यवाद, ${name} जी. तुमचं दुकान कोणत्या शहरात आहे?`,
+    en: `Thank you, ${name} ji 🙏 Which city is your shop in?`,
+    hi: `धन्यवाद ${name} जी 🙏 दुकान किस शहर में है?`,
+    hl: `Dhanyavaad ${name} ji 🙏 Dukaan kis shehar mein hai?`,
+    mr: `धन्यवाद ${name} जी 🙏 दुकान कोणत्या शहरात आहे?`,
   }
 }
 
@@ -426,40 +705,40 @@ export const CITY_INVALID: L = {
 }
 
 export const ASK_CONSENT: L = {
-  en: 'May our team message or call you on this number about FolloUp? You can type STOP anytime.',
-  hi: 'क्या हमारी टीम FolloUp के बारे में इस नंबर पर आपको मैसेज या फ़ोन कर सकती है? आप कभी भी STOP लिख सकते हैं।',
-  hl: 'Kya hamari team FolloUp ke baare mein is number par aapko message ya call kar sakti hai? Aap kabhi bhi STOP likh sakte hain.',
-  mr: 'आमची टीम FolloUp बद्दल या नंबरवर तुम्हाला मेसेज किंवा फोन करू शकते का? तुम्ही केव्हाही STOP लिहू शकता.',
+  en: 'May our team message or call you on this number to help with FolloUp? You can type STOP anytime.',
+  hi: 'क्या हमारी टीम FolloUp में मदद के लिए इस नंबर पर मैसेज या फ़ोन कर सकती है? कभी भी STOP लिखकर बंद कर सकते हैं।',
+  hl: 'Kya hamari team FolloUp mein madad ke liye is number par message ya call kar sakti hai? Kabhi bhi STOP likhkar band kar sakte hain.',
+  mr: 'आमची टीम FolloUp मध्ये मदतीसाठी या नंबरवर मेसेज किंवा फोन करू शकते का? केव्हाही STOP लिहून बंद करू शकता.',
 }
 
 export const CONSENT_UNCLEAR: L = {
-  en: 'Please tap Yes or No below.',
-  hi: 'कृपया नीचे हाँ या नहीं दबाइए।',
-  hl: 'Please neeche Haan ya Nahi dabaiye.',
-  mr: 'कृपया खाली हो किंवा नको दाबा.',
+  en: 'Just a yes or no is fine, ji 🙏',
+  hi: 'बस हाँ या नहीं बता दीजिए जी 🙏',
+  hl: 'Bas haan ya nahi bata dijiye ji 🙏',
+  mr: 'फक्त हो किंवा नाही सांगा जी 🙏',
 }
 
 export const ASK_CALL_SLOT: L = {
-  en: 'When is a good time for our call?',
-  hi: 'कॉल के लिए कौन सा समय ठीक रहेगा?',
-  hl: 'Call ke liye kaunsa time theek rahega?',
-  mr: 'कॉलसाठी कोणती वेळ सोयीची?',
+  en: 'What time of day suits you for the call, ji?',
+  hi: 'कॉल के लिए कौन सा समय ठीक रहेगा जी?',
+  hl: 'Call ke liye kaunsa time theek rahega ji?',
+  mr: 'कॉलसाठी कोणती वेळ सोयीची जी?',
 }
 
 export function leadDoneOnboarding(name: string, url: string): L {
   return {
-    en: `Thank you, ${name} ji 🙏 Start your setup here. It takes a few minutes and your progress is saved:\n${url}\n\nIf you get stuck at any step, just message me here.`,
-    hi: `धन्यवाद, ${name} जी 🙏 अपना सेटअप यहाँ से शुरू कीजिए। कुछ ही मिनट लगते हैं और प्रगति सेव रहती है:\n${url}\n\nकिसी स्टेप पर अटकें, तो यहीं मैसेज कीजिए।`,
-    hl: `Dhanyavaad, ${name} ji 🙏 Apna setup yahan se shuru kijiye. Kuch hi minute lagte hain aur progress save rehti hai:\n${url}\n\nKisi step par atkein, to yahin message kijiye.`,
-    mr: `धन्यवाद, ${name} जी 🙏 तुमचा सेटअप इथून सुरू करा. काही मिनिटंच लागतात आणि प्रगती सेव्ह राहते:\n${url}\n\nकोणत्याही स्टेपवर अडकलात तर इथेच मेसेज करा.`,
+    en: `Here's your setup link, ${name} ji. It takes about 2 minutes:\n${url}\n\nIf you get stuck anywhere, just write to me here 🙏`,
+    hi: `अब मैं सेटअप का लिंक भेजता हूँ ${name} जी, 2 मिनट लगेंगे:\n${url}\n\nकहीं अटकें तो यहीं लिख दीजिए 🙏`,
+    hl: `Ab main setup ka link bhejta hoon ${name} ji, 2 minute lagenge:\n${url}\n\nKahin atkein to yahin likh dijiye 🙏`,
+    mr: `आता सेटअपची लिंक पाठवतो ${name} जी, 2 मिनिटं लागतील:\n${url}\n\nकुठे अडकलात तर इथेच लिहा 🙏`,
   }
 }
 
 export function leadDoneCall(name: string, slot: string): L {
   return {
-    en: `Done, ${name} ji 🙏 Our team will call you in the ${slot.toLowerCase()}. You can keep asking me questions here meanwhile.`,
-    hi: `हो गया, ${name} जी 🙏 हमारी टीम आपको ${slot} में फ़ोन करेगी। तब तक आप यहाँ मुझसे सवाल पूछ सकते हैं।`,
-    hl: `Ho gaya, ${name} ji 🙏 Hamari team aapko ${slot} mein call karegi. Tab tak aap yahan mujhse sawaal pooch sakte hain.`,
+    en: `Done, ${name} ji 🙏 Our team will call you in the ${slot.toLowerCase()}. Ask me anything here meanwhile.`,
+    hi: `हो गया ${name} जी 🙏 हमारी टीम आपको ${slot} फ़ोन करेगी। तब तक कुछ भी पूछना हो तो यहीं पूछिए।`,
+    hl: `Ho gaya ${name} ji 🙏 Hamari team aapko ${slot} call karegi. Tab tak kuch bhi poochna ho to yahin poochiye.`,
     mr: `झालं, ${name} जी 🙏 आमची टीम तुम्हाला ${slot} फोन करेल. तोपर्यंत तुम्ही इथे मला प्रश्न विचारू शकता.`,
   }
 }
@@ -516,10 +795,10 @@ export const RESTARTED: L = {
 }
 
 export const STALE_BUTTON: L = {
-  en: 'That button is from an earlier message. Here is where we are now:',
-  hi: 'वह बटन पुराने मैसेज का है। अभी हम यहाँ हैं:',
-  hl: 'Wo button purane message ka hai. Abhi hum yahan hain:',
-  mr: 'ते बटण जुन्या मेसेजचं आहे. आत्ता आपण इथे आहोत:',
+  en: 'No worries ji 🙏 Here is where we were:',
+  hi: 'कोई बात नहीं जी 🙏 हम यहाँ थे:',
+  hl: 'Koi baat nahi ji 🙏 Hum yahan the:',
+  mr: 'काही हरकत नाही जी 🙏 आपण इथे होतो:',
 }
 
 export const TIMEOUT_RESUME: L = {
@@ -543,11 +822,12 @@ export const SENSITIVE: L = {
   mr: 'कर किंवा कायदेशीर बाबींसाठी कृपया तुमच्या CA किंवा वकिलांना विचारा, यावर सल्ला देणं माझं काम नाही. FolloUp च्या कोणत्याही प्रश्नात मदत करू शकतो.',
 }
 
+/** When the owner seems stuck: the one place the "menu / person" hint is shown. */
 export const TAP_PLEASE: L = {
-  en: 'Please tap one of the options below, or type your question.',
-  hi: 'कृपया नीचे से कोई विकल्प दबाइए, या अपना सवाल लिखिए।',
-  hl: 'Please neeche se koi option dabaiye, ya apna sawaal likhiye.',
-  mr: 'कृपया खालीलपैकी एक पर्याय दाबा, किंवा तुमचा प्रश्न लिहा.',
+  en: 'No problem ji 🙏 Pick an option below, or just type your question.\nType *menu* to start over, or *human* to talk to a person.',
+  hi: 'कोई बात नहीं जी 🙏 नीचे से चुनिए, या सीधे अपना सवाल लिखिए।\nशुरू से करना हो तो *menu* लिखिए, टीम से बात के लिए *इंसान*।',
+  hl: 'Koi baat nahi ji 🙏 Neeche se chuniye, ya seedha apna sawaal likhiye.\nShuru se karna ho to *menu* likhiye, team se baat ke liye *insaan*.',
+  mr: 'काही हरकत नाही जी 🙏 खालून निवडा, किंवा थेट प्रश्न लिहा.\nपुन्हा सुरुवात करायची तर *menu* लिहा, टीमशी बोलायला *माणूस*.',
 }
 
 export const TOO_MANY: L = {

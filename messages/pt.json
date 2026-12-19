@@ -403,7 +403,7 @@
       "comingSoon": "Em breve",
       "credits": {
         "title": "Planos",
-        "desc": "Sem cobrança por chat. Dukaan {dukaan} + GST, Badi Dukaan {badi} + GST por mês.",
+        "desc": "Sem cobrança por chat. Dukaan {dukaan}, Badi Dukaan {badi} por mês. GST não cobrado atualmente.",
         "cta": "Ver planos"
       },
       "tutorials": {
@@ -3774,7 +3774,7 @@
       "quarterly": "Trimestral",
       "yearly": "Anual"
     },
-    "cycleNote": "O anual é o preço de 12 meses, pago antecipado. Preços sem GST.",
+    "cycleNote": "O anual é o preço de 12 meses, pago antecipado. GST não cobrado atualmente.",
     "yearlySaving": "12 meses antecipado",
     "current": "Atual",
     "plan": {
@@ -3838,8 +3838,8 @@
     "invoicePdf": "Fatura PDF",
     "noPerChat": "Sem cobrança por chat da FolloUp",
     "metaAtCost": "Tarifas da Meta por modelos ou marketing, se houver, a preço de custo",
-    "gstExtra": "Preços sem GST; o GST é à parte",
-    "plusGst": " + GST",
+    "gstExtra": "GST não cobrado atualmente.",
+    "plusGst": "",
     "trialChatsLeft": "Chats de teste restantes",
     "trialChatsNote": "Seu teste grátis inclui até {count} chats com clientes",
     "chatsThisMonth": "Chats este mês",
@@ -3847,7 +3847,8 @@
     "summaryTitle": "Confira antes de pagar",
     "summaryPrice": "Preço do plano",
     "summaryGst": "GST ({rate}%)",
-    "summaryGstNone": "GST (ainda não cobrado)",
+    "summaryGstNone": "GST (não cobrado atualmente)",
+    "summaryNoGst": "Nenhum GST é cobrado por enquanto. Se isso mudar, avisaremos antes do seu próximo pagamento.",
     "summaryTotal": "Total a pagar",
     "summaryNote": "Você paga exatamente este valor; nada é somado depois. Você recebe uma fatura."
   },
@@ -4103,10 +4104,10 @@
     },
     "pricing": {
       "title": "Preços do CRM de WhatsApp para empresas indianas",
-      "subtitle": "Comece com um teste grátis. Preços em INR, mais GST. Sem taxa de instalação; cancele quando quiser.",
+      "subtitle": "Comece com um teste grátis. Preços em INR. GST não cobrado atualmente. Sem taxa de instalação; cancele quando quiser.",
       "creditsTitle": "Créditos de conversa",
       "creditsDesc": "Recarregue quando quiser. 1 crédito = {price}. Os créditos entram assim que o pagamento é concluído.",
-      "note1": "Os planos são pré-pagos por 1 ou 12 meses e nunca renovam sozinhos. O checkout mostra o GST antes de pagar.",
+      "note1": "Os planos são pré-pagos por 1 ou 12 meses e nunca renovam sozinhos. O checkout mostra o valor total antes de pagar.",
       "note2": "Sem taxa de instalação. Cancele quando quiser; o plano segue até o fim do período pago.",
       "note3": "Pague com segurança por UPI, cartão, internet banking ou carteira.",
       "refundLink": "Leia nossa política de reembolso e cancelamento",
@@ -4128,9 +4129,9 @@
       "charges1": "Sem cobrança por chat da FolloUp.",
       "charges2": "As respostas do Kaka dentro da janela de 24 horas do cliente estão incluídas no plano.",
       "charges3": "As tarifas da Meta por mensagens de modelo ou marketing, se houver, são à parte a preço de custo. A FolloUp não acrescenta margem.",
-      "charges4": "O GST é à parte. Aparece antes de pagar e você recebe uma fatura.",
+      "charges4": "Nenhum GST é cobrado por enquanto. Se isso mudar, avisaremos antes do seu próximo pagamento. Você recebe uma fatura a cada pagamento.",
       "freeTrial": "Teste grátis de {days} dias. Sem cartão.",
-      "payYearly": "Pague {total} + GST uma vez por 12 meses.",
+      "payYearly": "Pague {total} uma vez por 12 meses.",
       "payMonthly": "Mensal antecipado. Sem renovação automática."
     },
     "footer": {
@@ -4421,7 +4422,7 @@
     },
     "pricing": {
       "title": "Preços do WhatsApp CRM na Índia, teste grátis | FolloUp",
-      "description": "Preços do FolloUp WhatsApp CRM em INR: teste grátis de {days} dias, Dukaan a {dukaan} + GST por mês, Badi Dukaan a {badi} + GST por mês. Sem taxa de instalação, sem cobrança por chat, sem renovação automática."
+      "description": "Preços do FolloUp WhatsApp CRM em INR: teste grátis de {days} dias, Dukaan a {dukaan} por mês, Badi Dukaan a {badi} por mês. GST não cobrado atualmente. Sem taxa de instalação, sem cobrança por chat, sem renovação automática."
     },
     "contact": {
       "title": "Fale com a FolloUp, CRM de WhatsApp em Nagpur | FolloUp",
@@ -4562,7 +4563,7 @@
     "nextLesson": "Next Lesson",
     "bottom": {
       "headline": "Learned it? Now apply it in your shop.",
-      "copy": "FolloUp ₹499/mês + GST, fixo. Sem cobrança por chat da FolloUp. Tarifas da Meta, se houver, a preço de custo.",
+      "copy": "FolloUp ₹499/mês, fixo. GST não cobrado atualmente. Sem cobrança por chat da FolloUp. Tarifas da Meta, se houver, a preço de custo.",
       "cta": "Get a demo on WhatsApp"
     },
     "lessons": {

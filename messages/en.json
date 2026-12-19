@@ -403,7 +403,7 @@
       "comingSoon": "Coming soon",
       "credits": {
         "title": "Plans",
-        "desc": "No per-chat charge. Dukaan {dukaan} + GST, Badi Dukaan {badi} + GST a month.",
+        "desc": "No per-chat charge. Dukaan {dukaan}, Badi Dukaan {badi} a month. GST not charged currently.",
         "cta": "View plans"
       },
       "tutorials": {
@@ -3774,7 +3774,7 @@
       "quarterly": "Quarterly",
       "yearly": "Yearly"
     },
-    "cycleNote": "Yearly is 12 months' price, paid upfront. Prices are before GST.",
+    "cycleNote": "Yearly is 12 months' price, paid upfront. GST not charged currently.",
     "yearlySaving": "12 months upfront",
     "current": "Current",
     "plan": {
@@ -3838,8 +3838,8 @@
     "invoicePdf": "Invoice PDF",
     "noPerChat": "No per-chat charge from FolloUp",
     "metaAtCost": "Meta template or marketing charges, if any, at actual cost",
-    "gstExtra": "Prices are before GST; GST is extra",
-    "plusGst": " + GST",
+    "gstExtra": "GST not charged currently.",
+    "plusGst": "",
     "trialChatsLeft": "Trial chats left",
     "trialChatsNote": "Your free trial includes up to {count} customer chats",
     "chatsThisMonth": "Chats this month",
@@ -3847,7 +3847,8 @@
     "summaryTitle": "Check before you pay",
     "summaryPrice": "Plan price",
     "summaryGst": "GST ({rate}%)",
-    "summaryGstNone": "GST (not charged yet)",
+    "summaryGstNone": "GST (not charged currently)",
+    "summaryNoGst": "No GST is charged for now. If that changes, we'll tell you before your next payment.",
     "summaryTotal": "Total to pay",
     "summaryNote": "You pay exactly this amount, nothing is added after payment. You get an invoice."
   },
@@ -4103,10 +4104,10 @@
     },
     "pricing": {
       "title": "WhatsApp CRM pricing for Indian businesses",
-      "subtitle": "Start with a free trial. Prices in INR, plus GST. No setup fee, cancel anytime.",
+      "subtitle": "Start with a free trial. Prices in INR. GST not charged currently. No setup fee, cancel anytime.",
       "creditsTitle": "Conversation credits",
       "creditsDesc": "Top up any time. 1 credit = {price}. Credits are added as soon as the payment succeeds.",
-      "note1": "Plans are prepaid for 1 or 12 months and never renew automatically. Checkout shows the GST before you pay.",
+      "note1": "Plans are prepaid for 1 or 12 months and never renew automatically. Checkout shows the full amount before you pay.",
       "note2": "No setup fee. Cancel anytime; your plan runs till the end of the period you paid for.",
       "note3": "Pay securely by UPI, card, net banking or wallet.",
       "refundLink": "Read our refund and cancellation policy",
@@ -4128,9 +4129,9 @@
       "charges1": "No per-chat charge from FolloUp.",
       "charges2": "Kaka's replies inside the 24-hour customer window are included in your plan.",
       "charges3": "Meta's template or marketing message charges, if any, are extra at actual cost. FolloUp adds no markup.",
-      "charges4": "GST is extra. Checkout shows it before you pay, and you get an invoice.",
+      "charges4": "No GST is charged for now. If that changes, we'll tell you before your next payment. You get an invoice for every payment.",
       "freeTrial": "{days}-day free trial. No card needed.",
-      "payYearly": "Pay {total} + GST once for 12 months.",
+      "payYearly": "Pay {total} once for 12 months.",
       "payMonthly": "Prepaid monthly. No auto-renewal."
     },
     "footer": {
@@ -4421,7 +4422,7 @@
     },
     "pricing": {
       "title": "WhatsApp CRM Pricing in India, Free Trial | FolloUp",
-      "description": "FolloUp WhatsApp CRM pricing in INR: a {days}-day free trial, Dukaan at {dukaan} + GST a month, Badi Dukaan at {badi} + GST a month. No setup fee, no per-chat charge, no auto-renewal."
+      "description": "FolloUp WhatsApp CRM pricing in INR: a {days}-day free trial, Dukaan at {dukaan} a month, Badi Dukaan at {badi} a month. GST not charged currently. No setup fee, no per-chat charge, no auto-renewal."
     },
     "contact": {
       "title": "Contact FolloUp, WhatsApp CRM in Nagpur | FolloUp",
@@ -4562,7 +4563,7 @@
     "nextLesson": "Next Lesson",
     "bottom": {
       "headline": "Learned it? Now apply it in your shop.",
-      "copy": "FolloUp ₹499/month + GST, flat. No per-chat charge from FolloUp. Meta's charges, if any, at actual cost.",
+      "copy": "FolloUp ₹499/month, flat. GST not charged currently. No per-chat charge from FolloUp. Meta's charges, if any, at actual cost.",
       "cta": "Get a demo on WhatsApp"
     },
     "lessons": {

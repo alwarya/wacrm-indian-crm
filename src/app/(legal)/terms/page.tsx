@@ -41,7 +41,7 @@ export default function TermsPage() {
         <li>{BUSINESS.brandName} does not charge per chat. The free trial includes a limited number of customer chats, shown in your account.</li>
         <li>WhatsApp template or marketing message charges by Meta, if any, are separate and billed at actual cost; we add no markup.</li>
         <li>Payments are processed by our payment gateway partner. We do not see or store your card or bank details.</li>
-        <li>Prices do not include GST. Where GST is charged, it is shown before you pay and on your invoice.</li>
+        <li>No GST is charged for now. If that changes, we&apos;ll tell you before your next payment.</li>
         <li>Refunds and cancellations follow our <a href="/refund-policy" className="text-primary underline">Refund and Cancellation Policy</a>.</li>
       </ul>
 
