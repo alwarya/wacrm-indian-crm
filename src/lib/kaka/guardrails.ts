@@ -42,6 +42,13 @@ export function isMenuCommand(text: string): boolean {
   return MENU.test(norm(text))
 }
 
+// "lets start new chat": wipe everything and start over (not the same as "menu").
+const NEW_CHAT = /\b(new chat|naya chat|nayi chat|naya conversation|start (a )?new( chat| conversation)?|start (again|fresh)|restart|reset( chat)?|phir se shuru|fir se shuru|firse shuru|dobara shuru)\b|नया चैट|नई चैट|फिर से शुरू|दोबारा शुरू|पुन्हा सुरू|नवीन चॅट/u
+export function isNewChatCommand(text: string): boolean {
+  const t = norm(text)
+  return wordCount(t) <= 8 && NEW_CHAT.test(t)
+}
+
 const BACK = /^(back|go back|peeche|piche|wapas|vapas|पीछे|वापस|मागे)$/u
 export function isBackCommand(text: string): boolean {
   return BACK.test(norm(text))

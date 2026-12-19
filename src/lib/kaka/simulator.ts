@@ -11,7 +11,7 @@
 // The CLI is scripts/kaka-sim.ts (`npm run test:kaka`).
 // ============================================================
 
-import { ASK_NAME, ASK_NAME_CALL, askCity } from './copy'
+import { ASK_NAME, ASK_NAME_CALL, askCity, demoKey } from './copy'
 import { initialState, nextTurn, type KakaEffect, type KakaInput, type KakaState, type OutMessage } from './journey'
 import { KAKA_KNOWLEDGE } from './knowledge'
 
@@ -71,14 +71,23 @@ export function tappable(chat: SimChat): Array<{ id: string; title: string }> {
 
 // ---------- state ----------
 
+/** Turns since the last "new chat" (a reset clears the language). */
+function currentTurns(chat: SimChat): SimTurn[] {
+  let from = 0
+  chat.turns.forEach((t, i) => {
+    if (t.before.lang && !t.state.lang) from = i + 1
+  })
+  return chat.turns.slice(from)
+}
+
 function signupLinkSent(chat: SimChat): boolean {
   const url = KAKA_KNOWLEDGE.persona.signupUrl
-  return chat.turns.some((t) => t.messages.some((m) => m.body.includes(url)))
+  return currentTurns(chat).some((t) => t.messages.some((m) => m.body.includes(url)))
 }
 
 function planShown(chat: SimChat): string {
   let shown = 'none'
-  for (const t of chat.turns) {
+  for (const t of currentTurns(chat)) {
     if (t.state.step === 'offer') shown = 'short price (Dukaan)'
     if (t.state.step === 'plans') shown = 'all plans'
   }
@@ -135,7 +144,7 @@ export function checkTurn(chat: SimChat, turn: SimTurn): string[] {
     if (earlier.includes(m.body)) flags.push('identical message repeated')
     if (m.kind === 'buttons' && m.buttons.length > 2) flags.push(`more than 2 buttons (${m.buttons.length})`)
     if (state.lang === 'hl' && looksEnglish(m.body)) flags.push('English reply to Hinglish user')
-    if (before.lang && m.kind === 'list' && m.rows[0]?.id.startsWith('k1:lang:') && turn.input.kind === 'text' && !/language|bhasha|भाषा/i.test(turn.input.text)) {
+    if (before.lang && state.lang && m.kind === 'list' && m.rows[0]?.id.startsWith('k1:lang:') && turn.input.kind === 'text' && !/language|bhasha|भाषा/i.test(turn.input.text)) {
       flags.push('known slot re-asked: language')
     }
     if ((before.business || before.businessText) && m.kind === 'list' && m.rows[0]?.id.startsWith('k1:biz:')) {
@@ -148,7 +157,7 @@ export function checkTurn(chat: SimChat, turn: SimTurn): string[] {
   }
   if (state.step === 'ask_consent' && before.lead.consent != null) flags.push('consent asked again')
   if (state.step === 'ask_consent' && before.step !== 'ask_consent' && !state.lead.intent) flags.push('consent asked before Start free')
-  if (state.step === 'demo' && before.step !== 'demo' && (!state.business || state.business === 'other')) {
+  if (state.step === 'demo' && before.step !== 'demo' && demoKey(state.business, state.businessText) === 'other') {
     flags.push(`generic example instead of business-specific (${state.businessText ?? 'no shop type'})`)
   }
   const url = KAKA_KNOWLEDGE.persona.signupUrl
@@ -174,14 +183,31 @@ export async function send(chat: SimChat, input: KakaInput, title?: string): Pro
   return turn
 }
 
-/** Tap a button or list row by its visible title (as the owner would), or by its number. */
+/** Every button and list row Kaka has sent so far, newest first (old ones can still be tapped on WhatsApp). */
+function allTappable(chat: SimChat): Array<{ id: string; title: string }> {
+  const out: Array<{ id: string; title: string }> = []
+  for (let t = chat.turns.length - 1; t >= 0; t--) {
+    const msgs = chat.turns[t].messages
+    for (let i = msgs.length - 1; i >= 0; i--) {
+      const m = msgs[i]
+      if (m.kind === 'buttons') out.push(...m.buttons)
+      if (m.kind === 'list') out.push(...m.rows.map((r) => ({ id: r.id, title: r.title })))
+    }
+  }
+  return out
+}
+
+/**
+ * Tap a button or list row by its visible title (as the owner would), or
+ * by its number on Kaka's last message. A title can also match a button on
+ * an older message, as on WhatsApp.
+ */
 export async function tapByTitle(chat: SimChat, title: string): Promise<SimTurn> {
   const options = tappable(chat)
   const n = Number(title)
+  const byTitle = (o: { title: string }) => o.title.toLowerCase() === title.toLowerCase()
   const hit =
-    Number.isInteger(n) && n >= 1 && n <= options.length
-      ? options[n - 1]
-      : options.find((o) => o.title.toLowerCase() === title.toLowerCase())
+    Number.isInteger(n) && n >= 1 && n <= options.length ? options[n - 1] : (options.find(byTitle) ?? allTappable(chat).find(byTitle))
   if (!hit) throw new Error(`No button "${title}" on Kaka's last message. Shown: ${options.map((o) => o.title).join(', ') || 'none'}`)
   return send(chat, { kind: 'tap', id: hit.id }, hit.title)
 }
@@ -278,10 +304,12 @@ export const SIM_SCRIPTS: SimScript[] = [
   {
     id: 'E',
     title: 'Tap the same button twice + type "price" after the signup link',
+    note: '"Daam jaanein" is tapped twice early on, and "Haan ji" twice at the end.',
     steps: [
       { say: 'Hi' },
       { tap: 'Hinglish' },
       { tap: 'Kirana / General store' },
+      { tap: 'Daam jaanein' },
       { tap: 'Daam jaanein' },
       { tap: 'Free shuru karein' },
       { say: 'Ramesh' },

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { initialState, nextTurn } from './journey'
-import { SIM_SCRIPTS, formatMessage, newChat, runScript, send, stateSummary, tapByTitle, transcript } from './simulator'
+import { SIM_SCRIPTS, checkTurn, formatMessage, newChat, runScript, send, stateSummary, tapByTitle, transcript } from './simulator'
 
 describe('local Kaka simulator', () => {
   it('replies exactly as the production journey does', async () => {
@@ -30,10 +30,32 @@ describe('local Kaka simulator', () => {
     }
   })
 
-  it('flags more than 2 buttons and a generic demo', async () => {
-    const { flags } = await runScript(SIM_SCRIPTS.find((s) => s.id === 'B')!)
-    expect(flags.some((f) => f.includes('more than 2 buttons'))).toBe(true)
-    expect(flags.some((f) => f.includes('generic example'))).toBe(true)
+  it('flags more than 2 buttons, a repeated message and a generic demo', () => {
+    const chat = newChat()
+    const base = initialState()
+    const earlier = { kind: 'text' as const, body: 'This exact line was already sent once.' }
+    chat.turns.push({ input: { kind: 'text', text: 'x' }, label: 'type: x', messages: [earlier], effects: [], before: base, state: base, flags: [] })
+    const flags = checkTurn(chat, {
+      input: { kind: 'text', text: 'demo' },
+      label: 'type: demo',
+      messages: [
+        earlier,
+        { kind: 'buttons', body: 'Pick one', buttons: [1, 2, 3].map((n) => ({ id: `k1:go:${n}`, title: `B${n}` })) },
+      ],
+      effects: [],
+      before: { ...base, step: 'menu' },
+      state: { ...base, step: 'demo' },
+      flags: [],
+    })
+    expect(flags).toEqual(expect.arrayContaining(['identical message repeated', 'more than 2 buttons (3)']))
+    expect(flags.some((f) => f.startsWith('generic example'))).toBe(true)
+  })
+
+  it('passes all 5 saved scripts', async () => {
+    for (const script of SIM_SCRIPTS) {
+      const { flags } = await runScript(script)
+      expect({ script: script.id, flags }).toEqual({ script: script.id, flags: [] })
+    }
   })
 
   it('reports the signup link as sent, without the phone number', async () => {
