@@ -18,6 +18,7 @@ import { nextTurn, type KakaEffect, type KakaInput, type OutMessage } from './jo
 import { KAKA_KNOWLEDGE } from './knowledge'
 import type { KakaLang } from './language'
 import { kakaAllowsSender, kakaMode, type KakaEnv } from './mode'
+import { activeMessageAutomations } from './preflight'
 import { loadKakaSession, saveKakaSession } from './store'
 import { buildKakaSystemPrompt, KAKA_UNSURE } from './system-prompt'
 import { liveTransport, mockTransport } from './transport'
@@ -32,7 +33,7 @@ export interface KakaInboundArgs {
   input: KakaInput
 }
 
-export type KakaOutcome = 'skipped_sender' | 'handled' | 'failed'
+export type KakaOutcome = 'skipped_sender' | 'stood_down' | 'handled' | 'failed'
 
 /** AI answer for a free question, or null to fall back to "I'll confirm". */
 async function askAi(
@@ -143,6 +144,21 @@ export async function handleKakaInbound(
   const mode = kakaMode(env)
   const db = opts.db ?? supabaseAdmin()
   try {
+    // Live only: if a message automation is on, it would reply too, so Kaka
+    // stays quiet rather than double-text the customer. Fails closed.
+    if (mode === 'live') {
+      let clashes: string[] = []
+      try {
+        clashes = await activeMessageAutomations(db, args.accountId)
+      } catch (err) {
+        console.error('[kaka] could not check automations; standing down:', err instanceof Error ? err.message : err)
+        return 'stood_down'
+      }
+      if (clashes.length > 0) {
+        console.error(`[kaka] standing down: ${clashes.length} message automation(s) are on (${clashes.join(', ')}). Turn them off; see /api/kaka/preflight.`)
+        return 'stood_down'
+      }
+    }
     const session = await loadKakaSession(db, args.accountId, args.contactId)
     const result = await nextTurn(session.state, args.input, {
       now: opts.now ?? new Date(),

@@ -1,9 +1,10 @@
 import { CREDIT_PRICE_INR } from '@/lib/billing/plans'
+import { CHECKOUT } from '@/lib/pricing/config'
 
 /** Share of a referred business's FIRST payment that its referrer gets
  *  back as credits. The database grants it (referral_cashback_percent()
- *  in migration 081); keep the two equal. */
-export const REFERRAL_CASHBACK_PERCENT = 20
+ *  in migration 081); keep the two equal. Set in src/lib/pricing/config.ts. */
+export const REFERRAL_CASHBACK_PERCENT: number = CHECKOUT.referralCashbackPercent
 
 /** Rupee value of a number of credits (1 credit = CREDIT_PRICE_INR). */
 export const creditsToInr = (credits: number): number =>

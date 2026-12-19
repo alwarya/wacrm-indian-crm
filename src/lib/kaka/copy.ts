@@ -230,25 +230,51 @@ export function referralLine(k: KakaKnowledge, lang: KakaLang): string {
   }[lang]
 }
 
-/** What Kaka still has to confirm about pricing, from the null fields in knowledge.ts. */
+/** Confirmed pricing facts, one line each, as written in src/lib/pricing/config.ts. */
+function knownLines(k: KakaKnowledge, lang: KakaLang): string[] {
+  const out: string[] = []
+  for (const p of k.pricing.plans) {
+    const f = k.pricing.planInclusions[p.id]
+    if (f && f.length) out.push(`*${p.name}*: ${f.join(', ')}`)
+  }
+  if (k.pricing.includesGst != null) {
+    out.push(
+      k.pricing.includesGst
+        ? { en: 'Prices include GST.', hi: 'दाम GST सहित हैं।', hl: 'Daam GST ke saath hain.', mr: 'किमती GST सह आहेत.' }[lang]
+        : { en: 'GST is added to these prices.', hi: 'इन दामों पर GST अलग से लगेगा।', hl: 'In daam par GST alag se lagega.', mr: 'या किमतींवर GST वेगळा लागेल.' }[lang],
+    )
+  }
+  if (k.pricing.messageCharges) out.push(k.pricing.messageCharges)
+  return out
+}
+
+/** Only the pricing facts still marked null in the config: Kaka confirms those, and only those. */
 function confirmLine(k: KakaKnowledge, lang: KakaLang): string | null {
-  const open =
-    Object.values(k.pricing.planInclusions).some((v) => v == null) ||
-    k.pricing.includesGst == null ||
-    k.pricing.messageCharges == null
-  if (!open) return null
+  const parts: string[] = []
+  const names = {
+    inclusions: { en: 'what each plan includes', hi: 'हर प्लान में क्या-क्या है', hl: 'har plan mein kya-kya hai', mr: 'प्रत्येक प्लॅनमध्ये काय आहे' },
+    gst: { en: 'GST', hi: 'GST', hl: 'GST', mr: 'GST' },
+    charges: { en: 'WhatsApp message charges', hi: 'WhatsApp मैसेज के चार्ज', hl: 'WhatsApp message charges', mr: 'WhatsApp मेसेजचे चार्ज' },
+  }
+  if (Object.values(k.pricing.planInclusions).some((v) => v == null)) parts.push(names.inclusions[lang])
+  if (k.pricing.includesGst == null) parts.push(names.gst[lang])
+  if (k.pricing.messageCharges == null) parts.push(names.charges[lang])
+  if (parts.length === 0) return null
+  const and = { en: ' and ', hi: ' और ', hl: ' aur ', mr: ' आणि ' }[lang]
+  const list = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')}${and}${parts[parts.length - 1]}`
+  const head = list.charAt(0).toUpperCase() + list.slice(1)
   return {
-    en: 'What each plan includes, GST and WhatsApp message charges, I\'ll confirm for your shop before you pay anything.',
-    hi: 'हर प्लान में क्या-क्या है, GST और WhatsApp मैसेज के चार्ज, ये मैं पेमेंट से पहले आपकी दुकान के लिए कन्फ़र्म करवा दूँगा।',
-    hl: 'Har plan mein kya-kya hai, GST aur WhatsApp message charges, ye main payment se pehle aapki dukaan ke liye confirm karwa dunga.',
-    mr: 'प्रत्येक प्लॅनमध्ये काय आहे, GST आणि WhatsApp मेसेजचे चार्ज, हे मी पेमेंटच्या आधी तुमच्या दुकानासाठी कन्फर्म करून देतो.',
+    en: `${head}: I'll confirm for your shop before you pay anything.`,
+    hi: `${head}: ये मैं पेमेंट से पहले आपकी दुकान के लिए कन्फ़र्म करवा दूँगा।`,
+    hl: `${head}: ye main payment se pehle aapki dukaan ke liye confirm karwa dunga.`,
+    mr: `${head}: हे मी पेमेंटच्या आधी तुमच्या दुकानासाठी कन्फर्म करून देतो.`,
   }[lang]
 }
 
 export function offerMessage(k: KakaKnowledge, lang: KakaLang): string {
   const head = { en: 'FolloUp plans:', hi: 'FolloUp के प्लान:', hl: 'FolloUp ke plans:', mr: 'FolloUp चे प्लॅन:' }[lang]
   const offers = k.offers.map((o) => `• ${o.fact}`).join('\n')
-  return [head, planLines(k, lang), monthsFreeLine(k, lang), offers || null, '', referralLine(k, lang), '', confirmLine(k, lang)]
+  return [head, planLines(k, lang), monthsFreeLine(k, lang), ...knownLines(k, lang), offers || null, '', referralLine(k, lang), '', confirmLine(k, lang)]
     .filter((x) => x != null)
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')

@@ -9,9 +9,12 @@
 //     rupee amount in an AI answer that this file does not contain.
 //   - A fact that still needs the owner's confirmation is left out or
 //     set to null. Kaka then says he will confirm and offers a human.
-//   - Change prices here only. Copy (copy.ts) and the system prompt
-//     (system-prompt.ts) read them from this file.
+//   - Prices, the referral reward and the facts still to be confirmed
+//     come from src/lib/pricing/config.ts, the one file every price in
+//     the app comes from (landing, checkout, Kaka). Change them there.
 // ============================================================
+
+import { PENDING_FACTS, SITE } from '@/lib/pricing/config'
 
 export interface KakaPlan {
   id: 'muft' | 'dukaan' | 'badi_dukaan'
@@ -83,23 +86,21 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     signupUrl: 'https://folloup.in/signup',
   },
   pricing: {
-    source:
-      'folloup.in pricing table, live since 18 Dec 2026 (repo commit f5396b1, PR #83). ' +
-      'NOTE: the app checkout (src/lib/billing/plans.ts) still charges Pro ₹999 / Enterprise ₹1,999 ' +
-      'plus ₹0.20 a chat. Settle which is right before going live.',
-    plans: [
-      { id: 'muft', name: 'Muft', monthlyInr: 0, yearlyInr: null },
-      { id: 'dukaan', name: 'Dukaan', monthlyInr: 499, yearlyInr: 4990 },
-      { id: 'badi_dukaan', name: 'Badi Dukaan', monthlyInr: 999, yearlyInr: 9990 },
-    ],
-    includesGst: null,
-    planInclusions: { muft: null, dukaan: null, badi_dukaan: null },
-    messageCharges: null,
+    source: 'src/lib/pricing/config.ts (SITE): the live folloup.in pricing table.',
+    plans: SITE.plans.map((p) => ({
+      id: p.id,
+      name: p.name,
+      monthlyInr: p.monthlyInr,
+      yearlyInr: p.monthlyInr === 0 ? null : p.yearlyInr,
+    })),
+    includesGst: PENDING_FACTS.pricesIncludeGst,
+    planInclusions: PENDING_FACTS.planFeatures,
+    messageCharges: PENDING_FACTS.messageCharges,
   },
   referral: {
-    perShopPerMonthInr: 50,
-    perShopYearlyMaxInr: 600,
-    payout: null,
+    perShopPerMonthInr: SITE.referral.perShopPerMonthInr,
+    perShopYearlyMaxInr: SITE.referral.perShopYearlyMaxInr,
+    payout: PENDING_FACTS.referralPayout,
   },
   offers: [],
   features: [
@@ -152,7 +153,7 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     note: 'One step at a time on the phone. Progress is saved, so the owner can stop and continue later. No documents are needed on day one.',
   },
   handoff: {
-    replyHours: null,
+    replyHours: PENDING_FACTS.supportHours,
   },
 }
 

@@ -1,29 +1,17 @@
+import { CHECKOUT, type CheckoutPlan } from '@/lib/pricing/config'
+
 /**
- * Plan catalogue shown on the Billing page. These are the prices from the
- * FolloUp design spec; payments are not wired up yet, so every paid CTA on
- * the page is disabled ("Coming soon"). Change prices here only.
+ * Plan catalogue used by checkout, Billing and /pricing. The prices live
+ * in src/lib/pricing/config.ts (CHECKOUT), the one file for every price.
  */
 export type PlanId = "starter" | "pro" | "enterprise";
 export type BillingCycle = "monthly" | "quarterly" | "yearly";
 
-export interface Plan {
-  id: PlanId;
-  /** Monthly price in rupees; 0 = free. */
-  monthlyInr: number;
-  /** Free messaging credits per YEAR (shown pro rata for each cycle). */
-  freeCredits?: number;
-  unlimited?: boolean;
-  /** Team members (including the owner); undefined = no limit. */
-  maxMembers?: number;
-}
+export type Plan = CheckoutPlan & { id: PlanId }
 
-export const PLANS: ReadonlyArray<Plan> = [
-  { id: "starter", monthlyInr: 0, maxMembers: 2 },
-  { id: "pro", monthlyInr: 999, freeCredits: 12000, maxMembers: 5 },
-  { id: "enterprise", monthlyInr: 1999, unlimited: true },
-];
+export const PLANS: ReadonlyArray<Plan> = CHECKOUT.plans as ReadonlyArray<Plan>;
 
-export const CREDIT_PRICE_INR = 0.2;
+export const CREDIT_PRICE_INR: number = CHECKOUT.creditPriceInr;
 export const CYCLES: ReadonlyArray<BillingCycle> = ["monthly", "quarterly", "yearly"];
 
 /** Credits every new account starts with (granted by migration 076). */

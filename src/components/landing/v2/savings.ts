@@ -1,3 +1,5 @@
+import { SITE } from "@/lib/pricing/config";
+
 /**
  * Savings calculator on the landing page's pricing section.
  * Compares only the monthly markup: Meta's own conversation charge is the
@@ -10,7 +12,7 @@ export const DEFAULT_CHATS = 5000;
 export const OTHER_BASE_INR = 2499;
 export const OTHER_PAISE_PER_CHAT = 35;
 /** FolloUp Dukaan plan: ₹499 a month flat, nothing per chat. */
-export const FOLLOUP_FLAT_INR = 499;
+export const FOLLOUP_FLAT_INR: number = SITE.plans[1].monthlyInr;
 
 export type Savings = { other: number; folloup: number; monthly: number; yearly: number };
 
@@ -32,16 +34,12 @@ export function savingPercent(chats: number): number {
   return Math.round((s.monthly / s.other) * 100);
 }
 
-/** Plan prices shown in the pricing table. Yearly = 2 months free. */
-export const PLANS = [
-  { name: "Muft", monthly: 0, yearly: 0 },
-  { name: "Dukaan", monthly: 499, yearly: 4990 },
-  { name: "Badi Dukaan", monthly: 999, yearly: 9990 },
-] as const;
+/** Plan prices shown in the pricing table, from src/lib/pricing/config.ts. */
+export const PLANS = SITE.plans.map((p) => ({ name: p.name, monthly: p.monthlyInr, yearly: p.yearlyInr }));
 
 /** Referral: flat ₹50 a month per shop on a monthly plan, up to ₹600 at once on a yearly plan. */
-export const REFERRAL_MONTHLY_INR = 50;
-export const REFERRAL_YEARLY_MAX_INR = 600;
+export const REFERRAL_MONTHLY_INR: number = SITE.referral.perShopPerMonthInr;
+export const REFERRAL_YEARLY_MAX_INR: number = SITE.referral.perShopYearlyMaxInr;
 export const REFERRAL_SHOP_STEPS = [1, 5, 10, 20] as const;
 export const DEFAULT_REFERRAL_SHOPS = 10;
 

@@ -9,7 +9,8 @@ Code: `src/lib/kaka/`
 
 | File | What it holds |
 | --- | --- |
-| `knowledge.ts` | The ONE config for prices, offers, referral terms, features, limits. Unconfirmed facts are `null`. |
+| `knowledge.ts` | Kaka's facts: features and limits here; prices, referral and pending facts from `src/lib/pricing/config.ts`. |
+| `preflight.ts` | Double-reply and setup checks (`/api/kaka/preflight`). |
 | `system-prompt.ts` | Kaka's AI prompt, built from `knowledge.ts` only. |
 | `guardrails.ts` | STOP/START/menu/back/human/language commands, tax-legal check, and the reply guard that blocks any rupee amount, discount or "never banned" promise not in the config. |
 | `copy.ts` | Every message in English, Hindi, Hinglish, Marathi. |
@@ -32,6 +33,18 @@ State is saved per contact in `kaka_sessions` (migration 085).
 
 Before step 3, on that FolloUp account: turn off message automations
 (`new_message_received`, `keyword_match`) and Flows, or they will also reply.
+Check with `GET /api/kaka/preflight` while signed in as an admin of that account:
+it lists any automation or Flow that would reply too, whether WhatsApp is
+connected and whether migration 085 is in. In live mode Kaka also checks before
+every reply and stays quiet (logged as "standing down") if a message automation
+is on, so a customer never gets two replies.
+
+In mock mode nothing is sent at all, and the normal shop AI auto-reply is also off
+for this account, so reply to real customers by hand while testing.
+
+Prices and pending facts (GST, plan features, message charges, referral payout,
+support hours) come from `src/lib/pricing/config.ts`, shared with the landing page
+data and checkout. A blank fact keeps Kaka in "I'll confirm" mode for that topic.
 Typed questions use the account's own AI provider key (AI Agents); without one,
 Kaka answers from the fixed topics and offers a person for anything else.
 The webhook URL, the phone number and Meta settings do not change.
@@ -80,19 +93,35 @@ note ("Kaka lead from the WhatsApp demo") with consent shown.
 
 ## Templates for outside the 24-hour window
 
-**NEEDS META APPROVAL. Not wired to send anything.** Submit in WhatsApp Manager
-when you want follow-ups after 24 hours. Send only to leads who said yes.
+**NEEDS META APPROVAL. Not submitted and not wired to send anything.** Send only
+to leads who tapped Yes to follow-up. Kaka never sends these by itself.
 
-1. `kaka_lead_followup` (Marketing, Hinglish `hi` and English `en`)
-   - hl: `Namaste {{1}} ji, FolloUp se Kaka 🙏 Aapne dukaan ka WhatsApp setup shuru karne mein ruchi dikhayi thi. Kya hum madad karein?`
-   - en: `Namaste {{1}} ji, this is Kaka from FolloUp 🙏 You wanted to set up WhatsApp for your shop. Shall we help you finish?`
-   - Quick replies: `Haan, madad chahiye` / `Abhi nahi` / `STOP`
-2. `kaka_call_confirm` (Utility)
-   - hl: `Namaste {{1}} ji, aapne FolloUp team se {{2}} mein call ke liye kaha tha. Hamari team aapko call karegi. Time badalna ho to yahin reply kijiye.`
-   - en: `Namaste {{1}} ji, you asked the FolloUp team for a call in the {{2}}. Our team will call you. Reply here to change the time.`
-3. `onboarding_resume` (Marketing)
-   - hl: `Namaste {{1}} ji, aapka FolloUp setup Step {{2}} / 6 par ruka hai. Wahin se aage badhiye, jawab sab save hain.`
-   - en: `Namaste {{1}} ji, your FolloUp setup stopped at step {{2}} of 6. Continue where you left off; your answers are saved.`
+Before submitting any of them:
+- Fill the name variable with the lead's name, or a fallback such as "Seth". Meta
+  rejects or flags empty variables; give a sample value for every variable.
+- Variables must not start or end the message and must be numbered in order.
+  These drafts already follow that.
+- Hinglish is not its own language in WhatsApp Manager. Submit the Hinglish text
+  under **Hindi (hi)**, or under English if Meta rejects it; keep each language as
+  its own template version.
+- For Marketing templates, add Meta's own "Stop promotions" opt-out button instead
+  of a typed STOP button.
+
+1. `kaka_lead_followup`: **Marketing**. Ready after the checks above.
+   - Body (hi, Hinglish): `Namaste {{1}} ji, FolloUp se Kaka 🙏 Aapne dukaan ka WhatsApp setup shuru karne mein ruchi dikhayi thi. Kya hum madad karein?`
+   - Body (en): `Namaste {{1}} ji, this is Kaka from FolloUp 🙏 You wanted to set up WhatsApp for your shop. Shall we help you finish?`
+   - Sample: {{1}} = Ramesh
+   - Buttons: quick reply `Haan, madad chahiye` / `Abhi nahi`, plus Meta's marketing opt-out button.
+2. `kaka_call_confirm`: **Utility** (it confirms a call the person asked for and
+   has no offer in it, so it fits Utility). Ready.
+   - Body (hi): `Namaste {{1}} ji, aapne FolloUp team se {{2}} mein call ke liye kaha tha. Hamari team aapko call karegi. Time badalna ho to yahin reply kijiye.`
+   - Body (en): `Namaste {{1}} ji, you asked the FolloUp team for a call in the {{2}}. Our team will call you. Reply here to change the time.`
+   - Samples: {{1}} = Ramesh, {{2}} = morning (hi: subah)
+3. `onboarding_resume`: **Marketing** (Meta usually treats "come back and finish"
+   nudges as Marketing even for sign-ups). Ready after the checks above.
+   - Body (hi): `Namaste {{1}} ji, aapka FolloUp setup Step {{2}} / 6 par ruka hai. Wahin se aage badhiye, jawab sab save hain.`
+   - Body (en): `Namaste {{1}} ji, your FolloUp setup stopped at step {{2}} of 6. Continue where you left off; your answers are saved.`
+   - Samples: {{1}} = Ramesh, {{2}} = 3
    - URL button: `Continue setup` → `https://folloup.in/onboarding`
 
 ## Onboarding (`/onboarding`)
