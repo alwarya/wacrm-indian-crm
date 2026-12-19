@@ -36,3 +36,9 @@ export const BUSINESS = {
 } as const
 
 export const businessName = (): string => BUSINESS.legalName || BUSINESS.brandName
+
+/** Digits-only WhatsApp demo number derived from BUSINESS.supportPhone (e.g. "919699626418"). */
+export const WHATSAPP_DEMO_NUMBER = BUSINESS.supportPhone.replace(/\D/g, '')
+
+/** Central click-to-chat base URL for FolloUp WhatsApp demo links. */
+export const WHATSAPP_DEMO_URL = `https://wa.me/${WHATSAPP_DEMO_NUMBER}`

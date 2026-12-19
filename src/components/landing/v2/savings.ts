@@ -34,7 +34,7 @@ export function savingPercent(chats: number): number {
 
 /** Plan prices shown in the pricing table. Yearly = 2 months free. */
 export const PLANS = [
-  { name: "Muft", monthly: 0, yearly: 0 },
+  { name: "Free", monthly: 0, yearly: 0 },
   { name: "Dukaan", monthly: 499, yearly: 4990 },
   { name: "Badi Dukaan", monthly: 999, yearly: 9990 },
 ] as const;

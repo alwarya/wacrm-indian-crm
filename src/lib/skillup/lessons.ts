@@ -1,3 +1,5 @@
+import { WHATSAPP_DEMO_URL } from "@/lib/legal/business";
+
 export const SKILLUP_SLUGS = [
   "lesson-1",
   "lesson-2",
@@ -28,4 +30,4 @@ export function getSkillUpLesson(slug: string): SkillUpLessonMeta | undefined {
 }
 
 export const SKILLUP_BRAND_NAME = "SkillUp by FolloUp";
-export const SKILLUP_WHATSAPP_URL = "https://wa.me/919699626418";
+export const SKILLUP_WHATSAPP_URL = WHATSAPP_DEMO_URL;

@@ -30,6 +30,7 @@ const SECONDARY_CTA =
 
 export default async function SkillUpPage() {
   const t = await getTranslations("SkillUp");
+  const tWa = await getTranslations("skillupWhatsappApi.series");
   const heroChat = getHeroChatProps((key) => t(key));
 
   return (
@@ -51,11 +52,22 @@ export default async function SkillUpPage() {
             <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
               {t("hero.note")}
             </p>
-            <div className="mt-3 flex items-center gap-2.5">
-              <KakajiAvatar pose="namaste" size="sm" />
-              <p className="text-sm font-medium text-foreground">
-                {t("hero.teacherIntro")}
-              </p>
+            <div className="mt-4 rounded-xl border border-border bg-background/60 p-3.5 sm:p-4">
+              <div className="flex items-start gap-3">
+                <KakajiAvatar pose="namaste" size="sm" />
+                <div className="min-w-0 space-y-1.5">
+                  <p className="text-sm leading-relaxed text-foreground">
+                    {t("hero.introSummary")}
+                  </p>
+                  <Link
+                    href="/kakaji"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span>{t("hero.meetKakaji")}</span>
+                    <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                </div>
+              </div>
             </div>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -76,6 +88,45 @@ export default async function SkillUpPage() {
           </div>
 
           <SkillUpChatPreview {...heroChat} />
+        </div>
+      </section>
+
+      {/* New Series: Understanding WhatsApp Business API */}
+      <section
+        aria-labelledby="wa-api-series-heading"
+        className="rounded-2xl border border-primary/30 bg-card p-5 sm:p-8"
+      >
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl space-y-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
+              <BookOpen className="size-3.5" aria-hidden />
+              {tWa("badge")}
+            </span>
+            <h2
+              id="wa-api-series-heading"
+              className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+            >
+              {tWa("title")}
+            </h2>
+            <p className="text-sm font-semibold text-primary sm:text-base">
+              {tWa("subtitle")}
+            </p>
+            <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+              {tWa("description")}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-muted-foreground">
+              <span className="rounded-full bg-muted px-2.5 py-1">{tWa("lessonCount")}</span>
+              <span className="rounded-full bg-muted px-2.5 py-1">{tWa("duration")}</span>
+              <span className="rounded-full bg-muted px-2.5 py-1">{tWa("level")}</span>
+            </div>
+          </div>
+          <Link
+            href="/skillup/whatsapp-api/app-limit"
+            className={`${PRIMARY_CTA} shrink-0`}
+          >
+            <span>{tWa("startButton")}</span>
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </div>
       </section>
 

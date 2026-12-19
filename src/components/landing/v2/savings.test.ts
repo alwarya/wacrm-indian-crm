@@ -50,7 +50,7 @@ describe("landing savings calculator", () => {
 describe("landing plans and referral math", () => {
   it("prices yearly plans at 10 months (2 months free)", () => {
     expect(PLANS.map((p) => [p.name, p.monthly, p.yearly])).toEqual([
-      ["Muft", 0, 0],
+      ["Free", 0, 0],
       ["Dukaan", 499, 4990],
       ["Badi Dukaan", 999, 9990],
     ]);

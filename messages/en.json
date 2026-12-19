@@ -4104,7 +4104,7 @@
       "phone": "Phone",
       "email": "Email",
       "copyright": "© {year} {name}. All rights reserved.",
-      "madeInNagpur": "Proudly made in the Orange City, India 🍊"
+      "madeInNagpur": "Proudly made in the City of 🍊, India 🇮🇳"
     }
   },
   "Blog": {
@@ -4403,7 +4403,7 @@
     "priceRange": "Free to ₹{high} a month",
     "skillup": {
       "title": "SkillUp by FolloUp - Learn to run your shop on WhatsApp",
-      "description": "Learn WhatsApp API, catalog orders, broadcast, and follow-up for free in Hindi. For shops, clinics, and boutiques."
+      "description": "Learn WhatsApp API, catalog orders, broadcast, and follow-up for free. For shops, clinics, and boutiques."
     },
     "kakaji": {
       "title": "Kakaji — Kakaji AI & Kakaji Wala App for Indian Shops | FolloUp",
@@ -4505,11 +4505,13 @@
   "SkillUp": {
     "hero": {
       "badge": "Learn for free",
-      "subtitle": "Learn to run your shop on WhatsApp. Free, in Hindi.",
+      "subtitle": "Learn to run your shop on WhatsApp. Free.",
       "note": "No course fees. No signup. Read the lesson directly and apply it in your shop.",
       "primaryCta": "Start the first lesson",
       "secondaryCta": "Get a demo on WhatsApp",
-      "teacherIntro": "Learn with Kakaji — your friendly teacher for running your shop on WhatsApp."
+      "teacherIntro": "Learn with Kakaji — your friendly teacher for running your shop on WhatsApp.",
+      "introSummary": "Here you learn step by step how to take orders, share offers, and collect pending payments on WhatsApp. Every lesson is short and made for Indian shopkeepers—no technical knowledge needed.",
+      "meetKakaji": "Meet Kakaji"
     },
     "listHeading": "All 5 Lessons",
     "lessonCount": "5 short lessons",
@@ -4542,7 +4544,7 @@
         "b2": "Safe broadcasts to customers who opted in, even if they did not save your number.",
         "b3": "No sudden SIM ban when you follow Meta's approved template rules.",
         "b4": "Eligible for official verification tick and automated order/payment replies.",
-        "template": "Namaste {{1}} ji! Welcome to {{2}}. You can now check our latest stock, place orders, and get bill updates directly on this official WhatsApp number. Reply CATALOG to see today's items or HELP to talk to our shop team.",
+        "template": "Namaste {{customer_name}} ji! Welcome to {{shop_name}}. You can now check our latest stock, place orders, and get bill updates directly on this official WhatsApp number. Reply CATALOG to see today's items or HELP to talk to our shop team.",
         "chat": {
           "initial": "V",
           "name": "Verma Electronics",
@@ -4563,7 +4565,7 @@
         "b2": "Write weight, size, or flavour clearly in the item name and price.",
         "b3": "Share your single catalog link whenever a customer asks for rates or photos.",
         "b4": "Confirm the cart total and send your UPI details immediately to close the order.",
-        "template": "Namaste {{1}} ji! Thank you for checking {{2}}. Tap our WhatsApp Catalog below to pick your items and see today's prices: {{3}}. Once you send your cart, we will confirm stock and share the UPI link for quick delivery.",
+        "template": "Namaste {{customer_name}} ji! Thank you for checking {{shop_name}}. Tap our WhatsApp Catalog below to pick your items and see today's prices: {{catalog_link}}. Once you send your cart, we will confirm stock and share the UPI link for quick delivery.",
         "chat": {
           "initial": "R",
           "name": "Ramesh Bakery",
@@ -4585,7 +4587,7 @@
         "b2": "Always use Official WhatsApp API approved templates, never unofficial bulk-sender tools.",
         "b3": "Add a clear 'Reply STOP to opt out' line so unhappy users do not report your number.",
         "b4": "Space out your broadcasts (avoid spamming daily) to keep your quality rating High.",
-        "template": "Namaste {{1}} ji! Festive special at {{2}}: get {{3}}% off on new arrivals this weekend (valid till Sunday). Show this message at the counter or reply ORDER to book on WhatsApp. Reply STOP if you do not wish to receive offer updates.",
+        "template": "Namaste {{customer_name}} ji! Festive special at {{shop_name}}: get {{discount_percent}}% off on new arrivals this weekend (valid till Sunday). Show this message at the counter or reply ORDER to book on WhatsApp. Reply STOP if you do not wish to receive offer updates.",
         "chat": {
           "initial": "K",
           "name": "Kaveri Boutique",
@@ -4607,7 +4609,7 @@
         "b2": "Send reminders politely—assume they were busy, not avoiding payment.",
         "b3": "Follow a simple 3-step rhythm: gentle reminder on due date, second nudge after 3 days, polite call if needed.",
         "b4": "Always send a quick thank-you receipt once they pay.",
-        "template": "Namaste {{1}} ji, gentle reminder from {{2}}. Your bill #{{3}} of ₹{{4}} is pending. You can pay easily via UPI at {{5}} and share a screenshot here. Please ignore if already paid. Thank you!",
+        "template": "Namaste {{customer_name}} ji, gentle reminder from {{shop_name}}. Your bill #{{bill_number}} of ₹{{amount}} is pending. You can pay easily via UPI at {{upi_id}} and share a screenshot here. Please ignore if already paid. Thank you!",
         "chat": {
           "initial": "G",
           "name": "Gupta Hardware",
@@ -4630,7 +4632,7 @@
         "b2": "Time your follow-up to when the product finishes or service is due (usually 30 days).",
         "b3": "Offer a simple perk like priority delivery or a small repeat-buyer discount.",
         "b4": "Automate the 30-day nudge in FolloUp so no regular customer is ever forgotten.",
-        "template": "Namaste {{1}} ji! It has been a month since your last order with {{2}}. We have fresh stock in today and would love to serve you again. Reply YES to get free delivery on your next order this week! Reply STOP to opt out.",
+        "template": "Namaste {{customer_name}} ji! It has been a month since your last order with {{shop_name}}. We have fresh stock in today and would love to serve you again. Reply YES to get free delivery on your next order this week! Reply STOP to opt out.",
         "chat": {
           "initial": "A",
           "name": "Anand Dry Fruits",
@@ -4666,7 +4668,7 @@
     "lesson2": "Lesson 2",
     "lesson3": "Lesson 3",
     "whatsappLabel": "Chat on WhatsApp",
-    "madeInNagpur": "Proudly made in the Orange City, India 🍊",
+    "madeInNagpur": "Proudly made in the City of 🍊, India 🇮🇳",
     "kakaji": "Kakaji"
   },
   "KakajiWidget": {
@@ -4689,12 +4691,12 @@
     }
   },
   "KakajiPage": {
-    "heading": "Kakaji",
+    "heading": "Meet Kakaji, your trusted AI assistant for everything.",
     "byLine": "by FolloUp",
     "subtitle": "Your trusted shop helper on Official WhatsApp API.",
     "intro": "Kakaji answers customer enquiries day and night, remembers every follow-up, and sends polite payment reminders—so you never lose a customer while running your shop.",
-    "whatsappCta": "Get a demo on WhatsApp",
-    "skillupCta": "Learn free on SkillUp",
+    "whatsappCta": "Chat with Kaka on WhatsApp",
+    "skillupCta": "Learn on SkillUp",
     "dutiesHeading": "How Kakaji helps your shop every day",
     "duties": {
       "replies": {
@@ -4711,7 +4713,7 @@
       }
     },
     "chatsHeading": "See Kakaji in action",
-    "senderName": "Kakaji",
+    "senderName": "Kaka",
     "chats": {
       "c1": {
         "initial": "S",
@@ -4738,6 +4740,232 @@
         "cardMeta": "guptahardware@upi",
         "m2": "Paid! Screenshot bhej diya.",
         "m3": "Payment received"
+      }
+    },
+    "cards": {
+      "replies": {
+        "title": "Day and night replies",
+        "line": "Kaka answers customer enquiries in seconds, even at 11 pm."
+      },
+      "reminders": {
+        "title": "Follow-up remembered",
+        "line": "Never miss a quote, booking, or repeat customer again."
+      },
+      "official": {
+        "title": "Polite payment reminder",
+        "line": "Gentle UPI reminders so pending bills get paid on time."
+      }
+    }
+  },
+  "skillupWhatsappApi": {
+    "series": {
+      "badge": "New Series",
+      "title": "Understanding WhatsApp Business API",
+      "subtitle": "If the app is free, why pay for the API?",
+      "description": "The real difference between the WhatsApp Business app and API, messaging limits, verification, and Meta charges. Explained simply, with examples.",
+      "lessonCount": "6 lessons",
+      "duration": "12 mins",
+      "level": "Beginner",
+      "startButton": "Start Series"
+    },
+    "common": {
+      "backToSkillup": "Back to Skill Up",
+      "lessonOfTotal": "Lesson {number} of {total}",
+      "readTime": "2 min read",
+      "kakajiTip": "Kakaji Tip",
+      "quizHeading": "Quick Check",
+      "prevLesson": "Previous Lesson",
+      "nextLesson": "Next Lesson",
+      "seePricing": "See FolloUp pricing",
+      "talkToKakaji": "Talk to Kakaji on WhatsApp",
+      "completeBadge": "Series Complete!",
+      "completeText": "Well done! You finished all 6 lessons of Understanding WhatsApp Business API."
+    },
+    "l1": {
+      "title": "How many people can you message on the app?",
+      "intro": "On the free WhatsApp Business app, one-to-one chat is unlimited. You can talk to any customer who messages you. The problem starts when you want to send one offer to many customers at once.",
+      "points": {
+        "p1": "One-to-one chat is unlimited.",
+        "p2": "One broadcast list can hold only 256 contacts.",
+        "p3": "Only people who saved your number receive your broadcast. Others do not get it, and you will not know.",
+        "p4": "To reach 2,000 customers, you must make 8 lists and send 8 times.",
+        "p5": "Only 1 main phone plus 4 linked devices can use one number."
+      },
+      "exampleTitle": "Real example: Salon with 1,500 old customers",
+      "exampleBody": "A salon wants to send a Diwali offer to 1,500 old customers. On the app, the owner makes 6 separate lists. Even then, if 600 people did not save the salon's number, those 600 never see the offer.",
+      "tip": "The app is good for a small shop. When customers grow, the app becomes too small.",
+      "quiz": {
+        "question": "How many contacts can one broadcast list have?",
+        "o1": "100",
+        "o2": "256",
+        "o3": "Unlimited",
+        "correct": "Right! One broadcast list on the app holds only 256 contacts.",
+        "wrong": "Not quite. On the WhatsApp Business app, one broadcast list is limited to 256 contacts."
+      }
+    },
+    "l2": {
+      "title": "What is the API? How is it different from the app?",
+      "intro": "The WhatsApp Business app is built for one person on one phone. The WhatsApp Business API is the official Meta system built for growing shops that want speed, safety, and team access.",
+      "table": {
+        "colFeature": "Feature",
+        "colApp": "Business App",
+        "colApi": "Business API",
+        "r1f": "Broadcast reach",
+        "r1a": "Only 256 per list",
+        "r1b": "Thousands at once",
+        "r2f": "Must customer save your number?",
+        "r2a": "Yes, must save",
+        "r2b": "No, not needed",
+        "r3f": "Team size",
+        "r3a": "1 phone + 4 devices",
+        "r3b": "Full team on one number",
+        "r4f": "Automation",
+        "r4a": "Basic greeting only",
+        "r4b": "Kakaji replies 24x7",
+        "r5f": "Messages with buttons",
+        "r5a": "Not available",
+        "r5b": "Call Now, Book Now, Order Now",
+        "r6f": "Customer history",
+        "r6a": "Only on one phone",
+        "r6b": "Saved in one place",
+        "r7f": "Risk of number ban",
+        "r7a": "Higher on bulk offers",
+        "r7b": "Safe with approved messages"
+      },
+      "points": {
+        "p1": "On API, the customer does not need to save your number first.",
+        "p2": "Your full team can reply together from one shop number.",
+        "p3": "You can add clear tap buttons: Call Now, Book Now, Order Now.",
+        "p4": "Kakaji can reply 24x7, even late at night when the shop is closed."
+      },
+      "tip": "API is the official big system of WhatsApp. Big companies use it. Now small shops can also use it.",
+      "quiz": {
+        "question": "On API, must the customer save your number first?",
+        "o1": "Yes",
+        "o2": "No",
+        "o3": "Only on Sunday",
+        "correct": "Correct! On API, customers receive approved messages even if they did not save your number.",
+        "wrong": "Not quite. Only the free app needs your number saved. On API, customers do not need to save it."
+      }
+    },
+    "l3": {
+      "title": "How many people can you message in one day on API?",
+      "intro": "On API, the daily limit is counted on unique people, not total messages. You can send multiple messages to the same person inside one day without wasting your limit.",
+      "ladderTitle": "Messaging limit step ladder",
+      "steps": {
+        "s1": "250 people / day",
+        "s1d": "New API account starts here",
+        "s2": "2,000 people / day",
+        "s2d": "After business verification",
+        "s3": "10,000 people / day",
+        "s3d": "When quality stays green",
+        "s4": "100,000 people / day",
+        "s4d": "For large growing brands",
+        "s5": "Unlimited",
+        "s5d": "Top trusted tier"
+      },
+      "points": {
+        "p1": "The limit applies only when you message the customer first.",
+        "p2": "If a customer messages you first, your reply does not count in this limit.",
+        "p3": "A green quality rating increases your limit automatically.",
+        "p4": "Too many blocks or spam reports can decrease your limit."
+      },
+      "tip": "250 is enough to start. 250 people per day means 7,500 people in a month.",
+      "quiz": {
+        "question": "A new API account starts with how many people per day?",
+        "o1": "50",
+        "o2": "250",
+        "o3": "10,000",
+        "correct": "Spot on! Every new API account starts at 250 people per day.",
+        "wrong": "Not quite. A new API account starts with 250 people per day, and grows as you send good messages."
+      }
+    },
+    "l4": {
+      "title": "Why is verification needed?",
+      "intro": "Many shop owners mix up two different things. There are 2 types of verification on WhatsApp. Do not confuse them.",
+      "card1Title": "1) Business Verification",
+      "card1Docs": "Documents: GST certificate, Udyam certificate, or shop license.",
+      "card1P1": "Your daily limit grows from 250 to 2,000 people per day.",
+      "card1P2": "Your shop name shows above your number.",
+      "card1P3": "Meta trusts your business more.",
+      "card2Title": "2) Blue Tick / Official Business Account",
+      "card2Docs": "When: Eligible after 30 days on API with strong brand presence.",
+      "card2P1": "Builds instant trust with new customers.",
+      "card2P2": "Customers can search your shop name in WhatsApp.",
+      "card2P3": "Does not reduce charges and does not increase your limit.",
+      "warningTitle": "Important warning",
+      "warningBody": "No one can guarantee the blue tick. The final decision is always made by Meta.",
+      "tip": "First complete business verification and start work. The blue tick will come in its own time.",
+      "quiz": {
+        "question": "After business verification, what does the limit become?",
+        "o1": "250 only",
+        "o2": "2,000",
+        "o3": "Unlimited",
+        "correct": "Correct! Business verification lifts your limit from 250 to 2,000 people per day.",
+        "wrong": "Not quite. Completing business verification raises your daily limit to 2,000 people per day."
+      }
+    },
+    "l5": {
+      "title": "When does Meta charge money?",
+      "intro": "Good news: there is no charge for registration or verification. Meta charges only when a message is delivered to a customer.",
+      "tableTitle": "Meta India message rates (GST extra)",
+      "colType": "Message Type",
+      "colRate": "Rate",
+      "colExample": "Example",
+      "r1t": "Marketing",
+      "r1r": "Rs 0.8631",
+      "r1e": "Festival offers, new stock",
+      "r2t": "Utility",
+      "r2r": "Rs 0.115",
+      "r2e": "Order updates, appointment reminders",
+      "r3t": "Authentication / OTP",
+      "r3r": "Rs 0.115",
+      "r3e": "Login codes, verification OTP",
+      "r4t": "Service",
+      "r4r": "First 1,000 replies/month free, then Rs 0.115",
+      "r4e": "Replying when customer messages first",
+      "ruleTitle": "The 24-hour rule",
+      "ruleBody": "When a customer messages you first, a 24-hour window opens. During these 24 hours, your normal replies count as Service messages (first 1,000 replies each month are free).",
+      "exampleTitle": "Simple cost example",
+      "example1": "1,000 Diwali offers (Marketing) = Rs 863 + GST",
+      "example2": "100 appointment reminders (Utility) = Rs 11.50 + GST",
+      "separateNote": "FolloUp fees are separate. Meta charges are separate and go directly to Meta.",
+      "tip": "Offer messages are costly. Reminder messages are cheap. Do not send offers every day.",
+      "quiz": {
+        "question": "An appointment reminder is which type?",
+        "o1": "Marketing",
+        "o2": "Utility",
+        "o3": "OTP",
+        "correct": "Right! Appointment and order reminders are Utility messages (Rs 0.115).",
+        "wrong": "Not quite. Appointment reminders are Utility messages, which are much cheaper than Marketing."
+      }
+    },
+    "l6": {
+      "title": "For my business, app or API?",
+      "intro": "You do not have to guess. Check the two lists below and pick what fits your shop right now.",
+      "appTitle": "The free App is enough if:",
+      "app1": "You get only 20-30 chats per day.",
+      "app2": "Your broadcast stays within 256 contacts.",
+      "app3": "Only you reply from one phone.",
+      "apiTitle": "You need the API if:",
+      "api1": "You send offers to hundreds of old customers.",
+      "api2": "You need automatic appointment or payment reminders.",
+      "api3": "Your team replies together from one shop number.",
+      "api4": "You need night replies when the shop is closed.",
+      "api5": "You are worried about your number getting banned.",
+      "questionsTitle": "3 final questions to decide",
+      "q1": "Do more than 256 old customers need your offers?",
+      "q2": "Do 2 or more staff members need to reply from one number?",
+      "q3": "Do you miss customer messages after shop hours?",
+      "questionsNote": "If you said yes to even one, your shop is ready for the API.",
+      "tip": "For small work, the app will work. To grow your shop, you will need the API.",
+      "quiz": {
+        "question": "Your full team must reply from one number. What do you need?",
+        "o1": "App",
+        "o2": "API",
+        "o3": "Neither",
+        "correct": "Correct! The WhatsApp Business API lets your whole team reply from one number.",
+        "wrong": "Not quite. To let your full team reply from one shop number, you need the API."
       }
     }
   }

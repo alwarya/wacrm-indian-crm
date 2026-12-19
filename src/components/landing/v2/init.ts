@@ -7,6 +7,7 @@
  * and the returned function stops every timer, observer and listener.
  */
 import COPY from "./copy.json";
+import { WHATSAPP_DEMO_URL } from "@/lib/legal/business";
 import { CHAT_STEPS, inr, PLANS, REFERRAL_SHOP_STEPS, referralMonthly, savingPercent, savingsFor } from "./savings";
 
 export type LandingLang = "en" | "hi" | "mr";
@@ -33,8 +34,8 @@ const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const Q=[["Will my number get banned?","Official Meta API. Opted-in offers only."],["Keep my existing number?","Usually yes. App 2.24.17 or newer."],["How long is setup?","One call. Live same day."],["Which languages?","Hindi, Marathi, English, Hinglish."],["What if I stop?","Prepaid. No auto-renewal."],["Is there a free plan?","Yes. Starter, free for 2 users."]];
 
-const BZ=[["📚","Coaching"],["💇","Salon"],["🩺","Clinic"],["💊","Pharmacy"],["🏠","Real Estate"],["🛍️","Shop"],["🍽️","Restaurant"],["🏋️","Gym"],["🧰","Services"],["🔧","Repair"],["✏️","Classes"],["💍","Jewellery"],["🛋️","Furniture"],["✈️","Travel"],["🎉","Events"]];
-$("#bizGrid").innerHTML=BZ.map(([e,n],k)=>'<div class="bz rv" style="--d:'+(k*.04).toFixed(2)+'s"><span aria-hidden="true">'+e+'</span><b data-k="bz'+k+'">'+n+'</b></div>').join("");
+const BZ=[["📚","Coaching & Classes"],["💇","Salon"],["🩺","Clinic"],["💊","Pharmacy"],["🏠","Real Estate"],["🛍️","Shop"],["🍽️","Restaurant"],["🏋️","Gym"],["🧰","Services"],["🔧","Repair"],["🎨","Customization"],["💍","Jewellery"],["🛋️","Furniture"],["✈️","Travel"],["🎉","Events"],["🖨️","Printing"]];
+$("#bizGrid").innerHTML=BZ.map(([e,n],k)=>'<div class="bz rv" style="--d:'+(k*.04).toFixed(2)+'s"><span aria-hidden="true">'+e+'</span><b data-k="bz'+k+'">'+(T[LANG0]["bz"+k]||n)+'</b></div>').join("");
 $("#faqList").innerHTML=Q.map(([q,a],k)=>'<details><summary data-k="q'+k+'">'+q+'</summary><p data-k="a'+k+'">'+a+'</p></details>').join("");
 /* reveal on scroll */
 const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");ro.unobserve(e.target)}}),{threshold:.2});
@@ -43,17 +44,66 @@ $$(".rv").forEach(e=>RM?e.classList.add("in"):ro.observe(e));
 const WV=n=>Array.from({length:n},(_,i)=>'<i style="--i:'+i+'"></i>').join("");
 const PLAYI='<span class="play"><svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg></span>';
 const TK='<svg class="tk blue" width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 6l3 3 6-7M6 9l1 1 6-8"/></svg>';
-const exAI=(c,tm,u,r,k,ic,bg)=>'<div class="m it" data-t="0">'+c+'<time>'+tm+'</time></div><span class="aitag it" data-t="900"><i></i>'+u+'</span><div class="m me rep it" data-t="1600"><div class="dots"><i></i><i></i><i></i></div><div class="t"><span style="display:block;font-size:11px;font-weight:700;color:#0b5d4f;margin-bottom:2px">Kakaji</span>'+r+'<time>'+tm+' '+TK+'</time></div></div><div class="cardm ok it" data-t="3600"><span class="ic" style="background:'+(bg||"#25D366")+';color:#fff">'+(ic||"✓")+'</span>'+k+'</div>';
+const exChat=(tm,turns,tag,k,ic,bg)=>{
+ let t=0,h="",tagged=false;
+ turns.forEach(([who,txt])=>{
+  const isK=who==="k";
+  if(isK){
+   if(!tagged&&tag){
+    h+='<span class="aitag it" data-t="'+t+'"><i></i>'+tag+'</span>';
+    t+=550;
+    tagged=true;
+   }
+   h+='<div class="m me rep it" data-t="'+t+'"><div class="dots"><i></i><i></i><i></i></div><div class="t">'+txt+'<time>'+tm+' '+TK+'</time></div></div>';
+   t+=1350;
+  }else{
+   h+='<div class="m it" data-t="'+t+'">'+txt+'<time>'+tm+'</time></div>';
+   t+=650;
+  }
+ });
+ h+='<div class="cardm ok it" data-t="'+t+'"><span class="ic" style="background:'+(bg||"#25D366")+';color:#fff">'+(ic||"✓")+'</span>'+k+'</div>';
+ return{h,d:t+2600};
+};
 const EX=[
- {l:"Salon",k:"bz1",n:"Priya",a:"P",d:7200,h:exAI('<div class="vn">'+PLAYI+'<span class="wave">'+WV(18)+'</span>0:12</div><div class="vt">“Bhaiya, kal appointment milega kya?”</div>',"9:41 pm","Kakaji understood: voice note, appointment","Ji haan, kal 11 baje free hai. Book kar diya 👍","Booked · Reminder set","⏰","#F4A62A")},
- {l:"Real Estate",k:"bz4",n:"Rohit",a:"R",d:7200,h:exAI("2BHK Wardha Road, Sunday site visit ho sakta hai?","6:20 pm","Kakaji understood: site visit","Haan ji, ₹48 lakh se start. Sunday 11 AM visit fix kiya 📍","Visit booked · Sun 11 AM")},
- {l:"Clinic",k:"bz2",n:"Meena",a:"M",d:7200,h:exAI("Doctor sahab kal available hain?","8:05 pm","Kakaji understood: appointment","Ji, kal 10:30 AM slot free hai. Book kar diya.","Appointment booked · Reminder set","⏰","#F4A62A")},
- {l:"Coaching",k:"bz0",n:"Arjun",a:"A",d:7200,h:exAI("Class 10 maths batch ki fees kitni hai?","7:40 pm","Kakaji understood: fees question","₹2,500/month. Kal 5 PM free demo class hai, aaoge?","Follow-up set · Demo tomorrow")}];
+ {l:"Salon",k:"bz1",n:"Sharma Hair Salon",a:"S",...exChat("9:41 pm",[
+  ["c","Bhaiya kal haircut ka slot milega kya"],
+  ["c","6 baje ke aas paas"],
+  ["k","Mil jayega ji, kal 6:15 ka slot khali hai"],
+  ["k","Naam bata dijiye, book karke reminder bhej dunga"],
+  ["c","Rohit"],
+  ["k","Done Rohit ji, kal 6:15 pakka. Pehle yaad dila dunga"],
+ ],"AI understood: haircut, 6 PM slot","Booked · Reminder set","⏰","#F4A62A")},
+ {l:"Real Estate",k:"bz4",n:"Nagpur Homes Realty",a:"N",...exChat("6:20 pm",[
+  ["c","2BHK Wardha Road ka rate kya hai"],
+  ["c","Sunday visit ho sakta hai kya"],
+  ["k","₹48 lakh se start hai ji, ready-to-move hain"],
+  ["k","Sunday 11 AM site visit fix kar du?"],
+  ["c","Haan, location bhej do"],
+  ["k","Done! Location aur reminder Saturday bhej dunga"],
+ ],"AI understood: 2BHK rate, site visit","Visit booked · Sun 11 AM")},
+ {l:"Clinic",k:"bz2",n:"Meera Care Clinic",a:"M",...exChat("8:05 pm",[
+  ["c","Doctor sahab kal milenge kya"],
+  ["c","Subah ka slot chahiye tha"],
+  ["k","Haan ji, kal 10:30 AM ka slot khali hai"],
+  ["k","Patient ka naam bata dijiye, book kar deta hoon"],
+  ["c","Meena Sharma"],
+  ["k","Done Meena ji, kal 10:30 AM pakka. Reminder aa jayega"],
+ ],"AI understood: morning appointment","Appointment booked · Reminder set","⏰","#F4A62A")},
+ {l:"Coaching & Classes",k:"bz0",n:"ABC Coaching Classes",a:"A",...exChat("7:40 pm",[
+  ["c","Class 10 maths batch ki fees kitni hai"],
+  ["c","Timing thodi flexible hai kya"],
+  ["k","₹2,500/month hai ji, 5 PM aur 7 PM batch hain"],
+  ["k","Kal 5 PM free demo class hai, naam likh lu?"],
+  ["c","Haan, Arjun likh lo"],
+  ["k","Done Arjun! Kal 4:30 PM reminder bhej dunga"],
+ ],"AI understood: fees, flexible batch","Demo booked · Follow-up set")}];
+// Shuffle sample chat order on each load so Salon does not always come first.
+for(let i=EX.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const tmp=EX[i];EX[i]=EX[j];EX[j]=tmp}
 (()=>{const box=$("#hero"),lbl=$("#exLbl"),scr=$("#exScreen"),dw=$("#exDots");let cur=0,T0=[],paused=false,pending=false,rt,vis=false,x0=null;
  dw.innerHTML=EX.map((e,i)=>'<button role="tab" aria-selected="'+(i?"false":"true")+'" aria-label="Sample chat '+(i+1)+': '+e.l+'"></button>').join("");
  const dots=[...dw.children];
  const at=(ms,f)=>T0.push(setTimeout(f,ms)),clr=()=>{T0.forEach(clearTimeout);T0=[]};
- function fill(i){const e=EX[i];box.innerHTML=e.h;lbl.dataset.k=e.k;lbl.textContent=T[LANG0][e.k];$("#exName").textContent=e.n;$("#exAv").textContent=e.a;dots.forEach((d,k)=>d.setAttribute("aria-selected",k===i));
+ function fill(i){const e=EX[i];box.innerHTML=e.h;lbl.dataset.k=e.k;lbl.textContent=T[LANG0][e.k];$("#exName").textContent=e.n;$("#exAv").textContent=e.a;const cap=$(".sample");if(cap){cap.textContent=LANG0==="hi"?"काका ने "+e.n+" के लिए जवाब दिया":LANG0==="mr"?"काकांनी "+e.n+" साठी उत्तर दिले":"Replies handled by Kaka for "+e.n}dots.forEach((d,k)=>d.setAttribute("aria-selected",k===i));
 }
  function run(i){const e=EX[i],items=[...box.querySelectorAll(".it")];
   if(RM){items.forEach(x=>x.classList.add("on","txt"));return}
@@ -92,13 +142,13 @@ const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 cu.observe($("#trust"));
 /* language + pricing */
 let lang="en";
-const waUrl=()=>"https://wa.me/919699626418?text="+encodeURIComponent(T[lang].wa);
+const waUrl=()=>WHATSAPP_DEMO_URL+"?text="+encodeURIComponent(T[lang].wa);
 /* number tween: rolls a number from what is shown to `to`, ease-out, cancels a running roll */
 const ease=p=>1-(1-p)**3;
 function tw(el,to,f=inr,ms=700){if(!el)return;window.cancelAnimationFrame(el._r);const from=el._c!=null?el._c:+(el.textContent.replace(/[^\d]/g,"")||0);el._c=to;if(RM||from===to){el.textContent=f(to);return}const lr=el.closest("[aria-live]");lr&&lr.setAttribute("aria-busy","true");const t0=performance.now();const st=now=>{const p=Math.min(1,(now-t0)/ms);const v=Math.round(from+(to-from)*ease(p));el._c=v;el.textContent=f(v);if(p<1)el._r=requestAnimationFrame(st);else{el._c=to;lr&&lr.removeAttribute("aria-busy")}};el._r=requestAnimationFrame(st)}
 const setKey=(el,k)=>{if(!el)return;el.dataset.k=k;el.textContent=T[lang][k]};
 /* pricing table: pick a plan, monthly / yearly, column and row highlight */
-const WA="https://wa.me/919699626418?text=";
+const WA=WHATSAPP_DEMO_URL+"?text=";
 const PT=$("#ptw"),TG=$("#ptTog");let per="m",sel=1;
 function knob(){if(!TG)return;const b=TG.querySelector("[aria-pressed=true]"),k=TG.querySelector(".knob");if(b&&k){k.style.left=b.offsetLeft+"px";k.style.width=b.offsetWidth+"px"}}
 function ptCta(){if(!PT)return;const P=PLANS[sel],btn=$("#ptBtn"),lab=btn.firstElementChild;$("#ptName").textContent=P.name;tw($("#ptPrice"),per==="y"?P.yearly:P.monthly);setKey($("#ptPer"),sel===0?"prForever":per==="y"?"prPerY":"prPerM");

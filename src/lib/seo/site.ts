@@ -1,4 +1,4 @@
-import { BUSINESS } from "@/lib/legal/business";
+import { BUSINESS, WHATSAPP_DEMO_NUMBER, WHATSAPP_DEMO_URL } from "@/lib/legal/business";
 import { PLANS } from "@/lib/billing/plans";
 
 /**
@@ -26,16 +26,22 @@ export const MARKETING_PATHS = [
   "/skillup/lesson-3",
   "/skillup/lesson-4",
   "/skillup/lesson-5",
+  "/skillup/whatsapp-api/app-limit",
+  "/skillup/whatsapp-api/api-vs-app",
+  "/skillup/whatsapp-api/messaging-limit",
+  "/skillup/whatsapp-api/why-verification",
+  "/skillup/whatsapp-api/meta-charges",
+  "/skillup/whatsapp-api/app-or-api",
   "/contact",
 ] as const;
 export const POLICY_PATHS = ["/terms", "/privacy", "/refund-policy", "/data-deletion"] as const;
 export const INDEXABLE_PATHS = [...MARKETING_PATHS, ...POLICY_PATHS] as const;
 
 /** Digits only, with country code: "+91 96996 26418" -> "919699626418". */
-export const whatsappDigits = (): string => BUSINESS.supportPhone.replace(/\D/g, "");
+export const whatsappDigits = (): string => WHATSAPP_DEMO_NUMBER;
 
 /** Click-to-chat link for the business WhatsApp number. */
-export const whatsappUrl = (): string => `https://wa.me/${whatsappDigits()}`;
+export const whatsappUrl = (): string => WHATSAPP_DEMO_URL;
 
 /** E.164-style phone for schema.org: "+91-9699626418". */
 export const schemaPhone = (): string => {
