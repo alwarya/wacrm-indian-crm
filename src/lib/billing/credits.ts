@@ -14,6 +14,8 @@ export interface CreditStatus {
   outOfCredits: boolean
   /** On a paid plan now (Dukaan or Badi Dukaan, not the trial). */
   paid: boolean
+  /** False when the account row couldn't be read: callers must not lock anything then. */
+  planKnown: boolean
 }
 
 /**
@@ -32,9 +34,10 @@ export async function creditStatus(db: SupabaseClient, accountId: string): Promi
     ? 'starter'
     : effectivePlan(acct.data.plan_id, acct.data.plan_expires_at, now, acct.data.trial_ends_at)
   const paid = !acct.error && !!acct.data && effectivePlan(acct.data.plan_id, acct.data.plan_expires_at, now) !== 'starter'
-  if (bal.error) return { plan, balance: 0, outOfCredits: false, paid }
+  const planKnown = !acct.error && !!acct.data
+  if (bal.error) return { plan, balance: 0, outOfCredits: false, paid, planKnown }
   const balance = Number(bal.data ?? 0)
-  return { plan, balance, outOfCredits: !paid && balance <= 0, paid }
+  return { plan, balance, outOfCredits: !paid && balance <= 0, paid, planKnown }
 }
 
 /**

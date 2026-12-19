@@ -3515,7 +3515,8 @@
       "templateNameRequired": "템플릿 이름은 필수입니다",
       "templateMalformed": "로컬 템플릿 데이터가 손상되었습니다 — 브로드캐스트 전에 설정에서 \"Meta에서 동기화\"를 실행해 복구하세요.",
       "invalidPhoneFormat": "전화번호 형식이 올바르지 않습니다",
-      "outOfCredits": "체험 채팅을 모두 사용했습니다. 브로드캐스트를 보내려면 결제 페이지에서 플랜을 선택하세요."
+      "outOfCredits": "체험 채팅을 모두 사용했습니다. 브로드캐스트를 보내려면 결제 페이지에서 플랜을 선택하세요.",
+      "planRequired": "브로드캐스트는 Dukaan과 Badi Dukaan에 포함됩니다. 보내려면 결제 페이지에서 플랜을 선택하세요."
     },
     "whatsappConfig": {
       "fetchFailed": "설정을 가져오지 못했습니다",
@@ -3912,13 +3913,18 @@
   },
   "PlanGate": {
     "banner": {
-      "text": "Free 체험 중입니다. 이후에도 계속하려면 Dukaan 또는 Badi Dukaan을 선택하세요.",
+      "text": "Free 플랜 사용 중입니다. 브로드캐스트 등 유료 기능은 Dukaan 또는 Badi Dukaan에 포함됩니다.",
       "cta": "플랜 보기",
       "dismiss": "닫기"
     },
     "locked": {
       "title": "프로젝트 추가",
       "desc": "추가 프로젝트는 유료 플랜에 포함됩니다.",
+      "cta": "플랜 보기"
+    },
+    "broadcasts": {
+      "title": "브로드캐스트는 Dukaan 필요",
+      "desc": "무료 체험이 끝났습니다. Free 플랜은 받은편지함, 카탈로그, 팔로업을 유지하며 브로드캐스트는 Dukaan 또는 Badi Dukaan에 포함됩니다.",
       "cta": "플랜 보기"
     }
   },

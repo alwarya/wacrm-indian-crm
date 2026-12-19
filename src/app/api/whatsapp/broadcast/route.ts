@@ -19,6 +19,7 @@ import {
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { chargeConversations, creditStatus } from '@/lib/billing/credits'
+import { planAllows } from '@/lib/billing/plans'
 import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign'
 
 const t = getRequestT('Api')
@@ -148,6 +149,10 @@ export async function POST(request: Request) {
     // replies don't). Paid plans have no per-chat charge.
     const credits = simulateInDemo ? null : await creditStatus(supabase, accountId)
     if (credits) {
+      // Broadcasts are not part of Free: after the trial they need Dukaan or Badi Dukaan.
+      if (credits.planKnown && !planAllows(credits.plan, 'broadcasts')) {
+        return NextResponse.json({ error: t('broadcast.planRequired'), code: 'plan_required' }, { status: 402 })
+      }
       if (credits.outOfCredits) {
         return NextResponse.json({ error: t('broadcast.outOfCredits'), code: 'out_of_credits' }, { status: 402 })
       }

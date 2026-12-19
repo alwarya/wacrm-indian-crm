@@ -14,7 +14,7 @@
 //     the app comes from (landing, checkout, Kaka). Change them there.
 // ============================================================
 
-import { REFERRAL_LIVE, SITE, SUPPORT, TERMS, TRIAL_DAYS, type SitePlanId, type Text3 } from '@/lib/pricing/config'
+import { AFTER_TRIAL, REFERRAL_LIVE, SITE, SUPPORT, TERMS, TRIAL_DAYS, type SitePlanId, type Text3 } from '@/lib/pricing/config'
 
 export interface KakaPlan {
   id: SitePlanId
@@ -149,6 +149,7 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     { id: 'no_yearly_discount', fact: 'Yearly is 12 months\' price paid upfront, plus GST. There is no yearly discount.' },
     { id: 'gst', fact: 'All prices are plus GST. GST is never included in the price. Checkout shows the GST before payment, and an invoice is given.' },
     { id: 'trial', fact: `The Free plan is a ${TRIAL_DAYS} day free trial with no card needed, for demo and trial only.` },
+    { id: 'after_trial', fact: AFTER_TRIAL.en },
     { id: 'human_hours', fact: `Kaka replies 24 x 7 on WhatsApp. The team replies ${SUPPORT.humanHours.en}. ${SUPPORT.sunday.en} No instant human support outside these hours.` },
     { id: 'existing_number', fact: 'A shop\'s existing WhatsApp Business app number can be connected, but this needs extra steps on Meta. The team will check this for each shop.' },
   ],

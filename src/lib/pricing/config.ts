@@ -58,6 +58,9 @@ export const TRIAL_DAYS = 15
 /** Customer chats a trial includes. The app counts them as the 100 welcome credits (migration 076). */
 export const TRIAL_CHATS = 100
 
+/** Staff logins besides the owner, per plan (owner, 19 Dec 2026). Free has no number yet. */
+export const STAFF_LOGINS = { dukaan: 5, badi_dukaan: 10 } as const
+
 /** Plans, exactly as the owner set them on 19 Dec 2026. */
 export const SITE = {
   plans: [
@@ -100,6 +103,7 @@ export const SITE = {
         f('Polite payment reminders', 'विनम्र पेमेंट रिमाइंडर', 'नम्र पेमेंट रिमाइंडर', false),
         f('Catalogue and order enquiries', 'कैटलॉग और ऑर्डर की पूछताछ', 'कॅटलॉग आणि ऑर्डरची चौकशी'),
         f('Customer list up to 2,000 contacts', '2,000 ग्राहकों तक की लिस्ट', '2,000 ग्राहकांपर्यंत यादी'),
+        f('Up to 5 staff logins', '5 स्टाफ़ लॉगिन तक', '5 स्टाफ लॉगिनपर्यंत'),
         f('Broadcast to opted-in customers only', 'सिर्फ़ हाँ कहने वाले ग्राहकों को ब्रॉडकास्ट', 'फक्त होकार दिलेल्या ग्राहकांना ब्रॉडकास्ट'),
         f('Basic reports', 'बेसिक रिपोर्ट', 'बेसिक रिपोर्ट', false),
         f('Self setup with Kaka guidance', 'काका की मदद से ख़ुद सेटअप', 'काकांच्या मदतीने स्वतः सेटअप'),
@@ -119,7 +123,7 @@ export const SITE = {
       features: [
         f('Everything in Dukaan', 'Dukaan की हर सुविधा', 'Dukaan मधील सर्व सुविधा'),
         f('Customer list up to 10,000 contacts', '10,000 ग्राहकों तक की लिस्ट', '10,000 ग्राहकांपर्यंत यादी'),
-        f('Up to 3 staff logins', '3 स्टाफ़ लॉगिन तक', '3 स्टाफ लॉगिनपर्यंत'),
+        f('Up to 10 staff logins', '10 स्टाफ़ लॉगिन तक', '10 स्टाफ लॉगिनपर्यंत'),
         f('Priority support', 'प्राथमिकता से सपोर्ट', 'प्राधान्याने सपोर्ट'),
         f('Free setup help from our team', 'हमारी टीम से फ़्री सेटअप मदद', 'आमच्या टीमकडून मोफत सेटअप मदत'),
         f('Advanced follow-up and payment reminder flows', 'एडवांस फ़ॉलो-अप और पेमेंट रिमाइंडर फ़्लो', 'प्रगत फॉलो-अप आणि पेमेंट रिमाइंडर फ्लो', false),
@@ -182,6 +186,18 @@ export const SUPPORT = {
   } satisfies Text3,
 } as const
 
+/**
+ * After the 15-day trial (owner's answer, 19 Dec 2026): the Free plan stays
+ * open with Free's own features; Dukaan and Badi Dukaan features lock.
+ * In the app that means broadcasts lock (planAllows in billing/plans.ts),
+ * and Kaka's auto replies keep running until the 100 trial chats are used.
+ */
+export const AFTER_TRIAL: Text3 = {
+  en: 'After the 15-day trial the Free plan stays open: the inbox, catalogue, follow-up reminders and Kaka\'s auto replies keep working until the 100 trial chats are used; then auto replies pause and you can still reply by hand. Broadcasts and other Dukaan or Badi Dukaan features need a paid plan.',
+  hi: '15 दिन के ट्रायल के बाद Free प्लान चालू रहता है: इनबॉक्स, कैटलॉग, फ़ॉलो-अप रिमाइंडर और काका के ऑटो जवाब 100 ट्रायल चैट पूरे होने तक चलते हैं; उसके बाद ऑटो जवाब रुक जाते हैं और आप ख़ुद जवाब दे सकते हैं। ब्रॉडकास्ट और Dukaan या Badi Dukaan की दूसरी सुविधाओं के लिए पेड प्लान चाहिए।',
+  mr: '15 दिवसांच्या ट्रायलनंतर Free प्लॅन चालू राहतो: इनबॉक्स, कॅटलॉग, फॉलो-अप रिमाइंडर आणि काकांची ऑटो उत्तरे 100 ट्रायल चॅट संपेपर्यंत चालतात; त्यानंतर ऑटो उत्तरे थांबतात आणि तुम्ही स्वतः उत्तर देऊ शकता. ब्रॉडकास्ट आणि Dukaan किंवा Badi Dukaan च्या इतर सुविधांसाठी पेड प्लॅन लागतो.',
+}
+
 /** Other terms the owner set. */
 export const TERMS = {
   setupFeeInr: 0,
@@ -212,8 +228,9 @@ export interface CheckoutPlan {
   monthlyInr: number
   /**
    * Team members (including the owner) the app lets the account invite;
-   * undefined = no limit. Kept as it was: the owner's list says "up to
-   * 3 staff logins" on Badi Dukaan, which the app does not enforce yet.
+   * undefined = no limit. Owner + STAFF_LOGINS staff: Dukaan 6, Badi
+   * Dukaan 11. Free keeps the app's earlier 2 until the owner gives a
+   * number; Kaka doesn't quote it.
    */
   maxMembers?: number
 }
@@ -225,7 +242,7 @@ export const CHECKOUT = {
     siteId: p.id,
     name: p.name,
     monthlyInr: p.monthlyInr,
-    maxMembers: p.checkoutId === 'starter' ? 2 : p.checkoutId === 'pro' ? 5 : undefined,
+    maxMembers: p.checkoutId === 'starter' ? 2 : 1 + STAFF_LOGINS[p.id === 'badi_dukaan' ? 'badi_dukaan' : 'dukaan'],
   })) as ReadonlyArray<CheckoutPlan>,
   /** No per-chat charge. */
   creditPriceInr: 0,

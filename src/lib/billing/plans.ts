@@ -29,3 +29,20 @@ export const LOW_CREDIT_THRESHOLD = 50;
 export function planName(id: string | null | undefined): string {
   return PLANS.find((p) => p.id === id)?.name ?? PLANS[0].name;
 }
+
+/** Features some plans don't include. */
+export type PlanFeatureKey = "broadcasts";
+
+/**
+ * Plans that include each feature. Free (starter) does not list
+ * broadcasts, so after the 15-day trial a Free shop can't send them;
+ * during the trial the account counts as Dukaan (pro) and can.
+ */
+const FEATURE_PLANS: Record<PlanFeatureKey, ReadonlyArray<PlanId>> = {
+  broadcasts: ["pro", "enterprise"],
+};
+
+/** Whether the plan in force (trial counts as Dukaan) includes a feature. */
+export function planAllows(plan: PlanId, feature: PlanFeatureKey): boolean {
+  return FEATURE_PLANS[feature].includes(plan);
+}

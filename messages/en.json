@@ -3515,7 +3515,8 @@
       "templateNameRequired": "template_name is required",
       "templateMalformed": "Template row is malformed locally — run \"Sync from Meta\" in Settings to repair it before broadcasting.",
       "invalidPhoneFormat": "Invalid phone number format",
-      "outOfCredits": "Your trial chats are used up. Pick a plan on the Billing page to send broadcasts."
+      "outOfCredits": "Your trial chats are used up. Pick a plan on the Billing page to send broadcasts.",
+      "planRequired": "Broadcasts are part of Dukaan and Badi Dukaan. Pick a plan on the Billing page to send them."
     },
     "whatsappConfig": {
       "fetchFailed": "Failed to fetch configuration",
@@ -3912,13 +3913,18 @@
   },
   "PlanGate": {
     "banner": {
-      "text": "You are on the Free trial. Pick Dukaan or Badi Dukaan to keep going after it.",
+      "text": "You're on the Free plan. Broadcasts and other paid features come with Dukaan or Badi Dukaan.",
       "cta": "See plans",
       "dismiss": "Dismiss"
     },
     "locked": {
       "title": "Add another project",
       "desc": "More projects are part of the paid plans.",
+      "cta": "See plans"
+    },
+    "broadcasts": {
+      "title": "Broadcasts need Dukaan",
+      "desc": "Your free trial has ended. The Free plan keeps your inbox, catalogue and follow-ups; broadcasts come with Dukaan or Badi Dukaan.",
       "cta": "See plans"
     }
   },

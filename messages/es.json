@@ -3515,7 +3515,8 @@
       "templateNameRequired": "El nombre de la plantilla es obligatorio",
       "templateMalformed": "El registro local de la plantilla está dañado: usa \"Sincronizar desde Meta\" en Configuración para repararlo antes de enviar la difusión.",
       "invalidPhoneFormat": "Formato de número de teléfono no válido",
-      "outOfCredits": "Se agotaron tus chats de prueba. Elige un plan en Facturación para enviar difusiones."
+      "outOfCredits": "Se agotaron tus chats de prueba. Elige un plan en Facturación para enviar difusiones.",
+      "planRequired": "Las difusiones son parte de Dukaan y Badi Dukaan. Elige un plan en Facturación para enviarlas."
     },
     "whatsappConfig": {
       "fetchFailed": "Error al obtener la configuración",
@@ -3912,13 +3913,18 @@
   },
   "PlanGate": {
     "banner": {
-      "text": "Estás en la prueba Free. Elige Dukaan o Badi Dukaan para seguir después.",
+      "text": "Estás en el plan Free. Las difusiones y otras funciones de pago vienen con Dukaan o Badi Dukaan.",
       "cta": "Ver planes",
       "dismiss": "Cerrar"
     },
     "locked": {
       "title": "Añadir otro proyecto",
       "desc": "Más proyectos forman parte de los planes de pago.",
+      "cta": "Ver planes"
+    },
+    "broadcasts": {
+      "title": "Las difusiones necesitan Dukaan",
+      "desc": "Tu prueba gratis terminó. El plan Free mantiene tu bandeja, catálogo y seguimientos; las difusiones vienen con Dukaan o Badi Dukaan.",
       "cta": "Ver planes"
     }
   },

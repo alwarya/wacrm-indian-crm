@@ -33,6 +33,7 @@ function factsBlock(k: KakaKnowledge): string {
     .join('\n')
   const unknown: string[] = []
   for (const p of k.pricing.plans) for (const t of p.notLiveYet) if (!unknown.includes(t.en)) unknown.push(t.en)
+  unknown.push('how many staff logins the Free plan includes')
   if (k.referral.payout == null) unknown.push('how and when the referral reward is paid out')
   if (k.handoff.replyHours == null) unknown.push('the team\'s working hours')
 

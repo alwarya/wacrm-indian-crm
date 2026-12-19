@@ -3515,7 +3515,8 @@
       "templateNameRequired": "O nome do modelo é obrigatório",
       "templateMalformed": "O registro local do modelo está corrompido — use \"Sincronizar da Meta\" em Configurações para corrigi-lo antes de disparar.",
       "invalidPhoneFormat": "Formato de número de telefone inválido",
-      "outOfCredits": "Seus chats de teste acabaram. Escolha um plano em Faturamento para enviar transmissões."
+      "outOfCredits": "Seus chats de teste acabaram. Escolha um plano em Faturamento para enviar transmissões.",
+      "planRequired": "As transmissões fazem parte do Dukaan e do Badi Dukaan. Escolha um plano em Faturamento para enviá-las."
     },
     "whatsappConfig": {
       "fetchFailed": "Falha ao buscar a configuração",
@@ -3912,13 +3913,18 @@
   },
   "PlanGate": {
     "banner": {
-      "text": "Você está no teste Free. Escolha Dukaan ou Badi Dukaan para continuar depois.",
+      "text": "Você está no plano Free. Transmissões e outros recursos pagos vêm com Dukaan ou Badi Dukaan.",
       "cta": "Ver planos",
       "dismiss": "Dispensar"
     },
     "locked": {
       "title": "Adicionar outro projeto",
       "desc": "Mais projetos fazem parte dos planos pagos.",
+      "cta": "Ver planos"
+    },
+    "broadcasts": {
+      "title": "Transmissões precisam do Dukaan",
+      "desc": "Seu teste grátis terminou. O plano Free mantém sua caixa de entrada, catálogo e follow-ups; transmissões vêm com Dukaan ou Badi Dukaan.",
       "cta": "Ver planos"
     }
   },

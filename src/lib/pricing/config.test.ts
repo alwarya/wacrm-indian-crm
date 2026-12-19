@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { PLANS as LANDING_PLANS, REFERRAL_PER_SHOP_INR, REFERRAL_YEARLY_MAX_INR } from '@/components/landing/v2/savings'
 import { priceItem } from '@/lib/billing/catalogue'
-import { CREDIT_PRICE_INR, PLANS as CHECKOUT_PLANS, planName } from '@/lib/billing/plans'
+import { CREDIT_PRICE_INR, PLANS as CHECKOUT_PLANS, planAllows, planName } from '@/lib/billing/plans'
 import { REFERRAL_CASHBACK_PERCENT } from '@/lib/referrals/reward'
 import { faqAnswer, offerMessage } from '@/lib/kaka/copy'
 import { checkReply } from '@/lib/kaka/guardrails'
 import { allowedRupeeAmounts, KAKA_KNOWLEDGE } from '@/lib/kaka/knowledge'
 import { buildKakaSystemPrompt } from '@/lib/kaka/system-prompt'
-import { CHECKOUT, GST, MESSAGE_CHARGES, priceConflicts, SITE, SUPPORT } from './config'
+import { AFTER_TRIAL, CHECKOUT, GST, MESSAGE_CHARGES, priceConflicts, SITE, STAFF_LOGINS, SUPPORT } from './config'
 
 describe('one pricing config, from the owner\'s final facts', () => {
   it('has the final plans: Free, Dukaan ₹499, Badi Dukaan ₹999, yearly = 12 months, no discount', () => {
@@ -74,6 +74,22 @@ describe('one pricing config, from the owner\'s final facts', () => {
     expect(prompt).toContain('Payment reminders')
     expect(prompt).toContain('how and when the referral reward is paid out')
     expect(faqAnswer('referral', KAKA_KNOWLEDGE, 'en')).toMatch(/I'll confirm with the team/)
+  })
+
+  it('gives Dukaan 5 and Badi Dukaan 10 staff logins, on top of the owner', () => {
+    expect(STAFF_LOGINS).toEqual({ dukaan: 5, badi_dukaan: 10 })
+    expect(CHECKOUT_PLANS.map((p) => [p.id, p.maxMembers])).toEqual([['starter', 2], ['pro', 6], ['enterprise', 11]])
+    expect(KAKA_KNOWLEDGE.pricing.plans[1].includes.map((t) => t.en)).toContain('Up to 5 staff logins')
+    expect(KAKA_KNOWLEDGE.pricing.plans[2].includes.map((t) => t.en)).toContain('Up to 10 staff logins')
+    expect(buildKakaSystemPrompt('en')).toContain('how many staff logins the Free plan includes')
+  })
+
+  it('keeps Free open after the trial with paid-only features locked', () => {
+    expect(planAllows('starter', 'broadcasts')).toBe(false)
+    expect(planAllows('pro', 'broadcasts')).toBe(true) // Dukaan, and the 15-day trial
+    expect(planAllows('enterprise', 'broadcasts')).toBe(true)
+    expect(AFTER_TRIAL.en).toMatch(/stays open/)
+    expect(buildKakaSystemPrompt('en')).toContain(AFTER_TRIAL.en)
   })
 
   it('blocks a reply that says GST is included', () => {
