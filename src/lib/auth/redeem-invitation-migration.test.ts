@@ -16,6 +16,10 @@ const tablesWithoutDomainData = new Set([
   "pending_message_statuses",
   // Credit-metering usage records (076); cascade with the account.
   "billed_conversations",
+  // Setup progress and Kakaji demo state (085); cascade with the account.
+  // kaka_sessions rows also need a contact, which is already checked.
+  "account_onboarding",
+  "kaka_sessions",
 ]);
 
 function accountScopedTables(): Set<string> {

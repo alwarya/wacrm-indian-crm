@@ -36,6 +36,7 @@ import { ResourceCards } from '@/components/dashboard/resource-cards'
 import { PipelineCard } from '@/components/dashboard/pipeline-card'
 import { ReplyQueueCard } from '@/components/dashboard/reply-queue-card'
 import { SetupChecklist } from '@/components/dashboard/setup-checklist'
+import { OnboardingResumeCard } from '@/components/onboarding/onboarding-resume-card'
 import { TeamCard } from '@/components/dashboard/team-card'
 
 const POLL_MS = 60_000
@@ -151,6 +152,8 @@ function DashboardPageInner() {
 
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-4">
+      <OnboardingResumeCard />
+
       <MorningCockpit onRefreshDashboard={() => refresh(range)} />
 
       <ConnectWhatsAppModal />

@@ -25,6 +25,8 @@ import { RATE_LIMITS, checkRateLimit, getClientIp, rateLimitResponse } from '@/l
 import { resumeAwaitingReply, runAutomationsForTrigger } from '@/lib/automations/engine'
 import { dispatchInboundToFlows } from '@/lib/flows/engine'
 import { dispatchInboundToAiReply } from '@/lib/ai/auto-reply'
+import { handleKakaInbound } from '@/lib/kaka/handle-inbound'
+import { kakaHandlesAccount } from '@/lib/kaka/mode'
 import { storeVoiceNoteGist, transcribeInboundVoiceNote } from '@/lib/ai/voice-note'
 import { updateMediaPreview } from '@/lib/inbox/media-preview'
 import { applyCustomerReplySignals } from '@/lib/followups/reply-signals'
@@ -1097,7 +1099,28 @@ async function processMessage(
     // buildConversationContext); this only needs to be non-empty.
     aiInboundText = inboundText || '[image]'
   }
-  if (!contentConsumed && !interactiveReplyId && aiInboundText.trim()) {
+  if (kakaHandlesAccount(accountId)) {
+    // FolloUp's own demo number: Kakaji's click-first journey answers
+    // instead of the shop AI auto-reply (so no proforma path), and it
+    // handles button / list taps too. Off unless KAKA_MODE and
+    // KAKA_ACCOUNT_ID are set; see src/lib/kaka/mode.ts.
+    if (!contentConsumed) {
+      await handleKakaInbound({
+        accountId,
+        conversationId: conversation.id,
+        contactId: contactRecord.id,
+        configOwnerUserId,
+        contactPhone: contactRecord.phone ?? message.from ?? null,
+        input: interactiveReplyId
+          ? { kind: 'tap', id: interactiveReplyId }
+          : {
+              kind: 'text',
+              // A voice note with no transcript (AI off) still gets an answer.
+              text: aiInboundText.trim() ? aiInboundText : inboundText || `[${message.type}]`,
+            },
+      })
+    }
+  } else if (!contentConsumed && !interactiveReplyId && aiInboundText.trim()) {
     await dispatchInboundToAiReply({
       accountId,
       conversationId: conversation.id,
