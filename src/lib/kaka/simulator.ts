@@ -159,7 +159,7 @@ export function checkTurn(chat: SimChat, turn: SimTurn): string[] {
 // ---------- running ----------
 
 function describe(input: KakaInput, title?: string): string {
-  return input.kind === 'text' ? `types: ${input.text}` : `taps: ${title ?? input.id}`
+  return input.kind === 'text' ? `type: ${input.text}` : `tap: ${title ?? input.id}`
 }
 
 /** One owner action through the real journey. */
