@@ -1,17 +1,39 @@
-import { CREDIT_PRICE_INR } from '@/lib/billing/plans'
+import { CHECKOUT, SITE } from '@/lib/pricing/config'
 
-/** Share of a referred business's FIRST payment that its referrer gets
- *  back as credits. The database grants it (referral_cashback_percent()
- *  in migration 081); keep the two equal. */
-export const REFERRAL_CASHBACK_PERCENT = 20
+/**
+ * Referral credit is gone: the referral is now cash (SITE.referral).
+ * Kept at 0 so the app grants no credit. The database still grants 20%
+ * until migration 086 is applied (referral_cashback_percent() returns 0
+ * there); a test keeps the two equal.
+ */
+export const REFERRAL_CASHBACK_PERCENT: number = CHECKOUT.referralCashbackPercent
 
-/** Rupee value of a number of credits (1 credit = CREDIT_PRICE_INR). */
-export const creditsToInr = (credits: number): number =>
-  Math.round(credits * CREDIT_PRICE_INR * 100) / 100
+/** No per-chat charge, so credits have no rupee value. Kept for old ledger rows. */
+export const creditsToInr = (credits: number): number => credits * CHECKOUT.creditPriceInr
 
-/** Credits a referrer earns when the referred business first pays `amountInr`. */
+/** Credits a referrer earns from a payment: always 0 now. */
 export const referralCashbackCredits = (amountInr: number): number =>
-  Math.floor(Math.round(amountInr * 100) * REFERRAL_CASHBACK_PERCENT / 100 / Math.round(CREDIT_PRICE_INR * 100))
+  REFERRAL_CASHBACK_PERCENT > 0 && CHECKOUT.creditPriceInr > 0
+    ? Math.floor((amountInr * REFERRAL_CASHBACK_PERCENT) / 100 / CHECKOUT.creditPriceInr)
+    : 0
+
+export interface ReferralReward {
+  /** Rupees, or the most it can be when upTo is true. */
+  inr: number
+  /** True for a yearly payment: the owner's rule is "up to ₹600". */
+  upTo: boolean
+}
+
+/**
+ * Cash reward for one referred shop, from the term of its first paid
+ * payment: ₹50 for a monthly plan, up to ₹600 when it paid yearly
+ * upfront. null until it has paid.
+ */
+export function referralReward(firstPaidTermMonths: number | null | undefined): ReferralReward | null {
+  if (!firstPaidTermMonths) return null
+  if (firstPaidTermMonths >= 12) return { inr: SITE.referral.perShopYearlyMaxInr, upTo: true }
+  return { inr: SITE.referral.perShopInr, upTo: false }
+}
 
 /**
  * Adds the balance after each ledger entry. `rows` are newest first and

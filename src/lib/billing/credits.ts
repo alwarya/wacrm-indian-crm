@@ -6,8 +6,16 @@ import type { PlanId } from './plans'
 export interface CreditStatus {
   plan: PlanId
   balance: number
-  /** Broadcasts and AI auto-replies stop when this is true. */
+  /**
+   * Broadcasts and AI auto-replies stop when this is true. Only a Free or
+   * trial account can run out: its 100 trial chats are the welcome
+   * credits. Paid plans have no per-chat charge, so they never run out.
+   */
   outOfCredits: boolean
+  /** On a paid plan now (Dukaan or Badi Dukaan, not the trial). */
+  paid: boolean
+  /** False when the account row couldn't be read: callers must not lock anything then. */
+  planKnown: boolean
 }
 
 /**
@@ -21,12 +29,15 @@ export async function creditStatus(db: SupabaseClient, accountId: string): Promi
     db.from('accounts').select('plan_id, plan_expires_at, trial_ends_at').eq('id', accountId).maybeSingle(),
     db.rpc('account_credit_balance', { p_account_id: accountId }),
   ])
+  const now = Date.now()
   const plan = acct.error || !acct.data
     ? 'starter'
-    : effectivePlan(acct.data.plan_id, acct.data.plan_expires_at, Date.now(), acct.data.trial_ends_at)
-  if (bal.error) return { plan, balance: 0, outOfCredits: false }
+    : effectivePlan(acct.data.plan_id, acct.data.plan_expires_at, now, acct.data.trial_ends_at)
+  const paid = !acct.error && !!acct.data && effectivePlan(acct.data.plan_id, acct.data.plan_expires_at, now) !== 'starter'
+  const planKnown = !acct.error && !!acct.data
+  if (bal.error) return { plan, balance: 0, outOfCredits: false, paid, planKnown }
   const balance = Number(bal.data ?? 0)
-  return { plan, balance, outOfCredits: plan !== 'enterprise' && balance <= 0 }
+  return { plan, balance, outOfCredits: !paid && balance <= 0, paid, planKnown }
 }
 
 /**

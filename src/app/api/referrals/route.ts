@@ -7,8 +7,13 @@ export interface ReferralRow {
   id: string
   name: string
   joinedAt: string
-  /** Credits this sign-up earned; 0 if no reward was recorded. */
+  /** Credits this sign-up earned under the old 20% credit; 0 if none. */
   credits: number
+  /**
+   * Term in months of the referred shop's first paid payment (1 or 12),
+   * or null until it pays. Decides the cash reward (₹50, or up to ₹600).
+   */
+  firstPaidTermMonths: number | null
 }
 
 export interface CreditTransactionRow {
@@ -50,8 +55,9 @@ export async function GET() {
 
     // Referred accounts belong to other tenants, so RLS would hide them;
     // read only their name and sign-up date with the service role.
+    const admin = await adminClientForRequest()
     const [{ data: rows }, ledger, balanceRes, earnedRes] = await Promise.all([
-      (await adminClientForRequest())
+      admin
         .from('accounts')
         .select('id, name, referred_at, created_at')
         .eq('referred_by', accountId)
@@ -73,6 +79,23 @@ export async function GET() {
         .eq('kind', 'referral_reward'),
     ])
 
+    // First paid payment of each referred shop (other tenants: service role).
+    const referredIds = (rows ?? []).map((r) => r.id as string)
+    const firstTerm = new Map<string, number>()
+    if (referredIds.length > 0) {
+      const { data: paidRows } = await admin
+        .from('payments')
+        .select('account_id, term_months, paid_at')
+        .in('account_id', referredIds)
+        .eq('status', 'paid')
+        .eq('kind', 'plan')
+        .order('paid_at', { ascending: true })
+      for (const p of paidRows ?? []) {
+        const id = p.account_id as string
+        if (!firstTerm.has(id)) firstTerm.set(id, Number(p.term_months ?? 1))
+      }
+    }
+
     const names = new Map<string, string>()
     for (const r of rows ?? []) names.set(r.id as string, (r.name as string) || '—')
 
@@ -89,6 +112,7 @@ export async function GET() {
       name: names.get(r.id as string) ?? '—',
       joinedAt: (r.referred_at ?? r.created_at) as string,
       credits: rewardFor.get(r.id as string) ?? 0,
+      firstPaidTermMonths: firstTerm.get(r.id as string) ?? null,
     }))
 
     const transactions: CreditTransactionRow[] = ledgerRows.map((t) => ({

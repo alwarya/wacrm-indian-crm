@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata({
     title: t("title"),
     description: t("description"),
-    path: "/kakaji",
+    path: "/kaka",
   });
 }
 

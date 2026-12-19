@@ -16,6 +16,9 @@ import {
   type AudienceConfig,
 } from '@/hooks/use-broadcast-sending';
 import { Check } from 'lucide-react';
+import { LockedFeatureCard } from '@/components/billing/locked-feature-card';
+import { useCreditSummary } from '@/components/layout/low-credit-banner';
+import { planAllows } from '@/lib/billing/plans';
 import { useTranslations } from 'next-intl';
 
 const steps = [
@@ -43,6 +46,11 @@ function NewBroadcastPageInner() {
   const t = useTranslations('Broadcasts.new');
   const { accountId } = useAuth();
   const { createAndSendBroadcast, isProcessing, progress } = useBroadcastSending();
+  const tGate = useTranslations('PlanGate.broadcasts');
+  // Free after its trial has no broadcasts. Only lock when billing was read
+  // (metered), so a billing hiccup or Demo Mode never hides the page.
+  const billing = useCreditSummary();
+  const locked = Boolean(billing?.metered && !planAllows(billing.plan, 'broadcasts'));
 
   const [currentStep, setCurrentStep] = useState(0);
   const [template, setTemplate] = useState<MessageTemplate | null>(null);
@@ -161,6 +169,15 @@ function NewBroadcastPageInner() {
     }
     toast.success(t('toastDraftSaved'));
     router.push('/broadcasts');
+  }
+
+  if (locked) {
+    return (
+      <div className="mx-auto max-w-3xl space-y-6">
+        <h1 className="text-[28px] font-semibold tracking-tight text-primary">{t('title')}</h1>
+        <LockedFeatureCard title={tGate('title')} description={tGate('desc')} cta={tGate('cta')} />
+      </div>
+    );
   }
 
   return (

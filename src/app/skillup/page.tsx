@@ -60,7 +60,7 @@ export default async function SkillUpPage() {
                     {t("hero.introSummary")}
                   </p>
                   <Link
-                    href="/kakaji"
+                    href="/kaka"
                     className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span>{t("hero.meetKakaji")}</span>

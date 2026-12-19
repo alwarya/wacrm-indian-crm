@@ -160,6 +160,12 @@ const nextConfig: NextConfig = {
    * they apply to every response regardless of which cache rule
    * matched.
    */
+  // Kakaji was renamed Kaka (19 Dec 2026): old /kakaji links in shared
+  // posts and WhatsApp messages keep working.
+  async redirects() {
+    return [{ source: "/kakaji", destination: "/kaka", permanent: true }];
+  },
+
   async headers() {
     return [
       {

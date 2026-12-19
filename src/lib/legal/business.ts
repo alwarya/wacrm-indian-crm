@@ -26,13 +26,13 @@ export const BUSINESS = {
   /** +91 number shown for support, e.g. "+91 98765 43210". */
   supportPhone: '+91 96996 26418',
   /** Support hours, e.g. "Mon–Sat, 10 am – 7 pm IST". */
-  supportHours: '',
+  supportHours: 'Mon–Sat, 10 AM – 7 PM IST',
   /** GSTIN, if registered. */
   gstin: '',
   /** Grievance officer (IT Rules 2021 / DPDP Act); defaults to support contact. */
   grievanceOfficer: '',
   /** Date the policies were last changed, ISO (YYYY-MM-DD). */
-  policiesUpdated: '2026-12-14',
+  policiesUpdated: '2026-12-19',
 } as const
 
 export const businessName = (): string => BUSINESS.legalName || BUSINESS.brandName

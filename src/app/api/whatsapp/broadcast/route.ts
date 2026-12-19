@@ -19,6 +19,7 @@ import {
 import { getRequestT } from '@/lib/i18n/translate-request'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
 import { chargeConversations, creditStatus } from '@/lib/billing/credits'
+import { planAllows } from '@/lib/billing/plans'
 import { chatMediaLinkSigner } from '@/lib/storage/chat-media-sign'
 
 const t = getRequestT('Api')
@@ -144,9 +145,14 @@ export async function POST(request: Request) {
       )
     }
 
-    // Broadcasts stop at a zero credit balance (staff replies don't).
-    if (!simulateInDemo) {
-      const credits = await creditStatus(supabase, accountId)
+    // A Free or trial account stops at the end of its trial chats (staff
+    // replies don't). Paid plans have no per-chat charge.
+    const credits = simulateInDemo ? null : await creditStatus(supabase, accountId)
+    if (credits) {
+      // Broadcasts are not part of Free: after the trial they need Dukaan or Badi Dukaan.
+      if (credits.planKnown && !planAllows(credits.plan, 'broadcasts')) {
+        return NextResponse.json({ error: t('broadcast.planRequired'), code: 'plan_required' }, { status: 402 })
+      }
       if (credits.outOfCredits) {
         return NextResponse.json({ error: t('broadcast.outOfCredits'), code: 'out_of_credits' }, { status: 402 })
       }
@@ -253,8 +259,9 @@ export async function POST(request: Request) {
       }
     }
 
-    // 1 credit per recipient with no conversation open in the last 24h.
-    if (!simulateInDemo) {
+    // Trial chats: 1 per recipient with no conversation open in the last
+    // 24h. Paid plans are never charged per chat.
+    if (credits && !credits.paid) {
       const delivered = results.filter((r) => r.status === 'sent').map((r) => r.phone)
       await chargeConversations(await adminClientForRequest(), accountId, delivered)
     }

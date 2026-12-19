@@ -48,16 +48,16 @@ describe("landing savings calculator", () => {
 });
 
 describe("landing plans and referral math", () => {
-  it("prices yearly plans at 10 months (2 months free)", () => {
+  it("prices yearly plans at 12 months, with no yearly discount", () => {
     expect(PLANS.map((p) => [p.name, p.monthly, p.yearly])).toEqual([
       ["Free", 0, 0],
-      ["Dukaan", 499, 4990],
-      ["Badi Dukaan", 999, 9990],
+      ["Dukaan", 499, 5988],
+      ["Badi Dukaan", 999, 11988],
     ]);
-    for (const p of PLANS) expect(p.yearly).toBe(p.monthly * 10);
+    for (const p of PLANS) expect(p.yearly).toBe(p.monthly * 12);
   });
 
-  it("pays a flat ₹50 a shop a month and up to ₹600 on a yearly plan", () => {
+  it("pays ₹50 flat a shop and up to ₹600 on a yearly plan", () => {
     expect(REFERRAL_MONTHLY_INR).toBe(50);
     expect(REFERRAL_YEARLY_MAX_INR).toBe(600);
     expect(REFERRAL_SHOP_STEPS).toEqual([1, 5, 10, 20]);
@@ -70,6 +70,14 @@ describe("landing plans and referral math", () => {
 describe("landing pricing and referral copy", () => {
   const langs = ["en", "hi", "mr"] as const;
   const all = [JSON.stringify(copy), ...langs.map((l) => LANDING_V2_MARKUP[l])].join(" ");
+
+  it("never says Muft, a yearly discount or a per-chat price", () => {
+    expect(all).not.toMatch(/muft/i);
+    expect(all).not.toMatch(/2 months free|2 mahine free|2 महीने फ़्री|2 महिने मोफत/i);
+    expect(all).not.toContain("₹0.20");
+    expect(all).not.toContain("Kakaji");
+    for (const l of langs) expect(LANDING_V2_MARKUP[l]).toContain("₹499/month + GST");
+  });
 
   it("never uses the word loot in any language", () => {
     expect(all).not.toMatch(/loot/i);

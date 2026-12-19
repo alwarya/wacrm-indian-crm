@@ -1,25 +1,30 @@
 import { createHmac } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { CREDIT_PACKS, effectivePlan, parseItem, priceItem } from './catalogue'
+import { CREDIT_PACKS, effectivePlan, gstPaise, parseItem, priceItem } from './catalogue'
 import { verifyCheckoutSignature, verifyWebhookSignature } from './razorpay'
 
 describe('priceItem', () => {
-  it('prices plans from the plan catalogue, prepaid for the term', () => {
+  it('prices plans at the site prices before GST, prepaid for the term', () => {
+    // No GSTIN set yet, so no GST is added.
     expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'monthly' })).toEqual({
-      amountPaise: 99900, credits: 1000, planId: 'pro', termMonths: 1,
+      amountPaise: 49900, basePaise: 49900, gstPaise: 0, gstRatePercent: 0, credits: 0, planId: 'pro', termMonths: 1,
     })
-    expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })?.amountPaise).toBe(999 * 10 * 100)
-    expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })?.credits).toBe(12000)
-    expect(priceItem({ kind: 'plan', planId: 'enterprise', cycle: 'quarterly' })).toEqual({
-      amountPaise: 1999 * 3 * 100, credits: 0, planId: 'enterprise', termMonths: 3,
-    })
+    // Yearly is 12 months' price, no discount.
+    expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })?.amountPaise).toBe(499 * 12 * 100)
+    expect(priceItem({ kind: 'plan', planId: 'enterprise', cycle: 'monthly' })?.amountPaise).toBe(99900)
+    expect(priceItem({ kind: 'plan', planId: 'enterprise', cycle: 'yearly' })?.amountPaise).toBe(999 * 12 * 100)
   })
 
-  it('prices credit packs at ₹0.20 a credit and refuses other sizes', () => {
-    expect(priceItem({ kind: 'credits', credits: 1000 })?.amountPaise).toBe(20000)
-    expect(priceItem({ kind: 'credits', credits: 25000 })?.amountPaise).toBe(500000)
-    expect(priceItem({ kind: 'credits', credits: 7 })).toBeNull()
-    for (const pack of CREDIT_PACKS) expect(priceItem({ kind: 'credits', credits: pack })!.amountPaise).toBeGreaterThanOrEqual(100)
+  it('sells no quarterly plan and no credit packs', () => {
+    expect(priceItem({ kind: 'plan', planId: 'pro', cycle: 'quarterly' })).toBeNull()
+    expect(CREDIT_PACKS).toEqual([])
+    expect(priceItem({ kind: 'credits', credits: 1000 })).toBeNull()
+  })
+
+  it('works out GST on top of the price', () => {
+    expect(gstPaise(49900, 18)).toBe(8982)
+    expect(gstPaise(99900 * 12, 18)).toBe(215784)
+    expect(gstPaise(49900, 0)).toBe(0)
   })
 })
 
@@ -27,9 +32,9 @@ describe('parseItem', () => {
   it('accepts only known shapes', () => {
     expect(parseItem({ kind: 'plan', planId: 'pro', cycle: 'yearly' })).toEqual({ kind: 'plan', planId: 'pro', cycle: 'yearly' })
     expect(parseItem({ kind: 'plan', planId: 'starter', cycle: 'yearly' })).toBeNull()
+    expect(parseItem({ kind: 'plan', planId: 'pro', cycle: 'quarterly' })).toBeNull()
     expect(parseItem({ kind: 'plan', planId: 'pro', cycle: 'weekly' })).toBeNull()
-    expect(parseItem({ kind: 'credits', credits: 1.5 })).toBeNull()
-    expect(parseItem({ kind: 'credits', credits: 5000, amount: 1 })).toEqual({ kind: 'credits', credits: 5000 })
+    expect(parseItem({ kind: 'credits', credits: 5000 })).toBeNull()
     expect(parseItem(null)).toBeNull()
   })
 })

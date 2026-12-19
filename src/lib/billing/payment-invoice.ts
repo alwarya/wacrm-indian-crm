@@ -2,6 +2,8 @@ import { computeInvoice, financialYear } from '@/lib/invoices/gst'
 import { gstStateName, gstinStateCode } from '@/lib/invoices/states'
 import type { InvoiceDocument } from '@/lib/invoices/types'
 import { BUSINESS, businessName } from '@/lib/legal/business'
+import { GST } from '@/lib/pricing/config'
+import { planName } from './plans'
 
 /** FolloUp's state for place of supply (Nagpur, Maharashtra). */
 const SELLER_STATE_CODE = '27'
@@ -29,32 +31,40 @@ export interface PaymentBuyer {
   email?: string | null
 }
 
-const PLAN_NAMES: Record<string, string> = { pro: 'Pro', enterprise: 'Enterprise' }
-
 /** Stable invoice number for a payment: FU/2026-27/1A2B3C4D. */
 export function paymentInvoiceNumber(p: Pick<PaidPayment, 'id' | 'paidAt'>): string {
   return `FU/${financialYear(new Date(p.paidAt))}/${p.id.replace(/-/g, '').slice(0, 8).toUpperCase()}`
 }
 
 /**
- * The invoice FolloUp issues for one paid order. FolloUp isn't
- * registered under GST, so it is a plain invoice with no GST, and says
- * so. When FolloUp registers, add its GSTIN to BUSINESS and switch this
- * to a tax invoice.
+ * The invoice FolloUp issues for one paid order. Prices are before GST
+ * (src/lib/pricing/config.ts). Until FolloUp's GSTIN is set in BUSINESS,
+ * checkout charges no GST and this is a plain invoice that says so.
+ * Once it is set, checkout adds GST and this splits the amount paid back
+ * into the plan price and CGST + SGST (Maharashtra) or IGST.
  */
 export function buildPaymentInvoice(p: PaidPayment, buyer: PaymentBuyer): InvoiceDocument {
   const description =
     p.kind === 'plan'
-      ? `${BUSINESS.brandName} ${PLAN_NAMES[p.planId ?? ''] ?? 'plan'} plan, ${p.termMonths ?? 1} month${(p.termMonths ?? 1) === 1 ? '' : 's'} (prepaid)` +
+      ? `${BUSINESS.brandName} ${planName(p.planId)} plan, ${p.termMonths ?? 1} month${(p.termMonths ?? 1) === 1 ? '' : 's'} (prepaid)` +
         (p.credits > 0 ? `, includes ${p.credits.toLocaleString('en-IN')} conversation credits` : '')
       : `${p.credits.toLocaleString('en-IN')} conversation credits`
-  const totals = computeInvoice(
-    [{ description, quantity: 1, unitPrice: p.amountPaise / 100, gstRate: 0, unit: 'NOS' }],
-    { chargesGst: false, intraState: true },
-  )
   const buyerState = (buyer.gstin ? gstinStateCode(buyer.gstin) : null) ?? buyer.stateCode ?? null
+  const chargesGst = Boolean(BUSINESS.gstin)
+  const totals = computeInvoice(
+    [{
+      description,
+      quantity: 1,
+      unitPrice: p.amountPaise / 100,
+      gstRate: chargesGst ? GST.ratePercent : 0,
+      // The amount paid already has GST added on top of the plan price.
+      priceIncludesGst: chargesGst,
+      unit: 'NOS',
+    }],
+    { chargesGst, intraState: !buyerState || buyerState === SELLER_STATE_CODE },
+  )
   return {
-    kind: 'invoice',
+    kind: chargesGst ? 'tax_invoice' : 'invoice',
     number: paymentInvoiceNumber(p),
     issueDate: p.paidAt.slice(0, 10),
     seller: {

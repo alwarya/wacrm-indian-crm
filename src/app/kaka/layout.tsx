@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BUSINESS } from "@/lib/legal/business";
 
 /**
- * Public layout for /kakaji matching the SkillUp / FolloUp public header and unified footer.
+ * Public layout for /kaka matching the SkillUp / FolloUp public header and unified footer.
  */
 export default async function KakajiLayout({ children }: { children: ReactNode }) {
   const t = await getTranslations("Landing.nav");

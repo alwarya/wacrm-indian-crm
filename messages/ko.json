@@ -83,8 +83,8 @@
     "language": "언어",
     "status": {
       "group": "계정 상태",
-      "credits": "크레딧",
-      "creditsTitle": "남은 대화 크레딧입니다. 눌러서 충전하세요.",
+      "credits": "체험 채팅",
+      "creditsTitle": "남은 체험 채팅. 탭하여 플랜 보기.",
       "apiStatus": "WhatsApp",
       "connected": "연결됨",
       "notConnected": "연결 안 됨",
@@ -402,8 +402,8 @@
       "heading": "리소스",
       "comingSoon": "곧 제공",
       "credits": {
-        "title": "대화 크레딧",
-        "desc": "요금제에 대화 크레딧이 포함됩니다. 추가 크레딧은 개당 ₹{price}입니다.",
+        "title": "플랜",
+        "desc": "채팅당 요금 없음. Dukaan 월 {dukaan} + GST, Badi Dukaan 월 {badi} + GST.",
         "cta": "요금제 보기"
       },
       "tutorials": {
@@ -422,8 +422,8 @@
         "cta": "내 코드 받기"
       },
       "feedback": {
-        "title": "피드백 및 크레딧",
-        "desc": "개선할 점을 알려주세요. 유용한 피드백은 크레딧으로 보상받을 수 있습니다.",
+        "title": "피드백",
+        "desc": "개선할 점을 알려 주세요.",
         "cta": "피드백 보내기"
       }
     }
@@ -2720,7 +2720,7 @@
           "sent": "답장을 보냈습니다.",
           "holding_sent": "팀에 넘김; 고객에게 대기 응답을 보냈습니다.",
           "proforma_sent": "상품 목록으로 만든 견적 인보이스(Proforma) PDF를 보냈습니다.",
-          "out_of_credits": "일시 중지: 대화 크레딧이 없습니다. 결제 페이지에서 충전하세요."
+          "out_of_credits": "일시중지: 체험 채팅 소진. 결제 페이지에서 플랜을 선택하세요."
         }
       },
       "contextEmptyHint": "영업시간, 상품, 가격을 추가하면 AI가 질문에 답할 수 있습니다.",
@@ -3515,7 +3515,8 @@
       "templateNameRequired": "템플릿 이름은 필수입니다",
       "templateMalformed": "로컬 템플릿 데이터가 손상되었습니다 — 브로드캐스트 전에 설정에서 \"Meta에서 동기화\"를 실행해 복구하세요.",
       "invalidPhoneFormat": "전화번호 형식이 올바르지 않습니다",
-      "outOfCredits": "대화 크레딧이 모두 소진되었습니다. 단체 메시지를 보내려면 결제 페이지에서 충전하세요."
+      "outOfCredits": "체험 채팅을 모두 사용했습니다. 브로드캐스트를 보내려면 결제 페이지에서 플랜을 선택하세요.",
+      "planRequired": "브로드캐스트는 Dukaan과 Badi Dukaan에 포함됩니다. 보내려면 결제 페이지에서 플랜을 선택하세요."
     },
     "whatsappConfig": {
       "fetchFailed": "설정을 가져오지 못했습니다",
@@ -3702,16 +3703,16 @@
   "Invite": {
     "title": "친구 초대하고 보상받기",
     "codeTitle": "내 추천 코드",
-    "codeDesc": "내 코드로 가입한 사업자의 첫 결제 금액 중 {percent}%를 크레딧으로 돌려받으세요 (Pro 1개월 기준 약 {example})",
+    "codeDesc": "내 코드로 가입한 매장이 첫 결제를 하면 매장당 {amount} (연간 결제 시 최대 {yearly})",
     "copyCode": "코드 복사",
     "copyLink": "링크 복사",
     "shareWhatsApp": "WhatsApp으로 공유",
     "shareText": "FolloUp으로 WhatsApp에서 사업을 운영하세요: {link}",
     "copied": "복사됨",
     "copyFailed": "복사하지 못했습니다. 텍스트를 선택해 직접 복사하세요.",
-    "walletTitle": "지갑",
-    "walletLabel": "크레딧 잔액",
-    "walletNote": "추천 크레딧은 잔액에 자동으로 추가됩니다. 유료 요금제가 출시되면 WhatsApp 대화에 사용할 수 있습니다.",
+    "walletTitle": "내 수익",
+    "walletLabel": "추천으로 번 금액",
+    "walletNote": "다음 달 {day}일에 은행 계좌나 UPI로 지급합니다. 최소 {min}, 미만이면 다음 달로 이월됩니다.",
     "statReferred": "추천한 사람",
     "statPaid": "결제 완료",
     "statConversion": "전환율",
@@ -3728,8 +3729,8 @@
     "empty": "아직 추천이 없습니다. 코드를 공유해 시작하세요!",
     "howTitle": "이용 방법",
     "how1": "다른 사업체에 추천 코드나 링크를 공유하세요",
-    "how2": "그 사업자가 첫 결제를 하면 결제 금액의 {percent}%를 크레딧으로 받습니다. {price}인 Pro 1개월이면 {example}입니다",
-    "how3": "결제가 완료되는 즉시 크레딧이 지갑 잔액에 추가됩니다. 1 크레딧 = {price}.",
+    "how2": "그 매장이 첫 월 결제를 하면 {amount}을 받습니다. 연간 선불이면 최대 {yearly}입니다.",
+    "how3": "다음 달 {day}일에 은행 계좌나 UPI로 지급합니다. 최소 지급액은 {min}이며 미만이면 이월됩니다.",
     "walletProgress": "결제한 추천 비율",
     "credits": "{credits} 크레딧",
     "worth": "{amount} 상당",
@@ -3743,18 +3744,22 @@
     "adjustment": "조정",
     "emptyRewards": "아직 보상이 없습니다. 추천한 사업자의 첫 결제 금액 중 {percent}%를 크레딧으로 받습니다.",
     "emptyActivity": "아직 지갑 내역이 없습니다.",
-    "awaitingPayment": "첫 결제 대기"
+    "awaitingPayment": "첫 결제 대기",
+    "walletNoteSoon": "지급은 다음 달 {day}일에 은행 계좌나 UPI로, 최소 {min}입니다. 지급 설정은 곧 제공되며 그때까지 수익은 보관됩니다.",
+    "upTo": "최대 {amount}",
+    "paidStatus": "결제함",
+    "how4": "숨은 요금 없음. 그 매장의 결제가 환불·취소되면 해당 매장 보상도 취소됩니다."
   },
   "Billing": {
     "title": "결제",
     "checkMeta": "Meta 청구서 확인",
     "recharge": "크레딧 충전",
     "soon": "곧 제공",
-    "previewNote": "온라인 결제가 아직 켜져 있지 않습니다. WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
+    "previewNote": "온라인 결제가 아직 켜져 있지 않습니다. Meta의 템플릿·마케팅 요금이 있으면 Meta가 직접 청구합니다.",
     "currentPlan": "현재 요금제",
     "active": "사용 중",
     "pricing": "요금",
-    "perCredit": "대화 크레딧당 {price}",
+    "perCredit": "FolloUp 채팅당 요금 없음",
     "metaVaries": "Meta API 요금은 사용량에 따라 다릅니다",
     "tab": {
       "choose": "요금제 선택",
@@ -3769,25 +3774,25 @@
       "quarterly": "분기",
       "yearly": "연간"
     },
-    "cycleNote": "분기·연간 요금제는 전체 기간분을 미리 청구합니다.",
-    "yearlySaving": "2개월 무료",
+    "cycleNote": "연간은 12개월 가격을 선불로 냅니다. 가격은 GST 별도입니다.",
+    "yearlySaving": "12개월 선불",
     "current": "현재",
     "plan": {
       "starter": {
-        "name": "스타터",
-        "tagline": "무료로 시작"
+        "name": "Free",
+        "tagline": "15일 무료 체험"
       },
       "pro": {
-        "name": "프로",
-        "tagline": "성장하는 가게를 위해"
+        "name": "Dukaan",
+        "tagline": "단일 매장 운영자용"
       },
       "enterprise": {
-        "name": "엔터프라이즈",
-        "tagline": "대규모 팀을 위해"
+        "name": "Badi Dukaan",
+        "tagline": "더 큰 매장·사업장용"
       }
     },
     "free": "무료",
-    "perConversation": "대화당 {price} + Meta API 요금",
+    "perConversation": "FolloUp 채팅당 요금 없음",
     "unlimited": "무제한 메시지",
     "included": "포함 항목",
     "feat1": "팀 전체를 위한 공유 받은편지함",
@@ -3828,9 +3833,23 @@
     "colAmount": "금액",
     "colReference": "결제 ID",
     "receiptNote": "모든 결제의 인보이스를 내려받을 수 있습니다. 영수증도 이메일로 받습니다.",
-    "trialUntil": "Pro 체험 · {date} 종료",
+    "trialUntil": "무료 체험 · {date} 종료",
     "trial": "체험",
-    "invoicePdf": "인보이스 PDF"
+    "invoicePdf": "인보이스 PDF",
+    "noPerChat": "FolloUp 채팅당 요금 없음",
+    "metaAtCost": "Meta 템플릿·마케팅 요금은 있을 경우 실제 비용 그대로",
+    "gstExtra": "가격에 GST 미포함, GST 별도",
+    "plusGst": " + GST",
+    "trialChatsLeft": "남은 체험 채팅",
+    "trialChatsNote": "무료 체험에 고객 채팅 최대 {count}건 포함",
+    "chatsThisMonth": "이번 달 채팅",
+    "comingSoon": "곧 제공",
+    "summaryTitle": "결제 전 확인",
+    "summaryPrice": "플랜 가격",
+    "summaryGst": "GST ({rate}%)",
+    "summaryGstNone": "GST (아직 부과 안 됨)",
+    "summaryTotal": "결제 총액",
+    "summaryNote": "이 금액만 결제하며 결제 후 추가 요금은 없습니다. 인보이스가 발급됩니다."
   },
   "Role": {
     "title": "역할",
@@ -3894,13 +3913,18 @@
   },
   "PlanGate": {
     "banner": {
-      "text": "무료 플랜을 사용 중입니다. 크레딧을 추가하거나 업그레이드하세요.",
+      "text": "Free 플랜 사용 중입니다. 브로드캐스트 등 유료 기능은 Dukaan 또는 Badi Dukaan에 포함됩니다.",
       "cta": "플랜 보기",
       "dismiss": "닫기"
     },
     "locked": {
       "title": "프로젝트 추가",
       "desc": "추가 프로젝트는 유료 플랜에 포함됩니다.",
+      "cta": "플랜 보기"
+    },
+    "broadcasts": {
+      "title": "브로드캐스트는 Dukaan 필요",
+      "desc": "무료 체험이 끝났습니다. Free 플랜은 받은편지함, 카탈로그, 팔로업을 유지하며 브로드캐스트는 Dukaan 또는 Badi Dukaan에 포함됩니다.",
       "cta": "플랜 보기"
     }
   },
@@ -4079,18 +4103,18 @@
     },
     "pricing": {
       "title": "인도 비즈니스를 위한 WhatsApp CRM 요금",
-      "subtitle": "무료로 시작하고 팀에 필요할 때 업그레이드하세요. 가격은 INR이며 세금이 포함되어 있습니다.",
+      "subtitle": "무료 체험으로 시작하세요. 가격은 INR, GST 별도. 설치비 없음, 언제든 해지.",
       "creditsTitle": "대화 크레딧",
       "creditsDesc": "언제든 충전하세요. 1 크레딧 = {price}. 결제가 완료되면 바로 크레딧이 추가됩니다.",
-      "note1": "요금제는 1, 3, 12개월 단위 선불이며 자동으로 갱신되지 않습니다.",
-      "note2": "WhatsApp 대화 요금은 Meta가 직접 청구합니다.",
+      "note1": "플랜은 1개월 또는 12개월 선불이며 자동 갱신되지 않습니다. 결제 전에 GST가 표시됩니다.",
+      "note2": "설치비 없음. 언제든 해지할 수 있고, 결제한 기간이 끝날 때까지 이용할 수 있습니다.",
       "note3": "UPI, 카드, 인터넷 뱅킹, 지갑으로 안전하게 결제하세요.",
       "refundLink": "환불 및 취소 정책 보기",
       "recommended": "추천",
       "members": "{count, plural, other {최대 #명의 팀원}}",
       "unlimitedMembers": "팀원 무제한",
-      "ctaFree": "무료로 시작",
-      "ctaTrial": "Pro {days}일 무료 체험",
+      "ctaFree": "{days}일 무료 체험 시작",
+      "ctaTrial": "{days}일 무료 체험 시작",
       "ctaPlan": "{plan} 선택",
       "everyPlan": "모든 요금제 포함 사항",
       "freeForever": "팀원 {count}명까지 무료. 카드 필요 없음.",
@@ -4098,7 +4122,16 @@
       "youSave": "{amount} 절약",
       "glanceTitle": "모든 요금 한눈에 보기",
       "glancePlan": "플랜",
-      "months": "{count}개월"
+      "months": "{count}개월",
+      "note4": "Kaka는 {kaka} 답합니다. 저희 팀은 {hours}에 답합니다.",
+      "chargesTitle": "메시지 요금과 GST",
+      "charges1": "FolloUp는 채팅당 요금을 받지 않습니다.",
+      "charges2": "고객 24시간 창 안에서 Kaka가 보내는 답장은 플랜에 포함됩니다.",
+      "charges3": "Meta 템플릿·마케팅 메시지 요금이 있으면 실제 비용 그대로 별도 청구되며, FolloUp은 마진을 붙이지 않습니다.",
+      "charges4": "GST는 별도입니다. 결제 전에 표시되며 인보이스가 발급됩니다.",
+      "freeTrial": "{days}일 무료 체험. 카드 불필요.",
+      "payYearly": "12개월분 {total} + GST를 한 번에 결제.",
+      "payMonthly": "월 선불. 자동 갱신 없음."
     },
     "footer": {
       "phone": "전화",
@@ -4196,7 +4229,7 @@
     "pricing": {
       "title": "루피로 보는 간단한 요금",
       "subtitle": "무료로 시작하고 팀이 커지면 업그레이드하세요.",
-      "trial": "프로 {days}일 무료 체험",
+      "trial": "{days}일 무료 체험",
       "cta": "전체 요금 보기"
     },
     "faq": {
@@ -4211,7 +4244,7 @@
       },
       "free": {
         "q": "무료 요금제가 있나요?",
-        "a": "네. 스타터 요금제는 팀원 2명까지 무료이고, 프로는 {days}일 무료 체험이 있습니다. WhatsApp 대화 요금은 Meta가 직접 청구합니다."
+        "a": "네. Free 플랜은 카드 없이 {days}일 체험입니다. Meta 템플릿·마케팅 요금이 있으면 실제 비용으로 별도입니다."
       },
       "languages": {
         "q": "FolloUp은 어떤 언어를 지원하나요?",
@@ -4373,22 +4406,22 @@
     }
   },
   "LowCredits": {
-    "low": "크레딧 부족: {count} 크레딧 남음. 0이 되면 단체 메시지와 AI 답장이 일시 중지됩니다.",
-    "empty": "크레딧이 모두 소진되었습니다. 단체 메시지와 AI 자동 답장이 일시 중지되었으며, 직접 답장은 계속할 수 있습니다.",
-    "cta": "충전"
+    "low": "남은 체험 채팅: {count}. 0이 되면 브로드캐스트와 자동 답장이 멈춥니다.",
+    "empty": "체험 채팅을 모두 사용했습니다. 브로드캐스트와 자동 답장이 멈췄으며 직접 답장은 가능합니다. 계속하려면 플랜을 선택하세요.",
+    "cta": "플랜 보기"
   },
   "Seo": {
     "home": {
       "title": "인도 WhatsApp CRM: 음성 메시지와 후속 연락 | FolloUp",
-      "description": "FolloUp with Kakaji (Kakaji AI) replies to WhatsApp enquiries, even voice notes, and lists every follow-up each morning. Official WhatsApp Business API. Start free."
+      "description": "FolloUp with Kaka (Kaka AI) replies to WhatsApp enquiries, even voice notes, and lists every follow-up each morning. Official WhatsApp Business API. Start free."
     },
     "features": {
       "title": "WhatsApp CRM 기능: 받은편지함, 브로드캐스트, AI | FolloUp",
       "description": "공유 WhatsApp 받은편지함, 리드 후속 연락, 브로드캐스트, AI 답장, GST 인보이스, 자동화를 공식 WhatsApp Business API에서 인도 소상공인에게 제공합니다."
     },
     "pricing": {
-      "title": "인도 WhatsApp CRM 요금, 무료로 시작 | FolloUp",
-      "description": "FolloUp 요금(INR): 무료 스타터 요금제, {days}일 무료 체험이 있는 월 {pro} 프로 요금제, 무제한 메시지의 엔터프라이즈. 자동 갱신 없음."
+      "title": "인도 WhatsApp CRM 요금, 무료 체험 | FolloUp",
+      "description": "FolloUp WhatsApp CRM 요금(INR): {days}일 무료 체험, Dukaan 월 {dukaan} + GST, Badi Dukaan 월 {badi} + GST. 설치비·채팅당 요금·자동 갱신 없음."
     },
     "contact": {
       "title": "FolloUp 문의, 나그푸르의 WhatsApp CRM | FolloUp",
@@ -4398,7 +4431,7 @@
       "title": "소규모 비즈니스를 위한 WhatsApp CRM 가이드 | FolloUp",
       "description": "WhatsApp으로 판매하는 매장, 클리닉, 학원을 위한 쉬운 가이드: 후속 연락, 음성 메시지, 견적, 결제, WhatsApp CRM 고르는 법."
     },
-    "softwareDescription": "WhatsApp CRM for Indian small businesses (Kakaji wala app): Kakaji replies to voice notes and photos, shared team inbox, follow-up reminders, broadcasts, UPI links and GST invoices on the official WhatsApp Business Cloud API.",
+    "softwareDescription": "WhatsApp CRM for Indian small businesses (Kaka wala app): Kaka replies to voice notes and photos, shared team inbox, follow-up reminders, broadcasts, UPI links and GST invoices on the official WhatsApp Business Cloud API.",
     "businessDescription": "FolloUp은 나그푸르와 인도 전역의 소상공인을 위한 WhatsApp CRM을 만듭니다.",
     "priceRange": "무료부터 월 ₹{high}까지",
     "skillup": {
@@ -4406,8 +4439,8 @@
       "description": "Learn WhatsApp API, catalog orders, broadcast, and follow-up for free. For shops, clinics, and boutiques."
     },
     "kakaji": {
-      "title": "Kakaji — Kakaji AI & Kakaji Wala App for Indian Shops | FolloUp",
-      "description": "Meet Kakaji by FolloUp (Kakaji AI, the Kakaji wala app for WhatsApp). Kakaji replies to customers, sends follow-up reminders, and helps run your shop."
+      "title": "Kaka — Kaka AI & Kaka Wala App for Indian Shops | FolloUp",
+      "description": "Meet Kaka by FolloUp (Kaka AI, the Kaka wala app for WhatsApp). Kaka replies to customers, sends follow-up reminders, and helps run your shop."
     }
   },
   "Features": {
@@ -4509,9 +4542,9 @@
       "note": "No course fees. No signup. Read the lesson directly and apply it in your shop.",
       "primaryCta": "Start the first lesson",
       "secondaryCta": "Get a demo on WhatsApp",
-      "teacherIntro": "Learn with Kakaji — your friendly teacher for running your shop on WhatsApp.",
+      "teacherIntro": "Learn with Kaka — your friendly teacher for running your shop on WhatsApp.",
       "introSummary": "Here you learn step by step how to take orders, share offers, and collect pending payments on WhatsApp. Every lesson is short and made for Indian shopkeepers—no technical knowledge needed.",
-      "meetKakaji": "Meet Kakaji"
+      "meetKakaji": "Meet Kaka"
     },
     "listHeading": "All 5 Lessons",
     "lessonCount": "5 short lessons",
@@ -4520,7 +4553,7 @@
     "readTime": "3-5 min",
     "readButton": "Read",
     "backToAll": "Back to all lessons",
-    "keyPointsHeading": "Kakaji's Advice",
+    "keyPointsHeading": "Kaka's Advice",
     "templateHeading": "Ready-to-copy WhatsApp template",
     "templateLabel": "WhatsApp Template",
     "copyButton": "Copy template",
@@ -4529,7 +4562,7 @@
     "nextLesson": "Next Lesson",
     "bottom": {
       "headline": "Learned it? Now apply it in your shop.",
-      "copy": "FolloUp ₹499/month flat. Meta's money goes directly to Meta. No per-message extra charge.",
+      "copy": "FolloUp 월 ₹499 + GST 정액. FolloUp 채팅당 요금 없음. Meta 요금은 있을 경우 실제 비용 그대로.",
       "cta": "Get a demo on WhatsApp"
     },
     "lessons": {
@@ -4655,7 +4688,7 @@
       "cardTitle": "Aashirvaad Atta 10kg · ₹420",
       "cardMeta": "Order #1084 · Confirmed"
     },
-    "chatSender": "Kakaji"
+    "chatSender": "Kaka"
   },
   "SiteFooter": {
     "product": "Product",
@@ -4669,20 +4702,20 @@
     "lesson3": "Lesson 3",
     "whatsappLabel": "Chat on WhatsApp",
     "madeInNagpur": "Proudly made in the City of 🍊, India 🇮🇳",
-    "kakaji": "Kakaji"
+    "kakaji": "Kaka"
   },
   "KakajiWidget": {
-    "buttonText": "Ask Kakaji",
-    "name": "Kakaji",
+    "buttonText": "Ask Kaka",
+    "name": "Kaka",
     "byLine": "by FolloUp",
-    "firstMessage": "Hello, I am Kakaji. I will make running your shop easier. Tell me, what kind of shop do you have?",
-    "typing": "Kakaji is typing...",
-    "placeholder": "Ask Kakaji anything",
+    "firstMessage": "Hello, I am Kaka. I will make running your shop easier. Tell me, what kind of shop do you have?",
+    "typing": "Kaka is typing...",
+    "placeholder": "Ask Kaka anything",
     "close": "Close chat",
     "send": "Send message",
     "learnSkillup": "Learn on SkillUp",
     "whatsappDemo": "WhatsApp demo",
-    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds, send payment reminders, and keep every order in one place. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
+    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds, remember every follow-up, and keep every order in one place. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
     "chips": {
       "kirana": "Kirana store",
       "boutique": "Boutique",
@@ -4691,13 +4724,13 @@
     }
   },
   "KakajiPage": {
-    "heading": "Meet Kakaji, your trusted AI assistant for everything.",
+    "heading": "Meet Kaka, your trusted AI assistant for everything.",
     "byLine": "by FolloUp",
     "subtitle": "Your trusted shop helper on Official WhatsApp API.",
-    "intro": "Kakaji answers customer enquiries day and night, remembers every follow-up, and sends polite payment reminders—so you never lose a customer while running your shop.",
+    "intro": "Kaka answers customer enquiries day and night and remembers every follow-up, so you never lose a customer while running your shop.",
     "whatsappCta": "Chat with Kaka on WhatsApp",
     "skillupCta": "Learn on SkillUp",
-    "dutiesHeading": "How Kakaji helps your shop every day",
+    "dutiesHeading": "How Kaka helps your shop every day",
     "duties": {
       "replies": {
         "title": "Replies to customers in seconds",
@@ -4712,7 +4745,7 @@
         "desc": "Works inside FolloUp with Meta's official Cloud API and hands complex chats cleanly to your staff."
       }
     },
-    "chatsHeading": "See Kakaji in action",
+    "chatsHeading": "See Kaka in action",
     "senderName": "Kaka",
     "chats": {
       "c1": {
@@ -4772,12 +4805,12 @@
       "backToSkillup": "Back to Skill Up",
       "lessonOfTotal": "Lesson {number} of {total}",
       "readTime": "2 min read",
-      "kakajiTip": "Kakaji Tip",
+      "kakajiTip": "Kaka Tip",
       "quizHeading": "Quick Check",
       "prevLesson": "Previous Lesson",
       "nextLesson": "Next Lesson",
       "seePricing": "See FolloUp pricing",
-      "talkToKakaji": "Talk to Kakaji on WhatsApp",
+      "talkToKakaji": "Talk to Kaka on WhatsApp",
       "completeBadge": "Series Complete!",
       "completeText": "Well done! You finished all 6 lessons of Understanding WhatsApp Business API."
     },
@@ -4821,7 +4854,7 @@
         "r3b": "Full team on one number",
         "r4f": "Automation",
         "r4a": "Basic greeting only",
-        "r4b": "Kakaji replies 24x7",
+        "r4b": "Kaka replies 24x7",
         "r5f": "Messages with buttons",
         "r5a": "Not available",
         "r5b": "Call Now, Book Now, Order Now",
@@ -4836,7 +4869,7 @@
         "p1": "On API, the customer does not need to save your number first.",
         "p2": "Your full team can reply together from one shop number.",
         "p3": "You can add clear tap buttons: Call Now, Book Now, Order Now.",
-        "p4": "Kakaji can reply 24x7, even late at night when the shop is closed."
+        "p4": "Kaka can reply 24x7, even late at night when the shop is closed."
       },
       "tip": "API is the official big system of WhatsApp. Big companies use it. Now small shops can also use it.",
       "quiz": {

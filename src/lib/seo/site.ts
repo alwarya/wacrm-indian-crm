@@ -19,7 +19,7 @@ export const MARKETING_PATHS = [
   "/features",
   "/pricing",
   "/blog",
-  "/kakaji",
+  "/kaka",
   "/skillup",
   "/skillup/lesson-1",
   "/skillup/lesson-2",

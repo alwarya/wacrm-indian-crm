@@ -2,20 +2,21 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, CreditCard, Download, ExternalLink, Loader2, Plus, Receipt } from "lucide-react";
+import { Check, CreditCard, Download, ExternalLink, Loader2, Receipt } from "lucide-react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import type { BillingSummary, PaymentRow } from "@/app/api/billing/route";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { CREDIT_PACKS, TERM_MONTHS, priceItem, termPriceInr, type PurchasableItem } from "@/lib/billing/catalogue";
+import { TERM_MONTHS, gstPaise, gstRatePercent, termPriceInr, type PurchasableItem } from "@/lib/billing/catalogue";
 import { CheckoutError, confirmPhonePeReturn, startCheckout } from "@/lib/billing/checkout-client";
-import { CREDIT_PRICE_INR, CYCLES, PLANS, type BillingCycle, type Plan, type PlanId } from "@/lib/billing/plans";
+import { CYCLES, PLANS, planName, type BillingCycle, type Plan, type PlanId } from "@/lib/billing/plans";
+import { TRIAL_CHATS, sitePlan, text3 } from "@/lib/pricing/config";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 const CARD = "rounded-2xl border border-border bg-card shadow-[0_1px_3px_rgba(3,62,46,0.06),0_4px_16px_rgba(3,62,46,0.05)]";
-const TABS = ["choose", "recharge", "invoices", "history"] as const;
+const TABS = ["choose", "invoices", "history"] as const;
 const PLAN_RANK: Record<PlanId, number> = { starter: 0, pro: 1, enterprise: 2 };
 const OUTLINE_CTA =
   "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-primary bg-card text-[15px] font-semibold text-primary transition-colors hover:bg-primary-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60";
@@ -32,7 +33,8 @@ export default function BillingPage() {
   const [sent, setSent] = useState<number | null>(null);
   const [summary, setSummary] = useState<BillingSummary | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
-  const [rechargeOpen, setRechargeOpen] = useState(false);
+  /** The plan the customer is about to pay for, shown with its GST before paying. */
+  const [confirm, setConfirm] = useState<{ item: PurchasableItem & { kind: "plan" }; name: string; months: number; basePaise: number } | null>(null);
 
   const loadSummary = useCallback(async () => {
     const res = await fetch("/api/billing").catch(() => null);
@@ -90,7 +92,6 @@ export default function BillingPage() {
   }, []);
   const enabled = summary?.paymentsEnabled ?? false;
   const currentPlan: PlanId = summary?.plan ?? "starter";
-  const features = ["feat1", "feat2", "feat3", "feat4", "feat5"] as const;
 
   // Back from PhonePe's checkout page: /billing?phonepe_order=…
   useEffect(() => {
@@ -128,10 +129,10 @@ export default function BillingPage() {
       }
       if (outcome === "paid") {
         toast.success(t("paid"));
-        setRechargeOpen(false);
+        setConfirm(null);
       } else if (outcome === "confirming") {
         toast.message(t("confirming"));
-        setRechargeOpen(false);
+        setConfirm(null);
       }
       await loadSummary();
     } catch (err) {
@@ -143,11 +144,11 @@ export default function BillingPage() {
 
   const describe = (p: PaymentRow) =>
     p.kind === "plan"
-      ? t("itemPlan", { plan: t(`plan.${(p.planId ?? "pro") as PlanId}.name`), months: p.termMonths ?? 1 })
+      ? t("itemPlan", { plan: planName(p.planId), months: p.termMonths ?? 1 })
       : t("itemCredits", { credits: format.number(p.credits) });
 
   const paymentsFor = (k: (typeof TABS)[number]) =>
-    (summary?.payments ?? []).filter((p) => (k === "recharge" ? p.kind === "credits" : k === "history" ? p.kind === "plan" : true));
+    (summary?.payments ?? []).filter((p) => (k === "history" ? p.kind === "plan" : true));
 
   return (
     <div className="mx-auto w-full max-w-[1400px] space-y-5">
@@ -159,7 +160,7 @@ export default function BillingPage() {
           {t("title")}
         </h1>
         {/* Side by side on every width; on phones they share the row equally. */}
-        <div className={cn("grid gap-3 sm:flex", enabled ? "grid-cols-2" : "grid-cols-1")}>
+        <div className="grid grid-cols-1 gap-3 sm:flex">
           <Link
             href="https://business.facebook.com/billing_hub/payment_activity"
             target="_blank"
@@ -168,15 +169,6 @@ export default function BillingPage() {
           >
             {t("checkMeta")} <ExternalLink className="size-4 shrink-0" aria-hidden />
           </Link>
-          {enabled ? (
-            <button
-              type="button"
-              onClick={() => setRechargeOpen(true)}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-3 py-2 text-center text-sm font-semibold leading-tight text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:px-4 sm:text-[15px]"
-            >
-              <Plus className="size-4 shrink-0" aria-hidden /> {t("recharge")}
-            </button>
-          ) : null}
         </div>
       </div>
 
@@ -189,7 +181,8 @@ export default function BillingPage() {
         <div className="border-r border-border p-4 sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("currentPlan")}</p>
           <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-bold text-foreground">
-            {t(`plan.${currentPlan}.name`)}
+            {/* A trial is the Free plan's 15 days, though it unlocks Dukaan features. */}
+            {planName(summary?.trialEndsAt ? "starter" : currentPlan)}
             <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
               <span className="size-1.5 rounded-full bg-status-good" aria-hidden />
               {summary?.trialEndsAt ? t("trial") : t("active")}
@@ -202,24 +195,38 @@ export default function BillingPage() {
           ) : null}
         </div>
         <div className="p-4 sm:p-6 md:border-r md:border-border">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("creditBalance")}</p>
-          <p className="mt-1 text-[28px] font-bold leading-9 text-primary tabular-nums sm:text-[32px] sm:leading-10">
-            {summary ? format.number(summary.creditBalance) : "—"}
-          </p>
-          <p className="text-[13px] text-muted-foreground">
-            {sent === null ? t("creditsAvailable") : t("sentThisMonth", { count: format.number(sent) })}
-          </p>
+          {summary && !summary.paid && summary.metered ? (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("trialChatsLeft")}</p>
+              <p className="mt-1 text-[28px] font-bold leading-9 text-primary tabular-nums sm:text-[32px] sm:leading-10">
+                {format.number(Math.max(0, summary.creditBalance))}
+              </p>
+              <p className="text-[13px] text-muted-foreground">{t("trialChatsNote", { count: format.number(TRIAL_CHATS) })}</p>
+            </>
+          ) : (
+            <>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("chatsThisMonth")}</p>
+              <p className="mt-1 text-[28px] font-bold leading-9 text-primary tabular-nums sm:text-[32px] sm:leading-10">
+                {sent === null ? "—" : format.number(sent)}
+              </p>
+              <p className="text-[13px] text-muted-foreground">{t("noPerChat")}</p>
+            </>
+          )}
         </div>
         <div className="col-span-2 border-t border-border p-4 sm:p-6 md:col-span-1 md:border-t-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("pricing")}</p>
           <ul className="mt-2 space-y-1.5 text-sm text-foreground">
             <li className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-status-good" aria-hidden />
-              {t("perCredit", { price: format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}
+              {t("noPerChat")}
             </li>
             <li className="flex items-center gap-2">
               <span className="size-1.5 rounded-full bg-muted-foreground/50" aria-hidden />
-              {t("metaVaries")}
+              {t("metaAtCost")}
+            </li>
+            <li className="flex items-center gap-2">
+              <span className="size-1.5 rounded-full bg-muted-foreground/50" aria-hidden />
+              {t("gstExtra")}
             </li>
           </ul>
         </div>
@@ -289,12 +296,13 @@ export default function BillingPage() {
           <div className="grid gap-5 lg:grid-cols-3">
             {PLANS.map((plan: Plan) => {
               // During the trial Pro shows as current, but buying it starts the paid plan.
-              const current = plan.id === currentPlan;
+              const current = plan.id === (summary?.trialEndsAt ? "starter" : currentPlan);
               const onTrial = Boolean(summary?.trialEndsAt);
               const free = plan.monthlyInr === 0;
               const lower = PLAN_RANK[plan.id] < PLAN_RANK[currentPlan];
               const key = `${plan.id}:${cycle}`;
-              const name = t(`plan.${plan.id}.name`);
+              const site = sitePlan(plan.id);
+              const name = plan.name;
               const price = inr(termPriceInr(plan.monthlyInr, cycle));
               return (
                 <article
@@ -307,30 +315,25 @@ export default function BillingPage() {
                       <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">{t("current")}</span>
                     ) : null}
                   </div>
-                  <p className="mt-1 text-[15px] font-semibold text-primary">{t(`plan.${plan.id}.tagline`)}</p>
+                  <p className="mt-1 text-[15px] font-semibold text-primary">{text3(site.forWho, locale)}</p>
                   <p className="mt-3 text-4xl font-bold leading-[2.75rem] tracking-tight text-primary tabular-nums sm:mt-4 sm:text-5xl sm:leading-[3.25rem]">
                     {free ? t("free") : price}
-                    {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t(`per.${cycle}`)}</span>}
+                    {free ? null : <span className="ml-1 text-lg font-semibold text-foreground">{t("plusGst")}{t(`per.${cycle}`)}</span>}
                   </p>
                   {!free && cycle !== "monthly" ? (
-                    <p className="mt-1 text-sm text-muted-foreground">{t("equivalent", { amount: inr(Math.round(termPriceInr(plan.monthlyInr, cycle) / TERM_MONTHS[cycle])) })}{cycle === "yearly" ? ` · ${t("yearlySaving")}` : null}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{t("equivalent", { amount: inr(Math.round(termPriceInr(plan.monthlyInr, cycle) / TERM_MONTHS[cycle])) })}</p>
                   ) : null}
-                  <div className="mt-4 space-y-2 text-sm font-semibold text-primary">
-                    <p>{t("perConversation", { price: format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}</p>
-                    {plan.freeCredits ? (
-                      <p>
-                        {t(`freeCreditsPer.${cycle}`, {
-                          // freeCredits is per year; show it for the selected term.
-                          count: format.number(Math.round((plan.freeCredits / 12) * TERM_MONTHS[cycle])),
-                        })}
-                      </p>
-                    ) : null}
-                    {plan.unlimited ? (
-                      <p>
-                        <span className="rounded-full bg-[#023d39] px-3 py-1 text-xs font-semibold text-white">{t("unlimited")}</span>
-                      </p>
-                    ) : null}
-                  </div>
+                  <ul className="mt-4 space-y-2 text-sm text-foreground">
+                    {site.features.map((feature) => (
+                      <li key={feature.text.en} className="flex gap-2">
+                        <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+                        <span>
+                          {text3(feature.text, locale)}
+                          {feature.live ? null : <span className="ml-1 text-muted-foreground">({t("comingSoon")})</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                   <div className="mt-auto pt-5 sm:pt-6">
                     {free ? (
                       <button type="button" disabled className={DISABLED_CTA}>
@@ -349,16 +352,17 @@ export default function BillingPage() {
                         type="button"
                         disabled={busy !== null}
                         onClick={() =>
-                          buy(
-                            { kind: "plan", planId: plan.id as "pro" | "enterprise", cycle },
-                            key,
-                            t("itemPlan", { plan: name, months: TERM_MONTHS[cycle] }),
-                          )
+                          setConfirm({
+                            item: { kind: "plan", planId: plan.id as "pro" | "enterprise", cycle },
+                            name,
+                            months: TERM_MONTHS[cycle],
+                            basePaise: termPriceInr(plan.monthlyInr, cycle) * 100,
+                          })
                         }
                         className={OUTLINE_CTA}
                       >
                         {busy === key ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-                        {current && !onTrial ? t("extend", { price }) : t("buyPlan", { plan: name, price })}
+                        {current && !onTrial ? t("extend", { price: `${price} ${t("plusGst")}` }) : t("buyPlan", { plan: name, price: `${price} ${t("plusGst")}` })}
                       </button>
                     )}
                   </div>
@@ -367,52 +371,50 @@ export default function BillingPage() {
             })}
           </div>
 
-          <section className={cn(CARD, "p-6")}>
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{t("included")}</h2>
-            <ul className="mt-3 grid gap-2 text-[15px] text-foreground sm:grid-cols-2">
-              {features.map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-primary" aria-hidden />
-                  {t(f)}
-                </li>
-              ))}
-            </ul>
-          </section>
         </>
       )}
 
-      <Dialog open={rechargeOpen} onOpenChange={(open) => busy === null && setRechargeOpen(open)}>
-        <DialogContent className="sm:max-w-lg max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:p-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-          <DialogHeader>
-            <DialogTitle>{t("rechargeTitle")}</DialogTitle>
-            <DialogDescription>
-              {t("rechargeDesc", { price: format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 }) })}
-            </DialogDescription>
-          </DialogHeader>
-          <ul className="space-y-3">
-            {CREDIT_PACKS.map((credits) => {
-              const amount = (priceItem({ kind: "credits", credits })?.amountPaise ?? 0) / 100;
-              const key = `credits:${credits}`;
-              const label = t("itemCredits", { credits: format.number(credits) });
-              return (
-                <li key={credits} className="flex items-center justify-between gap-3 rounded-xl border border-border p-4">
-                  <div>
-                    <p className="text-base font-bold text-foreground tabular-nums">{label}</p>
-                    <p className="text-sm text-muted-foreground tabular-nums">{inr(amount)}</p>
+      {/* Before paying: the plan price, the GST on it and the total, so nothing is added after payment. */}
+      <Dialog open={confirm !== null} onOpenChange={(open) => busy === null && !open && setConfirm(null)}>
+        <DialogContent className="sm:max-w-md max-sm:top-auto max-sm:bottom-0 max-sm:max-w-full max-sm:translate-y-0 max-sm:rounded-b-none max-sm:p-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
+          {confirm ? (() => {
+            const rate = gstRatePercent();
+            const gst = gstPaise(confirm.basePaise, rate);
+            const rupees = (paise: number) => format.number(paise / 100, { style: "currency", currency: "INR", maximumFractionDigits: 2 });
+            const key = `${confirm.item.planId}:${confirm.item.cycle}`;
+            return (
+              <>
+                <DialogHeader>
+                  <DialogTitle>{t("summaryTitle")}</DialogTitle>
+                  <DialogDescription>{t("itemPlan", { plan: confirm.name, months: confirm.months })}</DialogDescription>
+                </DialogHeader>
+                <dl className="space-y-2 text-[15px] tabular-nums">
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted-foreground">{t("summaryPrice")}</dt>
+                    <dd className="text-foreground">{rupees(confirm.basePaise)}</dd>
                   </div>
-                  <button
-                    type="button"
-                    disabled={busy !== null}
-                    onClick={() => buy({ kind: "credits", credits }, key, label)}
-                    className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {busy === key ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
-                    {t("payAmount", { amount: inr(amount) })}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted-foreground">{rate > 0 ? t("summaryGst", { rate }) : t("summaryGstNone")}</dt>
+                    <dd className="text-foreground">{rupees(gst)}</dd>
+                  </div>
+                  <div className="flex justify-between gap-3 border-t border-border pt-2 font-bold">
+                    <dt className="text-foreground">{t("summaryTotal")}</dt>
+                    <dd className="text-foreground">{rupees(confirm.basePaise + gst)}</dd>
+                  </div>
+                </dl>
+                <p className="text-sm text-muted-foreground">{t("summaryNote")}</p>
+                <button
+                  type="button"
+                  disabled={busy !== null}
+                  onClick={() => buy(confirm.item, key, t("itemPlan", { plan: confirm.name, months: confirm.months }))}
+                  className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-primary px-4 text-[15px] font-semibold text-primary-foreground transition-colors hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {busy === key ? <Loader2 className="size-4 animate-spin" aria-hidden /> : null}
+                  {t("payAmount", { amount: rupees(confirm.basePaise + gst) })}
+                </button>
+              </>
+            );
+          })() : null}
         </DialogContent>
       </Dialog>
     </div>
