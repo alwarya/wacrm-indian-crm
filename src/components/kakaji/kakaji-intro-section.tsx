@@ -39,7 +39,8 @@ export async function KakajiIntroSection({
         messages: [
           { id: "k1-1", sender: "customer" as const, text: t("chats.c1.m1") },
           { id: "k1-2", sender: "shop" as const, text: t("chats.c1.m2") },
-          { id: "k1-3", sender: "system" as const, text: t("chats.c1.m3") },
+          { id: "k1-3", sender: "customer" as const, text: t("chats.c1.m3") },
+          { id: "k1-4", sender: "system" as const, text: t("chats.c1.m4") },
         ],
       },
     },
@@ -92,6 +93,9 @@ export async function KakajiIntroSection({
         <HeadingTag className="!m-0 !text-center text-2xl font-bold leading-tight tracking-tight text-[#162d28] sm:text-[36px]">
           {t("heading")}
         </HeadingTag>
+        <p className="!m-0 max-w-2xl text-center text-[15px] leading-relaxed text-[#4a5f55] sm:text-base">
+          {t("subLine")}
+        </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <a
             href={SKILLUP_WHATSAPP_URL}

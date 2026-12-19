@@ -8,6 +8,7 @@
 .lv2{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--lv2-body),var(--font-devanagari),"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
 .lv2 h1,.lv2 h2,.lv2 h3{font-family:var(--lv2-head),var(--lv2-body),system-ui,sans-serif;line-height:1.08;margin:0;font-weight:700}
 .lv2 h1{font-size:clamp(38px,9vw,60px)}
+.lv2 header.hero h1{font-family:var(--lv2-hero-font),var(--lv2-head),var(--lv2-body),system-ui,sans-serif;font-weight:800;letter-spacing:-0.025em;line-height:1.06}
 .lv2 h2{font-size:clamp(28px,5.5vw,40px);text-align:center;margin-bottom:24px}
 .lv2 h3{font-size:20px;line-height:1.2}
 .lv2 p{margin:0}
@@ -403,3 +404,54 @@ html:has(.lv2){scroll-behavior:smooth;scroll-padding-top:72px}
 
 .lv2 .nlog{font-weight:600;color:var(--teal);text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .lv2 .nlog:hover{text-decoration:underline}
+
+/* Hero guarantee line */
+.lv2 .hero-guar{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;font-size:14px;line-height:1.45;color:var(--teal2);font-weight:500;max-width:50ch}
+.lv2 .hero-guar svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--teal2)}
+
+/* Old / New enquiry toggle + shared 2-column comparison */
+.lv2 .ok{background:#DDF2E4;color:#0B5A33}
+.lv2 .cmp-tog{display:flex;justify-content:center;gap:6px;margin:0 auto 20px;max-width:340px;background:#E6EEE9;padding:4px;border-radius:999px;border:1px solid var(--line)}
+.lv2 .cmp-tog button{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:0;border-radius:999px;background:transparent;font:inherit;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;padding:6px 14px;white-space:nowrap;transition:background .15s,color .15s}
+.lv2 .cmp-tog button[aria-selected="true"]{background:var(--teal);color:#fff;box-shadow:0 2px 6px rgba(2,61,57,.18)}
+.lv2 .cmp[hidden]{display:none!important}
+.lv2 .cmp .cc.good .m{align-self:flex-start}
+.lv2 .cmp .cc.good .m.me{margin-left:auto}
+.lv2 .cmp .cc.good time.past-pill{display:flex;width:fit-content;margin:5px 0 0 auto;padding:2px 8px;border-radius:999px;background:#FFF4D6;color:#8A5A00;border:1px solid #F3D18A;font-size:11px;font-weight:700;line-height:1.3}
+
+/* Business category selectable tabs */
+.lv2 .bztabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto 12px}
+@media(min-width:760px){.lv2 .bztabs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.lv2 .bztabs button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px 10px;cursor:pointer;text-align:center;line-height:1.25}
+.lv2 .bztabs button[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lv2 .bzcard{max-width:760px;margin:0 auto 20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:center}
+.lv2 .bzcard h3{margin:0 0 4px;font-size:18px;color:var(--teal)}
+.lv2 .bzcard p{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+
+/* Pricing guarantee strip */
+.lv2 .pr-guar{display:flex;align-items:flex-start;justify-content:center;gap:8px;max-width:640px;margin:0 auto 18px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:14px;line-height:1.45;font-weight:600;color:var(--teal2);text-align:left}
+.lv2 .pr-guar svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--teal2)}
+
+/* New landing polish helpers */
+.lv2 .trust .num.num-sm{font-size:clamp(18px,3.2vw,24px);line-height:1.15;min-height:40px;display:flex;align-items:center;justify-content:center}
+.lv2 .oc-sub{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.lv2 .bz-roi{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--teal2)}
+.lv2 .pr-total{margin:-10px auto 14px;text-align:center;font-size:16px;font-weight:700;color:var(--teal)}
+.lv2 .pr-gst{display:block;font-size:11px;font-weight:600;color:var(--teal2);line-height:1.25;margin-top:2px}
+.lv2 .calc-staff{margin:12px 0 4px;font-size:14px;font-weight:600;color:var(--teal2);text-align:center;line-height:1.45}
+
+/* Hero slide voice-note & visiting-card mockups */
+.lv2 .hc-vn{display:grid;gap:5px}
+.lv2 .hc-vn-row{display:flex;align-items:center;gap:6px;background:#F3F5F4;border-radius:8px;padding:4px 8px 4px 5px}
+.lv2 .hc-vn-row .play{width:24px;height:24px;flex:none}
+.lv2 .hc-vn-row .wv{display:flex;align-items:center;gap:2px;flex:1;min-width:0;height:18px}
+.lv2 .hc-vn-row .wv i{display:block;width:2.5px;border-radius:2px;background:#0B5C4A;opacity:.65;height:calc(5px + ((var(--i) * 7) % 12) * 1px)}
+.lv2 .hc-dur{font-size:10px;font-weight:600;color:#667;flex:none}
+.lv2 .hc-tr{font-size:10.5px;font-style:italic;color:#667;line-height:1.3;display:block}
+.lv2 .hc-vc{background:#fff;border:1px solid #D6DDD9;border-radius:8px;padding:8px 10px;margin-bottom:5px;display:grid;gap:2px}
+.lv2 .hc-vc strong{font-size:12px;color:#162D28;line-height:1.2}
+.lv2 .hc-vc span{font-size:10px;color:#5F7268;line-height:1.2}
+.lv2 .hc-vc i{display:block;width:36px;height:2px;border-radius:2px;background:#0B5D4F;margin-top:4px;opacity:.7}
+.lv2 .hc-cap{display:block;line-height:1.35}
+.lv2 .ch .av{box-shadow:0 0 0 1.5px rgba(255,255,255,.35);display:grid;place-items:center}
+.lv2 .ch .av svg{display:block}

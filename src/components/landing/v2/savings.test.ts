@@ -17,9 +17,9 @@ import {
 } from "./savings";
 
 describe("landing savings calculator", () => {
-  it("offers the five chat steps with 5,000 as the default", () => {
+  it("offers the five chat steps with 1,000 as the default", () => {
     expect(CHAT_STEPS).toEqual([500, 1000, 2500, 5000, 10000]);
-    expect(DEFAULT_CHATS).toBe(5000);
+    expect(DEFAULT_CHATS).toBe(1000);
   });
 
   it("works out 500 chats", () => {
@@ -92,8 +92,8 @@ describe("landing pricing and referral copy", () => {
       const html = LANDING_V2_MARKUP[l];
       expect(html).toContain('id="pricing"');
       expect(html).toContain('id="referral"');
-      expect(html).toContain("₹3,750");
-      expect(html).toContain("₹45,000");
+      expect(html).toContain("₹2,350");
+      expect(html).toContain("₹28,200");
       expect(html).not.toContain("NAGPUR 50");
     }
   });
@@ -114,12 +114,12 @@ describe("landing pricing and referral copy", () => {
     }
   });
 
-  it("prerenders the plan table with the default 5,000-chat calculator", () => {
+  it("prerenders the plan table with the default 1,000-chat calculator", () => {
     for (const l of langs) {
       const html = LANDING_V2_MARKUP[l];
       expect(html).toContain('<table class="pt">');
-      expect(html).toContain('id="calcChats" min="0" max="4" step="1" value="3"');
-      expect(html).toContain('id="calcBar" style="width:88%"');
+      expect(html).toContain('id="calcChats" min="0" max="4" step="1" value="1"');
+      expect(html).toContain('id="calcBar" style="width:82%"');
       expect(html).not.toContain("<select");
     }
   });

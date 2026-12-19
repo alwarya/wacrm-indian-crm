@@ -4138,7 +4138,7 @@
       "phone": "फोन",
       "email": "ईमेल",
       "copyright": "© {year} {name}. सर्व हक्क राखीव.",
-      "madeInNagpur": "भारताच्या ऑरेंज सिटी 🍊 मध्ये अभिमानाने बनवलेले"
+      "madeInNagpur": "Nagpur se banaya hai, Nagpur ki dukaanon ke liye 🇮🇳"
     }
   },
   "Blog": {
@@ -4702,8 +4702,9 @@
     "lesson2": "धडा 2",
     "lesson3": "धडा 3",
     "whatsappLabel": "WhatsApp वर बोला",
-    "madeInNagpur": "भारताच्या ऑरेंज सिटीमध्ये अभिमानाने बनवलेले 🍊",
-    "kakaji": "काका"
+    "madeInNagpur": "Nagpur se banaya hai, Nagpur ki dukaanon ke liye 🇮🇳",
+    "kakaji": "काका",
+    "callWhatsapp": "Call / WhatsApp:"
   },
   "KakajiWidget": {
     "buttonText": "काकांना विचारा",
@@ -4725,7 +4726,7 @@
     }
   },
   "KakajiPage": {
-    "heading": "काकांना भेटा, प्रत्येक कामासाठी तुमचे विश्वासू AI मदतनीस.",
+    "heading": "Meet Kaka, tumchya dukanacha vishwasacha saathi",
     "byLine": "FolloUp तर्फे",
     "subtitle": "अधिकृत WhatsApp API वर तुमच्या दुकानाचे विश्वासू मदतनीस.",
     "intro": "काका दिवस-रात्र ग्राहकांच्या प्रश्नांना उत्तर देतात आणि प्रत्येक फॉलो-अप लक्षात ठेवतात—जेणेकरून दुकान सांभाळताना एकही ग्राहक सुटणार नाही.",
@@ -4753,9 +4754,10 @@
         "initial": "श",
         "name": "शर्मा किराणा",
         "status": "Official WhatsApp API",
-        "m1": "दादा, 5L मोहरीच्या तेलाचा दर काय आहे?",
-        "m2": "नमस्कार! 5L मोहरीचे तेल ₹740 आहे. ऑर्डर कन्फर्म करू का?",
-        "m3": "4 सेकंदांत उत्तर"
+        "m1": "Bhaiya ₹740 zyada hai, ₹650 me de do. Dusri dukaan sasta de rahi hai",
+        "m2": "Ji, ye wala quality me best hai. Aapke liye ₹700 last kar deta hu, delivery bhi free. Isse kam owner mana karte hai 🙏",
+        "m3": "Theek hai, ₹700 me bhej do",
+        "m4": "₹700 madhe deal pakki · Margin safe"
       },
       "c2": {
         "initial": "म",
@@ -4778,8 +4780,8 @@
     },
     "cards": {
       "replies": {
-        "title": "दिवस-रात्र लगेच उत्तर",
-        "line": "रात्री 11 वाजताही काका सेकंदांत ग्राहकांना उत्तर देतात."
+        "title": "Mol-bhaav, margin na khata",
+        "line": "Tumhi last price tharva. Kaka tyachya khali kadhich janar nahi, aani ragavnar pan nahi."
       },
       "reminders": {
         "title": "प्रत्येक फॉलो-अप लक्षात",
@@ -4789,7 +4791,8 @@
         "title": "नम्र पेमेंट रिमाइंडर",
         "line": "वेळेवर UPI रिमाइंडर जेणेकरून बाकी बिले लवकर मिळतात."
       }
-    }
+    },
+    "subLine": "Rate sangto, mol-bhaav karto, follow-up karto, udhari aathvan karun deto."
   },
   "skillupWhatsappApi": {
     "series": {
@@ -5449,5 +5452,68 @@
         "wrongMsg": "पुन्हा विचार करा. विनबॅक हा दर महिन्याला करायचा प्लॅन असावा."
       }
     }
+  },
+  "LandingFollowup": {
+    "hero": {
+      "eyebrow": "Dukaan, coaching, salon aani clinic sathi WhatsApp var",
+      "h1": "Juni enquiry, parat customer.",
+      "sub": "Kaka tumchya junya WhatsApp enquiry la 7 divsat follow-up karto, prashnanchi uttara deto, aani callback / appointment book karto. Tumhala kahich type karaycha nahi.",
+      "ctaDemo": "Kaka shi WhatsApp var bola",
+      "guarantee": "7 divsat 30 junya lokanshi bolna zala nahi, tar pudhcha mahina Free. Setup pan Free."
+    },
+    "compare": {
+      "tabOld": "Juni Enquiry",
+      "tabNew": "Navi Enquiry",
+      "oldTimePast": "2 mahine aadhi",
+      "oldTimeToday": "Aaj",
+      "oldMsg1": "Fees kitni hai?",
+      "oldMsg2": "Namaste, main Kaka, Sharma Classes se. Aapne fees puchi thi. Kal 11 baje free demo hai, book kar du?",
+      "oldMsg3": "Ha, book kar do",
+      "oldBadge": "✓ Callback booked"
+    },
+    "bizTabs": {
+      "coaching": {
+        "label": "Coaching & Classes",
+        "title": "Demo ghetla, join kela nahi?",
+        "line": "Kaka tyanna fees aani batch timing sangto aani demo parat book karto.",
+        "roi": "1 student parat = ₹15,000 fees. Kaka fakt ₹499 cha."
+      },
+      "salon": {
+        "label": "Salon / Clinic",
+        "title": "Customer 45 divas pasun aala nahi?",
+        "line": "Kaka tyanna aathvan karun deto aani appointment fix karto.",
+        "roi": "10 june customer parat = ₹3,000+. Kaka fakt ₹499 cha."
+      },
+      "printing": {
+        "label": "Printing / Customization",
+        "title": "Quotation pathavla aani visarlat?",
+        "line": "Kaka day 2 aani day 5 la follow-up karto joparyant ho kiwa nahi milat nahi.",
+        "roi": "1 motha order parat = ₹5,000+. Kaka fakt ₹499 cha."
+      },
+      "shop": {
+        "label": "Shop",
+        "title": "Rate vicharla, ghetla nahi?",
+        "line": "Kaka tyanna aathvan karun deto, offer sangto aani order confirm karto.",
+        "roi": "Roj 1 customer jari vachla = mahinyacha kharch nighala."
+      }
+    },
+    "faqTop": {
+      "q": "Jar 30 lokanni reply dila nahi tar?",
+      "a": "Guarantee hi aahe ki Kaka 7 divsat 30 junya enquiry na message aani follow-up karel. Asa zala nahi, tar pudhcha mahina Free. Reply tumchya price aani offer var avlambun asta, mhanun aamhi sales chi guarantee det nahi."
+    }
+  },
+  "LandingHeroSlides": {
+    "s1Chip": "Text · Coaching",
+    "s1Cap": "Junya enquiry la Kaka ne demo madhe badalla",
+    "s1Badge": "Demo booked · Reminder set",
+    "s2Chip": "Voice Note · Medical",
+    "s2Cap": "Voice note pan Kaka samajh gheto",
+    "s2Badge": "Voice note samajla · Order confirm",
+    "s3Chip": "Photo · Printing",
+    "s3Cap": "Photo pathva, Kaka vachun gheil",
+    "s3Badge": "Photo vachla · Rate dila",
+    "s4Chip": "Mol-bhaav · Kirana",
+    "s4Cap": "Mol-bhaav pan, margin na khata",
+    "s4Badge": "₹700 madhe deal pakki · Margin safe"
   }
 }

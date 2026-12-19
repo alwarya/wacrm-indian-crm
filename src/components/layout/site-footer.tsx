@@ -115,6 +115,24 @@ export async function SiteFooter({
                   {tNav("contact")}
                 </Link>
               </li>
+              <li className="pt-1 text-[13px] leading-relaxed text-[#666]">
+                <span className="block">{tSite("callWhatsapp")}</span>
+                <a
+                  href={`tel:${BUSINESS.supportPhone.replace(/\s/g, "")}`}
+                  className="font-semibold text-[#162d28] hover:text-[#0b5d4f] hover:underline"
+                >
+                  {BUSINESS.supportPhone}
+                </a>
+                <span className="mx-1.5 text-[#ccc]" aria-hidden>·</span>
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#0b5d4f] hover:underline"
+                >
+                  WhatsApp
+                </a>
+              </li>
             </ul>
           </div>
 

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Baloo_2, Mukta } from "next/font/google";
+import { Baloo_2, Mukta, Plus_Jakarta_Sans } from "next/font/google";
 
 import { LandingV2Runtime } from "./landing-v2-runtime";
 import type { LandingLang } from "./init";
@@ -8,6 +8,7 @@ import "./landing-v2.css";
 
 const heading = Baloo_2({ subsets: ["latin", "devanagari"], weight: ["600", "700"], variable: "--lv2-head", display: "swap" });
 const body = Mukta({ subsets: ["latin", "devanagari"], weight: ["400", "500", "700"], variable: "--lv2-body", display: "swap" });
+const heroDisplay = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["700", "800"], variable: "--lv2-hero-font", display: "swap" });
 
 const LANGS: readonly LandingLang[] = ["en", "hi", "mr"];
 const SPLIT_MARKER = '<section id="who"';
@@ -29,7 +30,7 @@ export function LandingV2({
       <>
         <div
           id="lv2"
-          className={`lv2 ${heading.variable} ${body.variable}`}
+          className={`lv2 ${heading.variable} ${body.variable} ${heroDisplay.variable}`}
           dangerouslySetInnerHTML={{ __html: html }}
         />
         <LandingV2Runtime rootId="lv2" initial={lang} />
@@ -42,7 +43,7 @@ export function LandingV2({
 
   return (
     <>
-      <div id="lv2" className={`lv2 ${heading.variable} ${body.variable}`}>
+      <div id="lv2" className={`lv2 ${heading.variable} ${body.variable} ${heroDisplay.variable}`}>
         <div dangerouslySetInnerHTML={{ __html: beforeWho }} />
         {kakajiSlot}
         <div dangerouslySetInnerHTML={{ __html: fromWho }} />

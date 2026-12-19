@@ -4138,7 +4138,7 @@
       "phone": "फ़ोन",
       "email": "ईमेल",
       "copyright": "© {year} {name}. सर्वाधिकार सुरक्षित।",
-      "madeInNagpur": "भारत की ऑरेंज सिटी 🍊 में गर्व से बना"
+      "madeInNagpur": "Nagpur se banaya hai, Nagpur ki dukaanon ke liye 🇮🇳"
     }
   },
   "Blog": {
@@ -4702,8 +4702,9 @@
     "lesson2": "पाठ 2",
     "lesson3": "पाठ 3",
     "whatsappLabel": "WhatsApp पर बात करें",
-    "madeInNagpur": "भारत की ऑरेंज सिटी में गर्व से बना 🍊",
-    "kakaji": "काका"
+    "madeInNagpur": "Nagpur se banaya hai, Nagpur ki dukaanon ke liye 🇮🇳",
+    "kakaji": "काका",
+    "callWhatsapp": "Call / WhatsApp:"
   },
   "KakajiWidget": {
     "buttonText": "काका से पूछें",
@@ -4725,7 +4726,7 @@
     }
   },
   "KakajiPage": {
-    "heading": "काका से मिलें, हर काम के लिए आपके भरोसेमंद AI सहायक।",
+    "heading": "Meet Kaka, aapki dukaan ka bharosemand saathi",
     "byLine": "FolloUp की ओर से",
     "subtitle": "ऑफिशियल WhatsApp API पर आपकी दुकान के भरोसेमंद साथी।",
     "intro": "काका दिन-रात ग्राहकों के सवालों का जवाब देते हैं और हर फॉलो-अप याद रखते हैं—ताकि दुकान संभालते हुए आपका एक भी ग्राहक न छूटे।",
@@ -4753,9 +4754,10 @@
         "initial": "श",
         "name": "शर्मा किराना",
         "status": "Official WhatsApp API",
-        "m1": "भैया, 5L सरसों तेल का रेट क्या है?",
-        "m2": "नमस्ते! 5L सरसों तेल ₹740 है। ऑर्डर कन्फर्म करूँ?",
-        "m3": "4 सेकंड में जवाब"
+        "m1": "Bhaiya ₹740 zyada hai, ₹650 me de do. Dusri dukaan sasta de rahi hai",
+        "m2": "Ji, ye wala quality me best hai. Aapke liye ₹700 last kar deta hu, delivery bhi free. Isse kam owner mana karte hai 🙏",
+        "m3": "Theek hai, ₹700 me bhej do",
+        "m4": "₹700 me deal pakki · Margin safe"
       },
       "c2": {
         "initial": "म",
@@ -4778,8 +4780,8 @@
     },
     "cards": {
       "replies": {
-        "title": "दिन-रात तुरंत जवाब",
-        "line": "रात 11 बजे भी काका सेकंडों में ग्राहकों को जवाब देते हैं।"
+        "title": "Mol-bhaav, bina margin khaye",
+        "line": "Aap last price set karo. Kaka usse neeche kabhi nahi jayega, aur gussa bhi nahi hoga."
       },
       "reminders": {
         "title": "हर फ़ॉलो-अप याद",
@@ -4789,7 +4791,8 @@
         "title": "विनम्र पेमेंट रिमाइंडर",
         "line": "सही समय पर UPI रिमाइंडर ताकि बाकी बिल जल्दी मिलें।"
       }
-    }
+    },
+    "subLine": "Rate bataye, mol-bhaav kare, follow-up kare, udhaar yaad dilaye."
   },
   "skillupWhatsappApi": {
     "series": {
@@ -5449,5 +5452,68 @@
         "wrongMsg": "फिर से सोचें। विनबैक हर महीने दोहराने वाला प्लान होना चाहिए।"
       }
     }
+  },
+  "LandingFollowup": {
+    "hero": {
+      "eyebrow": "Dukaan, coaching, salon aur clinic ke liye WhatsApp par",
+      "h1": "Purani enquiry, wapas customer.",
+      "sub": "Kaka aapke purane WhatsApp enquiries ko 7 din me follow-up karta hai, sawalo ke jawab deta hai, aur callback / appointment book karta hai. Aapko kuch type nahi karna.",
+      "ctaDemo": "Kaka se WhatsApp par baat karo",
+      "guarantee": "7 din me 30 purane logo se baat nahi hui, toh agla mahina Free. Setup bhi Free."
+    },
+    "compare": {
+      "tabOld": "Purani Enquiry",
+      "tabNew": "Nayi Enquiry",
+      "oldTimePast": "2 mahine pehle",
+      "oldTimeToday": "Aaj",
+      "oldMsg1": "Fees kitni hai?",
+      "oldMsg2": "Namaste, main Kaka, Sharma Classes se. Aapne fees puchi thi. Kal 11 baje free demo hai, book kar du?",
+      "oldMsg3": "Ha, book kar do",
+      "oldBadge": "✓ Callback booked"
+    },
+    "bizTabs": {
+      "coaching": {
+        "label": "Coaching & Classes",
+        "title": "Demo liya, join nahi kiya?",
+        "line": "Kaka unko fees aur batch timing batata hai aur demo dobara book karta hai.",
+        "roi": "1 student wapas = ₹15,000 fees. Kaka sirf ₹499 ka."
+      },
+      "salon": {
+        "label": "Salon / Clinic",
+        "title": "Customer 45 din se nahi aaya?",
+        "line": "Kaka unko yaad dilata hai aur appointment fix karta hai.",
+        "roi": "10 purane customer wapas = ₹3,000+. Kaka sirf ₹499 ka."
+      },
+      "printing": {
+        "label": "Printing / Customization",
+        "title": "Quotation bheja aur bhool gaye?",
+        "line": "Kaka day 2 aur day 5 par follow-up karta hai jab tak haan ya na mile.",
+        "roi": "1 bada order wapas = ₹5,000+. Kaka sirf ₹499 ka."
+      },
+      "shop": {
+        "label": "Shop",
+        "title": "Rate pucha, kharida nahi?",
+        "line": "Kaka unko yaad dilata hai, offer batata hai aur order confirm karta hai.",
+        "roi": "Roz 1 customer bhi bacha = mahine ka kharcha nikal gaya."
+      }
+    },
+    "faqTop": {
+      "q": "Agar 30 logo ne reply nahi diya toh?",
+      "a": "Guarantee ye hai ki Kaka 7 din me 30 purane enquiries ko message aur follow-up karega. Aisa nahi hua, toh agla mahina Free. Reply aapke price aur offer par depend karta hai, isliye hum sales ki guarantee nahi dete."
+    }
+  },
+  "LandingHeroSlides": {
+    "s1Chip": "Text · Coaching",
+    "s1Cap": "Purani enquiry ko Kaka ne demo me badla",
+    "s1Badge": "Demo booked · Reminder set",
+    "s2Chip": "Voice Note · Medical",
+    "s2Cap": "Voice note bhi Kaka samajh leta hai",
+    "s2Badge": "Voice note samjha · Order confirm",
+    "s3Chip": "Photo · Printing",
+    "s3Cap": "Photo bhej do, Kaka padh lega",
+    "s3Badge": "Photo padha · Rate de diya",
+    "s4Chip": "Mol-bhaav · Kirana",
+    "s4Cap": "Mol-bhaav bhi, bina margin khaye",
+    "s4Badge": "₹700 me deal pakki · Margin safe"
   }
 }

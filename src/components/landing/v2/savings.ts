@@ -6,7 +6,7 @@ import { SITE } from "@/lib/pricing/config";
  * same with every provider, so it is left out on both sides.
  */
 export const CHAT_STEPS = [500, 1000, 2500, 5000, 10000] as const;
-export const DEFAULT_CHATS = 5000;
+export const DEFAULT_CHATS = 1000;
 
 /** Typical other WhatsApp CRM: ₹2,499 a month plus ₹0.35 per chat. */
 export const OTHER_BASE_INR = 2499;
