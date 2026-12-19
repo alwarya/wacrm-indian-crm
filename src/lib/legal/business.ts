@@ -32,7 +32,7 @@ export const BUSINESS = {
   /** Grievance officer (IT Rules 2021 / DPDP Act); defaults to support contact. */
   grievanceOfficer: '',
   /** Date the policies were last changed, ISO (YYYY-MM-DD). */
-  policiesUpdated: '2026-12-14',
+  policiesUpdated: '2026-12-19',
 } as const
 
 export const businessName = (): string => BUSINESS.legalName || BUSINESS.brandName

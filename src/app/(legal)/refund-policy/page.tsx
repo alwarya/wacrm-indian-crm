@@ -9,7 +9,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalDoc title="Refund and Cancellation Policy">
       <p>
-        {BUSINESS.brandName} is a software service delivered online; nothing is shipped. Plans and credits are
+        {BUSINESS.brandName} is a software service delivered online; nothing is shipped. Plans are
         activated in your account as soon as payment succeeds.
       </p>
 
@@ -25,21 +25,21 @@ export default function RefundPolicyPage() {
         <li>After 7 days, plan fees are not refundable, except where the service was unavailable for a significant part of the term because of a fault on our side; then we refund the unused part pro rata.</li>
       </ul>
 
-      <h2>3. Refunds on credits</h2>
+      <h2>3. Credits bought earlier</h2>
       <ul>
-        <li>Unused purchased credits can be refunded within <b>7 days</b> of purchase.</li>
-        <li>Used credits, free credits included with a plan and referral credits are not refundable.</li>
+        <li>We no longer sell conversation credits. Unused credits bought earlier can be refunded within <b>7 days</b> of purchase.</li>
+        <li>Used credits, free trial chats and referral rewards are not refundable.</li>
       </ul>
 
       <h2>4. Charges we can&rsquo;t refund</h2>
       <p>
-        WhatsApp conversation charges are billed by Meta directly, not by us, so they are outside this policy. Payment
+        WhatsApp template or marketing message charges are billed by Meta, not by us, so they are outside this policy. Payment
         gateway or bank charges on a refund may be deducted where the law allows.
       </p>
 
       <h2>5. Failed or duplicate payments</h2>
       <p>
-        If money left your account but the plan or credits did not appear, or you were charged twice, contact us with
+        If money left your account but the plan did not appear, or you were charged twice, contact us with
         the payment ID from your receipt. Amounts debited for a failed payment are usually reversed by your bank
         within 5–7 working days.
       </p>
