@@ -5473,25 +5473,25 @@
     },
     "bizTabs": {
       "coaching": {
-        "label": "Coaching & Classes",
+        "label": "📚 Coaching & Classes",
         "title": "Demo ghetla, join kela nahi?",
         "line": "Kaka tyanna fees aani batch timing sangto aani demo parat book karto.",
         "roi": "1 student parat = ₹15,000 fees. Kaka fakt ₹499 cha."
       },
       "salon": {
-        "label": "Salon / Clinic",
+        "label": "💇 Salon / Clinic",
         "title": "Customer 45 divas pasun aala nahi?",
         "line": "Kaka tyanna aathvan karun deto aani appointment fix karto.",
         "roi": "10 june customer parat = ₹3,000+. Kaka fakt ₹499 cha."
       },
       "printing": {
-        "label": "Printing / Customization",
+        "label": "🖨️ Printing / Customization",
         "title": "Quotation pathavla aani visarlat?",
         "line": "Kaka day 2 aani day 5 la follow-up karto joparyant ho kiwa nahi milat nahi.",
         "roi": "1 motha order parat = ₹5,000+. Kaka fakt ₹499 cha."
       },
       "shop": {
-        "label": "Shop",
+        "label": "🛍️ Shop",
         "title": "Rate vicharla, ghetla nahi?",
         "line": "Kaka tyanna aathvan karun deto, offer sangto aani order confirm karto.",
         "roi": "Roj 1 customer jari vachla = mahinyacha kharch nighala."

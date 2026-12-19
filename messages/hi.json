@@ -5473,25 +5473,25 @@
     },
     "bizTabs": {
       "coaching": {
-        "label": "Coaching & Classes",
+        "label": "📚 Coaching & Classes",
         "title": "Demo liya, join nahi kiya?",
         "line": "Kaka unko fees aur batch timing batata hai aur demo dobara book karta hai.",
         "roi": "1 student wapas = ₹15,000 fees. Kaka sirf ₹499 ka."
       },
       "salon": {
-        "label": "Salon / Clinic",
+        "label": "💇 Salon / Clinic",
         "title": "Customer 45 din se nahi aaya?",
         "line": "Kaka unko yaad dilata hai aur appointment fix karta hai.",
         "roi": "10 purane customer wapas = ₹3,000+. Kaka sirf ₹499 ka."
       },
       "printing": {
-        "label": "Printing / Customization",
+        "label": "🖨️ Printing / Customization",
         "title": "Quotation bheja aur bhool gaye?",
         "line": "Kaka day 2 aur day 5 par follow-up karta hai jab tak haan ya na mile.",
         "roi": "1 bada order wapas = ₹5,000+. Kaka sirf ₹499 ka."
       },
       "shop": {
-        "label": "Shop",
+        "label": "🛍️ Shop",
         "title": "Rate pucha, kharida nahi?",
         "line": "Kaka unko yaad dilata hai, offer batata hai aur order confirm karta hai.",
         "roi": "Roz 1 customer bhi bacha = mahine ka kharcha nikal gaya."

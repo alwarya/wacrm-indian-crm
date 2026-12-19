@@ -34,8 +34,8 @@ const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const Q=[["Will my number get banned?","Official Meta API. Opted-in offers only."],["Keep my existing number?","Usually yes. App 2.24.17 or newer."],["How long is setup?","One call. Live same day."],["Which languages?","Hindi, Marathi, English, Hinglish."],["What if I stop?","Cancel anytime. Your plan runs till the end of the period you paid for."],["Is there a free plan?","Yes. Free for 15 days, no card needed."]];
 
-const BZ=[["Pharmacy",3],["Real Estate",4],["Restaurant",6],["Gym",7],["Services",8],["Repair",9],["Jewellery",11],["Furniture",12],["Travel",13],["Events",14]];
-$("#bizGrid").innerHTML=BZ.map(([n,idx],k)=>'<div class="bz rv" style="--d:'+(k*.04).toFixed(2)+'s"><b data-k="bz'+idx+'">'+(T[LANG0]["bz"+idx]||n)+'</b></div>').join("");
+const BZ=[["💊","Pharmacy",3],["🏠","Real Estate",4],["🍽️","Restaurant",6],["🏋️","Gym",7],["🧰","Services",8],["🔧","Repair",9],["💍","Jewellery",11],["🛋️","Furniture",12],["✈️","Travel",13],["🎉","Events",14]];
+$("#bizGrid").innerHTML=BZ.map(([e,n,idx],k)=>'<div class="bz rv" style="--d:'+(k*.04).toFixed(2)+'s"><span aria-hidden="true">'+e+'</span><b data-k="bz'+idx+'">'+(T[LANG0]["bz"+idx]||n)+'</b></div>').join("");
 $("#faqList").innerHTML=[["q0","a0"],["q1","a1"],["qPay","aPay"],["qTop","aTop"],["q2","a2"],["q3","a3"],["q5","a5"],["q4","a4"]].map(([qk,ak],i)=>'<details'+(i===0?" open":"")+'><summary data-k="'+qk+'">'+(T[LANG0][qk]||"")+'</summary><p data-k="'+ak+'">'+(T[LANG0][ak]||"")+'</p></details>').join("");
 /* Old vs New enquiry toggle */
 const cmpOld=$("#cmpOld"),cmpNew=$("#cmpNew");

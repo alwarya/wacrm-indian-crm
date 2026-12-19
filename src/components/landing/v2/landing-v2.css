@@ -383,6 +383,9 @@
 .lv2 .ftrack i{top:50%;left:0;animation-name:lv2-fx}}
 .lv2 #problem,.lv2 #how,.lv2 #who{padding:38px 0}
 @media(min-width:900px){.lv2 #problem,.lv2 #how,.lv2 #who{padding:44px 0}}
+.lv2 #who{padding-bottom:18px}
+.lv2 #pricing{padding-top:22px}
+@media(min-width:900px){.lv2 #who{padding-bottom:22px}.lv2 #pricing{padding-top:26px}}
 .lv2 #problem h2,.lv2 #how h2,.lv2 #who h2{margin-bottom:18px}
 @media(min-width:900px){.lv2 #problem h2,.lv2 #how h2,.lv2 #who h2{margin-bottom:14px}}
 .lv2 .fly{display:flex;justify-content:center;gap:14px;margin-bottom:18px}
