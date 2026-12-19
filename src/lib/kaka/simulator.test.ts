@@ -1,0 +1,44 @@
+import { describe, expect, it } from 'vitest'
+import { initialState, nextTurn } from './journey'
+import { SIM_SCRIPTS, formatMessage, newChat, runScript, send, stateSummary, tapByTitle, transcript } from './simulator'
+
+describe('local Kaka simulator', () => {
+  it('replies exactly as the production journey does', async () => {
+    const chat = newChat()
+    const turn = await send(chat, { kind: 'text', text: 'Hi' })
+    const direct = await nextTurn(initialState(), { kind: 'text', text: 'Hi' }, { now: chat.now })
+    expect(turn.messages).toEqual(direct.messages)
+    expect(turn.state.step).toBe(direct.state.step)
+  })
+
+  it('shows buttons as [ Button ] and taps them by title or number', async () => {
+    const chat = newChat()
+    await send(chat, { kind: 'text', text: 'Hi' })
+    await tapByTitle(chat, 'English')
+    const menu = await tapByTitle(chat, '4') // Medical / Pharmacy
+    expect(formatMessage(menu.messages[0])).toContain('[ See a demo ] [ See the price ]')
+    expect(stateSummary(chat)).toMatchObject({ lang: 'en', business_type: 'medical', step: 'menu' })
+    await expect(tapByTitle(chat, 'No such button')).rejects.toThrow(/No button/)
+  })
+
+  it('runs all 5 saved scripts and prints the state after every turn', async () => {
+    expect(SIM_SCRIPTS.map((s) => s.id)).toEqual(['A', 'B', 'C', 'D', 'E'])
+    for (const script of SIM_SCRIPTS) {
+      const { chat } = await runScript(script)
+      const text = transcript(chat)
+      expect(text.match(/\{step=/g)?.length).toBe(chat.turns.length)
+    }
+  })
+
+  it('flags more than 2 buttons and a generic demo', async () => {
+    const { flags } = await runScript(SIM_SCRIPTS.find((s) => s.id === 'B')!)
+    expect(flags.some((f) => f.includes('more than 2 buttons'))).toBe(true)
+    expect(flags.some((f) => f.includes('generic example'))).toBe(true)
+  })
+
+  it('reports the signup link as sent, without the phone number', async () => {
+    const { chat } = await runScript(SIM_SCRIPTS.find((s) => s.id === 'A')!)
+    expect(stateSummary(chat).signup_link_sent).toBe('yes')
+    expect(transcript(chat)).not.toContain('9876543210')
+  })
+})
