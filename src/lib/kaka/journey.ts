@@ -10,19 +10,35 @@
 //
 // Journey:
 //   new → welcome + language list → (warm ack) business type list → main menu
-//   main menu: [See a demo] [See the price] [Talk to a person]
+//   main menu: [See a demo] [See the price]   (never more than 2 buttons; "human" typed anywhere reaches a person)
 //   demo → customer bubble, Kaka bubble (matched to the shop type), benefit → [See the price] [Start free]
-//   price → one recommendation → [Start free] [See all plans] [Talk to a person]
-//   all plans → full comparison + referral → [Start free] [Book a call] [Ask a question]
+//   price → one recommendation → [Start free] [See all plans]
+//   all plans → full comparison + referral → [Start free] [Book a call]
 //   ask → topic list (10 rows) or typed question → answer → [Start free] [Ask a question]
 //   start free / book a call → name → (shop type) → city → say it back + consent
 //     → (call: time of day) → done
-// Typed "menu", "back", "human", "language", STOP and START work anywhere.
+// Typed "menu", "back", "human", "language", "new chat", STOP and START work anywhere.
+// A question typed while Kaka waits for a name, city, yes/no or call time
+// is answered, and then the same thing is asked again in new words.
+// Tapping the same button twice, or asking the price after the signup
+// link, gets a short pointer instead of the same message again.
 // Saying Hi again mid-way re-welcomes and picks up the open question.
 // ============================================================
 
 import {
   AFTER_ANSWER,
+  ALREADY_DONE,
+  ALREADY_DONE_CALL,
+  NEW_CHAT,
+  REASK_CONSENT,
+  REASK_NAME,
+  REASK_SLOT,
+  SAME_TAP,
+  SLOT_PICK_LABEL,
+  UNSURE_INLINE,
+  gstAnswer,
+  priceAfterSignup,
+  reaskCity,
   ASK_BUSINESS,
   ASK_CALL_SLOT,
   ASK_CONSENT,
@@ -73,6 +89,7 @@ import {
 } from './copy'
 import {
   isBackCommand,
+  isNewChatCommand,
   isLanguageCommand,
   isMenuCommand,
   isSensitiveTopic,
@@ -292,6 +309,19 @@ function cleanName(text: string): string | null {
   return t
 }
 
+/**
+ * The shop type in the owner's own words, without the sentence around it:
+ * "gym chalata hoon" → "gym", "I run a small bakery" → "small bakery".
+ */
+function shopWords(text: string): string {
+  let t = text.trim().replace(/\s+/g, ' ').replace(/[.!।]+$/u, '')
+  t = t.replace(/^(i (run|have|own) (a|an)?|we (run|have) (a|an)?|my|mera|meri|mere|hamara|hamari|apna|apni)\s+/iu, '')
+  t = t.replace(/\s+(chalata|chalati|chalate|chalta|chalti|karta|karti|karte)(\s+(hoon|hun|hu|hai|hain|hu ji|hoon ji))?$/iu, '')
+  t = t.replace(/\s+(ki|ka|ke)\s+(dukaan|dukan|shop)(\s+(hai|hain))?$/iu, '')
+  t = t.replace(/\s+(hai|hain|hoon|hun|hu|ji)$/iu, '')
+  return (t || text.trim()).slice(0, 40)
+}
+
 // ---------- message builders ----------
 
 function bizLabel(state: KakaState, lang: KakaLang): string | null {
@@ -335,14 +365,13 @@ function menuButtons(state: KakaState, lang: KakaLang, intro?: string): OutMessa
     buttons: [
       { id: id('go', 'demo'), title: BUTTONS.demo[lang] },
       { id: id('go', 'offer'), title: BUTTONS.pricing[lang] },
-      { id: id('nav', 'human'), title: BUTTONS.human[lang] },
     ],
   }
 }
 
 /** Two short bubbles and one benefit line, matched to the shop type. */
 function demoBubbles(state: KakaState, lang: KakaLang): OutMessage[] {
-  const d = demoMessages(state.business)
+  const d = demoMessages(state.business, state.businessText)
   return [
     { kind: 'text', body: d.customer[lang] },
     { kind: 'text', body: d.reply[lang] },
@@ -365,7 +394,6 @@ function pricingButtons(k: KakaKnowledge, lang: KakaLang): OutMessage {
     buttons: [
       { id: id('go', 'onb'), title: BUTTONS.startFree[lang] },
       { id: id('go', 'plans'), title: BUTTONS.allPlans[lang] },
-      { id: id('nav', 'human'), title: BUTTONS.human[lang] },
     ],
   }
 }
@@ -379,7 +407,6 @@ function allPlansMessages(k: KakaKnowledge, lang: KakaLang): OutMessage[] {
       buttons: [
         { id: id('go', 'onb'), title: BUTTONS.startFree[lang] },
         { id: id('go', 'call'), title: BUTTONS.bookCall[lang] },
-        { id: id('go', 'ask'), title: BUTTONS.ask[lang] },
       ],
     },
   ]
@@ -418,15 +445,13 @@ function consentButtons(lang: KakaLang, body = ASK_CONSENT[lang]): OutMessage {
   }
 }
 
-function slotButtons(lang: KakaLang): OutMessage {
+/** Three times of day: a list, so no message ever carries more than 2 buttons. */
+function slotButtons(lang: KakaLang, body = ASK_CALL_SLOT[lang]): OutMessage {
   return {
-    kind: 'buttons',
-    body: ASK_CALL_SLOT[lang],
-    buttons: [
-      { id: id('slot', 'morning'), title: BUTTONS.morning[lang] },
-      { id: id('slot', 'afternoon'), title: BUTTONS.afternoon[lang] },
-      { id: id('slot', 'evening'), title: BUTTONS.evening[lang] },
-    ],
+    kind: 'list',
+    body,
+    buttonLabel: SLOT_PICK_LABEL[lang],
+    rows: (['morning', 'afternoon', 'evening'] as const).map((sl) => ({ id: id('slot', sl), title: BUTTONS[sl][lang] })),
   }
 }
 
@@ -514,7 +539,8 @@ function prompt(ctx: Ctx, step: KakaStep): void {
       out.push(slotButtons(lang))
       return
     case 'lead_done':
-      out.push(menuButtons(s, lang))
+      // The link was already sent: point to it, never send it again.
+      out.push({ kind: 'text', body: (s.lead.intent === 'call' && s.lead.consent ? ALREADY_DONE_CALL : ALREADY_DONE)[lang] })
       return
   }
 }
@@ -609,10 +635,79 @@ async function answerQuestion(ctx: Ctx, text: string): Promise<void> {
 function showFaq(ctx: Ctx, topic: Exclude<FaqId, 'human'>): void {
   const { lang, k } = ctx
   // A price question gets the short recommendation, not the full wall of plans.
-  if (topic === 'pricing') return toStep(ctx, 'offer')
+  if (topic === 'pricing') {
+    // After the signup link: one line and no buttons, not the whole offer again.
+    if (ctx.s.step === 'lead_done') {
+      ctx.out.push({ kind: 'text', body: priceAfterSignup(k, ctx.s.lead.intent !== 'call')[lang] })
+      return
+    }
+    if (ctx.s.step === 'offer') {
+      ctx.out.push({ kind: 'text', body: SAME_TAP[lang] })
+      return
+    }
+    return toStep(ctx, 'offer')
+  }
   ctx.out.push({ kind: 'text', body: faqAnswer(topic, k, lang) })
   go(ctx, 'answered')
   ctx.out.push(afterAnswerButtons(lang))
+}
+
+const QUESTION_WORD =
+  /\b(kya|kaise|kitna|kitni|kitne|kab|kyun|kyon|kaun|lagega|lagegi|hoga|hogi|milega|milegi|sakta|sakte|what|how|why|when|which|does|do you|is it|can i|will it)\b|क्या|कैसे|कितना|कितनी|कब|क्यों|लगेगा|होगा|मिलेगा|काय|कसं|किती|केव्हा|का\s*$/u
+
+/**
+ * While Kaka waits for a name, city, yes/no or call time, is this a
+ * question rather than the answer? "GST lagega kya?" is never a city.
+ */
+function isMidFlowQuestion(text: string): boolean {
+  const t = norm(text)
+  if (text.includes('?')) return true
+  return t.split(/\s+/).length >= 2 && QUESTION_WORD.test(t)
+}
+
+/** The answer to a question asked mid-way, as one text, without buttons or a step change. */
+async function inlineAnswer(ctx: Ctx, text: string): Promise<string> {
+  const { lang, k, deps } = ctx
+  if (isSensitiveTopic(text)) return SENSITIVE[lang]
+  const t = norm(text)
+  if (/\bgst\b|जीएसटी/u.test(t)) return gstAnswer(k)[lang]
+  const topic = FAQ_WORDS.find(([, re]) => re.test(t))?.[0]
+  if (topic === 'pricing') return shortPricing(k, lang)
+  if (topic) return faqAnswer(topic, k, lang)
+  const ai = deps.askAi ? await deps.askAi(text, lang) : null
+  return ai ?? UNSURE_INLINE[lang]
+}
+
+/** Answer first, then ask the same thing again (in new words, in the same bubble). */
+async function answerThenReask(ctx: Ctx, text: string): Promise<void> {
+  const { s, lang } = ctx
+  const answer = await inlineAnswer(ctx, text)
+  switch (s.step) {
+    case 'ask_name':
+      ctx.out.push({ kind: 'text', body: `${answer}\n\n${REASK_NAME[lang]}` })
+      return
+    case 'ask_city':
+      ctx.out.push({ kind: 'text', body: `${answer}\n\n${reaskCity(s.lead.name ?? '')[lang]}` })
+      return
+    case 'ask_consent':
+      ctx.out.push(consentButtons(lang, `${answer}\n\n${REASK_CONSENT[lang]}`))
+      return
+    case 'ask_call_slot':
+      ctx.out.push(slotButtons(lang, `${answer}\n\n${REASK_SLOT[lang]}`))
+      return
+    default:
+      ctx.out.push({ kind: 'text', body: answer })
+  }
+}
+
+/** "lets start new chat": forget everything about this chat and welcome them again. */
+function newChat(ctx: Ctx): void {
+  const fresh = initialState()
+  const keep = { day: ctx.s.day, turnsToday: ctx.s.turnsToday }
+  Object.assign(ctx.s, fresh, keep)
+  ctx.s.step = 'lang'
+  ctx.lang = 'hl'
+  ctx.out.push(langList(ctx.lang, NEW_CHAT[ctx.lang]))
 }
 
 function back(ctx: Ctx): void {
@@ -656,6 +751,10 @@ async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
   switch (scope) {
     case 'lang': {
       if (!(KAKA_LANGS as readonly string[]).includes(value)) return stale()
+      if (s.step === 'business' && s.lang === value) {
+        ctx.out.push({ kind: 'text', body: SAME_TAP[ctx.lang] })
+        return
+      }
       setLang(ctx, value as KakaLang)
       if (s.step !== 'lang' && s.step !== 'new') {
         ctx.out.push({ kind: 'text', body: LANG_SET[ctx.lang] })
@@ -666,6 +765,10 @@ async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
     }
     case 'biz': {
       if (!(BIZ_IDS as readonly string[]).includes(value)) return stale()
+      if (s.step === 'menu' && s.business === value) {
+        ctx.out.push({ kind: 'text', body: SAME_TAP[ctx.lang] })
+        return
+      }
       s.business = value as BizId
       if (value !== 'other') s.businessText = null
       if (s.lead.intent && s.lead.name && s.lead.consent == null) return nextLeadStep(ctx)
@@ -685,6 +788,14 @@ async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
       return stale()
     }
     case 'go': {
+      // The same button tapped twice: point up, don't send it all again.
+      const target = ({ demo: 'demo', offer: 'offer', plans: 'plans', ask: 'faq' } as Record<string, KakaStep>)[value]
+      if (target && s.step === target) {
+        ctx.out.push({ kind: 'text', body: SAME_TAP[ctx.lang] })
+        return
+      }
+      const doneIntent = s.lead.intent === 'call' ? 'call' : 'onb'
+      if (s.step === 'lead_done' && value === doneIntent) return prompt(ctx, 'lead_done')
       if (value === 'demo') return toStep(ctx, 'demo')
       if (value === 'offer') return toStep(ctx, 'offer')
       if (value === 'plans') return toStep(ctx, 'plans')
@@ -699,11 +810,14 @@ async function handleTap(ctx: Ctx, rawId: string): Promise<void> {
       return showFaq(ctx, value as Exclude<FaqId, 'human'>)
     }
     case 'consent': {
+      // Tapped again after the link was sent: no second link, no second consent.
+      if (s.step === 'lead_done' && s.lead.consent != null) return prompt(ctx, 'lead_done')
       if (s.step !== 'ask_consent' || (value !== 'yes' && value !== 'no')) return stale()
       s.lead.consent = value === 'yes'
       return nextLeadStep(ctx)
     }
     case 'slot': {
+      if (s.step === 'lead_done' && s.lead.callSlot) return prompt(ctx, 'lead_done')
       if (s.step !== 'ask_call_slot' || !(value in SLOT_WORDS)) return stale()
       s.lead.callSlot = value as CallSlot
       return finishLead(ctx)
@@ -727,7 +841,8 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
     return stuck(ctx, s.step === 'resume' ? 'menu' : s.step)
   }
 
-  // Anywhere: menu, back, person, language.
+  // Anywhere: new chat, menu, back, person, language.
+  if (isNewChatCommand(text)) return newChat(ctx)
   if (isMenuCommand(t)) return toMenu(ctx)
   if (isBackCommand(t)) return back(ctx)
   if (isLanguageCommand(t)) {
@@ -770,12 +885,13 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
       } else {
         // Their own words for a shop type that is not on the list.
         s.business = 'other'
-        s.businessText = text.trim().replace(/\s+/g, ' ').slice(0, 40)
+        s.businessText = shopWords(text)
       }
       if (s.lead.intent && s.lead.name && s.lead.consent == null) return nextLeadStep(ctx)
       return toMenu(ctx)
     }
     case 'ask_name': {
+      if (isMidFlowQuestion(text)) return answerThenReask(ctx, text)
       const name = cleanName(text)
       if (!name) {
         ctx.out.push({ kind: 'text', body: NAME_INVALID[ctx.lang] })
@@ -785,6 +901,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
       return nextLeadStep(ctx)
     }
     case 'ask_city': {
+      if (isMidFlowQuestion(text)) return answerThenReask(ctx, text)
       const city = cleanName(text)
       if (!city || city.split(' ').length > 3) {
         ctx.out.push({ kind: 'text', body: CITY_INVALID[ctx.lang] })
@@ -802,13 +919,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
         s.lead.consent = false
         return nextLeadStep(ctx)
       }
-      if (looksLikeQuestion(text)) {
-        await answerQuestion(ctx, text)
-        // Keep waiting for the consent answer after the question.
-        s.step = 'ask_consent'
-        ctx.out.push(consentButtons(ctx.lang))
-        return
-      }
+      if (isMidFlowQuestion(text) || looksLikeQuestion(text)) return answerThenReask(ctx, text)
       ctx.out.push(consentButtons(ctx.lang, CONSENT_UNCLEAR[ctx.lang]))
       return
     }
@@ -818,6 +929,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
         s.lead.callSlot = slot
         return finishLead(ctx)
       }
+      if (isMidFlowQuestion(text)) return answerThenReask(ctx, text)
       ctx.out.push(slotButtons(ctx.lang))
       return
     }
@@ -955,7 +1067,6 @@ export async function nextTurn(prev: KakaState, input: KakaInput, deps: KakaDeps
       buttons: [
         { id: id('nav', 'continue'), title: BUTTONS.continue[ctx.lang] },
         { id: id('nav', 'menu'), title: BUTTONS.menu[ctx.lang] },
-        { id: id('nav', 'human'), title: BUTTONS.human[ctx.lang] },
       ],
     })
     return finish()

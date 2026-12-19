@@ -117,12 +117,12 @@ describe('welcome and language', () => {
 })
 
 describe('business type selection', () => {
-  it('goes to the main menu with demo, pricing and person buttons', async () => {
+  it('goes to the main menu with demo and pricing buttons', async () => {
     const { last, state } = await run(TO_MENU)
     expect(state.business).toBe('kirana')
     const m = last.messages[0]
     expect(m.kind).toBe('buttons')
-    expect(ids(m)).toEqual(['k1:go:demo', 'k1:go:offer', 'k1:nav:human'])
+    expect(ids(m)).toEqual(['k1:go:demo', 'k1:go:offer'])
     expect(m.body).toContain('Kirana')
   })
 
@@ -152,7 +152,7 @@ describe('demo and offer', () => {
     expect(offer.messages).toHaveLength(1)
     expect(offer.messages[0].body).toContain('Dukaan')
     expect(offer.messages[0].body).toContain('₹499')
-    expect(ids(offer.messages[0])).toEqual(['k1:go:onb', 'k1:go:plans', 'k1:nav:human'])
+    expect(ids(offer.messages[0])).toEqual(['k1:go:onb', 'k1:go:plans'])
     expect(state.step).toBe('offer')
   })
 
@@ -187,7 +187,7 @@ describe('demo and offer', () => {
   it('shows the full plan comparison only on See all plans', async () => {
     const { last, state } = await run([...TO_MENU, tap('k1:go:offer'), tap('k1:go:plans')])
     for (const p of KAKA_KNOWLEDGE.pricing.plans) expect(bodies(last)).toContain(p.name)
-    expect(ids(last.messages[1])).toEqual(['k1:go:onb', 'k1:go:call', 'k1:go:ask'])
+    expect(ids(last.messages[1])).toEqual(['k1:go:onb', 'k1:go:call'])
     expect(state.step).toBe('plans')
   })
 })
@@ -212,7 +212,7 @@ describe('pricing and offer questions', () => {
     expect(text).not.toContain('+ GST')
     expect(text).not.toMatch(/staff|reminder|Badi Dukaan/i)
     expect(text.split('\n').length).toBeLessThanOrEqual(5)
-    expect(ids(last.messages[0])).toEqual(['k1:go:onb', 'k1:go:plans', 'k1:nav:human'])
+    expect(ids(last.messages[0])).toEqual(['k1:go:onb', 'k1:go:plans'])
     expect(checkReply(text).ok).toBe(true)
   })
 
@@ -314,7 +314,7 @@ describe('lead capture', () => {
   it('rejects a sentence or a link typed as a name', async () => {
     const { last, state } = await run([...TO_MENU, tap('k1:go:onb'), say('http://spam.example')])
     expect(state.step).toBe('ask_name')
-    expect(bodies(last)).toMatch(/sirf apna naam/)
+    expect(bodies(last)).toMatch(/Bas apna naam/)
   })
 })
 
@@ -341,7 +341,7 @@ describe('human handoff', () => {
   it('comes back to Kaka when the owner types menu', async () => {
     const { last, state } = await run([...TO_MENU, say('mujhe insaan se baat karni hai'), say('menu')])
     expect(state.mode).toBe('bot')
-    expect(ids(last.messages[0])).toEqual(['k1:go:demo', 'k1:go:offer', 'k1:nav:human'])
+    expect(ids(last.messages[0])).toEqual(['k1:go:demo', 'k1:go:offer'])
   })
 })
 
@@ -391,7 +391,7 @@ describe('wrong clicks, old buttons, timeouts and typing', () => {
     const { last, state } = await run([...TO_MENU, tap('k0:go:demo')])
     expect(bodies(last)).toMatch(/Hum yahan the/)
     expect(state.step).toBe('menu')
-    expect(ids(last.messages[1])).toEqual(['k1:go:demo', 'k1:go:offer', 'k1:nav:human'])
+    expect(ids(last.messages[1])).toEqual(['k1:go:demo', 'k1:go:offer'])
   })
 
   it('ignores a consent button tapped outside the consent step', async () => {
@@ -404,7 +404,7 @@ describe('wrong clicks, old buttons, timeouts and typing', () => {
     const mid = await run([...TO_MENU, tap('k1:go:onb')])
     const later = new Date(T0.getTime() + SESSION_TIMEOUT_MS + 60_000)
     const r1 = await nextTurn(mid.state, say('hello'), deps({ now: later }))
-    expect(ids(r1.messages[0])).toEqual(['k1:nav:continue', 'k1:nav:menu', 'k1:nav:human'])
+    expect(ids(r1.messages[0])).toEqual(['k1:nav:continue', 'k1:nav:menu'])
     const r2 = await nextTurn(r1.state, tap('k1:nav:continue'), deps({ now: later }))
     expect(r2.state.step).toBe('ask_name')
   })
@@ -487,5 +487,96 @@ describe('Meta limits on every message', () => {
         }
       }
     }
+  })
+})
+
+describe('test-chat fixes: buttons, demos, new chat, mid-way questions, repeats', () => {
+  const TO_CITY: KakaInput[] = [...TO_MENU, tap('k1:go:offer'), tap('k1:go:onb'), say('Ramesh')]
+  const TO_LINK: KakaInput[] = [...TO_CITY, say('Nagpur'), tap('k1:consent:yes')]
+
+  it('never sends a message with more than 2 buttons; the call time is a list', async () => {
+    const { turns } = await run([...TO_MENU, tap('k1:go:offer'), tap('k1:go:plans'), tap('k1:go:call'), say('Sunita'), say('Pune'), tap('k1:consent:yes')])
+    for (const t of turns) for (const m of t.messages) if (m.kind === 'buttons') expect(m.buttons.length).toBeLessThanOrEqual(2)
+    const slot = turns[turns.length - 1].messages[0]
+    expect(slot.kind).toBe('list')
+    expect(ids(slot)).toEqual(['k1:slot:morning', 'k1:slot:afternoon', 'k1:slot:evening'])
+  })
+
+  it('still hands over to a person when the owner types it', async () => {
+    const { state } = await run([...TO_MENU, say('team se baat karni hai')])
+    expect(state.mode).toBe('human')
+  })
+
+  it('shows a coaching example for a coaching class typed in their own words', async () => {
+    const { last } = await run([say('Hi'), tap('k1:lang:hl'), say('Coaching'), say('demo dikhao')])
+    expect(bodies(last)).toMatch(/batch|demo class/i)
+    expect(bodies(last)).not.toMatch(/timing kya hai/)
+  })
+
+  it('keeps Hinglish and just the shop words for "gym chalata hoon"', async () => {
+    const { last, state } = await run([say('Hi'), tap('k1:lang:hl'), say('gym chalata hoon')])
+    expect(state.lang).toBe('hl')
+    expect(state.businessText).toBe('gym')
+    expect(bodies(last)).toMatch(/Achha ji, gym/)
+  })
+
+  it('names an unlisted shop type in its example', async () => {
+    const { last } = await run([say('Hi'), tap('k1:lang:hl'), say('Bartan bhandar'), tap('k1:go:demo')])
+    expect(bodies(last)).toContain('Bartan bhandar')
+  })
+
+  it('"lets start new chat" mid-way wipes everything and asks the language again', async () => {
+    const { last, state } = await run([...TO_CITY, say('lets start new chat')])
+    expect(state.step).toBe('lang')
+    expect(state.lang).toBeNull()
+    expect(state.business).toBeNull()
+    expect(state.lead).toEqual(initialState().lead)
+    expect(ids(last.messages[0])).toEqual(['k1:lang:en', 'k1:lang:hi', 'k1:lang:hl', 'k1:lang:mr'])
+  })
+
+  it('answers "GST lagega kya?" at the city question and asks for the city again', async () => {
+    const { last, state } = await run([...TO_CITY, say('GST lagega kya?')])
+    expect(state.step).toBe('ask_city')
+    expect(state.lead.city).toBeNull()
+    expect(bodies(last)).toMatch(/GST nahi liya jaata/)
+    expect(bodies(last)).toMatch(/kis shehar/)
+  })
+
+  it('answers a safety question at the city question, then takes the city', async () => {
+    const { turns, state } = await run([...TO_CITY, say('mera number ban toh nahi hoga?'), say('Nagpur')])
+    expect(bodies(turns[turns.length - 2])).toMatch(/official/i)
+    expect(turns[turns.length - 2].messages).toHaveLength(1)
+    expect(state.lead.city).toBe('Nagpur')
+    expect(state.step).toBe('ask_consent')
+  })
+
+  it('answers a question at the consent step in one message with the yes / no buttons', async () => {
+    const { last, state } = await run([...TO_CITY, say('Nagpur'), say('GST lagega kya?')])
+    expect(last.messages).toHaveLength(1)
+    expect(ids(last.messages[0])).toEqual(['k1:consent:yes', 'k1:consent:no'])
+    expect(state.step).toBe('ask_consent')
+  })
+
+  it('a second "Haan ji" tap after the link sends no link and no consent again', async () => {
+    const { last, state } = await run([...TO_LINK, tap('k1:consent:yes')])
+    expect(bodies(last)).not.toContain('folloup.in/signup')
+    expect(bodies(last)).toMatch(/upar wale message/)
+    expect(ids(last.messages[0])).toEqual([])
+    expect(state.step).toBe('lead_done')
+  })
+
+  it('"price" after the link gets one short line, not the offer again', async () => {
+    const { last, state } = await run([...TO_LINK, say('price')])
+    expect(last.messages).toHaveLength(1)
+    expect(last.messages[0].kind).toBe('text')
+    expect(bodies(last)).toMatch(/₹499/)
+    expect(bodies(last)).not.toContain('folloup.in/signup')
+    expect(state.step).toBe('lead_done')
+  })
+
+  it('tapping the price button twice points up instead of repeating it', async () => {
+    const { last } = await run([...TO_MENU, tap('k1:go:offer'), tap('k1:go:offer')])
+    expect(last.messages).toHaveLength(1)
+    expect(bodies(last)).toMatch(/upar/)
   })
 })

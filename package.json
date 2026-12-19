@@ -38,7 +38,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:kaka": "vitest run src/lib/kaka src/lib/onboarding src/app/api/onboarding"
+    "test:kaka": "node scripts/kaka-sim.mjs",
+    "test:kaka:unit": "vitest run src/lib/kaka src/lib/onboarding src/app/api/onboarding"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -77,6 +78,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.8",
+    "jiti": "^2.7.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",

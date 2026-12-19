@@ -29,6 +29,16 @@ const HINGLISH_LATIN = [
   'hai', 'hain', 'kya', 'nahi', 'nahin', 'mujhe', 'aap', 'aapka', 'kitna', 'kitne', 'karo', 'karna',
   'bhai', 'bhaiya', 'haan', 'han', 'theek', 'thik', 'chahiye', 'kaise', 'kaisa', 'mera', 'meri',
   'hum', 'batao', 'bataiye', 'kab', 'accha', 'acha', 'paisa', 'paise', 'wala', 'kuch', 'sab', 'aur',
+  'hoon', 'hun', 'chalata', 'chalati', 'chalate', 'karta', 'karti', 'karte', 'mein', 'ka', 'ki', 'ke', 'ko',
+  'se', 'toh', 'ji', 'lagega', 'lagegi', 'hoga', 'hogi', 'milega', 'milegi', 'sakta', 'sakti', 'sakte',
+  'dukaan', 'dukan', 'naam', 'wali', 'abhi', 'bhi', 'yeh', 'woh', 'kyun', 'kaun', 'apna', 'apni', 'hamara',
+  'humara', 'aaj', 'kal', 'dikhao', 'chahta', 'chahti', 'tha', 'thi', 'lekin', 'par',
+]
+
+/** A Latin sentence counts as English only if it has some plain English words. */
+const ENGLISH_LATIN = [
+  'the', 'is', 'are', 'i', 'my', 'you', 'your', 'what', 'how', 'can', 'do', 'does', 'have', 'want', 'need',
+  'please', 'a', 'an', 'of', 'for', 'in', 'it', 'we', 'our', 'run', 'shop', 'store', 'with', 'and', 'this',
 ]
 const MARATHI_LATIN = [
   'aahe', 'ahe', 'aahet', 'kay', 'mala', 'tumhi', 'pahije', 'kiti', 'sanga', 'kasa', 'kashi',
@@ -67,6 +77,7 @@ export function detectLanguage(text: string): KakaLang | null {
   const hl = score(ws, HINGLISH_LATIN)
   if (mr > 0 && mr >= hl) return 'mr'
   if (hl > 0) return 'hl'
-  // Plain Latin text: English only when it is a real sentence.
-  return ws.length >= 3 ? 'en' : null
+  // Plain Latin text: English only when it is a real English sentence
+  // ("gym chalata hoon" is not, even with no Hinglish marker).
+  return ws.length >= 3 && score(ws, ENGLISH_LATIN) > 0 ? 'en' : null
 }
