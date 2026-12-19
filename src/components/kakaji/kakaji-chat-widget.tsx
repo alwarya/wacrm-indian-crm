@@ -69,7 +69,7 @@ export function KakajiChatWidget() {
   }
 
   return (
-    <div className="fixed bottom-4 left-4 z-40 font-sans sm:bottom-6 sm:left-6">
+    <div className="fixed right-4 bottom-[84px] z-40 flex flex-col items-end font-sans">
       {open ? (
         <div
           role="dialog"
@@ -193,10 +193,10 @@ export function KakajiChatWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full border border-[#e2e8f0] bg-white pr-4 pl-2 text-sm font-bold text-[#162d28] shadow-[0_8px_28px_rgba(3,62,46,0.18)] transition-transform hover:scale-[1.02] hover:border-[#0b5d4f]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
+          aria-label={t("name")}
+          className="inline-flex size-14 cursor-pointer items-center justify-center rounded-full border border-[#e2e8f0] bg-white shadow-[0_8px_28px_rgba(3,62,46,0.18)] transition-transform hover:scale-[1.04] hover:border-[#0b5d4f]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0b5d4f]"
         >
-          <KakajiAvatar pose="wave" size="sm" />
-          <span>{t("buttonText")}</span>
+          <KakajiAvatar pose="wave" size="md" />
         </button>
       )}
     </div>

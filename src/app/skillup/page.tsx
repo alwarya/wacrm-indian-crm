@@ -11,6 +11,7 @@ import {
   SKILLUP_LESSONS,
   SKILLUP_WHATSAPP_URL,
 } from "@/lib/skillup/lessons";
+import { ALL_NEW_SERIES } from "@/lib/skillup/series";
 import { pageMetadata } from "@/lib/seo/page-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -31,6 +32,14 @@ const SECONDARY_CTA =
 export default async function SkillUpPage() {
   const t = await getTranslations("SkillUp");
   const tWa = await getTranslations("skillupWhatsappApi.series");
+  const tBroadcast = await getTranslations("skillupBroadcastSales.series");
+  const tReminder = await getTranslations("skillupAppointmentReminder.series");
+  const tWinback = await getTranslations("skillupWinbackCustomers.series");
+  const seriesTranslators = {
+    "broadcast-sales": tBroadcast,
+    "appointment-reminder": tReminder,
+    "winback-customers": tWinback,
+  } as const;
   const heroChat = getHeroChatProps((key) => t(key));
 
   return (
@@ -129,6 +138,59 @@ export default async function SkillUpPage() {
           </Link>
         </div>
       </section>
+
+      {/* Series 2, 3, 4 */}
+      <div className="space-y-4">
+        {ALL_NEW_SERIES.map((series) => {
+          const ts = seriesTranslators[series.id];
+          return (
+            <section
+              key={series.id}
+              aria-labelledby={`${series.id}-series-heading`}
+              className="rounded-2xl border border-primary/30 bg-card p-5 sm:p-8"
+            >
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="max-w-2xl space-y-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-3 py-1 text-xs font-bold text-primary">
+                    <BookOpen className="size-3.5" aria-hidden />
+                    {ts("badge")}
+                  </span>
+                  <h2
+                    id={`${series.id}-series-heading`}
+                    className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+                  >
+                    {ts("title")}
+                  </h2>
+                  <p className="text-sm font-semibold text-primary sm:text-base">
+                    {ts("subtitle")}
+                  </p>
+                  <p className="text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                    {ts("description")}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-semibold text-muted-foreground">
+                    <span className="rounded-full bg-muted px-2.5 py-1">
+                      {ts("lessonCount")}
+                    </span>
+                    <span className="rounded-full bg-muted px-2.5 py-1">
+                      {ts("duration")}
+                    </span>
+                    <span className="rounded-full bg-muted px-2.5 py-1">
+                      {ts("level")}
+                    </span>
+                  </div>
+                </div>
+                <Link
+                  href={`${series.basePath}/${series.firstSlug}`}
+                  className={`${PRIMARY_CTA} shrink-0`}
+                >
+                  <span>{ts("startButton")}</span>
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              </div>
+            </section>
+          );
+        })}
+      </div>
 
       {/* 5 Lesson Cards */}
       <section aria-labelledby="lessons-heading" className="space-y-5">
