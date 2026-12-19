@@ -4079,21 +4079,21 @@
     },
     "pricing": {
       "title": "WhatsApp CRM pricing for Indian businesses",
-      "subtitle": "Start free. Upgrade when your team needs more. Prices in INR, inclusive of applicable taxes.",
+      "subtitle": "Free for 15 days. No card required. GST is not charged currently.",
       "creditsTitle": "Conversation credits",
       "creditsDesc": "Top up any time. 1 credit = {price}. Credits are added as soon as the payment succeeds.",
-      "note1": "Plans are prepaid for 1, 3 or 12 months and never renew automatically.",
-      "note2": "WhatsApp conversation charges are billed by Meta directly.",
+      "note1": "Plans are prepaid for 1 or 12 months and never renew automatically. 7-day full refund on your first payment.",
+      "note2": "No extra per-message charge from FolloUp. Meta template or marketing charges, if applicable, are extra at actual cost. Detailed bill breakdown is coming soon.",
       "note3": "Pay securely by UPI, card, net banking or wallet.",
       "refundLink": "Read our refund and cancellation policy",
       "recommended": "Recommended",
       "members": "{count, plural, one {# team member} other {Up to # team members}}",
       "unlimitedMembers": "Unlimited team members",
       "ctaFree": "Start free",
-      "ctaTrial": "Try Pro free for {days} days",
+      "ctaTrial": "Start Free (15 days)",
       "ctaPlan": "Get {plan}",
       "everyPlan": "Every plan includes",
-      "freeForever": "Free for up to {count} team members. No card needed.",
+      "freeForever": "15 days free. 1 WhatsApp number. No card required.",
       "payOnce": "Pay {total} once for {months, plural, one {# month} other {# months}}.",
       "youSave": "You save {amount}",
       "glanceTitle": "All prices at a glance",
@@ -4211,7 +4211,7 @@
       },
       "free": {
         "q": "Is there a free plan?",
-        "a": "Yes. The Starter plan is free for up to 2 team members, and Pro has a {days}-day free trial. WhatsApp conversation charges are billed by Meta directly."
+        "a": "Yes. The Free plan gives you 15 days free with 1 WhatsApp number (no card required). No extra per-message charge from FolloUp; Meta template or marketing charges, if applicable, are extra at actual cost."
       },
       "languages": {
         "q": "Which languages does FolloUp support?",
@@ -4388,7 +4388,7 @@
     },
     "pricing": {
       "title": "WhatsApp CRM Pricing in India, Start Free | FolloUp",
-      "description": "FolloUp WhatsApp CRM pricing in INR: a free Starter plan, Pro at {pro} a month with a {days}-day free trial, and Enterprise with unlimited messaging. No auto-renewal."
+      "description": "FolloUp pricing in INR: Free (₹0, 15 days free, 1 WhatsApp number), Dukaan ₹499/month, Badi Dukaan ₹999/month. GST is not charged currently. No auto-renewal."
     },
     "contact": {
       "title": "Contact FolloUp, WhatsApp CRM in Nagpur | FolloUp",
@@ -4509,9 +4509,9 @@
       "note": "No course fees. No signup. Read the lesson directly and apply it in your shop.",
       "primaryCta": "Start the first lesson",
       "secondaryCta": "Get a demo on WhatsApp",
-      "teacherIntro": "Learn with Kakaji — your friendly teacher for running your shop on WhatsApp.",
+      "teacherIntro": "Learn with Kaka — your friendly teacher for running your shop on WhatsApp.",
       "introSummary": "Here you learn step by step how to take orders, share offers, and collect pending payments on WhatsApp. Every lesson is short and made for Indian shopkeepers—no technical knowledge needed.",
-      "meetKakaji": "Meet Kakaji"
+      "meetKakaji": "Meet Kaka"
     },
     "listHeading": "All 5 Lessons",
     "lessonCount": "5 short lessons",
@@ -4520,7 +4520,7 @@
     "readTime": "3-5 min",
     "readButton": "Read",
     "backToAll": "Back to all lessons",
-    "keyPointsHeading": "Kakaji's Advice",
+    "keyPointsHeading": "Kaka's Advice",
     "templateHeading": "Ready-to-copy WhatsApp template",
     "templateLabel": "WhatsApp Template",
     "copyButton": "Copy template",
@@ -4529,7 +4529,7 @@
     "nextLesson": "Next Lesson",
     "bottom": {
       "headline": "Learned it? Now apply it in your shop.",
-      "copy": "FolloUp ₹499/month flat. Meta's money goes directly to Meta. No per-message extra charge.",
+      "copy": "FolloUp Dukaan ₹499/month flat. GST is not charged currently. No extra per-message charge from FolloUp. Meta template or marketing charges, if applicable, are extra at actual cost.",
       "cta": "Get a demo on WhatsApp"
     },
     "lessons": {
@@ -4655,7 +4655,7 @@
       "cardTitle": "Aashirvaad Atta 10kg · ₹420",
       "cardMeta": "Order #1084 · Confirmed"
     },
-    "chatSender": "Kakaji"
+    "chatSender": "Kaka"
   },
   "SiteFooter": {
     "product": "Product",
@@ -4669,20 +4669,20 @@
     "lesson3": "Lesson 3",
     "whatsappLabel": "Chat on WhatsApp",
     "madeInNagpur": "Proudly made in the City of 🍊, India 🇮🇳",
-    "kakaji": "Kakaji"
+    "kakaji": "Kaka"
   },
   "KakajiWidget": {
-    "buttonText": "Ask Kakaji",
-    "name": "Kakaji",
+    "buttonText": "Hi",
+    "name": "Kaka",
     "byLine": "by FolloUp",
-    "firstMessage": "Hello, I am Kakaji. I will make running your shop easier. Tell me, what kind of shop do you have?",
-    "typing": "Kakaji is typing...",
-    "placeholder": "Ask Kakaji anything",
+    "firstMessage": "Hello, I am Kaka. I will make running your shop easier. Tell me, what kind of shop do you have?",
+    "typing": "Kaka is typing...",
+    "placeholder": "Ask Kaka anything",
     "close": "Close chat",
     "send": "Send message",
     "learnSkillup": "Learn on SkillUp",
     "whatsappDemo": "WhatsApp demo",
-    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds, send payment reminders, and keep every order in one place. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
+    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds and keep every order in one place. Automated payment reminders are coming soon. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
     "chips": {
       "kirana": "Kirana store",
       "boutique": "Boutique",
@@ -4691,13 +4691,13 @@
     }
   },
   "KakajiPage": {
-    "heading": "Meet Kakaji, your trusted AI assistant for everything.",
+    "heading": "Meet Kaka, your trusted AI assistant for everything.",
     "byLine": "by FolloUp",
     "subtitle": "Your trusted shop helper on Official WhatsApp API.",
-    "intro": "Kakaji answers customer enquiries day and night, remembers every follow-up, and sends polite payment reminders—so you never lose a customer while running your shop.",
+    "intro": "Kaka answers customer enquiries day and night and remembers every follow-up, so you never lose a customer while running your shop. Polite payment reminders are coming soon.",
     "whatsappCta": "Chat with Kaka on WhatsApp",
     "skillupCta": "Learn on SkillUp",
-    "dutiesHeading": "How Kakaji helps your shop every day",
+    "dutiesHeading": "How Kaka helps your shop every day",
     "duties": {
       "replies": {
         "title": "Replies to customers in seconds",
@@ -4705,14 +4705,14 @@
       },
       "reminders": {
         "title": "Sends reminders & never forgets",
-        "desc": "Follows up on pending quotes, appointments, and due bills politely so cash never gets stuck."
+        "desc": "Follows up on pending quotes and appointments so no customer is missed. Polite payment reminders are coming soon."
       },
       "official": {
         "title": "Safe on Official WhatsApp API",
         "desc": "Works inside FolloUp with Meta's official Cloud API and hands complex chats cleanly to your staff."
       }
     },
-    "chatsHeading": "See Kakaji in action",
+    "chatsHeading": "See Kaka in action",
     "senderName": "Kaka",
     "chats": {
       "c1": {
@@ -4752,8 +4752,8 @@
         "line": "Never miss a quote, booking, or repeat customer again."
       },
       "official": {
-        "title": "Polite payment reminder",
-        "line": "Gentle UPI reminders so pending bills get paid on time."
+        "title": "Polite payment reminder (Coming soon)",
+        "line": "Gentle UPI reminders for pending bills — coming soon."
       }
     }
   },
@@ -4772,12 +4772,12 @@
       "backToSkillup": "Back to Skill Up",
       "lessonOfTotal": "Lesson {number} of {total}",
       "readTime": "2 min read",
-      "kakajiTip": "Kakaji Tip",
+      "kakajiTip": "Kaka Tip",
       "quizHeading": "Quick Check",
       "prevLesson": "Previous Lesson",
       "nextLesson": "Next Lesson",
       "seePricing": "See FolloUp pricing",
-      "talkToKakaji": "Talk to Kakaji on WhatsApp",
+      "talkToKakaji": "Talk to Kaka on WhatsApp",
       "completeBadge": "Series Complete!",
       "completeText": "Well done! You finished all 6 lessons of Understanding WhatsApp Business API."
     },
@@ -4821,7 +4821,7 @@
         "r3b": "Full team on one number",
         "r4f": "Automation",
         "r4a": "Basic greeting only",
-        "r4b": "Kakaji replies 24x7",
+        "r4b": "Kaka replies 24x7",
         "r5f": "Messages with buttons",
         "r5a": "Not available",
         "r5b": "Call Now, Book Now, Order Now",
@@ -4836,7 +4836,7 @@
         "p1": "On API, the customer does not need to save your number first.",
         "p2": "Your full team can reply together from one shop number.",
         "p3": "You can add clear tap buttons: Call Now, Book Now, Order Now.",
-        "p4": "Kakaji can reply 24x7, even late at night when the shop is closed."
+        "p4": "Kaka can reply 24x7, even late at night when the shop is closed."
       },
       "tip": "API is the official big system of WhatsApp. Big companies use it. Now small shops can also use it.",
       "quiz": {
@@ -4966,6 +4966,453 @@
         "o3": "Neither",
         "correct": "Correct! The WhatsApp Business API lets your whole team reply from one number.",
         "wrong": "Not quite. To let your full team reply from one shop number, you need the API."
+      }
+    }
+  },
+  "skillupBroadcastSales": {
+    "series": {
+      "badge": "Series 2",
+      "title": "Get Sales From Broadcast",
+      "subtitle": "Send offers that people actually open",
+      "description": "How to send the right offer to the right customer, at the right time, without getting blocked.",
+      "lessonCount": "6 lessons",
+      "duration": "12 mins",
+      "level": "Beginner",
+      "startButton": "Start Series"
+    },
+    "common": {
+      "backToSkillup": "Back to Skill Up",
+      "lessonOfTotal": "Lesson {number} of {total}",
+      "readTime": "2 min read",
+      "kakajiTip": "Kakaji Tip",
+      "quizHeading": "Quick Check",
+      "prevLesson": "Previous Lesson",
+      "nextLesson": "Next Lesson",
+      "seePricing": "See FolloUp pricing",
+      "finalCta": "Try your first broadcast with Kakaji",
+      "completeBadge": "Series Complete!",
+      "completeText": "Well done! You finished all 6 lessons of Get Sales From Broadcast."
+    },
+    "l1": {
+      "title": "Why do most broadcasts fail?",
+      "intro": "Many shop owners send one broadcast and get zero orders. The problem is not WhatsApp. The problem is how the message is sent.",
+      "points": {
+        "p1": "Sending the same offer to every contact in your phone.",
+        "p2": "Sending messages every single day until people feel annoyed.",
+        "p3": "No clear offer, or sending only a photo with no reply button.",
+        "p4": "Sending at the wrong time, like late at night or midnight.",
+        "p5": "When people block or report you, your quality rating falls."
+      },
+      "tip": "Broadcast is not shouting. It is reminding the right person.",
+      "quiz": {
+        "question": "What happens if many people block you?",
+        "options": [
+          "Limit increases",
+          "Quality rating falls",
+          "Nothing"
+        ],
+        "correctMsg": "Correct! Blocks and reports lower your quality rating.",
+        "wrongMsg": "Not quite. When people block you, your quality rating falls."
+      }
+    },
+    "l2": {
+      "title": "First make the right list",
+      "intro": "Before you type an offer, decide who should receive it. A small, clean list brings far more sales than a giant mixed list.",
+      "points": {
+        "p1": "Do not send a salon offer to coaching students.",
+        "p2": "Split contacts into groups: old customers, new enquiries, visited but not bought, and regulars.",
+        "p3": "Tag customers inside FolloUp so every future list is ready in seconds.",
+        "p4": "A small correct list always beats a big wrong list."
+      },
+      "crossLinkLabel": "See how to bring old customers back",
+      "tip": "200 right people will give more sale than 2,000 wrong people.",
+      "quiz": {
+        "question": "Which customer list is best for a broadcast?",
+        "options": [
+          "Biggest list",
+          "Right customers list",
+          "Random numbers"
+        ],
+        "correctMsg": "Correct! Sending to the right group brings real replies.",
+        "wrongMsg": "Not quite. The right customers list beats size every time."
+      }
+    },
+    "l3": {
+      "title": "Make an offer that works",
+      "intro": "People read WhatsApp messages fast. Keep your offer simple so the customer understands it in 3 seconds.",
+      "points": {
+        "p1": "Write a clear offer, a clear price, and a clear last date.",
+        "p2": "One message should carry only one offer.",
+        "p3": "Always add a button such as Book Now or Call Now.",
+        "p4": "Short text gets more replies than a long paragraph."
+      },
+      "exampleTitle": "Bad vs Good Example",
+      "exampleBody": "Bad: Best offer available! Visit our shop soon.",
+      "exampleNote": "Good: Haircut + Beard Rs 299, only till Sunday. Tap Book Now.",
+      "tip": "If the customer has to think too much, he will not reply.",
+      "quiz": {
+        "question": "What must a good offer message have?",
+        "options": [
+          "Only photo",
+          "Price and last date",
+          "Long paragraph"
+        ],
+        "correctMsg": "Correct! Clear price and last date push people to act.",
+        "wrongMsg": "Not quite. A good offer always has price and a last date."
+      }
+    },
+    "l4": {
+      "title": "Send at the right time",
+      "intro": "Timing changes results completely. Send offers when customers are free to check their phone and plan a visit.",
+      "points": {
+        "p1": "Salon: Thursday to Friday for weekend bookings.",
+        "p2": "Coaching: evening 7 PM to 9 PM when parents are home.",
+        "p3": "Retail shop: salary week, or 5 to 7 days before a festival.",
+        "p4": "Do not send daily. 2 to 4 marketing messages a month is enough for most shops.",
+        "p5": "Marketing messages cost Rs 0.8631 per delivered message + GST, so smart timing saves money."
+      },
+      "tip": "One message at the right time is better than 10 messages at the wrong time.",
+      "quiz": {
+        "question": "How many offer messages in a month fit most shops?",
+        "options": [
+          "Daily",
+          "2 to 4",
+          "30"
+        ],
+        "correctMsg": "Correct! 2 to 4 well-timed offers keep customers happy.",
+        "wrongMsg": "Not quite. 2 to 4 offer messages a month is enough for most shops."
+      }
+    },
+    "l5": {
+      "title": "Why template approval is needed",
+      "intro": "On the official WhatsApp Business API, you cannot send random sales messages anytime. Approval protects both customers and your number.",
+      "points": {
+        "p1": "Outside the 24-hour chat window, only a Meta-approved template can be sent.",
+        "p2": "Meta checks for no spam, no false promise, and a clear business name.",
+        "p3": "Keep the template short and polite.",
+        "p4": "Add an opt-out line such as Reply STOP to stop offers.",
+        "p5": "Templates get rejected for too many offers in one message, spelling mistakes, or asking for personal data."
+      },
+      "tip": "When Meta approves a template, it means Meta says this message is safe to send.",
+      "quiz": {
+        "question": "Outside 24 hours, what can you send?",
+        "options": [
+          "Any message",
+          "Approved template only",
+          "Voice note only"
+        ],
+        "correctMsg": "Correct! Only an approved template can go outside 24 hours.",
+        "wrongMsg": "Not quite. Outside 24 hours, you can send an approved template only."
+      }
+    },
+    "l6": {
+      "title": "Did the broadcast work?",
+      "intro": "Sending a message is only step one. Always check real sales numbers before planning your next broadcast.",
+      "points": {
+        "p1": "Do not count only sent messages. Track delivered, read, replies, bookings, and sales.",
+        "p2": "Check which offer brought the most bookings.",
+        "p3": "If replies are low, improve your offer, list, or timing instead of sending more.",
+        "p4": "Ask Kakaji inside FolloUp to help plan your first safe broadcast."
+      },
+      "exampleTitle": "Simple Result Math",
+      "exampleBody": "500 offers sent ≈ Rs 432 + GST in Meta marketing charges.",
+      "exampleNote": "20 bookings of Rs 299 = Rs 5,980 in sales.",
+      "tip": "A broadcast's job is to bring sales, not just send messages.",
+      "quiz": {
+        "question": "What does broadcast success really mean?",
+        "options": [
+          "Messages sent",
+          "Bookings and sale",
+          "Blue tick"
+        ],
+        "correctMsg": "Correct! Real bookings and sales are what count.",
+        "wrongMsg": "Not quite. Success means bookings and sales, not just sent count."
+      }
+    }
+  },
+  "skillupAppointmentReminder": {
+    "series": {
+      "badge": "Series 3",
+      "title": "Stop No-Shows With Reminders",
+      "subtitle": "Customer booked, but did not come?",
+      "description": "Simple reminders for salon, clinic, coaching and service businesses to reduce empty slots.",
+      "lessonCount": "5 lessons",
+      "duration": "10 mins",
+      "level": "Beginner",
+      "startButton": "Start Series"
+    },
+    "common": {
+      "backToSkillup": "Back to Skill Up",
+      "lessonOfTotal": "Lesson {number} of {total}",
+      "readTime": "2 min read",
+      "kakajiTip": "Kakaji Tip",
+      "quizHeading": "Quick Check",
+      "prevLesson": "Previous Lesson",
+      "nextLesson": "Next Lesson",
+      "seePricing": "See FolloUp pricing",
+      "finalCta": "Set up reminders with FolloUp",
+      "completeBadge": "Series Complete!",
+      "completeText": "Well done! You finished all 5 lessons of Stop No-Shows With Reminders."
+    },
+    "l1": {
+      "title": "One empty chair costs how much?",
+      "intro": "Every missed appointment silently takes money out of your pocket. Most customers do not skip on purpose—they simply forget.",
+      "points": {
+        "p1": "A salon chair empty for 1 hour is lost income that cannot come back.",
+        "p2": "An empty clinic slot delays another patient who needed it.",
+        "p3": "A missed coaching demo means one lost admission enquiry.",
+        "p4": "Customers mostly forget—they are not trying to cheat you."
+      },
+      "exampleTitle": "Monthly Loss Math",
+      "exampleBody": "5 no-shows per week × Rs 500 = Rs 2,500 lost per week.",
+      "exampleNote": "That adds up to Rs 10,000 lost every single month.",
+      "tip": "The customer forgets—that is why a timely reminder works.",
+      "quiz": {
+        "question": "What is the most common reason for a no-show?",
+        "options": [
+          "Customer forgets",
+          "Customer hates you",
+          "Price always high"
+        ],
+        "correctMsg": "Correct! Most no-shows happen simply because people forget.",
+        "wrongMsg": "Not quite. The most common reason is that the customer forgets."
+      }
+    },
+    "l2": {
+      "title": "When should you remind?",
+      "intro": "Sending too many reminders annoys customers. Sending them at the right moments fills your schedule politely.",
+      "points": {
+        "p1": "Send a booking confirmation message immediately.",
+        "p2": "Send one reminder 1 day before the appointment.",
+        "p3": "For salons and clinics, send one short reminder 2 hours before. Do not send 5 reminders.",
+        "p4": "A Utility message costs just Rs 0.115 + GST—very cheap compared to an empty slot."
+      },
+      "tip": "An 11-paise reminder can save a Rs 500 chair.",
+      "quiz": {
+        "question": "What is the Utility reminder cost per delivered message?",
+        "options": [
+          "Rs 0.8631",
+          "Rs 0.115",
+          "Rs 10"
+        ],
+        "correctMsg": "Correct! Utility reminders cost only Rs 0.115 + GST.",
+        "wrongMsg": "Not quite. Utility reminder messages cost Rs 0.115 + GST."
+      }
+    },
+    "l3": {
+      "title": "Give Confirm and Cancel buttons",
+      "intro": "Do not make customers type long replies. Quick buttons help you know immediately who is coming.",
+      "points": {
+        "p1": "Add three clear buttons: Confirm, Reschedule, and Cancel.",
+        "p2": "If a customer cancels early, you can give that slot to someone else.",
+        "p3": "No reply is also useful information—call that customer quickly to confirm.",
+        "p4": "Works smoothly for salons, clinics, and coaching demos."
+      },
+      "exampleTitle": "Simple Reminder Format",
+      "exampleBody": "Namaste! Reminder for your slot tomorrow at 6:00 PM at Sharma Salon.",
+      "exampleNote": "Buttons: Confirm | Reschedule | Cancel",
+      "tip": "If you know about a cancel early, you can give that slot to another customer.",
+      "quiz": {
+        "question": "What is the benefit of adding a Cancel button?",
+        "options": [
+          "Slot can be given to another",
+          "More spam",
+          "Nothing"
+        ],
+        "correctMsg": "Correct! Early cancellation lets you fill the empty slot.",
+        "wrongMsg": "Not quite. It helps you give that slot to another customer."
+      }
+    },
+    "l4": {
+      "title": "Payment reminder without awkwardness",
+      "intro": "Asking for fees, advance payments, or pending bills can feel awkward in person. A polite WhatsApp message keeps relationships smooth.",
+      "points": {
+        "p1": "Useful for coaching fees, pending shop bills, and advance bookings.",
+        "p2": "Use a polite format showing the exact amount, due date, and payment link or button.",
+        "p3": "Never sound angry or rude. Send before the due date, on the due date, and 3 days after.",
+        "p4": "Payment reminders are Utility templates, not Marketing messages."
+      },
+      "tip": "Asking for money is hard. Kakaji will ask politely for you.",
+      "quiz": {
+        "question": "A payment reminder is which type of WhatsApp message?",
+        "options": [
+          "Marketing",
+          "Utility",
+          "OTP"
+        ],
+        "correctMsg": "Correct! Payment reminders use Utility templates.",
+        "wrongMsg": "Not quite. Payment reminders are Utility messages."
+      }
+    },
+    "l5": {
+      "title": "Your full reminder flow",
+      "intro": "Put everything together into one simple flow. Once it runs automatically, your slots stay full with zero chasing.",
+      "points": {
+        "p1": "Every customer gets the same polite care from booking to follow-up.",
+        "p2": "Ask for a quick review right after a happy visit.",
+        "p3": "For salons, send a next-visit reminder 25 to 30 days later."
+      },
+      "flowTitle": "Complete Reminder Flow",
+      "flow": {
+        "s1": "Customer books → instant confirmation message",
+        "s2": "1 day before → friendly reminder with buttons",
+        "s3": "2 hours before → short final reminder",
+        "s4": "Visit done → thank you + review → 25–30 day return reminder"
+      },
+      "crossLinkLabel": "Learn how to send broadcasts that sell",
+      "tip": "Set up the flow once, and Kakaji will keep reminding customers every day.",
+      "quiz": {
+        "question": "What should be the first message after a booking?",
+        "options": [
+          "Offer",
+          "Booking confirmation",
+          "OTP"
+        ],
+        "correctMsg": "Correct! Always send an instant booking confirmation first.",
+        "wrongMsg": "Not quite. The first message after booking is a booking confirmation."
+      }
+    }
+  },
+  "skillupWinbackCustomers": {
+    "series": {
+      "badge": "Series 4",
+      "title": "Bring Old Customers Back",
+      "subtitle": "Your old customer list is gold",
+      "description": "How to bring back customers who came once and stopped, without giving heavy discount.",
+      "lessonCount": "5 lessons",
+      "duration": "10 mins",
+      "level": "Beginner",
+      "startButton": "Start Series"
+    },
+    "common": {
+      "backToSkillup": "Back to Skill Up",
+      "lessonOfTotal": "Lesson {number} of {total}",
+      "readTime": "2 min read",
+      "kakajiTip": "Kakaji Tip",
+      "quizHeading": "Quick Check",
+      "prevLesson": "Previous Lesson",
+      "nextLesson": "Next Lesson",
+      "seePricing": "See FolloUp pricing",
+      "finalCta": "Start winback with Kakaji",
+      "completeBadge": "Series Complete!",
+      "completeText": "Well done! You finished all 5 lessons of Bring Old Customers Back."
+    },
+    "l1": {
+      "title": "Why old customers are gold",
+      "intro": "Finding a brand-new customer costs a lot of time and ads. Calling back someone who already visited is far simpler and cheaper.",
+      "points": {
+        "p1": "Bringing a new customer is expensive; calling back an old one is cheap.",
+        "p2": "An old customer already trusts you, knows your location, and knows your prices.",
+        "p3": "They just need a gentle reminder when it is time to visit again.",
+        "p4": "Even a small response rate brings strong monthly revenue."
+      },
+      "exampleTitle": "Real Salon Example",
+      "exampleBody": "Suppose a salon has 1,000 old customers in its list.",
+      "exampleNote": "Even if just 50 return this month, that is a big jump in sales.",
+      "tip": "Before searching for a new customer, remind your old one.",
+      "quiz": {
+        "question": "Who is cheaper to bring to your shop?",
+        "options": [
+          "New customer",
+          "Old customer",
+          "Both same"
+        ],
+        "correctMsg": "Correct! Calling back an old customer is much cheaper.",
+        "wrongMsg": "Not quite. Bringing back an old customer costs much less."
+      }
+    },
+    "l2": {
+      "title": "Find who stopped coming",
+      "intro": "Not every inactive customer is the same. Divide them by how long it has been since their last visit.",
+      "points": {
+        "p1": "Make three groups: 30 days, 60 days, and 90 days since last visit.",
+        "p2": "Know your business cycle: salon 25–30 days, coaching enquiry 7 days, shop festival cycle.",
+        "p3": "In FolloUp, filter contacts by last visit or last chat date.",
+        "p4": "Do not send the exact same message to every group."
+      },
+      "tip": "Do not send the same message to someone absent for 30 days and someone absent for 1 year.",
+      "quiz": {
+        "question": "How should you group inactive customers?",
+        "options": [
+          "Name alphabet",
+          "Last visit date",
+          "Phone number"
+        ],
+        "correctMsg": "Correct! Grouping by last visit date makes your message relevant.",
+        "wrongMsg": "Not quite. Always group them by last visit date."
+      }
+    },
+    "l3": {
+      "title": "What message brings them back?",
+      "intro": "Spam messages get ignored. A warm, personal message using the customer's name makes them feel remembered.",
+      "points": {
+        "p1": "Keep it personal, never like a noisy flyer.",
+        "p2": "Add a genuine reason to return: new service, festival, free checkup, or new batch.",
+        "p3": "Include one easy action button such as Book My Slot.",
+        "p4": "Keep the message short and friendly."
+      },
+      "exampleTitle": "Bad vs Good Winback Message",
+      "exampleBody": "Bad: SALE SALE SALE! Huge offer today only!",
+      "exampleNote": "Good: Namaste Rahul ji, it has been 35 days since your last haircut. Should I hold a weekend slot? Tap Book My Slot.",
+      "tip": "When you call a customer by name, he feels remembered.",
+      "quiz": {
+        "question": "Which winback message works best?",
+        "options": [
+          "Only discount photo",
+          "Personal reminder with button",
+          "Long price list"
+        ],
+        "correctMsg": "Correct! A personal reminder with a clear button gets replies.",
+        "wrongMsg": "Not quite. Personal reminders with a button work best."
+      }
+    },
+    "l4": {
+      "title": "Do not fall in discount trap",
+      "intro": "Big discounts hurt profit and train customers to wait for sales. Give small value instead.",
+      "points": {
+        "p1": "If you give 50% off every time, customers stop coming at full price.",
+        "p2": "Offer a small extra benefit: free beard trim, free demo class, or free home delivery.",
+        "p3": "Add value instead of cutting prices every single month.",
+        "p4": "Smart cost example: sending a marketing message to 300 old customers costs about Rs 259 + GST."
+      },
+      "tip": "A discount brings a customer once. Good service makes him stay.",
+      "quiz": {
+        "question": "What is better than a big discount?",
+        "options": [
+          "Free small service",
+          "No message",
+          "Daily offer"
+        ],
+        "correctMsg": "Correct! Small value-add benefits protect your profit.",
+        "wrongMsg": "Not quite. A free small service works better than heavy discounts."
+      }
+    },
+    "l5": {
+      "title": "Your monthly winback plan",
+      "intro": "Winback works best as a calm monthly habit, not a once-a-year panic offer.",
+      "points": {
+        "p1": "Repeat this simple 4-week plan every month.",
+        "p2": "Keep messages small, polite, and spaced out.",
+        "p3": "Track replies, bookings, and actual sales each week.",
+        "p4": "Start your monthly winback rhythm with Kakaji in FolloUp."
+      },
+      "flowTitle": "4-Week Monthly Plan",
+      "flow": {
+        "s1": "Week 1: 30-day inactive customers",
+        "s2": "Week 2: 60-day inactive customers",
+        "s3": "Week 3: Enquiries who did not buy",
+        "s4": "Week 4: Festival or new service update"
+      },
+      "tip": "Make reminding old customers once a month a habit for your shop.",
+      "quiz": {
+        "question": "How often should you run your winback plan?",
+        "options": [
+          "One time only",
+          "Every month plan",
+          "Daily"
+        ],
+        "correctMsg": "Correct! A steady monthly plan keeps old customers returning.",
+        "wrongMsg": "Not quite. Winback should be a repeatable every-month plan."
       }
     }
   }

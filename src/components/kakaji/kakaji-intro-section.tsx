@@ -88,7 +88,7 @@ export async function KakajiIntroSection({
     <div className="space-y-7 font-sans">
       {/* Compact Heading Header */}
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-        <KakajiAvatar pose="namaste" size="xl" alt="Kakaji" />
+        <KakajiAvatar pose="namaste" size="xl" alt="Kaka" />
         <HeadingTag className="!m-0 !text-center text-2xl font-bold leading-tight tracking-tight text-[#162d28] sm:text-[36px]">
           {t("heading")}
         </HeadingTag>

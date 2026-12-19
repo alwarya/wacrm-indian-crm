@@ -25,16 +25,18 @@ export default function RefundPolicyPage() {
         <li>After 7 days, plan fees are not refundable, except where the service was unavailable for a significant part of the term because of a fault on our side; then we refund the unused part pro rata.</li>
       </ul>
 
-      <h2>3. Refunds on credits</h2>
+      <h2>3. Refunds on legacy credits and referral earnings</h2>
       <ul>
-        <li>Unused purchased credits can be refunded within <b>7 days</b> of purchase.</li>
-        <li>Used credits, free credits included with a plan and referral credits are not refundable.</li>
+        <li>Unused purchased credits from legacy plans can be refunded within <b>7 days</b> of purchase.</li>
+        <li>Used credits and free credits included with a plan are not refundable.</li>
+        <li>Referral earnings (payout programme <b>coming soon</b>) are not refundable as cash; eligible payouts follow the referral terms in our <a href="/terms" className="text-primary underline">Terms and Conditions</a>.</li>
       </ul>
 
-      <h2>4. Charges we can&rsquo;t refund</h2>
+      <h2>4. Taxes and charges we can&rsquo;t refund</h2>
       <p>
-        WhatsApp conversation charges are billed by Meta directly, not by us, so they are outside this policy. Payment
-        gateway or bank charges on a refund may be deducted where the law allows.
+        Prices do not include GST. GST is not charged currently and will be shown before payment if applicable later.
+        Meta template or marketing charges, if applicable, are billed by Meta directly at actual cost and are outside
+        this policy. Payment gateway or bank charges on a refund may be deducted where the law allows.
       </p>
 
       <h2>5. Failed or duplicate payments</h2>

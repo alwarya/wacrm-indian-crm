@@ -35,14 +35,22 @@ export default function TermsPage() {
         <li>You must be at least 18 and authorised to act for the business.</li>
       </ul>
 
-      <h2>4. Plans, credits and payment</h2>
+      <h2>4. Plans, message charges and payment</h2>
       <ul>
-        <li>Plan prices are listed on our <a href="/pricing" className="text-primary underline">pricing page</a>. Paid plans are prepaid for the term you choose (1, 3 or 12 months) and do not renew automatically.</li>
-        <li>Conversation credits are prepaid platform credits used when you send messages through {BUSINESS.brandName}. Credits have no cash value and cannot be transferred.</li>
-        <li>WhatsApp conversation charges are billed to you directly by Meta and are separate from our fees.</li>
+        <li>Plan prices are listed on our <a href="/pricing" className="text-primary underline">pricing page</a> (Free, Dukaan ₹499/month, Badi Dukaan ₹999/month). Paid plans are prepaid for the term you choose (1 or 12 months) and do not renew automatically.</li>
+        <li>No extra per-message charge from FolloUp. Meta template or marketing charges, if applicable, are billed to you directly by Meta at actual cost and are separate from our fees. Detailed Meta bill breakdown is coming soon.</li>
+        <li>Existing accounts that previously held conversation credits retain their balance. Unused purchased credits remain eligible for refund as stated in our Refund and Cancellation Policy.</li>
         <li>Payments are processed by our payment gateway partner. We do not see or store your card or bank details.</li>
-        <li>Prices include applicable taxes unless shown otherwise.</li>
+        <li>Prices do not include GST. GST is not charged currently and will be shown before payment if applicable later.</li>
         <li>Refunds and cancellations follow our <a href="/refund-policy" className="text-primary underline">Refund and Cancellation Policy</a>.</li>
+      </ul>
+
+      <h2>4A. Referral programme (Coming soon)</h2>
+      <ul>
+        <li>Referral payouts and dashboard referral links/QR codes are currently <b>coming soon</b> and are not yet live.</li>
+        <li>When launched: ₹50 per referred shop on its first paid monthly plan, and up to ₹600 on an upfront yearly payment (your own second shop is excluded).</li>
+        <li>Planned payout schedule: on the 7th of the following month via bank transfer / UPI once accrued balance reaches the minimum payout of ₹200. Balances below ₹200 carry forward to the next cycle.</li>
+        <li>Any referral payout is reversed if the referred shop&rsquo;s payment is refunded or charged back.</li>
       </ul>
 
       <h2>5. Acceptable use</h2>

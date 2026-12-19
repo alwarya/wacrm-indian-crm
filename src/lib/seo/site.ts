@@ -32,6 +32,22 @@ export const MARKETING_PATHS = [
   "/skillup/whatsapp-api/why-verification",
   "/skillup/whatsapp-api/meta-charges",
   "/skillup/whatsapp-api/app-or-api",
+  "/skillup/broadcast-sales/why-broadcast-fails",
+  "/skillup/broadcast-sales/right-customer-list",
+  "/skillup/broadcast-sales/offer-that-works",
+  "/skillup/broadcast-sales/right-time",
+  "/skillup/broadcast-sales/template-approval",
+  "/skillup/broadcast-sales/measure-result",
+  "/skillup/appointment-reminder/cost-of-no-show",
+  "/skillup/appointment-reminder/when-to-remind",
+  "/skillup/appointment-reminder/confirm-or-cancel",
+  "/skillup/appointment-reminder/payment-reminder",
+  "/skillup/appointment-reminder/setup-flow",
+  "/skillup/winback-customers/old-customer-gold",
+  "/skillup/winback-customers/who-stopped-coming",
+  "/skillup/winback-customers/winback-message",
+  "/skillup/winback-customers/discount-trap",
+  "/skillup/winback-customers/monthly-winback-plan",
   "/contact",
 ] as const;
 export const POLICY_PATHS = ["/terms", "/privacy", "/refund-policy", "/data-deletion"] as const;
@@ -43,9 +59,9 @@ export const whatsappDigits = (): string => WHATSAPP_DEMO_NUMBER;
 /** Click-to-chat link for the business WhatsApp number. */
 export const whatsappUrl = (): string => WHATSAPP_DEMO_URL;
 
-/** E.164-style phone for schema.org: "+91-9699626418". */
+/** E.164-style legal support phone for schema.org: "+91-9699626418". */
 export const schemaPhone = (): string => {
-  const d = whatsappDigits();
+  const d = BUSINESS.supportPhone.replace(/\D/g, "");
   return d.startsWith("91") ? `+91-${d.slice(2)}` : `+${d}`;
 };
 
