@@ -1,4 +1,4 @@
-// Runs one Kakaji turn for an inbound WhatsApp message on FolloUp's own
+// Runs one Kaka turn for an inbound WhatsApp message on FolloUp's own
 // number: load the saved state, work out the replies, send them (or, in
 // mock mode, only record them), save the state and act on side effects.
 // Called from the WhatsApp webhook in place of the normal AI auto-reply,
@@ -79,7 +79,7 @@ function leadNote(effect: Extract<KakaEffect, { type: 'lead' }>): string {
   const shop = effect.businessText ?? effect.business ?? 'not given'
   const wants = l.intent === 'call' ? `a call${l.callSlot ? ` (${l.callSlot})` : ''}` : 'to start onboarding'
   return [
-    'Kakaji lead from the WhatsApp demo',
+    'Kaka lead from the WhatsApp demo',
     `Name: ${l.name ?? '-'}`,
     `Shop type: ${shop}`,
     `City: ${l.city ?? '-'}`,
@@ -111,13 +111,13 @@ async function applyEffects(db: SupabaseClient, args: KakaInboundArgs, effects: 
       } else if (effect.type === 'handoff') {
         const reason = {
           asked_for_person: 'The shop owner asked to talk to a person.',
-          call_requested: 'The shop owner booked a call. See the Kakaji lead note.',
-          too_many_turns: 'Long conversation today; Kakaji passed it to the team.',
-          unsure: 'Kakaji could not answer a question.',
+          call_requested: 'The shop owner booked a call. See the Kaka lead note.',
+          too_many_turns: 'Long conversation today; Kaka passed it to the team.',
+          unsure: 'Kaka could not answer a question.',
         }[effect.reason]
         await db
           .from('conversations')
-          .update({ ai_handoff_summary: `Kakaji: ${reason}` })
+          .update({ ai_handoff_summary: `Kaka: ${reason}` })
           .eq('id', args.conversationId)
           .eq('account_id', args.accountId)
       } else if (effect.type === 'opt_out' || effect.type === 'opt_in') {

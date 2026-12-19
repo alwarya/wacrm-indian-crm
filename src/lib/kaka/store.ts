@@ -1,4 +1,4 @@
-// Saved Kakaji conversation state, one row per account + contact in
+// Saved Kaka conversation state, one row per account + contact in
 // kaka_sessions (migration 085). Service role only.
 
 import type { SupabaseClient } from '@supabase/supabase-js'

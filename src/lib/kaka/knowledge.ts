@@ -1,14 +1,14 @@
 // ============================================================
-// Kaka's knowledge config — the ONE place for every fact Kakaji may
+// Kaka's knowledge config — the ONE place for every fact Kaka may
 // tell a shop owner on FolloUp's own WhatsApp number: prices, offers,
 // referral terms, features and limits.
 //
 // Rules for editing:
-//   - Kakaji never states a price, discount, offer or feature that is
+//   - Kaka never states a price, discount, offer or feature that is
 //     not written here. The reply guard (guardrails.ts) blocks any
 //     rupee amount in an AI answer that this file does not contain.
 //   - A fact that still needs the owner's confirmation is left out or
-//     set to null. Kakaji then says he will confirm and offers a human.
+//     set to null. Kaka then says he will confirm and offers a human.
 //   - Change prices here only. Copy (copy.ts) and the system prompt
 //     (system-prompt.ts) read them from this file.
 // ============================================================
@@ -32,8 +32,9 @@ export interface KakaKnowledge {
   /** Bump when facts change, so old sessions can be told prices changed. */
   version: string
   persona: {
-    /** Name Kaka introduces himself with (matches the /kakaji page). */
+    /** Name Kaka introduces himself with, in English letters and in Devanagari. */
     name: string
+    nameDevanagari: string
     brand: string
     website: string
     signupUrl: string
@@ -75,7 +76,8 @@ export interface KakaKnowledge {
 export const KAKA_KNOWLEDGE: KakaKnowledge = {
   version: '2026-12-19',
   persona: {
-    name: 'Kakaji',
+    name: 'Kaka',
+    nameDevanagari: 'काका',
     brand: 'FolloUp',
     website: 'https://folloup.in',
     signupUrl: 'https://folloup.in/signup',
@@ -135,7 +137,7 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     { id: 'gap', fact: 'FolloUp keeps a 24-hour gap between broadcasts to the same customer.' },
   ],
   demo: [
-    { id: 'how', fact: 'On this chat Kakaji shows a sample customer enquiry for the owner\'s type of shop and how it would be answered.' },
+    { id: 'how', fact: 'On this chat Kaka shows a sample customer enquiry for the owner\'s type of shop and how it would be answered.' },
     { id: 'real_account', fact: 'For a live trial on the shop\'s own number, the owner signs up and connects their WhatsApp number.' },
   ],
   onboarding: {

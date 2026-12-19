@@ -1100,7 +1100,7 @@ async function processMessage(
     aiInboundText = inboundText || '[image]'
   }
   if (kakaHandlesAccount(accountId)) {
-    // FolloUp's own demo number: Kakaji's click-first journey answers
+    // FolloUp's own demo number: Kaka's click-first journey answers
     // instead of the shop AI auto-reply (so no proforma path), and it
     // handles button / list taps too. Off unless KAKA_MODE and
     // KAKA_ACCOUNT_ID are set; see src/lib/kaka/mode.ts.

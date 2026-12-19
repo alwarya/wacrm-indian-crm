@@ -63,12 +63,12 @@ function ids(m: OutMessage | undefined): string[] {
 const TO_MENU: KakaInput[] = [say('Hi'), tap('k1:lang:hl'), tap('k1:biz:kirana')]
 
 describe('welcome and language', () => {
-  it('greets with Kakaji and a language list on the first message', async () => {
+  it('greets with Kaka and a language list on the first message', async () => {
     const { last, state } = await run([say('Hi')])
     expect(last.messages).toHaveLength(1)
     const m = last.messages[0]
     expect(m.kind).toBe('list')
-    expect(m.body).toContain('Kakaji')
+    expect(m.body).toContain('Kaka')
     expect(ids(m)).toEqual(['k1:lang:en', 'k1:lang:hi', 'k1:lang:hl', 'k1:lang:mr'])
     expect(state.step).toBe('lang')
   })
@@ -242,7 +242,7 @@ describe('human handoff', () => {
     // The first follow-up ("ok") always gets one holding reply…
     expect(turns[4].messages).toHaveLength(1)
     expect(bodies(turns[4])).toMatch(/team tak pahunch/)
-    // …then Kakaji stays quiet for the rest of the window.
+    // …then Kaka stays quiet for the rest of the window.
     expect(turns[5].messages).toHaveLength(0)
   })
 
@@ -254,7 +254,7 @@ describe('human handoff', () => {
     expect(r.messages[0].body).toMatch(/team/i)
   })
 
-  it('comes back to Kakaji when the owner types menu', async () => {
+  it('comes back to Kaka when the owner types menu', async () => {
     const { last, state } = await run([...TO_MENU, say('mujhe insaan se baat karni hai'), say('menu')])
     expect(state.mode).toBe('bot')
     expect(ids(last.messages[0])).toEqual(['k1:go:demo', 'k1:go:offer', 'k1:nav:human'])

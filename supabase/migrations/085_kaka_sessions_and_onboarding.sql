@@ -1,11 +1,11 @@
 -- ============================================================
--- 085: Kakaji demo conversations + new-user onboarding progress
+-- 085: Kaka demo conversations + new-user onboarding progress
 -- ============================================================
--- 1. kaka_sessions: the saved state of Kakaji's click-first WhatsApp
+-- 1. kaka_sessions: the saved state of Kaka's click-first WhatsApp
 --    journey on FolloUp's own number (src/lib/kaka). One row per
 --    account + contact. Written only by the webhook with the service
 --    role. Account members can read their own rows (to see leads and,
---    in mock mode, what Kakaji would have sent).
+--    in mock mode, what Kaka would have sent).
 -- 2. account_onboarding: the new-user setup journey (/onboarding).
 --    One row per account, saved after every step so the owner can stop
 --    and continue later. Admins and owners read and write their own row.
@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS public.kaka_sessions (
   step         TEXT,
   lead         JSONB,
   lead_at      TIMESTAMPTZ,
-  -- Mock mode only: the replies Kakaji would have sent (last 40).
+  -- Mock mode only: the replies Kaka would have sent (last 40).
   mock_outbox  JSONB,
   created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at   TIMESTAMPTZ NOT NULL DEFAULT now(),

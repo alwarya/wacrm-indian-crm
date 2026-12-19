@@ -1,4 +1,4 @@
-// Kakaji's system prompt, built from knowledge.ts so the AI only ever
+// Kaka's system prompt, built from knowledge.ts so the AI only ever
 // sees the facts in that one file. Used for questions that the fixed
 // topic answers (copy.ts) do not cover.
 
@@ -71,7 +71,7 @@ function factsBlock(k: KakaKnowledge): string {
 
 /**
  * The full system prompt for one reply. `lang` is the language the owner
- * is writing in; Kakaji answers in the same one.
+ * is writing in; Kaka answers in the same one.
  */
 export function buildKakaSystemPrompt(lang: KakaLang, k: KakaKnowledge = KAKA_KNOWLEDGE): string {
   return [

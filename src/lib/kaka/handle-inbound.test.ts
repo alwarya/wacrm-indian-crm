@@ -22,7 +22,7 @@ import { handleKakaInbound } from './handle-inbound'
 
 type Row = Record<string, unknown>
 
-/** Just enough of the Supabase client for the Kakaji handler. */
+/** Just enough of the Supabase client for the Kaka handler. */
 function fakeDb() {
   const sessions = new Map<string, Row>()
   const ops: Array<{ table: string; op: string; values?: Row }> = []

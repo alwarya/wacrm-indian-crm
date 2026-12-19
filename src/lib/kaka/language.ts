@@ -1,6 +1,6 @@
-// Which language Kakaji replies in. The shop owner picks one on the
+// Which language Kaka replies in. The shop owner picks one on the
 // first message; after that, how they write wins: if they switch to
-// Marathi, Kakaji switches too. Short or unclear text ("ok", "1",
+// Marathi, Kaka switches too. Short or unclear text ("ok", "1",
 // "hi") never changes the language.
 
 export type KakaLang = 'en' | 'hi' | 'hl' | 'mr'

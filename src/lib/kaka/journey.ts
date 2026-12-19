@@ -1,5 +1,5 @@
 // ============================================================
-// Kakaji's click-first WhatsApp journey: a pure state machine.
+// Kaka's click-first WhatsApp journey: a pure state machine.
 //
 // `nextTurn(state, input, deps)` takes the saved conversation state and
 // one inbound event (a button / list tap, or typed text) and returns
@@ -114,7 +114,7 @@ export interface KakaState {
   /** What the owner typed when their shop type was not on the list. */
   businessText: string | null
   lead: KakaLead
-  /** bot: Kakaji answers. human: a person has the chat. stopped: owner typed STOP. */
+  /** bot: Kaka answers. human: a person has the chat. stopped: owner typed STOP. */
   mode: 'bot' | 'human' | 'stopped'
   lastHoldingAt: string | null
   updatedAt: string | null
@@ -170,11 +170,11 @@ export interface KakaDeps {
 
 /** Button ids carry a version so taps on buttons from an older journey are spotted. */
 export const ID_PREFIX = 'k1'
-/** After this long without a message, Kakaji asks whether to continue. */
+/** After this long without a message, Kaka asks whether to continue. */
 export const SESSION_TIMEOUT_MS = 24 * 60 * 60 * 1000
 /** While a person has the chat, at most one "your message is with the team" reply per window. */
 export const HOLDING_WINDOW_MS = 30 * 60 * 1000
-/** Messages from one owner in a day before Kakaji hands over to a person (stops loops). */
+/** Messages from one owner in a day before Kaka hands over to a person (stops loops). */
 export const MAX_TURNS_PER_DAY = 80
 
 export function initialState(): KakaState {
@@ -654,7 +654,7 @@ async function handleText(ctx: Ctx, text: string): Promise<void> {
   const { s } = ctx
   const t = norm(text)
 
-  // A photo, file or sticker with no words: Kakaji can't act on it here.
+  // A photo, file or sticker with no words: Kaka can't act on it here.
   if (/^\[(image|video|document|sticker|audio|location|contacts|message|unsupported)[^\]]*\]$/i.test(t)) {
     if (s.step === 'new') {
       s.step = 'lang'
@@ -799,7 +799,7 @@ export async function nextTurn(prev: KakaState, input: KakaInput, deps: KakaDeps
   const today = nowIso.slice(0, 10)
   const text = input.kind === 'text' ? input.text : ''
 
-  // Language: typed text that clearly reads as another language switches Kakaji.
+  // Language: typed text that clearly reads as another language switches Kaka.
   if (input.kind === 'text' && s.step !== 'ask_name' && s.step !== 'ask_city') {
     const detected = detectLanguage(text)
     if (detected && (s.lang == null || text.trim().split(/\s+/).length >= 3)) s.lang = detected
@@ -852,8 +852,8 @@ export async function nextTurn(prev: KakaState, input: KakaInput, deps: KakaDeps
     return finish()
   }
 
-  // A person has the chat: Kakaji stays quiet except "menu" (back to
-  // Kakaji) and one holding reply per window, so "ok?" or "kitna time?"
+  // A person has the chat: Kaka stays quiet except "menu" (back to
+  // Kaka) and one holding reply per window, so "ok?" or "kitna time?"
   // never goes unanswered.
   if (s.mode === 'human') {
     const backToBot =

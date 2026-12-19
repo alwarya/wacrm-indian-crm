@@ -93,7 +93,7 @@ export async function loadChecklist(
  * Side effects of a saved step on the rest of the app, all best-effort:
  *  - shop: the account name becomes the shop name
  *  - catalogue: priced items become products, only when the account has none yet
- *    (an item with no price is kept in onboarding only, so Kakaji never quotes ₹0)
+ *    (an item with no price is kept in onboarding only, so Kaka never quotes ₹0)
  */
 export async function applyStepToAccount(
   db: SupabaseClient,

@@ -1,4 +1,4 @@
-// Every line Kakaji sends on the click-first WhatsApp journey, in
+// Every line Kaka sends on the click-first WhatsApp journey, in
 // English (en), Hindi (hi), Hinglish (hl) and Marathi (mr).
 //
 // No price, discount or plan detail is typed here: they are read from
@@ -103,11 +103,12 @@ export const FOOTER: L = {
 
 export function welcome(k: KakaKnowledge = KAKA_KNOWLEDGE): L {
   const n = k.persona.name
+  const d = k.persona.nameDevanagari
   return {
     en: `Namaste! I'm ${n} from FolloUp 🙏\nI help shop owners reply to customers on WhatsApp, remember follow-ups and get payments on time.\n\nWhich language should we talk in?`,
-    hi: `नमस्ते! मैं ${n}, FolloUp से 🙏\nदुकान वालों के लिए WhatsApp पर ग्राहकों को जवाब देना, फॉलो-अप याद रखना और समय पर पेमेंट लेना आसान करता हूँ।\n\nकिस भाषा में बात करें?`,
+    hi: `नमस्ते! मैं ${d}, FolloUp से 🙏\nदुकान वालों के लिए WhatsApp पर ग्राहकों को जवाब देना, फॉलो-अप याद रखना और समय पर पेमेंट लेना आसान करता हूँ।\n\nकिस भाषा में बात करें?`,
     hl: `Namaste! Main ${n}, FolloUp se 🙏\nDukaan walon ke liye WhatsApp par customers ko jawab dena, follow-up yaad rakhna aur time par payment lena aasaan karta hoon.\n\nKis bhasha mein baat karein?`,
-    mr: `नमस्कार! मी ${n}, FolloUp कडून 🙏\nदुकानदारांसाठी WhatsApp वर ग्राहकांना उत्तर देणं, फॉलो-अप लक्षात ठेवणं आणि वेळेवर पेमेंट मिळवणं सोपं करतो.\n\nकोणत्या भाषेत बोलूया?`,
+    mr: `नमस्कार! मी ${d}, FolloUp कडून 🙏\nदुकानदारांसाठी WhatsApp वर ग्राहकांना उत्तर देणं, फॉलो-अप लक्षात ठेवणं आणि वेळेवर पेमेंट मिळवणं सोपं करतो.\n\nकोणत्या भाषेत बोलूया?`,
   }
 }
 
@@ -229,7 +230,7 @@ export function referralLine(k: KakaKnowledge, lang: KakaLang): string {
   }[lang]
 }
 
-/** What Kakaji still has to confirm about pricing, from the null fields in knowledge.ts. */
+/** What Kaka still has to confirm about pricing, from the null fields in knowledge.ts. */
 function confirmLine(k: KakaKnowledge, lang: KakaLang): string | null {
   const open =
     Object.values(k.pricing.planInclusions).some((v) => v == null) ||

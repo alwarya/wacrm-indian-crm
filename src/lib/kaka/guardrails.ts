@@ -1,5 +1,5 @@
-// Guardrails for Kakaji: commands the owner can type at any time
-// (stop, start, menu, back, human, language), topics Kakaji must not
+// Guardrails for Kaka: commands the owner can type at any time
+// (stop, start, menu, back, human, language), topics Kaka must not
 // advise on, and a check on every AI-written answer so it can never
 // state a price, discount or promise that is not in knowledge.ts.
 

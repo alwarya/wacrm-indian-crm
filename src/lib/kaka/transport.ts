@@ -1,4 +1,4 @@
-// How Kakaji's replies leave the server. The mock transport records
+// How Kaka's replies leave the server. The mock transport records
 // them and sends nothing; the live one uses the same official Cloud API
 // senders as Flows (they also save each message to the inbox as a bot
 // message).

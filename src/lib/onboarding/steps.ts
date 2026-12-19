@@ -18,7 +18,7 @@ export type BusinessType = (typeof BUSINESS_TYPES)[number]
 export const UI_LANGS = ['en', 'hi', 'mr'] as const
 export type UiLang = (typeof UI_LANGS)[number]
 
-/** Language Kakaji uses with the shop's customers. */
+/** Language Kaka uses with the shop's customers. */
 export const REPLY_LANGS = ['en', 'hi', 'hl', 'mr'] as const
 export type ReplyLang = (typeof REPLY_LANGS)[number]
 
