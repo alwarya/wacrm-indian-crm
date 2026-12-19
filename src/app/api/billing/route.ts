@@ -24,9 +24,12 @@ export interface BillingSummary {
   planExpiresAt: string | null
   /** End of the Pro trial while it's running (and no paid plan); else null. */
   trialEndsAt: string | null
+  /** Trial chats left (the welcome credits); only meaningful when not paid. */
   creditBalance: number
   /** False in Demo Mode (no billing data): hide balance warnings. */
   metered: boolean
+  /** On Dukaan or Badi Dukaan (not the trial): no per-chat counting at all. */
+  paid: boolean
   /** Whether a payment gateway (PhonePe or Razorpay) is configured, i.e. buttons can take payment. */
   paymentsEnabled: boolean
   payments: PaymentRow[]
@@ -38,6 +41,7 @@ const EMPTY: BillingSummary = {
   trialEndsAt: null,
   creditBalance: 0,
   metered: false,
+  paid: false,
   paymentsEnabled: false,
   payments: [],
 }
@@ -69,7 +73,9 @@ export async function GET() {
       planExpiresAt: paid === 'starter' ? null : ((acct.data?.plan_expires_at as string | null) ?? null),
       trialEndsAt: onTrial ? ((acct.data?.trial_ends_at as string | null) ?? null) : null,
       creditBalance: balance.error ? 0 : Number(balance.data ?? 0),
-      metered: !balance.error,
+      // Paid plans have no per-chat charge, so nothing is metered for them.
+      metered: !balance.error && paid === 'starter',
+      paid: paid !== 'starter',
       paymentsEnabled: activeGateway() !== null,
       payments: (payments.error ? [] : (payments.data ?? [])).map((p) => ({
         id: p.id as string,

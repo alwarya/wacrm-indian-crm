@@ -9,7 +9,7 @@ Code: `src/lib/kaka/`
 
 | File | What it holds |
 | --- | --- |
-| `knowledge.ts` | Kaka's facts: features and limits here; prices, referral and pending facts from `src/lib/pricing/config.ts`. |
+| `knowledge.ts` | Kaka's facts: features and limits here; prices, plan features, GST, charges, referral and support hours from `src/lib/pricing/config.ts`. |
 | `preflight.ts` | Double-reply and setup checks (`/api/kaka/preflight`). |
 | `system-prompt.ts` | Kaka's AI prompt, built from `knowledge.ts` only. |
 | `guardrails.ts` | STOP/START/menu/back/human/language commands, tax-legal check, and the reply guard that blocks any rupee amount, discount or "never banned" promise not in the config. |
@@ -42,9 +42,10 @@ is on, so a customer never gets two replies.
 In mock mode nothing is sent at all, and the normal shop AI auto-reply is also off
 for this account, so reply to real customers by hand while testing.
 
-Prices and pending facts (GST, plan features, message charges, referral payout,
-support hours) come from `src/lib/pricing/config.ts`, shared with the landing page
-data and checkout. A blank fact keeps Kaka in "I'll confirm" mode for that topic.
+Prices, plan features, GST, message charges, referral and support hours come from
+`src/lib/pricing/config.ts`, shared with the landing page data, checkout and the
+referral page. A plan feature marked `live: false` (and the referral payout while
+`REFERRAL_LIVE.cashPayout` is false) keeps Kaka in "I'll confirm" mode for that item.
 Typed questions use the account's own AI provider key (AI Agents); without one,
 Kaka answers from the fixed topics and offers a person for anything else.
 The webhook URL, the phone number and Meta settings do not change.
@@ -60,8 +61,8 @@ Owner's first message
          ├─ See live demo → sample customer enquiry for their shop type
          │    (retail / fashion / salon-clinic / food) + what lands in FolloUp
          │    [See the offer] [Main menu] [Talk to a person]
-         ├─ Pricing / See the offer → plans + yearly saving + referral
-         │    + "I'll confirm inclusions, GST and message charges"
+         ├─ Pricing / See the offer → plans + GST + what each plan includes
+         │    + message charges + referral + "not ready yet, I'll confirm: ..."
          │    [Start onboarding] [Book a call] [Ask a question]
          │    ├─ Ask a question → topic list (What FolloUp does, Price, Referral,
          │    │    Ban safety, Payment reminders, Follow-ups, Catalogue,

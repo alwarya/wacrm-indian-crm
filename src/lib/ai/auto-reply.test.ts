@@ -181,7 +181,7 @@ beforeEach(() => {
   h.state.handoffMessage = null
   h.state.contactLanguage = null
   h.loadAiConfig.mockResolvedValue(aiConfig())
-  h.creditStatus.mockResolvedValue({ plan: 'pro', balance: 100, outOfCredits: false })
+  h.creditStatus.mockResolvedValue({ plan: 'pro', balance: 100, outOfCredits: false, paid: false })
   h.buildConversationContext.mockResolvedValue([{ role: 'user', content: 'hi' }])
   h.retrieveKnowledge.mockResolvedValue([])
   h.generateReply.mockResolvedValue({ text: 'Hello!', handoff: false })
@@ -228,7 +228,7 @@ describe('dispatchInboundToAiReply — eligibility gates', () => {
   })
 
   it('pauses at a zero credit balance', async () => {
-    h.creditStatus.mockResolvedValue({ plan: 'starter', balance: 0, outOfCredits: true })
+    h.creditStatus.mockResolvedValue({ plan: 'starter', balance: 0, outOfCredits: true, paid: false })
     await dispatchInboundToAiReply(ARGS)
     expect(h.generateReply).not.toHaveBeenCalled()
     expect(h.engineSendText).not.toHaveBeenCalled()

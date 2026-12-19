@@ -83,8 +83,8 @@
     "language": "Idioma",
     "status": {
       "group": "Estado de la cuenta",
-      "credits": "Créditos",
-      "creditsTitle": "Créditos de conversación restantes. Toca para recargar.",
+      "credits": "Chats de prueba",
+      "creditsTitle": "Chats de prueba restantes. Toca para ver planes.",
       "apiStatus": "WhatsApp",
       "connected": "Conectado",
       "notConnected": "No conectado",
@@ -402,8 +402,8 @@
       "heading": "Recursos",
       "comingSoon": "Próximamente",
       "credits": {
-        "title": "Créditos de conversación",
-        "desc": "Los planes incluyen créditos de conversación. Cada crédito extra cuesta ₹{price}.",
+        "title": "Planes",
+        "desc": "Sin cargo por chat. Dukaan {dukaan} + GST, Badi Dukaan {badi} + GST al mes.",
         "cta": "Ver planes"
       },
       "tutorials": {
@@ -422,8 +422,8 @@
         "cta": "Obtener mi código"
       },
       "feedback": {
-        "title": "Opiniones y créditos",
-        "desc": "Cuéntanos qué mejorar. Los comentarios útiles pueden darte créditos.",
+        "title": "Comentarios",
+        "desc": "Dinos qué mejorar.",
         "cta": "Dar opinión"
       }
     }
@@ -2720,7 +2720,7 @@
           "sent": "Respuesta enviada.",
           "holding_sent": "Pasado a tu equipo; el cliente recibió una respuesta de espera.",
           "proforma_sent": "Se envió un PDF proforma (presupuesto) con tu lista de productos.",
-          "out_of_credits": "En pausa: sin créditos de conversación. Recarga en Facturación."
+          "out_of_credits": "En pausa: chats de prueba agotados. Elige un plan en Facturación."
         }
       },
       "contextEmptyHint": "Añade tu horario, productos y precios para que la IA pueda responder preguntas.",
@@ -3515,7 +3515,7 @@
       "templateNameRequired": "El nombre de la plantilla es obligatorio",
       "templateMalformed": "El registro local de la plantilla está dañado: usa \"Sincronizar desde Meta\" en Configuración para repararlo antes de enviar la difusión.",
       "invalidPhoneFormat": "Formato de número de teléfono no válido",
-      "outOfCredits": "Te quedaste sin créditos de conversación. Recarga en Facturación para enviar difusiones."
+      "outOfCredits": "Se agotaron tus chats de prueba. Elige un plan en Facturación para enviar difusiones."
     },
     "whatsappConfig": {
       "fetchFailed": "Error al obtener la configuración",
@@ -3702,16 +3702,16 @@
   "Invite": {
     "title": "Invita y gana",
     "codeTitle": "Tu código de referido",
-    "codeDesc": "Recibe un {percent}% en créditos del primer pago de cada negocio que se una con tu código (unos {example} con un mes de Pro)",
+    "codeDesc": "Gana {amount} por cada tienda que se una con tu código y haga su primer pago (hasta {yearly} si paga el año)",
     "copyCode": "Copiar código",
     "copyLink": "Copiar enlace",
     "shareWhatsApp": "Compartir en WhatsApp",
     "shareText": "Gestiona tu negocio en WhatsApp con FolloUp: {link}",
     "copied": "Copiado",
     "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo manualmente.",
-    "walletTitle": "Billetera",
-    "walletLabel": "Saldo de créditos",
-    "walletNote": "Los créditos por referidos se suman a tu saldo automáticamente. Podrás usarlos en conversaciones de WhatsApp cuando lleguen los planes de pago.",
+    "walletTitle": "Tus ganancias",
+    "walletLabel": "Ganado por referidos",
+    "walletNote": "Se paga en tu cuenta bancaria o UPI el día {day} del mes siguiente. Mínimo {min}; un saldo menor pasa al mes siguiente.",
     "statReferred": "Referidos",
     "statPaid": "Pagaron",
     "statConversion": "Conversión",
@@ -3728,8 +3728,8 @@
     "empty": "Aún no hay referidos. ¡Comparte tu código para empezar!",
     "howTitle": "Cómo funciona",
     "how1": "Comparte tu código o enlace de referido con otros negocios",
-    "how2": "Cuando ese negocio hace su primer pago, recibes el {percent}% en créditos. Un mes de Pro a {price} te da {example}",
-    "how3": "Los créditos se suman a tu saldo en cuanto se completa ese pago. 1 crédito = {price}.",
+    "how2": "Cuando esa tienda hace su primer pago mensual, recibes {amount}. Si paga el año por adelantado, hasta {yearly}.",
+    "how3": "Pagamos en tu cuenta bancaria o UPI el día {day} del mes siguiente. El mínimo es {min}; por debajo, pasa al mes siguiente.",
     "walletProgress": "Parte de referidos que pagaron",
     "credits": "{credits} créditos",
     "worth": "equivalen a {amount}",
@@ -3743,18 +3743,22 @@
     "adjustment": "Ajuste",
     "emptyRewards": "Aún no hay recompensas. Recibes el {percent}% del primer pago de cada negocio referido en créditos.",
     "emptyActivity": "Aún no hay movimientos en la billetera.",
-    "awaitingPayment": "Falta el primer pago"
+    "awaitingPayment": "Falta el primer pago",
+    "walletNoteSoon": "Los pagos van a tu cuenta bancaria o UPI el día {day} del mes siguiente, mínimo {min}. La configuración de pagos llega pronto; tus ganancias se guardan hasta entonces.",
+    "upTo": "hasta {amount}",
+    "paidStatus": "Pagó",
+    "how4": "Sin cargos ocultos. Si el pago de esa tienda se reembolsa o revierte, también se revierte la recompensa de esa tienda."
   },
   "Billing": {
     "title": "Facturación",
     "checkMeta": "Revisa tu factura de Meta",
     "recharge": "Recargar créditos",
     "soon": "Próximamente",
-    "previewNote": "El pago en línea aún no está activado. Meta te cobra directamente los cargos de conversaciones de WhatsApp.",
+    "previewNote": "El pago en línea aún no está activo. Meta cobra directamente sus cargos de plantillas o marketing, si los hay.",
     "currentPlan": "Plan actual",
     "active": "Activo",
     "pricing": "Precios",
-    "perCredit": "{price} por crédito de conversación",
+    "perCredit": "Sin cargo por chat de FolloUp",
     "metaVaries": "Los cargos de la API de Meta varían según el uso",
     "tab": {
       "choose": "Elegir plan",
@@ -3769,25 +3773,25 @@
       "quarterly": "Trimestral",
       "yearly": "Anual"
     },
-    "cycleNote": "Los planes trimestral y anual se facturan por adelantado por todo el periodo.",
-    "yearlySaving": "2 meses gratis",
+    "cycleNote": "El anual es el precio de 12 meses, pagado por adelantado. Precios sin GST.",
+    "yearlySaving": "12 meses por adelantado",
     "current": "Actual",
     "plan": {
       "starter": {
-        "name": "Starter",
-        "tagline": "Empieza gratis"
+        "name": "Free",
+        "tagline": "Prueba gratis de 15 días"
       },
       "pro": {
-        "name": "Pro",
-        "tagline": "Para negocios en crecimiento"
+        "name": "Dukaan",
+        "tagline": "Para dueños de una tienda"
       },
       "enterprise": {
-        "name": "Enterprise",
-        "tagline": "Para equipos a gran escala"
+        "name": "Badi Dukaan",
+        "tagline": "Para tiendas y negocios más grandes"
       }
     },
     "free": "Gratis",
-    "perConversation": "{price} por conversación + cargos de la API de Meta",
+    "perConversation": "Sin cargo por chat de FolloUp",
     "unlimited": "Mensajería ilimitada",
     "included": "Qué incluye",
     "feat1": "Bandeja compartida para todo tu equipo",
@@ -3828,9 +3832,23 @@
     "colAmount": "Importe",
     "colReference": "ID de pago",
     "receiptNote": "Descarga la factura de cualquier pago. También recibirás un recibo por correo.",
-    "trialUntil": "Prueba Pro · termina el {date}",
+    "trialUntil": "Prueba gratis · termina el {date}",
     "trial": "Prueba",
-    "invoicePdf": "Factura PDF"
+    "invoicePdf": "Factura PDF",
+    "noPerChat": "Sin cargo por chat de FolloUp",
+    "metaAtCost": "Cargos de Meta por plantillas o marketing, si los hay, al costo real",
+    "gstExtra": "Los precios no incluyen GST; el GST es aparte",
+    "plusGst": " + GST",
+    "trialChatsLeft": "Chats de prueba restantes",
+    "trialChatsNote": "Tu prueba gratis incluye hasta {count} chats con clientes",
+    "chatsThisMonth": "Chats este mes",
+    "comingSoon": "próximamente",
+    "summaryTitle": "Revisa antes de pagar",
+    "summaryPrice": "Precio del plan",
+    "summaryGst": "GST ({rate}%)",
+    "summaryGstNone": "GST (aún no se cobra)",
+    "summaryTotal": "Total a pagar",
+    "summaryNote": "Pagas exactamente este importe; no se añade nada después. Recibes una factura."
   },
   "Role": {
     "title": "Rol",
@@ -3894,7 +3912,7 @@
   },
   "PlanGate": {
     "banner": {
-      "text": "Estás en el plan gratuito. Añade créditos o mejora tu plan para enviar más mensajes.",
+      "text": "Estás en la prueba Free. Elige Dukaan o Badi Dukaan para seguir después.",
       "cta": "Ver planes",
       "dismiss": "Cerrar"
     },
@@ -4079,17 +4097,17 @@
     },
     "pricing": {
       "title": "Precios del CRM de WhatsApp para negocios indios",
-      "subtitle": "Empieza gratis. Mejora cuando tu equipo lo necesite. Precios en INR, con impuestos incluidos.",
+      "subtitle": "Empieza con una prueba gratis. Precios en INR, más GST. Sin cuota de instalación; cancela cuando quieras.",
       "creditsTitle": "Créditos de conversación",
       "creditsDesc": "Recarga cuando quieras. 1 crédito = {price}. Los créditos se suman en cuanto el pago se completa.",
-      "note1": "Los planes se pagan por adelantado por 1, 3 o 12 meses y nunca se renuevan automáticamente.",
-      "note2": "Meta cobra directamente los cargos de conversaciones de WhatsApp.",
+      "note1": "Los planes se pagan por adelantado por 1 o 12 meses y nunca se renuevan solos. El pago muestra el GST antes de pagar.",
+      "note2": "Sin cuota de instalación. Cancela cuando quieras; tu plan sigue hasta el final del periodo pagado.",
       "note3": "Paga de forma segura con UPI, tarjeta, banca en línea o billetera.",
       "refundLink": "Lee nuestra política de reembolsos y cancelación",
       "recommended": "Recomendado",
       "members": "{count, plural, one {# miembro del equipo} other {Hasta # miembros del equipo}}",
       "unlimitedMembers": "Miembros del equipo ilimitados",
-      "ctaFree": "Empieza gratis",
+      "ctaFree": "Empezar prueba de {days} días",
       "ctaTrial": "Prueba Pro gratis {days} días",
       "ctaPlan": "Elegir {plan}",
       "everyPlan": "Todos los planes incluyen",
@@ -4098,7 +4116,16 @@
       "youSave": "Ahorras {amount}",
       "glanceTitle": "Todos los precios de un vistazo",
       "glancePlan": "Plan",
-      "months": "{count, plural, one {# mes} other {# meses}}"
+      "months": "{count, plural, one {# mes} other {# meses}}",
+      "note4": "Kaka responde {kaka}. Nuestro equipo responde {hours}.",
+      "chargesTitle": "Cargos por mensajes y GST",
+      "charges1": "Sin cargo por chat de FolloUp.",
+      "charges2": "Las respuestas de Kaka dentro de la ventana de 24 horas del cliente están incluidas en tu plan.",
+      "charges3": "Los cargos de Meta por mensajes de plantilla o marketing, si los hay, son aparte al costo real. FolloUp no añade margen.",
+      "charges4": "El GST es aparte. Se muestra antes de pagar y recibes una factura.",
+      "freeTrial": "Prueba gratis de {days} días. Sin tarjeta.",
+      "payYearly": "Paga {total} + GST una vez por 12 meses.",
+      "payMonthly": "Mensual por adelantado. Sin renovación automática."
     },
     "footer": {
       "phone": "Teléfono",
@@ -4196,7 +4223,7 @@
     "pricing": {
       "title": "Precios sencillos en rupias",
       "subtitle": "Empieza gratis. Mejora el plan cuando tu equipo necesite más.",
-      "trial": "{days} días de prueba gratis de Pro",
+      "trial": "Prueba gratis de {days} días",
       "cta": "Ver todos los precios"
     },
     "faq": {
@@ -4211,7 +4238,7 @@
       },
       "free": {
         "q": "¿Hay un plan gratis?",
-        "a": "Sí. El plan Starter es gratis para hasta 2 miembros del equipo, y Pro tiene {days} días de prueba gratis. Meta cobra directamente las tarifas de conversación de WhatsApp."
+        "a": "Sí. El plan Free es una prueba de {days} días sin tarjeta. Los cargos de Meta por plantillas o marketing, si los hay, son aparte al costo."
       },
       "languages": {
         "q": "¿En qué idiomas funciona FolloUp?",
@@ -4373,9 +4400,9 @@
     }
   },
   "LowCredits": {
-    "low": "Saldo bajo: quedan {count} créditos. Las difusiones y respuestas de IA se pausan en 0.",
-    "empty": "Te quedaste sin créditos. Las difusiones y respuestas automáticas de IA están en pausa; aún puedes responder a mano.",
-    "cta": "Recargar"
+    "low": "Chats de prueba restantes: {count}. Las difusiones y respuestas automáticas se pausan en 0.",
+    "empty": "Se agotaron tus chats de prueba. Difusiones y respuestas automáticas en pausa; puedes responder a mano. Elige un plan para seguir.",
+    "cta": "Ver planes"
   },
   "Seo": {
     "home": {
@@ -4387,8 +4414,8 @@
       "description": "Bandeja compartida, seguimiento de leads, difusiones, respuestas con IA, facturas GST y automatizaciones para pequeños negocios, en la API oficial de WhatsApp Business."
     },
     "pricing": {
-      "title": "Precios del CRM de WhatsApp en India, empieza gratis | FolloUp",
-      "description": "Precios de FolloUp en rupias: plan Starter gratis, Pro por {pro} al mes con {days} días de prueba gratis y Enterprise con mensajes ilimitados. Sin renovación automática."
+      "title": "Precios de WhatsApp CRM en India, prueba gratis | FolloUp",
+      "description": "Precios de FolloUp WhatsApp CRM en INR: prueba gratis de {days} días, Dukaan a {dukaan} + GST al mes, Badi Dukaan a {badi} + GST al mes. Sin cuota de instalación, sin cargo por chat, sin renovación automática."
     },
     "contact": {
       "title": "Contacta con FolloUp, CRM de WhatsApp en Nagpur | FolloUp",
@@ -4407,7 +4434,7 @@
     },
     "kakaji": {
       "title": "Kaka — Kaka AI & Kaka Wala App for Indian Shops | FolloUp",
-      "description": "Meet Kakaji by FolloUp (Kaka AI, the Kaka wala app for WhatsApp). Kaka replies to customers, sends follow-up reminders, and helps run your shop."
+      "description": "Meet Kaka by FolloUp (Kaka AI, the Kaka wala app for WhatsApp). Kaka replies to customers, sends follow-up reminders, and helps run your shop."
     }
   },
   "Features": {
@@ -4527,7 +4554,7 @@
     "nextLesson": "Next Lesson",
     "bottom": {
       "headline": "Learned it? Now apply it in your shop.",
-      "copy": "FolloUp ₹499/month flat. Meta's money goes directly to Meta. No per-message extra charge.",
+      "copy": "FolloUp ₹499/mes + GST, tarifa fija. Sin cargo por chat de FolloUp. Los cargos de Meta, si los hay, al costo real.",
       "cta": "Get a demo on WhatsApp"
     },
     "lessons": {
@@ -4680,7 +4707,7 @@
     "send": "Send message",
     "learnSkillup": "Learn on SkillUp",
     "whatsappDemo": "WhatsApp demo",
-    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds, send payment reminders, and keep every order in one place. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
+    "replyGeneric": "Shabash! With FolloUp on the official WhatsApp API, I reply to your customers in seconds, remember every follow-up, and keep every order in one place. Check SkillUp to learn free or tap WhatsApp demo to see me in action.",
     "chips": {
       "kirana": "Kirana store",
       "boutique": "Boutique",
@@ -4689,10 +4716,10 @@
     }
   },
   "KakajiPage": {
-    "heading": "Kaka",
+    "heading": "Meet Kakaji, your trusted AI assistant for everything",
     "byLine": "by FolloUp",
     "subtitle": "Your trusted shop helper on Official WhatsApp API.",
-    "intro": "Kaka answers customer enquiries day and night, remembers every follow-up, and sends polite payment reminders—so you never lose a customer while running your shop.",
+    "intro": "Kaka answers customer enquiries day and night and remembers every follow-up, so you never lose a customer while running your shop.",
     "whatsappCta": "Get a demo on WhatsApp",
     "skillupCta": "Learn free on SkillUp",
     "dutiesHeading": "How Kaka helps your shop every day",

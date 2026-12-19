@@ -13,7 +13,8 @@ import { KAKA_KNOWLEDGE, allowedRupeeAmounts } from './knowledge'
 
 describe('checkReply', () => {
   it('passes prices that are in the knowledge config', () => {
-    expect(checkReply('Dukaan plan ₹499 mahina, ya ₹4,990 saal.').ok).toBe(true)
+    expect(checkReply('Dukaan plan ₹499 + GST mahina, ya ₹5,988 + GST saal.').ok).toBe(true)
+    expect(checkReply('Dukaan plan ₹4,990 saal.').ok).toBe(false)
     expect(checkReply('Badi Dukaan is Rs. 999 a month').ok).toBe(true)
   })
 

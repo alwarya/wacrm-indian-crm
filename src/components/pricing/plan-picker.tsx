@@ -3,30 +3,31 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check } from "lucide-react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 
-import { PAID_MONTHS, TERM_MONTHS, termPriceInr } from "@/lib/billing/catalogue";
-import { CREDIT_PRICE_INR, PLANS, TRIAL_DAYS, type BillingCycle } from "@/lib/billing/plans";
+import { TERM_MONTHS, termPriceInr } from "@/lib/billing/catalogue";
+import { CYCLES, PLANS, TRIAL_DAYS, type BillingCycle } from "@/lib/billing/plans";
+import { sitePlan, text3 } from "@/lib/pricing/config";
 import { cn } from "@/lib/utils";
 
-const CYCLES: ReadonlyArray<BillingCycle> = ["monthly", "quarterly", "yearly"];
 const PAID = PLANS.filter((p) => p.monthlyInr > 0);
 
 /**
- * Public plan cards with a 1 / 3 / 12 month switch. Used on /pricing
+ * Public plan cards with a monthly / yearly switch. Used on /pricing
  * ("full": features, sign-up buttons and an all-prices table) and on the
- * home page ("compact": prices only). Prices come from catalogue.ts, the
- * same numbers the checkout charges.
+ * home page ("compact": prices only). Prices and features come from
+ * src/lib/pricing/config.ts, the same numbers the checkout charges.
+ * Every price is before GST.
  */
 export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" }) {
   const t = useTranslations("Billing");
   const tl = useTranslations("Legal.pricing");
   const format = useFormatter();
+  const locale = useLocale();
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   const full = variant === "full";
 
   const inr = (n: number) => format.number(n, { style: "currency", currency: "INR", maximumFractionDigits: 0 });
-  const perCredit = format.number(CREDIT_PRICE_INR, { style: "currency", currency: "INR", minimumFractionDigits: 2 });
   const months = (n: number) => tl("months", { count: n });
 
   return (
@@ -41,7 +42,7 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
         <div
           role="radiogroup"
           aria-label={t("cycleLabel")}
-          className="grid w-full max-w-md grid-cols-3 gap-1 rounded-2xl bg-[#e6f2ed] p-1.5 dark:bg-muted"
+          className="grid w-full max-w-xs grid-cols-2 gap-1 rounded-2xl bg-[#e6f2ed] p-1.5 dark:bg-muted"
         >
           {CYCLES.map((c) => {
             const on = cycle === c;
@@ -61,11 +62,6 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
                 <span className={cn("text-xs", on ? "text-white/80 dark:text-primary-foreground/80" : "text-muted-foreground")}>
                   {months(TERM_MONTHS[c])}
                 </span>
-                {c === "yearly" ? (
-                  <span className="pointer-events-none absolute -top-2.5 right-1 rounded-full bg-amber-400 px-2 py-0.5 text-[11px] font-bold whitespace-nowrap text-amber-950 shadow-sm">
-                    {t("yearlySaving")}
-                  </span>
-                ) : null}
               </button>
             );
           })}
@@ -74,20 +70,10 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
 
       <ul className={cn("grid gap-4 md:grid-cols-3", full ? "md:gap-5" : "sm:grid-cols-3")}>
         {PLANS.map((plan) => {
+          const site = sitePlan(plan.id);
           const featured = plan.id === "pro";
           const free = plan.monthlyInr === 0;
           const total = termPriceInr(plan.monthlyInr, cycle);
-          const perMonth = Math.round(total / TERM_MONTHS[cycle]);
-          const saved = plan.monthlyInr * TERM_MONTHS[cycle] - total;
-          const name = t(`plan.${plan.id}.name`);
-          const lines = [
-            plan.maxMembers ? tl("members", { count: plan.maxMembers }) : tl("unlimitedMembers"),
-            plan.freeCredits
-              ? t(`freeCreditsPer.${cycle}`, { count: format.number(Math.round((plan.freeCredits / 12) * TERM_MONTHS[cycle])) })
-              : null,
-            plan.unlimited ? t("unlimited") : null,
-            t("perConversation", { price: perCredit }),
-          ].filter((l): l is string => Boolean(l));
 
           return (
             <li
@@ -103,38 +89,38 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
                 </span>
               ) : null}
 
-              <h3 className="text-lg font-bold text-foreground">{name}</h3>
-              <p className="text-sm text-muted-foreground">{t(`plan.${plan.id}.tagline`)}</p>
+              <h3 className="text-lg font-bold text-foreground">{plan.name}</h3>
+              <p className="text-sm text-muted-foreground">{text3(site.forWho, locale)}</p>
 
-              <p className="mt-3 flex items-baseline gap-1 whitespace-nowrap tabular-nums">
-                <span className="text-4xl font-bold tracking-tight text-foreground">{free ? t("free") : inr(perMonth)}</span>
-                {free ? null : <span className="text-[15px] font-semibold text-muted-foreground">{t("per.monthly")}</span>}
+              <p className="mt-3 flex flex-wrap items-baseline gap-1 tabular-nums">
+                <span className="text-4xl font-bold tracking-tight text-foreground">{inr(total)}</span>
+                {free ? null : (
+                  <span className="text-[15px] font-semibold text-muted-foreground">
+                    {t("plusGst")}
+                    {t(`per.${cycle}`)}
+                  </span>
+                )}
               </p>
-              <div className={cn("mt-1 text-sm tabular-nums text-muted-foreground", full && "min-h-[3.25rem] md:min-h-[4.75rem]")}>
+              <div className={cn("mt-1 text-sm tabular-nums text-muted-foreground", full && "min-h-[2.5rem]")}>
                 {free ? (
-                  <p>{tl("freeForever", { count: plan.maxMembers ?? 2 })}</p>
+                  <p>{tl("freeTrial", { days: TRIAL_DAYS })}</p>
+                ) : cycle === "yearly" ? (
+                  <p>{tl("payYearly", { total: inr(total) })}</p>
                 ) : (
-                  <>
-                    <p>{tl("payOnce", { total: inr(total), months: TERM_MONTHS[cycle] })}</p>
-                    {saved > 0 ? (
-                      <p className="mt-1 flex flex-wrap items-center gap-x-2">
-                        <s className="decoration-1">{`${inr(plan.monthlyInr)}${t("per.monthly")}`}</s>
-                        <span className="rounded-md bg-primary-soft px-1.5 font-semibold text-primary dark:bg-primary/15">
-                          {tl("youSave", { amount: inr(saved) })}
-                        </span>
-                      </p>
-                    ) : null}
-                  </>
+                  <p>{tl("payMonthly")}</p>
                 )}
               </div>
 
               {full ? (
                 <>
                   <ul className="mt-4 flex-1 space-y-2 text-[15px] text-foreground">
-                    {lines.map((line) => (
-                      <li key={line} className="flex gap-2">
+                    {site.features.map((feature) => (
+                      <li key={feature.text.en} className="flex gap-2">
                         <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                        {line}
+                        <span>
+                          {text3(feature.text, locale)}
+                          {feature.live ? null : <span className="ml-1 text-muted-foreground">({t("comingSoon")})</span>}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -147,7 +133,7 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
                         : "border border-border bg-card text-foreground hover:border-primary hover:text-primary",
                     )}
                   >
-                    {featured ? tl("ctaTrial", { days: TRIAL_DAYS }) : free ? tl("ctaFree") : tl("ctaPlan", { plan: name })}
+                    {free ? tl("ctaFree", { days: TRIAL_DAYS }) : tl("ctaPlan", { plan: plan.name })}
                   </Link>
                 </>
               ) : null}
@@ -163,7 +149,7 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
           <table className="mt-4 w-full table-fixed border-separate border-spacing-0 text-[15px] tabular-nums">
             <thead>
               <tr>
-                <th scope="col" className="w-[26%] pb-2 text-left text-sm font-medium text-muted-foreground">
+                <th scope="col" className="w-[34%] pb-2 text-left text-sm font-medium text-muted-foreground">
                   <span className="sr-only">{tl("glancePlan")}</span>
                 </th>
                 {CYCLES.map((c) => (
@@ -173,14 +159,11 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
                       onClick={() => setCycle(c)}
                       aria-pressed={cycle === c}
                       className={cn(
-                        "inline-flex min-h-11 cursor-pointer flex-col items-end justify-center rounded-lg px-1 text-[13px] leading-tight whitespace-nowrap sm:px-2 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        "inline-flex min-h-11 cursor-pointer items-center justify-end rounded-lg px-1 text-[13px] leading-tight whitespace-nowrap sm:px-2 sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         cycle === c ? "font-bold text-primary" : "font-semibold text-muted-foreground hover:text-foreground",
                       )}
                     >
                       {months(TERM_MONTHS[c])}
-                      {PAID_MONTHS[c] < TERM_MONTHS[c] ? (
-                        <span className="text-[11px] font-semibold text-amber-700 dark:text-amber-400">{t("yearlySaving")}</span>
-                      ) : null}
                     </button>
                   </th>
                 ))}
@@ -190,7 +173,7 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
               {PAID.map((plan) => (
                 <tr key={plan.id}>
                   <th scope="row" className="border-t border-border py-3 text-left font-semibold text-foreground">
-                    {t(`plan.${plan.id}.name`)}
+                    {plan.name}
                   </th>
                   {CYCLES.map((c) => (
                     <td
@@ -200,7 +183,7 @@ export function PlanPicker({ variant = "full" }: { variant?: "full" | "compact" 
                         cycle === c ? "bg-primary-soft font-bold text-foreground dark:bg-primary/15" : "text-muted-foreground",
                       )}
                     >
-                      {inr(termPriceInr(plan.monthlyInr, c))}
+                      {inr(termPriceInr(plan.monthlyInr, c))} {t("plusGst")}
                     </td>
                   ))}
                 </tr>

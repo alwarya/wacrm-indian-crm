@@ -6,6 +6,7 @@
 // stay within Meta's 20-character limit and list rows within 24; the
 // tests check both.
 
+import { SUPPORT, type Text3 } from '@/lib/pricing/config'
 import { formatInr, KAKA_KNOWLEDGE, yearlyMonthsFree, type KakaKnowledge } from './knowledge'
 import type { KakaLang } from './language'
 
@@ -196,78 +197,88 @@ export function demoMessage(group: DemoGroup): L {
   }
 }
 
+/** A Text3 line in the chat language; Hinglish uses the English line. */
+const pick = (t: Text3, lang: KakaLang): string => (lang === 'hi' || lang === 'mr' ? t[lang] : t.en)
+
 function planLines(k: KakaKnowledge, lang: KakaLang): string {
   const per = { en: ['a month', 'a year', 'or'], hi: ['महीना', 'साल', 'या'], hl: ['mahina', 'saal', 'ya'], mr: ['महिना', 'वर्ष', 'किंवा'] }[lang]
+  const trial = { en: '15 days free trial, no card', hi: '15 दिन फ़्री ट्रायल, कार्ड नहीं', hl: '15 din free trial, card nahi', mr: '15 दिवस मोफत ट्रायल, कार्ड नाही' }[lang]
   return k.pricing.plans
     .map((p) => {
-      if (p.monthlyInr === 0) return `• *${p.name}*: ${formatInr(0)}`
-      const yearly = p.yearlyInr != null ? `, ${per[2]} ${formatInr(p.yearlyInr)} / ${per[1]}` : ''
-      return `• *${p.name}*: ${formatInr(p.monthlyInr)} / ${per[0]}${yearly}`
+      if (p.monthlyInr === 0) return `• *${p.name}*: ${formatInr(0)}, ${trial}`
+      const yearly = p.yearlyInr != null ? `, ${per[2]} ${formatInr(p.yearlyInr)} + GST / ${per[1]}` : ''
+      return `• *${p.name}*: ${formatInr(p.monthlyInr)} + GST / ${per[0]}${yearly}`
     })
     .join('\n')
 }
 
+/** Only when a yearly discount really exists in the price file. Today there is none. */
 function monthsFreeLine(k: KakaKnowledge, lang: KakaLang): string | null {
   const months = k.pricing.plans.map(yearlyMonthsFree).filter((m): m is number => m != null)
   if (months.length === 0 || months.some((m) => m !== months[0])) return null
   const m = months[0]
   return {
     en: `Yearly plans give you ${m} months free.`,
-    hi: `सालाना प्लान में ${m} महीने मुफ़्त।`,
+    hi: `सालाना प्लान में ${m} महीने फ़्री।`,
     hl: `Saalana plan mein ${m} mahine free.`,
     mr: `वार्षिक प्लॅनमध्ये ${m} महिने मोफत.`,
   }[lang]
 }
 
 export function referralLine(k: KakaKnowledge, lang: KakaLang): string {
-  const a = formatInr(k.referral.perShopPerMonthInr)
+  const a = formatInr(k.referral.perShopInr)
   const b = formatInr(k.referral.perShopYearlyMaxInr)
   return {
-    en: `🎁 Refer another shop: you get ${a} a month for each shop that joins, and up to ${b} when that shop takes a yearly plan.`,
-    hi: `🎁 दूसरी दुकान को जोड़िए: हर जुड़ने वाली दुकान पर आपको ${a} महीना, और वो दुकान सालाना प्लान ले तो ${b} तक।`,
-    hl: `🎁 Doosri dukaan ko refer kijiye: har judne wali dukaan par aapko ${a} mahina, aur wo dukaan saalana plan le to ${b} tak.`,
-    mr: `🎁 दुसऱ्या दुकानाला रेफर करा: जोडलेल्या प्रत्येक दुकानामागे तुम्हाला महिन्याला ${a}, आणि त्या दुकानाने वार्षिक प्लॅन घेतला तर ${b} पर्यंत.`,
+    en: `🎁 Refer another shop: you get ${a} flat when that shop makes its first paid monthly payment, and up to ${b} if it pays yearly upfront.`,
+    hi: `🎁 दूसरी दुकान को जोड़िए: वो दुकान पहला मंथली पेमेंट करे तो आपको ${a} फ़्लैट, और सालाना पहले से दे तो ${b} तक।`,
+    hl: `🎁 Doosri dukaan ko refer kijiye: wo dukaan pehla monthly payment kare to aapko ${a} flat, aur saalana pehle se de to ${b} tak.`,
+    mr: `🎁 दुसऱ्या दुकानाला रेफर करा: त्या दुकानाने पहिलं मासिक पेमेंट केलं की तुम्हाला ${a} फ्लॅट, आणि वार्षिक आधी भरलं तर ${b} पर्यंत.`,
   }[lang]
 }
 
-/** Confirmed pricing facts, one line each, as written in src/lib/pricing/config.ts. */
+/** What each plan includes that works today, then GST and message charges. */
 function knownLines(k: KakaKnowledge, lang: KakaLang): string[] {
   const out: string[] = []
   for (const p of k.pricing.plans) {
-    const f = k.pricing.planInclusions[p.id]
-    if (f && f.length) out.push(`*${p.name}*: ${f.join(', ')}`)
+    if (p.includes.length) out.push(`*${p.name}*: ${p.includes.map((t) => pick(t, lang)).join(', ')}`)
   }
-  if (k.pricing.includesGst != null) {
-    out.push(
-      k.pricing.includesGst
-        ? { en: 'Prices include GST.', hi: 'दाम GST सहित हैं।', hl: 'Daam GST ke saath hain.', mr: 'किमती GST सह आहेत.' }[lang]
-        : { en: 'GST is added to these prices.', hi: 'इन दामों पर GST अलग से लगेगा।', hl: 'In daam par GST alag se lagega.', mr: 'या किमतींवर GST वेगळा लागेल.' }[lang],
-    )
-  }
-  if (k.pricing.messageCharges) out.push(k.pricing.messageCharges)
+  out.push(
+    {
+      en: 'Prices are plus GST. GST is extra and shown before you pay. No setup fee. Cancel anytime.',
+      hi: 'दाम + GST हैं। GST अलग से, पेमेंट से पहले दिखता है। कोई सेटअप फ़ीस नहीं। कभी भी बंद करें।',
+      hl: 'Daam + GST hain. GST alag se, payment se pehle dikhta hai. Koi setup fee nahi. Kabhi bhi band karein.',
+      mr: 'किमती + GST आहेत. GST वेगळा, पेमेंटपूर्वी दिसतो. सेटअप फी नाही. कधीही बंद करा.',
+    }[lang],
+    {
+      en: 'No per-chat charge from FolloUp. Meta\'s template or marketing charges, if any, are extra at actual cost.',
+      hi: 'FolloUp का कोई प्रति-चैट चार्ज नहीं। Meta के टेम्पलेट या मार्केटिंग चार्ज, अगर लगें, तो असली क़ीमत पर अलग से।',
+      hl: 'FolloUp ka koi per-chat charge nahi. Meta ke template ya marketing charge, agar lage, to asli cost par alag se.',
+      mr: 'FolloUp चा प्रति-चॅट चार्ज नाही. Meta चे टेम्पलेट किंवा मार्केटिंग चार्ज, लागल्यास, प्रत्यक्ष खर्चावर वेगळे.',
+    }[lang],
+  )
   return out
 }
 
-/** Only the pricing facts still marked null in the config: Kaka confirms those, and only those. */
+/** Features on the owner's list that are not live yet: Kaka confirms these, and only these. */
 function confirmLine(k: KakaKnowledge, lang: KakaLang): string | null {
-  const parts: string[] = []
-  const names = {
-    inclusions: { en: 'what each plan includes', hi: 'हर प्लान में क्या-क्या है', hl: 'har plan mein kya-kya hai', mr: 'प्रत्येक प्लॅनमध्ये काय आहे' },
-    gst: { en: 'GST', hi: 'GST', hl: 'GST', mr: 'GST' },
-    charges: { en: 'WhatsApp message charges', hi: 'WhatsApp मैसेज के चार्ज', hl: 'WhatsApp message charges', mr: 'WhatsApp मेसेजचे चार्ज' },
+  const seen = new Set<string>()
+  const items: string[] = []
+  for (const p of k.pricing.plans) {
+    for (const t of p.notLiveYet) {
+      const line = pick(t, lang)
+      if (!seen.has(t.en)) {
+        seen.add(t.en)
+        items.push(line)
+      }
+    }
   }
-  if (Object.values(k.pricing.planInclusions).some((v) => v == null)) parts.push(names.inclusions[lang])
-  if (k.pricing.includesGst == null) parts.push(names.gst[lang])
-  if (k.pricing.messageCharges == null) parts.push(names.charges[lang])
-  if (parts.length === 0) return null
-  const and = { en: ' and ', hi: ' और ', hl: ' aur ', mr: ' आणि ' }[lang]
-  const list = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')}${and}${parts[parts.length - 1]}`
-  const head = list.charAt(0).toUpperCase() + list.slice(1)
+  if (items.length === 0) return null
+  const list = items.join(', ')
   return {
-    en: `${head}: I'll confirm for your shop before you pay anything.`,
-    hi: `${head}: ये मैं पेमेंट से पहले आपकी दुकान के लिए कन्फ़र्म करवा दूँगा।`,
-    hl: `${head}: ye main payment se pehle aapki dukaan ke liye confirm karwa dunga.`,
-    mr: `${head}: हे मी पेमेंटच्या आधी तुमच्या दुकानासाठी कन्फर्म करून देतो.`,
+    en: `Not ready yet, so I won't promise them: ${list}. I'll confirm with the team.`,
+    hi: `ये अभी तैयार नहीं हैं, इसलिए मैं वादा नहीं करूँगा: ${list}। मैं टीम से कन्फ़र्म करूँगा।`,
+    hl: `Ye abhi ready nahi hain, isliye main promise nahi karunga: ${list}. Main team se confirm karunga.`,
+    mr: `हे अजून तयार नाहीत, म्हणून मी वचन देणार नाही: ${list}. मी टीमकडून कन्फर्म करतो.`,
   }[lang]
 }
 
@@ -471,12 +482,14 @@ export function leadNoConsent(intent: 'onboarding' | 'call', url: string): L {
 }
 
 export function handoffMessage(k: KakaKnowledge): L {
-  const hours = k.handoff.replyHours
+  // Hours come from the price file; with none set, the team replies "soon".
+  const h = (lang: 'en' | 'hi' | 'mr') => (k.handoff.replyHours ? SUPPORT.humanHours[lang] : null)
+  const sun = { en: 'Sunday: next working day', hi: 'रविवार: अगले कामकाजी दिन', hl: 'Sunday: agle working day', mr: 'रविवार: पुढच्या कामाच्या दिवशी' }
   return {
-    en: `I've told the team 🙏 A person will reply here ${hours ? `(${hours})` : 'soon'}. To talk to me again, type menu.`,
-    hi: `मैंने टीम को बता दिया है 🙏 कोई व्यक्ति यहीं जवाब देगा${hours ? ` (${hours})` : ', जल्द ही'}। मुझसे फिर बात करने के लिए menu लिखिए।`,
-    hl: `Maine team ko bata diya hai 🙏 Koi insaan yahin reply karega${hours ? ` (${hours})` : ', jaldi hi'}. Mujhse phir baat karne ke liye menu likhiye.`,
-    mr: `मी टीमला कळवलं आहे 🙏 कोणीतरी इथेच उत्तर देईल${hours ? ` (${hours})` : ', लवकरच'}. माझ्याशी पुन्हा बोलण्यासाठी menu लिहा.`,
+    en: `I've told the team 🙏 A person will reply here ${h('en') ? `(${h('en')}; ${sun.en})` : 'soon'}. To talk to me again, type menu.`,
+    hi: `मैंने टीम को बता दिया है 🙏 कोई व्यक्ति यहीं जवाब देगा${h('hi') ? ` (${h('hi')}; ${sun.hi})` : ', जल्द ही'}। मुझसे फिर बात करने के लिए menu लिखिए।`,
+    hl: `Maine team ko bata diya hai 🙏 Koi insaan yahin reply karega${h('en') ? ` (Monday se Saturday, 10 AM se 7 PM IST; ${sun.hl})` : ', jaldi hi'}. Mujhse phir baat karne ke liye menu likhiye.`,
+    mr: `मी टीमला कळवलं आहे 🙏 कोणीतरी इथेच उत्तर देईल${h('mr') ? ` (${h('mr')}; ${sun.mr})` : ', लवकरच'}. माझ्याशी पुन्हा बोलण्यासाठी menu लिहा.`,
   }
 }
 

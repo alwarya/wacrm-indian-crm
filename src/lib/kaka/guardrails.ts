@@ -77,6 +77,9 @@ const OVERPROMISE =
  * configured, or a "never banned" style promise fails the check; the
  * caller then sends the safe "I'll confirm" answer instead.
  */
+/** "GST included", "inclusive of GST", "GST सहित"... Prices are always plus GST. */
+const GST_INCLUDED = /\b(incl(?:\.|uding|udes|usive of)?|with)\s+(?:all\s+)?GST\b|\bGST\s+(?:is\s+)?(?:included|inclusive|incl\.?)\b|GST\s*(?:सहित|समेत|शामिल|के साथ|धरून|सह)|GST\s+ke\s+saath/i
+
 export function checkReply(text: string, k: KakaKnowledge = KAKA_KNOWLEDGE): ReplyCheck {
   const reasons: string[] = []
   const allowed = allowedRupeeAmounts(k)
@@ -87,5 +90,6 @@ export function checkReply(text: string, k: KakaKnowledge = KAKA_KNOWLEDGE): Rep
   }
   if (k.offers.length === 0 && DISCOUNT.test(text)) reasons.push('discount or coupon mentioned')
   if (OVERPROMISE.test(text)) reasons.push('over-promise')
+  if (!k.pricing.includesGst && GST_INCLUDED.test(text)) reasons.push('says GST is included')
   return { ok: reasons.length === 0, reasons }
 }

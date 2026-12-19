@@ -142,12 +142,13 @@ describe('pricing and offer questions', () => {
     const { last } = await run([...TO_MENU, say('kitna paisa lagega mahine ka?')])
     const text = bodies(last)
     for (const p of KAKA_KNOWLEDGE.pricing.plans) expect(text).toContain(p.name)
-    expect(text).toContain('₹499')
-    expect(text).toContain('₹4,990')
-    expect(text).toContain('₹9,990')
-    expect(text).toContain('2 mahine free')
-    // Unconfirmed details are promised to be confirmed, not guessed.
+    expect(text).toContain('₹499 + GST')
+    expect(text).toContain('₹5,988 + GST')
+    expect(text).toContain('₹11,988 + GST')
+    expect(text).not.toMatch(/mahine free|muft/i)
+    // Features that are not live yet are not promised; Kaka will confirm them.
     expect(text).toMatch(/confirm/i)
+    expect(checkReply(text).ok).toBe(true)
   })
 
   it('answers a discount question with the real plans and no invented offer', async () => {

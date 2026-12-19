@@ -22,24 +22,41 @@ function bullets(items: Array<{ fact: string }>): string {
 function factsBlock(k: KakaKnowledge): string {
   const plans = k.pricing.plans
     .map((p) => {
-      const yearly = p.yearlyInr != null ? `, or ${formatInr(p.yearlyInr)} a year` : ''
+      if (p.monthlyInr === 0) return `- ${p.name}: ${formatInr(0)}. ${p.forWho.en}`
+      const yearly = p.yearlyInr != null ? `, or ${formatInr(p.yearlyInr)} + GST for 12 months paid upfront` : ''
       const free = yearlyMonthsFree(p)
-      return `- ${p.name}: ${formatInr(p.monthlyInr)} a month${yearly}${free ? ` (${free} months free on yearly)` : ''}`
+      return `- ${p.name}: ${formatInr(p.monthlyInr)} + GST a month${yearly}${free ? ` (${free} months free on yearly)` : ''}. ${p.forWho.en}`
     })
     .join('\n')
+  const includes = k.pricing.plans
+    .map((p) => `- ${p.name}: ${p.includes.map((t) => t.en).join('; ')}`)
+    .join('\n')
   const unknown: string[] = []
-  if (Object.values(k.pricing.planInclusions).some((v) => v == null)) unknown.push('what each plan includes')
-  if (k.pricing.includesGst == null) unknown.push('whether prices include GST')
-  if (k.pricing.messageCharges == null) unknown.push('WhatsApp / Meta message charges')
-  if (k.referral.payout == null) unknown.push('how and when the referral reward is paid')
+  for (const p of k.pricing.plans) for (const t of p.notLiveYet) if (!unknown.includes(t.en)) unknown.push(t.en)
+  if (k.referral.payout == null) unknown.push('how and when the referral reward is paid out')
   if (k.handoff.replyHours == null) unknown.push('the team\'s working hours')
 
   return [
-    'PLANS (the only prices that exist):',
+    'PLANS (the only prices that exist; every price is plus GST):',
     plans,
     '',
+    'WHAT EACH PLAN INCLUDES (only these; never add to them):',
+    includes,
+    '',
+    'GST, CHARGES AND TERMS:',
+    '- Prices do not include GST. GST is extra. Always say "plus GST" with a price. Never say GST is included.',
+    '- Checkout shows the GST amount before payment. An invoice is given.',
+    `- ${k.pricing.messageCharges}`,
+    '- No setup fee. Cancel anytime; access continues till the end of the paid period.',
+    '- Yearly is 12 months\' price paid upfront, plus GST. There is no yearly discount; never promise one.',
+    '',
+    'SUPPORT:',
+    `- Kaka replies ${k.handoff.kakaHours}.`,
+    k.handoff.replyHours ? `- The team replies ${k.handoff.replyHours}. ${k.handoff.sunday} Never promise instant human support outside these hours.` : '- Team hours: not confirmed.',
+    '',
     'REFERRAL:',
-    `- ${formatInr(k.referral.perShopPerMonthInr)} a month for each referred shop that joins, and up to ${formatInr(k.referral.perShopYearlyMaxInr)} when that shop takes a yearly plan.`,
+    `- ${formatInr(k.referral.perShopInr)} flat for each referred shop when it makes its first paid monthly payment, and up to ${formatInr(k.referral.perShopYearlyMaxInr)} if it pays yearly upfront.`,
+    k.referral.payout ? `- ${k.referral.payout}` : null,
     '',
     'OFFERS AND DISCOUNTS:',
     k.offers.length ? bullets(k.offers) : '- None. There is no discount, coupon or festival offer right now.',
@@ -64,9 +81,11 @@ function factsBlock(k: KakaKnowledge): string {
     `- ${k.onboarding.note}`,
     `- Sign up at ${k.persona.signupUrl}`,
     '',
-    'NOT CONFIRMED YET (never guess these; say you will confirm):',
+    'NOT LIVE OR NOT CONFIRMED YET (never promise these; say you will confirm with the team):',
     unknown.length ? unknown.map((u) => `- ${u}`).join('\n') : '- Nothing.',
-  ].join('\n')
+  ]
+    .filter((line): line is string => line !== null)
+    .join('\n')
 }
 
 /**
@@ -86,7 +105,7 @@ export function buildKakaSystemPrompt(lang: KakaLang, k: KakaKnowledge = KAKA_KN
     '',
     'HARD RULES:',
     '- Use ONLY the facts below. Never invent or estimate a price, discount, offer, feature, limit, date or timeline.',
-    `- If the answer is not in the facts, or is listed under NOT CONFIRMED, reply with exactly ${KAKA_UNSURE} and nothing else.`,
+    `- If the answer is not in the facts, or is listed under NOT LIVE OR NOT CONFIRMED, reply with exactly ${KAKA_UNSURE} and nothing else.`,
     '- Never promise that a WhatsApp number will never be blocked, and never promise results such as sales.',
     '- Do not give legal, tax, GST filing, loan or investment advice. Suggest they ask their CA or a lawyer.',
     '- Do not argue. If the owner is unhappy or disagrees, accept it politely and offer to connect them to a person.',

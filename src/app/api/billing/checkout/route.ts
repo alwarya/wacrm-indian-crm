@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { requireRole, toErrorResponse } from '@/lib/auth/account'
 import { adminClientForRequest } from '@/lib/supabase/request-admin'
-import { parseItem, priceItem } from '@/lib/billing/catalogue'
+import { orderLabel, parseItem, priceItem } from '@/lib/billing/catalogue'
 import { createRazorpayOrder, razorpayKeys } from '@/lib/billing/razorpay'
 import { createPhonePePayment, newMerchantOrderId, phonepeConfig } from '@/lib/billing/phonepe'
 import { isSupabaseConfigured } from '@/lib/demo/mode'
@@ -10,8 +10,8 @@ import { getRequestT } from '@/lib/i18n/translate-request'
 import { enforceRateLimit, RATE_LIMITS } from '@/lib/rate-limit'
 
 /**
- * Starts a payment: prices the requested plan or credit pack on the
- * server, creates the gateway order and records it as `created`.
+ * Starts a payment: prices the requested plan on the server (plan price
+ * plus GST when FolloUp charges GST), creates the gateway order and records it as `created`.
  * PhonePe (when configured) returns a checkout URL to send the browser
  * to; Razorpay returns what its Checkout popup needs. Admins and owners only.
  */
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
           merchantOrderId,
           amountPaise: priced.amountPaise,
           redirectUrl: back.toString(),
-          message: item.kind === 'plan' ? `FolloUp ${priced.planId} plan` : `FolloUp ${priced.credits} credits`,
+          message: orderLabel(priced),
           metaInfo: {
             udf1: accountId,
             udf2: item.kind,
@@ -86,6 +86,8 @@ export async function POST(request: Request) {
           account_id: accountId,
           kind: item.kind,
           ...(priced.planId ? { plan: priced.planId, months: String(priced.termMonths) } : {}),
+          base_paise: String(priced.basePaise),
+          gst_paise: String(priced.gstPaise),
           ...(priced.credits ? { credits: String(priced.credits) } : {}),
         },
       })

@@ -5,7 +5,9 @@ import type { ComponentType } from "react";
 import { Coins, Gift, GraduationCap, MessageSquareHeart, PlayCircle } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { CREDIT_PRICE_INR } from "@/lib/billing/plans";
+import { PLANS } from "@/lib/billing/plans";
+
+const price = (id: string) => `₹${(PLANS.find((p) => p.id === id)?.monthlyInr ?? 0).toLocaleString("en-IN")}`;
 import { RESOURCE_LINKS } from "@/lib/dashboard/resources";
 
 const CTA =
@@ -50,7 +52,7 @@ export function ResourceCards() {
               <h3 className="text-base font-bold text-foreground">{t(`${key}.title`)}</h3>
               <p className="text-sm text-muted-foreground">
                 {key === "credits"
-                  ? t("credits.desc", { price: CREDIT_PRICE_INR.toFixed(2) })
+                  ? t("credits.desc", { dukaan: price("pro"), badi: price("enterprise") })
                   : t(`${key}.desc`)}
               </p>
             </div>

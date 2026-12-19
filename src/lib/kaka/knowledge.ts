@@ -14,15 +14,21 @@
 //     the app comes from (landing, checkout, Kaka). Change them there.
 // ============================================================
 
-import { PENDING_FACTS, SITE } from '@/lib/pricing/config'
+import { REFERRAL_LIVE, SITE, SUPPORT, TERMS, TRIAL_DAYS, type SitePlanId, type Text3 } from '@/lib/pricing/config'
 
 export interface KakaPlan {
-  id: 'muft' | 'dukaan' | 'badi_dukaan'
-  /** Name exactly as the live pricing table shows it. */
+  id: SitePlanId
+  /** Name exactly as every page shows it. */
   name: string
+  /** Rupees a month before GST. */
   monthlyInr: number
-  /** Yearly price in rupees; null when the plan has no yearly price. */
+  /** Rupees for 12 months paid upfront, before GST; null for Free. */
   yearlyInr: number | null
+  forWho: Text3
+  /** What the plan includes that works in the product today. Kaka may say these. */
+  includes: Text3[]
+  /** On the owner's list but not working yet. Kaka never promises these; he says he'll confirm. */
+  notLiveYet: Text3[]
 }
 
 export interface KakaFeature {
@@ -46,22 +52,23 @@ export interface KakaKnowledge {
     /** Where these numbers were taken from, for whoever edits this file. */
     source: string
     plans: KakaPlan[]
-    /** Whether listed prices include GST. null = not confirmed: Kaka says he'll confirm. */
-    includesGst: boolean | null
-    /** What each plan includes, per plan. null = not confirmed yet. */
-    planInclusions: Record<KakaPlan['id'], string[] | null>
-    /** WhatsApp/Meta message charges wording. null = not confirmed. */
-    messageCharges: string | null
+    /** Prices never include GST: Kaka always says "plus GST", never "GST included". */
+    includesGst: false
+    /** Message charges in one plain English line, as the owner set them. */
+    messageCharges: string
+    /** No setup fee. */
+    setupFeeInr: number
+    /** Cancel any time; access to the end of the paid period. */
+    cancelAnytime: boolean
   }
   referral: {
-    /** Rupees a month the referrer gets for each referred shop on a monthly plan. */
-    perShopPerMonthInr: number
-    /** Most a referrer gets for one referred shop on a yearly plan. */
+    /** Rupees, once, when a referred shop makes its first paid monthly payment. */
+    perShopInr: number
+    /** Most a referrer gets for one referred shop that pays yearly upfront. */
     perShopYearlyMaxInr: number
-    /** How and when it is paid. null = not confirmed. */
+    /** How and when it is paid. null while the payout is not live: Kaka says he'll confirm. */
     payout: string | null
   }
-  /** Active discounts / coupons / festival offers. Empty = none. */
   offers: Array<{ id: string; fact: string; validUntil: string | null }>
   features: KakaFeature[]
   /** Things FolloUp does NOT do or has limits on. Kaka states these plainly. */
@@ -71,10 +78,18 @@ export interface KakaKnowledge {
   demo: KakaFeature[]
   onboarding: { steps: string[]; note: string }
   handoff: {
-    /** When the team replies. null = not confirmed: Kaka says "soon", no hours. */
+    /** When the team replies, e.g. "Monday to Saturday, 10 AM to 7 PM IST". */
     replyHours: string | null
+    /** What happens on Sunday. */
+    sunday: string
+    /** When Kaka himself replies. */
+    kakaHours: string
   }
 }
+
+const live = (features: SitePlan['features']) => features.filter((f) => f.live).map((f) => f.text)
+const notLive = (features: SitePlan['features']) => features.filter((f) => !f.live).map((f) => f.text)
+type SitePlan = (typeof SITE.plans)[number]
 
 export const KAKA_KNOWLEDGE: KakaKnowledge = {
   version: '2026-12-19',
@@ -86,21 +101,29 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     signupUrl: 'https://folloup.in/signup',
   },
   pricing: {
-    source: 'src/lib/pricing/config.ts (SITE): the live folloup.in pricing table.',
+    source: 'src/lib/pricing/config.ts: the owner\'s final facts of 19 Dec 2026.',
     plans: SITE.plans.map((p) => ({
       id: p.id,
       name: p.name,
       monthlyInr: p.monthlyInr,
       yearlyInr: p.monthlyInr === 0 ? null : p.yearlyInr,
+      forWho: p.forWho,
+      includes: live(p.features),
+      notLiveYet: notLive(p.features),
     })),
-    includesGst: PENDING_FACTS.pricesIncludeGst,
-    planInclusions: PENDING_FACTS.planFeatures,
-    messageCharges: PENDING_FACTS.messageCharges,
+    includesGst: false,
+    messageCharges:
+      'No per-chat charge from FolloUp. Kaka\'s replies inside the 24 hour customer window are included in the plan. ' +
+      'Meta\'s template or marketing message charges, if any, are extra at actual cost; FolloUp adds no markup.',
+    setupFeeInr: 0,
+    cancelAnytime: TERMS.cancelAnytime,
   },
   referral: {
-    perShopPerMonthInr: SITE.referral.perShopPerMonthInr,
+    perShopInr: SITE.referral.perShopInr,
     perShopYearlyMaxInr: SITE.referral.perShopYearlyMaxInr,
-    payout: PENDING_FACTS.referralPayout,
+    payout: REFERRAL_LIVE.cashPayout
+      ? `Paid to the bank account or UPI on the ${SITE.referral.payoutDayOfMonth}th of the next month, minimum ${formatInr(SITE.referral.minPayoutInr)}; a smaller balance carries forward.`
+      : null,
   },
   offers: [],
   features: [
@@ -123,13 +146,17 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     { id: 'no_unofficial', fact: 'FolloUp never uses unofficial WhatsApp tools, QR-code web login or number scraping.' },
     { id: 'meta_approval', fact: 'Template messages need Meta\'s approval before they can be sent.' },
     { id: 'window_24h', fact: 'Free replies can be sent only within 24 hours of the customer\'s last message. After that, only approved templates can be sent.' },
+    { id: 'no_yearly_discount', fact: 'Yearly is 12 months\' price paid upfront, plus GST. There is no yearly discount.' },
+    { id: 'gst', fact: 'All prices are plus GST. GST is never included in the price. Checkout shows the GST before payment, and an invoice is given.' },
+    { id: 'trial', fact: `The Free plan is a ${TRIAL_DAYS} day free trial with no card needed, for demo and trial only.` },
+    { id: 'human_hours', fact: `Kaka replies 24 x 7 on WhatsApp. The team replies ${SUPPORT.humanHours.en}. ${SUPPORT.sunday.en} No instant human support outside these hours.` },
     { id: 'existing_number', fact: 'A shop\'s existing WhatsApp Business app number can be connected, but this needs extra steps on Meta. The team will check this for each shop.' },
   ],
   whatsappSafety: [
     { id: 'official', fact: 'FolloUp uses Meta\'s official WhatsApp Business Cloud API, the method Meta itself provides for businesses.' },
     { id: 'ban_cause', fact: 'Numbers get blocked mainly for spam: messaging people who did not agree, or many customers reporting or blocking the number.' },
     { id: 'safeguards', fact: 'FolloUp respects STOP replies automatically, adds a STOP line to marketing templates, keeps a gap between broadcasts and warns when number quality drops.' },
-    { id: 'no_guarantee', fact: 'No one can promise a number will never be blocked. Following the rules keeps the risk low.' },
+    { id: 'no_guarantee', fact: 'No one can promise a number will never be blocked. The official API and opt-in rules reduce the risk.' },
   ],
   broadcastRules: [
     { id: 'opt_in', fact: 'Send marketing messages only to customers who agreed to get them.' },
@@ -153,11 +180,16 @@ export const KAKA_KNOWLEDGE: KakaKnowledge = {
     note: 'One step at a time on the phone. Progress is saved, so the owner can stop and continue later. No documents are needed on day one.',
   },
   handoff: {
-    replyHours: PENDING_FACTS.supportHours,
+    replyHours: SUPPORT.humanHours.en,
+    sunday: SUPPORT.sunday.en,
+    kakaHours: SUPPORT.kakaHours.en,
   },
 }
 
-/** "2 months free" is only claimed when the yearly price really is ten months. */
+/**
+ * Months free on a yearly plan. 0 today: yearly is 12 months' price and
+ * no yearly discount has been announced, so Kaka never offers one.
+ */
 export function yearlyMonthsFree(plan: KakaPlan): number | null {
   if (!plan.yearlyInr || plan.monthlyInr <= 0) return null
   const months = 12 - plan.yearlyInr / plan.monthlyInr
@@ -171,8 +203,9 @@ export function allowedRupeeAmounts(k: KakaKnowledge = KAKA_KNOWLEDGE): Set<numb
     out.add(p.monthlyInr)
     if (p.yearlyInr != null) out.add(p.yearlyInr)
   }
-  out.add(k.referral.perShopPerMonthInr)
+  out.add(k.referral.perShopInr)
   out.add(k.referral.perShopYearlyMaxInr)
+  if (k.referral.payout) out.add(SITE.referral.minPayoutInr)
   for (const o of k.offers) {
     for (const m of o.fact.matchAll(/₹\s?([\d,]+)/g)) out.add(Number(m[1].replace(/,/g, '')))
   }
